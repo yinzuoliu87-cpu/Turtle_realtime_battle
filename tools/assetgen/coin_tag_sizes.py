@@ -15,6 +15,9 @@ SRC = os.path.join(ROOT, 'assets', 'sprites', 'menu', 'ic-deepsea.png')
 
 def main() -> None:
     im = Image.open(SRC).convert('RGBA')
+    ## 先裁掉原图四周的透明边(64 像素里四边各 2 像素): 不裁的话缩小后底下留一行透明, 图标看着比数字底线高 1 像素
+    ##   (11-28 用户要辅助线, 量出来四处都差 1 像素)
+    im = im.crop(im.getbbox())
     for n in range(12, 25):
         out = im.resize((n, n), Image.NEAREST)
         out.save(os.path.join(ROOT, 'assets', 'sprites', 'menu', 'ic-deepsea-%d.png' % n), optimize=False)

@@ -1,22 +1,18 @@
 extends Control
-## 探针: 标签行「[深海币图标]N · 羁绊」几种写法并排出图, 比图标与数字的大小 / 竖直位置(11-28 用户「图标、文字大小、位置…看不出问题」)
-const ICON := "res://assets/sprites/menu/ic-deepsea.png"
+## 探针: 标签行「N [深海币]」排版(11-28 用户「图标、文字大小、位置」「图标底…最底线」「做两个辅助线给我看」)。
+## 扫: 行字号 fs × 数字字号 dz, 图标按 bottom,baseline 对齐; 出图后由脚本量「图标底 − 数字底」。
+## 由来: 像素字体 m6x11 非整数倍缩放, 数字字形底边在不同字号下落在基线上或基线下 1 像素 —— 只能实量挑字号。
+const ROW_H := 44.0
 
 
 func _ready() -> void:
 	var bg := ColorRect.new()
 	bg.color = Color("#14110e")
-	bg.size = Vector2(900, 700)
+	bg.size = Vector2(900, 1400)
 	add_child(bg)
-	var vs := [
-		"A 现在居中 [font_size=%d]1[/font_size] [img width=%d height=%d]res://assets/sprites/menu/ic-deepsea.png[/img]  ·  炸弹",
-		"B bottom [font_size=%d]1[/font_size] [img=bottom]res://assets/sprites/menu/ic-deepsea-%d.png[/img]  ·  炸弹",
-		"C bottom,baseline [font_size=%d]1[/font_size] [img=bottom,baseline]res://assets/sprites/menu/ic-deepsea-%d.png[/img]  ·  炸弹",
-		"D bottom,bottom [font_size=%d]1[/font_size] [img=bottom,bottom]res://assets/sprites/menu/ic-deepsea-%d.png[/img]  ·  炸弹",
-	]
-	var y := 10.0
+	var y := 6.0
 	for fs in [13, 17, 20]:
-		for v in vs:
+		for dz in [fs, fs + 1, fs + 2, fs + 3, fs + 4]:
 			var r := RichTextLabel.new()
 			r.bbcode_enabled = true
 			r.fit_content = true
@@ -25,13 +21,11 @@ func _ready() -> void:
 			r.add_theme_font_size_override("normal_font_size", fs)
 			r.add_theme_color_override("default_color", Color("#e8dcc4"))
 			r.position = Vector2(10, y)
-			r.size = Vector2(880, fs * 2.0)
-			var s: String = str(v)
-			s = (s % [fs + 2, fs + 1, fs + 1]) if s.begins_with("A") else (s % [fs + 2, fs + 1])
-			r.text = s
+			r.size = Vector2(500, ROW_H)
+			r.text = "[font_size=%d]1[/font_size] [img=bottom,baseline]res://assets/sprites/menu/ic-deepsea-%d.png[/img]  ·  炸弹" % [dz, mini(fs + 1, 24)]
 			add_child(r)
-			y += fs * 2.2
-		y += 20
+			print("ROW fs=%d dz=%d y=%d" % [fs, dz, int(y)])
+			y += ROW_H + 8.0
 	for _i in range(6):
 		await get_tree().process_frame
 	var img := get_viewport().get_texture().get_image()
