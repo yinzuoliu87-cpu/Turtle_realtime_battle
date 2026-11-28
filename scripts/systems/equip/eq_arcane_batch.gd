@@ -406,7 +406,7 @@ func _stele_settle(st: Dictionary) -> void:
 			continue
 		if DetMath.dist2((a["pos"] as Vector2), c) > r2:
 			continue
-		battle._damage._grant_shield(a, float(st["shd"]))
+		battle._damage._grant_shield(a, float(st["shd"]), BattleDamage.COMMON_SHIELD_SEC)   # 通用护盾 4 秒(11-28 逐件审 #21, 同 074; 原来永久)
 	battle._cur_eq_item = ""
 	battle._equip_sys.tally.pop(_tp)
 	var stt: Dictionary = (src as Dictionary)["eq_state"].get(battle._equip_sys.key_of((src as Dictionary), "p2eq_088"), {})

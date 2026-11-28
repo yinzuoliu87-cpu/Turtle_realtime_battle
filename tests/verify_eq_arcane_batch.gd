@@ -378,7 +378,7 @@ func _t088_raise_and_pin() -> void:
 
 
 func _t088_shield_and_pool() -> void:
-	print("── ① 088: 圈内友军护盾(可叠加·到期不消失·排龟蛋与大师) ──")
+	print("── ① 088: 圈内友军护盾(可叠加·每份通用 4 秒·排龟蛋与大师) ──")
 	_fresh()
 	var u := _mk("fortune", "left", Vector2(0, 0))
 	_equip(u, "p2eq_088", 3)
@@ -391,19 +391,23 @@ func _t088_shield_and_pool() -> void:
 
 	_s._equip_sys.fire_equip_effect(u, "p2eq_088", 3)
 	_feed(5.4)
-	## 3★ 每秒 55 护盾 × 5 跳 = 275。**单发只有 55** ⇒ 275 本身就是"可叠加"的证据。
+	## 3★ 每秒 55 护盾 × 5 跳 = 275(累计获得; 11-28 起每份通用 4 秒, 第一份 5.4 秒时已到期, 所以量累计不量当前)
 	_ok("① 圈内友军 5 秒共得 275 护盾(3★ 每秒 55 × 5 跳·可叠加)",
-		absf(float(ally["shield"]) - 275.0) < 0.01, "实测 %.2f" % float(ally["shield"]))
+		absf(float(ally.get("_st_shield", 0.0)) - 275.0) < 0.01, "实测 %.2f" % float(ally.get("_st_shield", 0.0)))
+	_ok("① ★可叠加: 当前护盾 > 单发 55(几份同时在身上)", float(ally["shield"]) > 55.0 + 0.01, "实测 %.2f" % float(ally["shield"]))
 	_ok("① 携带者自己也在圈里, 同样拿 275",
-		absf(float(u["shield"]) - 275.0) < 0.01, "实测 %.2f" % float(u["shield"]))
+		absf(float(u.get("_st_shield", 0.0)) - 275.0) < 0.01, "实测 %.2f" % float(u.get("_st_shield", 0.0)))
 	_ok("① 圈外友军 0 护盾", absf(float(out["shield"])) < 0.01, "实测 %.2f" % float(out["shield"]))
 	_ok("① ★龟蛋不吃(契约 §4「友军一律排除龟蛋与训龟大师」)",
 		absf(float(egg["shield"])) < 0.01, "实测 %.2f" % float(egg["shield"]))
 	_ok("① ★训龟大师不吃", absf(float(master["shield"])) < 0.01, "实测 %.2f" % float(master["shield"]))
-	## 到期不消失
+	## 通用护盾 4 秒(11-28 用户 #17 / #21「护盾应该是以通用护盾的形式…持续四秒」, 取代 08-05 方案书「到期不消失」)
 	_feed(4.0)
-	_ok("① ★护盾到期不消失(碑没了 4 秒后仍是 275)",
-		absf(float(ally["shield"]) - 275.0) < 0.01, "实测 %.2f" % float(ally["shield"]))
+	## 本 harness 的 _feed 不推对局钟 _t ⇒ 手推 _t 过最后一份的到期时刻, 再走真的每帧被动 tick(ShieldMath.expire)
+	_s._t += 4.1
+	_s._tick_periodic_passive(ally, 0.016)
+	_ok("① ★护盾是通用 4 秒: 碑没了 4 秒后最后一份也到期, 护盾归 0",
+		absf(float(ally["shield"])) < 0.01, "实测 %.2f" % float(ally["shield"]))
 
 	## 1★ / 2★ 逐星: 每秒 20 / 35
 	for cse in [[1, 20], [2, 35]]:
@@ -414,8 +418,8 @@ func _t088_shield_and_pool() -> void:
 		_s._equip_sys.fire_equip_effect(u2, "p2eq_088", int(cse[0]))
 		_feed(5.4)
 		_ok("① %d★ 圈内友军 5 秒共得 %d 护盾" % [int(cse[0]), int(cse[1]) * 5],
-			absf(float(a2["shield"]) - float(int(cse[1]) * 5)) < 0.01,
-			"实测 %.2f" % float(a2["shield"]))
+			absf(float(a2.get("_st_shield", 0.0)) - float(int(cse[1]) * 5)) < 0.01,
+			"实测 %.2f" % float(a2.get("_st_shield", 0.0)))
 
 
 func _t088_aura() -> void:

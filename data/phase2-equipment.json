@@ -1049,7 +1049,7 @@
     "baseStats1": "+法穿5/11/20·+龟能12/22/40",
     "shopAvailable": 1,
     "emoji": "🌊",
-    "effectDesc1": "【法力】充满时，在脚下立起一块潮汐碑，持续 {C:EqArcaneBatch.STELE_SEC} 秒。碑内敌人每秒受到 15/25/40 魔法伤害，碑内友军每秒获得 20/35/55 护盾，并获得 10/15/25% 攻击速度。\n<span style=\"color:#8a93a0\">护盾可叠加，攻击速度在离开范围后失效。潮汐碑存在期间不回复法力。</span>",
+    "effectDesc1": "【法力】充满时，在脚下立起一块潮汐碑，持续 {C:EqArcaneBatch.STELE_SEC} 秒。碑内敌人每秒受到 15/25/40 魔法伤害，碑内友军每秒获得 20/35/55 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并获得 10/15/25% 攻击速度。",
     "effectDesc3": "",
     "img": "equip/p2eq_088.png",
     "effectBrief": "【法力】充满时立起潮汐碑，持续 {C:EqArcaneBatch.STELE_SEC} 秒：碑内敌人持续受到伤害，友军获得护盾与攻击速度。"
