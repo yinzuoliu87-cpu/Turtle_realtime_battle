@@ -632,7 +632,7 @@ func _fn_body(code: String, header: String) -> String:
 
 
 # ─────────────────────────────────────────────────────────────
-# ⑩ 蓝色迷你水晶 031: 伤害 60/130/250, 偷魔抗固定 10%
+# ⑩ 蓝色迷你水晶 031: 伤害 90/170/300(11-28 逐件审, 原 60/130/250), 偷魔抗固定 10%
 # ─────────────────────────────────────────────────────────────
 func _t10_crystal() -> void:
 	print("── ⑩ 蓝色迷你水晶 · 伤害与偷魔抗 ──")
@@ -643,14 +643,14 @@ func _t10_crystal() -> void:
 		var u: Dictionary = _mk("fortune", "left", Vector2(-260.0, -300.0 + 40.0 * float(si)), 3000.0)
 		u["base_mr"] = 0.0; u["mr"] = 0.0
 		u["crit"] = 0.0; u["damage_amp"] = 0.0
-		var want: float = [60.0, 130.0, 250.0][si]
+		var want: float = [90.0, 170.0, 300.0][si]
 
 		# (a) 伤害: 目标魔抗 0 → 掉血应精确等于需求字面值
 		var oa: Dictionary = _mk("basic", "right", Vector2(-160.0, -300.0 + 40.0 * float(si)), 9000.0)
 		var hp0: float = float(oa["hp"])
 		_crystal_hit(u, oa, si)
 		var dealt: float = hp0 - float(oa["hp"])
-		_ok("⑩ si=%d 伤害 = %.0f (需求字面值 60/130/250)" % [si, want],
+		_ok("⑩ si=%d 伤害 = %.0f (需求字面值 90/170/300)" % [si, want],
 			absf(dealt - want) < 2.0, "实伤 %.1f" % dealt)
 		_arr_drop(oa)
 

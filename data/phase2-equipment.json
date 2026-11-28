@@ -366,10 +366,10 @@
     "baseStats1": "+攻7/12/20·生命20/40/80·魔穿3/6/10",
     "shopAvailable": 1,
     "emoji": "🔮",
-    "effectDesc1": "【法力】充满时，以携带者为中心进行持续 {C:CrystalSystem.SWEEP_SEC} 秒的 {C:CrystalSystem.SWEEP_ARC_DEG}° 水晶射线扫射，对扫中的敌人造成 60/130/250 魔法伤害，施加 1 层【迷你水晶】，并偷取其 {C:CrystalSystem.MINI_MR_STEAL%}% 魔抗，持续到本战场结束。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。",
+    "effectDesc1": "【法力】充满时，水晶射线绕携带者扫一圈，对扫中的敌人造成 90/170/300 魔法伤害，施加 1 层【迷你水晶】，并偷取其 {C:CrystalSystem.MINI_MR_STEAL%}% 魔抗，持续到本战场结束。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_031.png",
-    "effectBrief": "【法力】充满时进行 {C:CrystalSystem.SWEEP_ARC_DEG}° 水晶射线扫射并偷取魔抗。【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆。"
+    "effectBrief": "【法力】充满时水晶射线绕携带者扫一圈并偷取魔抗。【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆。"
   },
   {
     "id": "p2eq_032",

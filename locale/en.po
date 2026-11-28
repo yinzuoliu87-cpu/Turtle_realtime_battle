@@ -4595,8 +4595,8 @@ msgstr "[Mana] When full, fires a piercing beam. [Mini Crystal] Detonates at {C:
 msgid "攻击和技能每段命中后，向目标周围溅射 15/28/50% 本段伤害。"
 msgstr "Each attack and ability hit splashes 15/28/50% of its damage around the target."
 
-msgid "【法力】充满时进行 {C:CrystalSystem.SWEEP_ARC_DEG}° 水晶射线扫射并偷取魔抗。【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆。"
-msgstr "[Mana] When full, sweeps a crystal ray across {C:CrystalSystem.SWEEP_ARC_DEG}° and steals Magic Resist. [Mini Crystal] Detonates at {C:CrystalSystem.MINI_STACK_MAX} stacks."
+msgid "【法力】充满时水晶射线绕携带者扫一圈并偷取魔抗。【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆。"
+msgstr "[Mana] When full, a crystal ray sweeps a full circle around the holder and steals Magic Resist. [Mini Crystal] Detonates at {C:CrystalSystem.MINI_STACK_MAX} stacks."
 
 msgid "登场时召唤一只【亡灵骷髅】，其受到的任何攻击均只造成 1 伤害。"
 msgstr "On spawn, summons an [Undead Skeleton] that takes only 1 damage from any attack."
@@ -5201,8 +5201,8 @@ msgstr "[Mana] When full, fires 2/2/3 piercing beams at the nearest enemy. Each 
 msgid "攻击和技能每段命中后，向目标周围的敌人各溅射 15/28/50% 本段伤害的物理伤害。"
 msgstr "Each attack and ability hit splashes physical damage equal to 15/28/50% of that hit to each enemy around the target."
 
-msgid "【法力】充满时，以携带者为中心进行持续 {C:CrystalSystem.SWEEP_SEC} 秒的 {C:CrystalSystem.SWEEP_ARC_DEG}° 水晶射线扫射，对扫中的敌人造成 60/130/250 魔法伤害，施加 1 层【迷你水晶】，并偷取其 {C:CrystalSystem.MINI_MR_STEAL%}% 魔抗，持续到本战场结束。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。"
-msgstr "[Mana] When full, sweeps a crystal ray across {C:CrystalSystem.SWEEP_ARC_DEG}° around itself for {C:CrystalSystem.SWEEP_SEC} seconds, dealing 60/130/250 magic damage to enemies hit, applying 1 [Mini Crystal] stack, and stealing {C:CrystalSystem.MINI_MR_STEAL%}% of their Magic Resist until the battle ends.\n[Mini Crystal] detonates at {C:CrystalSystem.MINI_STACK_MAX} stacks, dealing magic damage equal to 14/17/20% of the target's max health."
+msgid "【法力】充满时，水晶射线绕携带者扫一圈，对扫中的敌人造成 90/170/300 魔法伤害，施加 1 层【迷你水晶】，并偷取其 {C:CrystalSystem.MINI_MR_STEAL%}% 魔抗，持续到本战场结束。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。"
+msgstr "[Mana] When full, a crystal ray sweeps a full circle around the holder, dealing 90/170/300 magic damage to enemies hit, applying 1 [Mini Crystal] stack, and stealing {C:CrystalSystem.MINI_MR_STEAL%}% of their Magic Resist until the battle ends.\n[Mini Crystal] detonates at {C:CrystalSystem.MINI_STACK_MAX} stacks, dealing magic damage equal to 14/17/20% of the target's max health."
 
 msgid "登场时召唤一只【亡灵骷髅】。亡灵骷髅受到的任何伤害（包括真实伤害）都只有 1 点，阵亡或存在一段时间后爆炸，对周围的敌人造成真实伤害。"
 msgstr "On spawn, summons an [Undead Skeleton]. It takes only 1 damage from anything, true damage included, and explodes when it dies or after a while, dealing true damage to nearby enemies."
