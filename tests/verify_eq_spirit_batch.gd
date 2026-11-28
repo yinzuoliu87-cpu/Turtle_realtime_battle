@@ -467,8 +467,8 @@ func _t061_drill() -> void:
 	var sh: Dictionary = _mk("fortune", "right", Vector2(-150.0, -100.0), 5000.0)
 	_s._equip_sys._eq_on_hit(p1, sh, 0, true)
 	_s._equip_sys._eq_on_hit(p2, sh, 0, true)
-	_ok("061 ★多个携带者共享同一目标身上的破损层(1+1=2, 不是各记各的)",
-		int(sh["breach_stacks"]) == 2, "实测 %d" % int(sh["breach_stacks"]))
+	_ok("061 ★多个携带者共享同一目标身上的破损层(2+2=4, 不是各记各的; 11-28 起 ★1 每下 2 层)",
+		int(sh["breach_stacks"]) == 4, "实测 %d" % int(sh["breach_stacks"]))
 	# ★分母: 不带 061 的同一发, 一点不掉血也不叠层
 	_s._units.clear()
 	var bare: Dictionary = _mk("fortune", "left", Vector2(-300.0, -60.0), 3000.0)
