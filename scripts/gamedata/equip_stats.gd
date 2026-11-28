@@ -135,7 +135,7 @@ const STATS := {
 	"p2eq_024": [{"atk": 20, "magicPen": 8, "_maxEnergy": 20}, {"atk": 45, "magicPen": 15, "_maxEnergy": 20}, {"atk": 70, "magicPen": 27, "_maxEnergy": 20}],
 	"p2eq_025": [{"atk": 25}, {"atk": 35}, {"atk": 55}],
 	"p2eq_028": [{"hp": 30, "magicPen": 5}, {"hp": 40, "magicPen": 9}, {"hp": 60, "magicPen": 14}],
-	"p2eq_029": [{"hp": 50, "def": 9}, {"hp": 110, "def": 15}, {"hp": 150, "def": 25}],
+	"p2eq_029": [{"hp": 120, "def": 14}, {"hp": 220, "def": 22}, {"hp": 350, "def": 32}],   # 11-28 逐件审: 生命 50/110/150 → 120/220/350 · 护甲 9/15/25 → 14/22/32
 	# ── 潮汐系 041/042/044/047 + 枪械 055/058 (批6) ──
 	"p2eq_041": [{"hp": 40, "shieldHealPct": 10}, {"hp": 90, "shieldHealPct": 15}, {"hp": 170, "shieldHealPct": 20}],
 	"p2eq_042": [{"hp": 60, "shieldHealPct": 20}, {"hp": 100, "shieldHealPct": 25}, {"hp": 180, "shieldHealPct": 30}],

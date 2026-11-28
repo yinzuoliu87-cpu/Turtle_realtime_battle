@@ -4,7 +4,7 @@ extends Node
 ## ════════════════════════════════════════════════════════════════════════
 ##  ★文案就是规格
 ## ════════════════════════════════════════════════════════════════════════
-## 「该法器法力条集满时为自身获得 **100/160/250 点护盾**并砸地, 朝**最近的敌人**
+## 「该法器法力条集满时为自身获得 **140/230/350 点护盾**并砸地, 朝**最近的敌人**
 ##   推出一条冰道(长 IceSystem.FISSURE_REACH 码、中线两侧各 IceSystem.FISSURE_HALF_W 码),
 ##   **冰道推进到谁才结算谁**: 受到 **25/40/60 魔法伤害**,
 ##   被竖直击飞约 IceSystem.FISSURE_KNOCK_SEC 秒并**冰封 1/1.8/2.5 秒**。」
@@ -19,7 +19,7 @@ extends Node
 const RB := preload("res://scripts/scenes/RealtimeBattle3DScene.gd")
 const ICE := preload("res://scripts/systems/skills/ice_system.gd")
 
-const SHIELD := [100.0, 160.0, 250.0]
+const SHIELD := [140.0, 230.0, 350.0]   # 11-28 逐件审(原 140/230/350)
 const FREEZE := [1.0, 1.8, 2.5]
 
 var _s = null
@@ -76,7 +76,7 @@ func _ready() -> void:
 	_ok("① ★★带外不算(±120 码 —— 挡多了也是错)",
 		not _s._on_line(org, dir, Vector2(700.0, 520.0), ICE.FISSURE_HALF_W))
 
-	# ── ② ★★释放即上盾 100/160/250(吃星级) ────────────────────────
+	# ── ② ★★释放即上盾 140/230/350(吃星级) ────────────────────────
 	for si in [0, 1, 2]:
 		_s._units.clear()
 		ets._bolt_q.clear()
@@ -87,7 +87,7 @@ func _ready() -> void:
 		_s._equip_sys._eq_ice_fissure(cs, si)
 		_ok("② ★★★%d 星释放即上盾 %.0f 点(应 %.0f)" % [si + 1, float(cs["shield"]), SHIELD[si]],
 			absf(float(cs["shield"]) - SHIELD[si]) < 0.5,
-			"文案: 为自身获得 100/160/250 点护盾")
+			"文案: 为自身获得 140/230/350 点护盾")
 
 	# ── ③ ★★★「冰道推进到谁才结算谁」—— 这条节拍是规格, 要量出来 ──────
 	## 远的那个**必须比近的晚**结算。改之前两层都在 tween 上 ⇒ 两个都永远不结算。

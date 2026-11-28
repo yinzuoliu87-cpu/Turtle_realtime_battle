@@ -339,10 +339,10 @@
     "id": "p2eq_029",
     "name": "寒冰法杖",
     "cost": 3,
-    "baseStats1": "+生命50/110/150·护甲9/15/25",
+    "baseStats1": "+生命120/220/350·护甲14/22/32",
     "shopAvailable": 1,
     "emoji": "❄️",
-    "effectDesc1": "【法力】充满时，获得 100/160/250 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并朝最近的敌人推出一条冰道。冰道经过的敌人受到 25/40/60 魔法伤害，被击飞 {C:IceSystem.FISSURE_KNOCK_SEC} 秒并冰封 1/1.8/2.5 秒。",
+    "effectDesc1": "【法力】充满时，获得 140/230/350 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并朝最近的敌人推出一条冰道。冰道经过的敌人受到 25/40/60 魔法伤害，被击飞 {C:IceSystem.FISSURE_KNOCK_SEC} 秒并冰封 1/1.8/2.5 秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_029.png",
     "effectBrief": "【法力】充满时获得护盾并推出冰道，冰封命中的敌人 1/1.8/2.5 秒。"

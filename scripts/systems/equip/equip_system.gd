@@ -258,7 +258,7 @@ func _eq_ice_fissure(u: Dictionary, si: int) -> void:
 	##   那球还同时违反两条硬约束(程序生成光球 + `tween_property(pixel_size)` 连续缩放像素贴图),
 	##   实拍是一个把龟整个吞掉的不透明米色实心球。共享原语到位后单件的手抄副本该删不该留
 	##   (memory [[fb-hand-rolled-copies-drift]])。
-	battle._damage._grant_shield(u, [100.0, 160.0, 250.0][si], BattleDamage.COMMON_SHIELD_SEC)   # 释放即上盾一次(通用罩由 _grant_shield 自己画); 通用 4 秒(11-28 用户, 原来直到被打破)
+	battle._damage._grant_shield(u, [140.0, 230.0, 350.0][si], BattleDamage.COMMON_SHIELD_SEC)   # 释放即上盾一次(通用罩由 _grant_shield 自己画); 通用 4 秒(11-28 用户, 原来直到被打破)
 	var t = battle._targeting._nearest_enemy(u)
 	if t == null:
 		return
