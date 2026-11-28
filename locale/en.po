@@ -9782,3 +9782,6 @@ msgstr "Shield #× Energy spent"
 
 msgid "每次充能 # 点"
 msgstr "Charge per attack #"
+
+msgid "每 100 码增伤 #%"
+msgstr "Damage Amp per 100 range #%"

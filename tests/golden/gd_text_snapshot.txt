@@ -168,7 +168,6 @@ scripts/gamedata/equip_tier_labels.gd|lit|基础治疗 #
 scripts/gamedata/equip_tier_labels.gd|lit|基础灼烧层数 #
 scripts/gamedata/equip_tier_labels.gd|lit|基础真实伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|增伤 #%
-scripts/gamedata/equip_tier_labels.gd|lit|增伤 +#%
 scripts/gamedata/equip_tier_labels.gd|lit|增伤至多 #%
 scripts/gamedata/equip_tier_labels.gd|lit|奶油护盾 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|子弹数 # 发
@@ -223,6 +222,7 @@ scripts/gamedata/equip_tier_labels.gd|lit|每 # 秒
 scripts/gamedata/equip_tier_labels.gd|lit|每 # 秒一叉
 scripts/gamedata/equip_tier_labels.gd|lit|每 # 秒补一张
 scripts/gamedata/equip_tier_labels.gd|lit|每 # 龟能射一箭
+scripts/gamedata/equip_tier_labels.gd|lit|每 100 码增伤 #%
 scripts/gamedata/equip_tier_labels.gd|lit|每 100 龟能嘲讽 # 秒
 scripts/gamedata/equip_tier_labels.gd|lit|每个光球消耗 # 储能
 scripts/gamedata/equip_tier_labels.gd|lit|每个魔抗 +#
@@ -3410,6 +3410,7 @@ scripts/util/skill_text.gd|lit|(物理伤害|魔法伤害|真实伤害)|[，。�
 scripts/util/skill_text.gd|lit|)\\s*(?:的)?护盾)
 scripts/util/skill_text.gd|lit|[（(]([^（）()]*%[^（）()]*)[）)]\\s*(物理伤害|魔法伤害|真实伤害)?
 scripts/util/skill_text.gd|lit|[（(]\\s*(?<p>%s)\\s*[）)]\\s*(?<pn>物理伤害|魔法伤害|真实伤害|层灼烧|层流血|层中毒|生命值|护盾)
+scripts/util/skill_text.gd|lit|\\s*%\\s*攻击力的?\\s*(物理伤害|魔法伤害|真实伤害)
 scripts/util/skill_text.gd|lit|^(%s)(?:(%%)\\s*(攻击力|护甲|魔抗|最大生命值|目标最大生命值|该敌人最大生命值))?$
 scripts/util/skill_text.gd|lit|^(%s)(?:\\s*(%%)\\s*(%s)|\\s*(×)\\s*暴击率|\\s*%%\\s*((?:目标|该敌人)最大生命值))?$
 scripts/util/skill_text.gd|lit||(?<eq>相当于\\s*)?(?<d>%s)\\s*的?\\s*(?<dn>物理伤害|魔法伤害|真实伤害|伤害|流血层数|灼烧层数|中毒层数|魔法护盾|物理护盾|护盾|生命值|攻击力)
