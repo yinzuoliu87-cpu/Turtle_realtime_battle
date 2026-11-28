@@ -5141,8 +5141,8 @@ msgstr "Damage dealt can't be dodged."
 msgid "每 {C:EquipTickSystem.RUST_IV} 秒朝最近的敌人甩出一道飞斩剑气，命中时造成（60/75/100% 攻击力+40/60/100×暴击率）物理伤害。"
 msgstr "Every {C:EquipTickSystem.RUST_IV} seconds, flings a flying sword wave at the nearest enemy that deals (60/75/100% Attack + 40/60/100 × Crit Chance) physical damage on hit."
 
-msgid "【法力】充满时，连斩随机敌人 5/6/8 次，每次造成（40/50/70 + 50/70/100% 攻击力）物理伤害，并附带 {C:EqBloodCombo.BLOOD_LIFESTEAL%}% 生命偷取。每刀伤害衰减为上一刀的 {C:EqBloodCombo.BLOOD_DECAY%}%。\n被动：溢出的治疗转化为血护盾，至多 200/350/500。"
-msgstr "[Mana] When full, slashes random enemies 5/6/8 times, each dealing (40/50/70 + 50/70/100% Attack) physical damage with {C:EqBloodCombo.BLOOD_LIFESTEAL%}% Lifesteal. Each slash deals {C:EqBloodCombo.BLOOD_DECAY%}% of the previous one.\nPassive: overflow healing becomes a Blood Shield, up to 200/350/500."
+msgid "【法力】充满时，连斩随机敌人 5/6/8 次，每次造成（40/50/70 + 55/75/95% 攻击力）物理伤害，并附带 {C:EqBloodCombo.BLOOD_LIFESTEAL%}% 生命偷取。每刀伤害衰减为上一刀的 {C:EqBloodCombo.BLOOD_DECAY%}%。\n被动：溢出的治疗转化为血护盾，至多 200/350/500。"
+msgstr "[Mana] When full, slashes random enemies 5/6/8 times, each dealing (40/50/70 + 55/75/95% Attack) physical damage with {C:EqBloodCombo.BLOOD_LIFESTEAL%}% Lifesteal. Each slash deals {C:EqBloodCombo.BLOOD_DECAY%}% of the previous one.\nPassive: overflow healing becomes a Blood Shield, up to 200/350/500."
 
 msgid "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾，该护盾只吸收魔法伤害。\n每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
 msgstr "On spawn, gains a Magic Shield equal to {C:MagicShield.SEAWEED_MAXHP_PCT%}% of max health that absorbs only magic damage.\nEvery {C:EquipTickSystem.JELLY_IV} seconds, gains a shield of {C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% of max health for {C:BattleDamage.COMMON_SHIELD_SEC} seconds."

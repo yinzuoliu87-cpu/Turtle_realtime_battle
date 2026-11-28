@@ -70,7 +70,7 @@ func blood_decay(k: int) -> float:
 
 ## 第 k 刀打多少。★抽出来是为了让门禁不必重算一遍公式(手抄的副本必然落后)。
 func blood_hit_dmg(u: Dictionary, si: int, o: Dictionary, k: int) -> int:
-	var raw: int = battle._resolve_dmg(u, u["atk"] * [0.5, 0.7, 1.0][si] + [40.0, 50.0, 70.0][si], o, false)
+	var raw: int = battle._resolve_dmg(u, u["atk"] * [0.55, 0.75, 0.95][si] + [40.0, 50.0, 70.0][si], o, false)
 	return int(float(raw) * blood_decay(k))
 
 
