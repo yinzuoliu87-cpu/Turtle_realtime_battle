@@ -143,7 +143,7 @@ func _ready() -> void:
 		thrown == 1 and instant == 0.0 and fh - float(farf["hp"]) >= 1.5 * float(me["atk"]) - 1.0 and bleed > 0,
 		"掷 %d · 出手 %.0f · 到后 %.0f · 流血 %d" % [thrown, instant, fh - float(farf["hp"]), bleed])
 
-	## 140 骑枪: 走够 400 码攒满 ⇒ 下一击多 120% 物理 + 击飞眩晕 + 回 15 龟能; 再下一击回到普通
+	## 140 骑枪(11-28 重做): 冲势 = 每秒 5 点 + 每 4 码 1 点, 满 100 ⇒ 下一击多 120% 物理 + 击飞眩晕 + 回 15 龟能; 每点 +1% 移速; 再下一击回到普通
 	me = _mk("left", ["p2eq_140"])
 	t1 = _mk("right")
 	_field([me, t1])
@@ -154,6 +154,7 @@ func _ready() -> void:
 		_adv(0.05, [me])
 		if k == 3:
 			half_way = _b._acc(me, "lance:" + _s._equip_sys.key_of(me, "p2eq_140"))
+	var mp_full := float(me.get("_mp_lance", -1.0))
 	me["pos"] = Vector2(t1["pos"]) - Vector2(80.0, 0.0)
 	me["_lance_from"] = Vector2(me["pos"])
 	me["energy"] = 0.0
@@ -165,9 +166,13 @@ func _ready() -> void:
 	h0 = float(t1["hp"])
 	_s._basic_attack(me, t1)
 	var plain := h0 - float(t1["hp"])
-	_ok("140 骑枪: 走 200 码只攒一半, 走够 400 码下一击多 120% + 眩晕 + 回龟能, 再下一击回到普通",
-		absf(half_way - 200.0) < 1.0 and absf((with_lance - plain) - 1.2 * float(me["atk"])) < 2.0 and stun_ok and en_got >= 15.0,
-		"半程 %.0f · 冲阵 %.0f / 普通 %.0f · 眩晕 %s · 龟能 %.0f" % [half_way, with_lance, plain, str(stun_ok), en_got])
+	var mp_after := float(me.get("_mp_lance", -1.0))
+	## 半程: 走 4×50 = 200 码(50 点) + 4×0.05 秒(1 点) = 51 点
+	_ok("140 骑枪: 走 200 码 + 0.2 秒 = 51 点冲势, 攒满后下一击多 120% + 眩晕 + 回龟能, 再下一击回到普通",
+		absf(half_way - 51.0) < 0.5 and absf((with_lance - plain) - 1.2 * float(me["atk"])) < 2.0 and stun_ok and en_got >= 15.0,
+		"半程 %.1f · 冲阵 %.0f / 普通 %.0f · 眩晕 %s · 龟能 %.0f" % [half_way, with_lance, plain, str(stun_ok), en_got])
+	_ok("140 骑枪: 满冲势时移速 ×%.2f(应 ×2.00), 冲阵用掉后回到 ×%.2f(应 ×1.00)" % [mp_full, mp_after],
+		absf(mp_full - 2.0) < 0.001 and absf(mp_after - 1.0) < 0.001)
 
 	## 141 长戟: 每隔一次攻击间隔朝最近的敌人横扫前方 120° 扇形(半径 = 射程, 近战 +100), 只这一个效果
 	me = _mk("left", ["p2eq_141"])

@@ -1674,10 +1674,10 @@
     "baseStats1": "+生命100/200/380·移速4/6/10%",
     "shopAvailable": 1,
     "emoji": "🔱",
-    "effectDesc1": "移动时积攒冲势，冲势达到上限后，下一次攻击消耗全部冲势，造成 {C:EqSpearBatch.LANCE_PCT%}% 攻击力的物理伤害，将目标击飞并眩晕 {C:EqSpearBatch.LANCE_STUN} 秒，自己回复 {C:EqSpearBatch.LANCE_EN} 龟能。",
+    "effectDesc1": "冲势随时间和移动积攒：每秒获得 {C:EqSpearBatch.LANCE_PER_SEC} 层，每移动 {C:EqSpearBatch.LANCE_YARDS_PER_PT} 码获得 1 层，最多 {C:EqSpearBatch.LANCE_MAX} 层。每层冲势使携带者获得 {C:EqSpearBatch.LANCE_MSPD_PER%}% 移动速度。\n冲势满时，下一次攻击消耗全部冲势，造成 {C:EqSpearBatch.LANCE_PCT%}% 攻击力的物理伤害，将目标击飞并眩晕 {C:EqSpearBatch.LANCE_STUN} 秒，自己回复 {C:EqSpearBatch.LANCE_EN} 龟能。",
     "effectDesc3": "",
     "img": "equip/p2eq_140.png",
-    "effectBrief": "跑起来攒冲势，下一击击飞敌人。"
+    "effectBrief": "随时间和移动积攒冲势，冲势提高移动速度，攒满后下一击击飞敌人。"
   },
   {
     "id": "p2eq_141",

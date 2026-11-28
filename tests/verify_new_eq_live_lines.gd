@@ -82,7 +82,7 @@ func _ready() -> void:
 	ch["_grey_stk"] = 12
 	var gk: String = mb._gold_key(me, _s._equip_sys.key_of(me, "p2eq_135"))
 	mb.gold_gain[gk] = 3
-	sb._set_acc(sp, "lance:" + _s._equip_sys.key_of(sp, "p2eq_140"), 200.0)
+	sb._set_acc(sp, "lance:" + _s._equip_sys.key_of(sp, "p2eq_140"), 49.5)   # 下面 3 拍 × 0.05 秒 × 每秒 5 层 = +0.75 ⇒ 50.25 层 ⇒ 50%
 	sb._set_acc(sp, "ftj:" + _s._equip_sys.key_of(sp, "p2eq_143"), 750.0)   # 5000 × 30% = 1500 ⇒ 50%
 	for _i in range(3):
 		_s._t += 0.05

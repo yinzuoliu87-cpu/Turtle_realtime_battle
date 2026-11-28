@@ -8595,11 +8595,11 @@ msgstr "Every {C:EqSpearBatch.JAV_IV} seconds, throws a javelin at the farthest 
 msgid "骑枪"
 msgstr "Lance"
 
-msgid "跑起来攒冲势，下一击击飞敌人。"
-msgstr "Builds Momentum while moving. The next attack knocks the enemy up."
+msgid "随时间和移动积攒冲势，冲势提高移动速度，攒满后下一击击飞敌人。"
+msgstr "Builds Momentum over time and while moving. Momentum grants movement speed, and at max the next attack knocks the enemy up."
 
-msgid "移动时积攒冲势，冲势达到上限后，下一次攻击消耗全部冲势，造成 {C:EqSpearBatch.LANCE_PCT%}% 攻击力的物理伤害，将目标击飞并眩晕 {C:EqSpearBatch.LANCE_STUN} 秒，自己回复 {C:EqSpearBatch.LANCE_EN} 龟能。"
-msgstr "Builds Momentum while moving. At max Momentum, the next attack consumes all of it, dealing {C:EqSpearBatch.LANCE_PCT%}% Attack as physical damage, knocking the target up and stunning it for {C:EqSpearBatch.LANCE_STUN} seconds, and restoring {C:EqSpearBatch.LANCE_EN} Energy."
+msgid "冲势随时间和移动积攒：每秒获得 {C:EqSpearBatch.LANCE_PER_SEC} 层，每移动 {C:EqSpearBatch.LANCE_YARDS_PER_PT} 码获得 1 层，最多 {C:EqSpearBatch.LANCE_MAX} 层。每层冲势使携带者获得 {C:EqSpearBatch.LANCE_MSPD_PER%}% 移动速度。\n冲势满时，下一次攻击消耗全部冲势，造成 {C:EqSpearBatch.LANCE_PCT%}% 攻击力的物理伤害，将目标击飞并眩晕 {C:EqSpearBatch.LANCE_STUN} 秒，自己回复 {C:EqSpearBatch.LANCE_EN} 龟能。"
+msgstr "Builds Momentum over time and while moving: {C:EqSpearBatch.LANCE_PER_SEC} stacks per second and 1 stack per {C:EqSpearBatch.LANCE_YARDS_PER_PT} units moved, up to {C:EqSpearBatch.LANCE_MAX} stacks. Each stack of Momentum grants the holder {C:EqSpearBatch.LANCE_MSPD_PER%}% movement speed.\nAt max Momentum, the next attack consumes all of it, dealing {C:EqSpearBatch.LANCE_PCT%}% Attack as physical damage, knocking the target up and stunning it for {C:EqSpearBatch.LANCE_STUN} seconds, and restoring {C:EqSpearBatch.LANCE_EN} Energy."
 
 msgid "长戟"
 msgstr "Halberd"

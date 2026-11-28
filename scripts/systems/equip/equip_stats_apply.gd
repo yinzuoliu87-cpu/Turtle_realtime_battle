@@ -32,7 +32,7 @@ static func eq_copies(u: Dictionary, iid: String) -> int:
 static func recompose_move_perm(u: Dictionary) -> void:
 	if not u.has("_mp_base"):
 		u["_mp_base"] = float(u.get("move_perm", 1.0))
-	u["move_perm"] = float(u["_mp_base"]) * float(u.get("_mp_dive", 1.0)) * float(u.get("_mp_vslow", 1.0))
+	u["move_perm"] = float(u["_mp_base"]) * float(u.get("_mp_dive", 1.0)) * float(u.get("_mp_vslow", 1.0)) * float(u.get("_mp_lance", 1.0))   # _mp_lance: 140 骑枪冲势(11-28)
 
 
 func _eq_apply_all_stats() -> void:

@@ -33,7 +33,11 @@ const JAV_PCT := [1.5, 2.2, 3.5]
 const JAV_BLEED_PCT := [0.5, 0.7, 1.0]   # 流血层数 = 攻击力 ×
 const JAV_SPD := 900.0
 # ── 140 骑枪: 移动攒冲势, 攒满后下一次攻击耗尽 ──
-const LANCE_NEED := 400.0         # 移动这么远攒满
+## 冲势(用户 11-28 逐件审重做「充能会随时间和移动时计算…每一点充能还会为携带者提供百分之一移速」; 原来只靠走 400 码攒满, 一场基本只触发开局一次)
+const LANCE_MAX := 100.0          # 冲势上限(点)
+const LANCE_PER_SEC := 5.0        # 每秒自然积攒
+const LANCE_YARDS_PER_PT := 4.0   # 每移动这么多码 +1 点(走 400 码 = 满, 同原来)
+const LANCE_MSPD_PER := 0.01      # 每点冲势给携带者的移动速度
 const LANCE_PCT := [1.2, 1.8, 2.8]
 const LANCE_STUN := [0.8, 1.0, 1.25]
 const LANCE_EN := [15.0, 20.0, 30.0]
@@ -266,8 +270,9 @@ func on_basic(u: Dictionary, tgt, eid: String, si: int) -> void:
 			_waves.append(w)
 			_fx("bamboo_wave", [u, dir])
 		"p2eq_140":   # 骑枪: 攒满的冲势这一下耗尽
-			if _acc(u, "lance:" + ck) >= LANCE_NEED:
+			if _acc(u, "lance:" + ck) >= LANCE_MAX:
 				_set_acc(u, "lance:" + ck, 0.0)
+				_lance_mspd(u, ck, 0.0)
 				stat["lance"] += 1
 				_phys(u, t, float(LANCE_PCT[si]) * atk)
 				if t.get("alive", false):
@@ -281,6 +286,19 @@ func on_basic(u: Dictionary, tgt, eid: String, si: int) -> void:
 
 func on_hit(_src: Dictionary, _tgt: Dictionary, _dmg: float, _eid: String, _si: int) -> void:
 	pass
+
+
+## 140 骑枪: 这一件(ck)的冲势 → 携带者移速。多件各自独立(11-13 规矩), 加在一起。
+## ★只写本效果自己的倍率 `_mp_lance`, 由 `EquipStatsApply.recompose_move_perm` 统一乘出 move_perm(别整体改写)。
+func _lance_mspd(u: Dictionary, ck: String, pts: float) -> void:
+	var m: Dictionary = u.get("_lance_pts", {})
+	m[ck] = pts
+	u["_lance_pts"] = m
+	var s := 0.0
+	for k in m:
+		s += float(m[k])
+	u["_mp_lance"] = 1.0 + LANCE_MSPD_PER * s
+	EquipStatsApply.recompose_move_perm(u)
 
 
 ## 143 方天画戟: 受到伤害攒战意(攻击 / 技能 / 持续伤害都算; 蓄力 / 跃起期间和横扫状态里不攒)
@@ -537,7 +555,7 @@ func _live_mirror(u: Dictionary) -> void:
 		var ck: String = es.key_of(u, eid)
 		match eid:
 			"p2eq_140":
-				_live_put(u, ck, {"lance": int(_acc(u, "lance:" + ck)), "need": int(LANCE_NEED)})
+				_live_put(u, ck, {"lance": int(_acc(u, "lance:" + ck)), "need": int(LANCE_MAX)})
 			"p2eq_142":
 				var act: Dictionary = u.get("_shsp_act", {})
 				if act.has(ck):
@@ -587,16 +605,17 @@ func tick_unit(u: Dictionary, delta: float) -> void:
 					a -= JAV_IV
 					_javelin(u, si, ck)
 				_set_acc(u, "jav:" + ck, a)
-			"p2eq_140":   # 骑枪: 移动攒冲势(攒满就停, 等下一次攻击用掉)
+			"p2eq_140":   # 骑枪: 随时间 + 移动攒冲势(攒满就停, 等下一次攻击用掉); 每点冲势 +1% 移速
 				var from: Vector2 = u.get("_lance_from", Vector2(u["pos"]))
 				var mv: float = DetMath.dist(from, Vector2(u["pos"]))
 				u["_lance_from"] = Vector2(u["pos"])
 				var cur: float = _acc(u, "lance:" + ck)
-				if cur < LANCE_NEED and mv > 0.0:
-					var nv: float = minf(LANCE_NEED, cur + mv)
+				if cur < LANCE_MAX:
+					var nv: float = minf(LANCE_MAX, cur + maxf(delta, 0.0) * LANCE_PER_SEC + mv / LANCE_YARDS_PER_PT)
 					_set_acc(u, "lance:" + ck, nv)
-					if nv >= LANCE_NEED:
+					if nv >= LANCE_MAX:
 						_fx("lance_ready", [u, true])
+					_lance_mspd(u, ck, nv)
 			"p2eq_141":   # 长戟: 每隔一次攻击间隔扫一次(被控住时不扫, 同 010)
 				var a1 := _acc(u, "halb:" + ck) + delta
 				if a1 >= maxf(0.3, float(u.get("atk_interval", 1.0))) and not battle._equip_tick_sys.ctl_hold(u):
