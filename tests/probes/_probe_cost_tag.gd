@@ -9,15 +9,13 @@ func _ready() -> void:
 	bg.size = Vector2(900, 700)
 	add_child(bg)
 	var vs := [
-		"A 现状   [img width=15 height=15]%s[/img]1  ·  炸弹",
-		"B center [img=center width=15 height=15]%s[/img]1  ·  炸弹",
-		"C 空格   [img width=15 height=15]%s[/img] 1 · 炸弹",
-		"D 正文字号数字 [img width=17 height=17]%s[/img] [font_size=%d]1[/font_size] · 炸弹",
-		"E 带星   [color=#ffd93d]★[/color] [img width=17 height=17]%s[/img] 1 · 炸弹",
-		"F 对照旧 [color=#ffd93d]★[/color]  1 费  ·  炸弹",
+		"A 现在居中 [font_size=%d]1[/font_size] [img width=%d height=%d]res://assets/sprites/menu/ic-deepsea.png[/img]  ·  炸弹",
+		"B bottom [font_size=%d]1[/font_size] [img=bottom]res://assets/sprites/menu/ic-deepsea-%d.png[/img]  ·  炸弹",
+		"C bottom,baseline [font_size=%d]1[/font_size] [img=bottom,baseline]res://assets/sprites/menu/ic-deepsea-%d.png[/img]  ·  炸弹",
+		"D bottom,bottom [font_size=%d]1[/font_size] [img=bottom,bottom]res://assets/sprites/menu/ic-deepsea-%d.png[/img]  ·  炸弹",
 	]
 	var y := 10.0
-	for fs in [13, 17]:
+	for fs in [13, 17, 20]:
 		for v in vs:
 			var r := RichTextLabel.new()
 			r.bbcode_enabled = true
@@ -29,10 +27,7 @@ func _ready() -> void:
 			r.position = Vector2(10, y)
 			r.size = Vector2(880, fs * 2.0)
 			var s: String = str(v)
-			if s.contains("%d"):
-				s = s % [ICON, fs + 2]
-			elif s.contains("%s"):
-				s = s % ICON
+			s = (s % [fs + 2, fs + 1, fs + 1]) if s.begins_with("A") else (s % [fs + 2, fs + 1])
 			r.text = s
 			add_child(r)
 			y += fs * 2.2
