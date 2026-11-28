@@ -266,8 +266,8 @@ func _ready() -> void:
 	var revealed: bool = not bool(me.get("_ghost_hidden", false)) and not _s._is_untargetable(me)
 	me["hp"] = float(me["maxHp"]) * 0.3
 	_adv(0.5, [me])
-	_ok("F 降到 50%% ⇒ 潜行不可选中 · 1 秒回 %.0f(≈ 3%% 最大生命值) · 攻击现形 · 再掉血不会第二次潜行" % regen,
-		hidden and regen > 120.0 and regen < 180.0 and revealed and not bool(me.get("_ghost_hidden", false)), "潜 %s · 现 %s" % [str(hidden), str(revealed)])
+	_ok("F 降到 50%% ⇒ 潜行不可选中 · 1 秒回 %.0f(≈ 6%% 最大生命值, 11-28) · 攻击现形 · 再掉血不会第二次潜行" % regen,
+		hidden and regen > 240.0 and regen < 360.0 and revealed and not bool(me.get("_ghost_hidden", false)), "潜 %s · 现 %s" % [str(hidden), str(revealed)])
 	## 11-27: 现形 1 秒后重新潜行(潜行时间 3 秒没到), 现形那 1 秒照样回血; 3 秒到了彻底现形、不再潜
 	var h2 := float(me["hp"])
 	_adv(0.6, [me])   # 现形后共 1.1 秒
