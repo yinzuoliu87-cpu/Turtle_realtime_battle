@@ -2288,7 +2288,8 @@ func add_equip_charge_bar(u: Dictionary, slot: Control, eid: String, spec: Array
 	cb_fill.size = Vector2(0, 3)
 	cb_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cb_bg.add_child(cb_fill)
-	(u["panel_charge_bars"] as Array).append({"fill": cb_fill, "iid": eid, "key": spec[0], "cap": spec[1]})
+	(u["panel_charge_bars"] as Array).append({"fill": cb_fill, "iid": eid, "key": spec[0], "cap": spec[1],
+		"act": str(spec[3]) if spec.size() > 3 else "", "col": cb_fill.color})
 
 ## 队伍头像列顶上的【羁绊 chips】—— 这一侧激活了哪些类型、各到第几档。
 ## 极简形态: `🔫3 🛡1`(emoji + 档位数字)。类型名/阈值/效果详情看背包与商店, 局内只回答

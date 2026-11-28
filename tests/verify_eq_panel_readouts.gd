@@ -98,6 +98,15 @@ func _readouts(s) -> void:
 			fl != null and absf(fl.anchor_right - float(c[2]) / 100.0) < 0.001 and fl.color.is_equal_approx(Color(str(c[3]))),
 			"bar=%s fill=%s" % [str(bar != null), str(fl.anchor_right) if fl != null else "-"])
 		vb.free()
+	## 081 举盾中 ⇒ 条换金色(EquipReadouts.ACTIVE_COLOR)
+	var vg := VBoxContainer.new()
+	add_child(vg)
+	ip._info_equip_slots(vg, _unit("p2eq_081", {"chg_pct": 40.0, "guard_on": true}))
+	var gb: Node = vg.find_child("CdBar", true, false)
+	var gf: ColorRect = (gb as Control).get_child(0) as ColorRect if gb != null else null
+	_ok("081 举盾中: 信息面板装备格条换金色、填 40%", gf != null and gf.color.is_equal_approx(Color(EquipReadouts.ACTIVE_COLOR)) and absf(gf.anchor_right - 0.4) < 0.001,
+		str(gf.color) if gf != null else "无条")
+	vg.free()
 
 
 func _live_lines() -> void:

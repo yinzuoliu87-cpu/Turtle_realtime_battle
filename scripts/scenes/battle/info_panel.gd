@@ -122,6 +122,8 @@ func _update_team_panels() -> void:
 			var cstt = u.get("eq_state", {}).get(str(cb["iid"]), {})
 			var cfrac: float = clampf(float(cstt.get(str(cb["key"]), 0.0)) / float(cb["cap"]), 0.0, 1.0)
 			cf.size = Vector2(44.0 * cfrac, 4)
+			if str(cb.get("act", "")) != "":
+				cf.color = Color(EquipReadouts.ACTIVE_COLOR) if bool(cstt.get(str(cb["act"]), false)) else cb["col"]
 		for cl in u.get("panel_count_labels", []):   # 装备格右下角层数徽章
 			var clb = cl.get("lbl", null)
 			if clb == null or not is_instance_valid(clb): continue
@@ -1288,6 +1290,8 @@ static func paint_charge(fill: ColorRect, u: Dictionary, eid: String, ck: String
 	var cur: float = float((stt as Dictionary).get(str(spec[0]), 0.0)) if stt is Dictionary else 0.0
 	fill.anchor_right = clampf(cur / maxf(0.0001, float(spec[1])), 0.0, 1.0)
 	fill.color = Color(str(spec[2])) if spec.size() > 2 else Color("#5ad2ff")
+	if spec.size() > 3 and stt is Dictionary and bool((stt as Dictionary).get(str(spec[3]), false)):
+		fill.color = Color(EquipReadouts.ACTIVE_COLOR)
 
 
 ## ck = 份号(同名第 2 件起「id#2」; 空 = 原 id): 状态按这一件取, 读数表仍按装备 id 查。

@@ -330,6 +330,11 @@ func _t081_guard() -> void:
 		absf(float(u["def"]) - 140.0) < 0.01 and absf(float(u["mr"]) - 140.0) < 0.01,
 		"def=%.1f mr=%.1f" % [float(u["def"]), float(u["mr"])])
 	_ok("① 举盾给 160 护盾值(3★)", absf(float(u["shield"]) - 160.0) < 0.51, "shield=%.1f" % float(u["shield"]))
+	## 装备格充能条(11-28 用户「充能满了…在多少秒之内慢慢降…再往复」): 举盾那一刻满格、换金色
+	var st81: Dictionary = (u["eq_state"] as Dictionary).get("p2eq_081", {})
+	_ok("① ★举盾那一刻充能条满格(100)且标成进行中(金色)",
+		absf(float(st81.get("chg_pct", -1.0)) - 100.0) < 0.01 and bool(st81.get("guard_on", false)),
+		"chg_pct=%.1f guard_on=%s" % [float(st81.get("chg_pct", -1.0)), str(st81.get("guard_on"))])
 	## ★★用户 2026-08-06 最终拍板「举盾不扣攻速」—— 方案书记了这条方向翻转过两次, 这里焊住
 	_ok("① ★★举盾【不扣攻速】: aspd_perm 与 atk_interval 一个都没动",
 		absf(float(u["aspd_perm"]) - aspd0) < 1e-9 and absf(float(u["atk_interval"]) - iv0) < 1e-9,
@@ -342,6 +347,8 @@ func _t081_guard() -> void:
 	_s._t += 3.4
 	_s._equip_sys._eq_tick(u, 0.016)
 	_ok("① 3.4 秒时还在举盾(3★ 时长 3.5 秒)", _blade().b81_guarding(u))
+	var pc34: float = float(((u["eq_state"] as Dictionary).get("p2eq_081", {}) as Dictionary).get("chg_pct", -1.0))
+	_ok("① ★充能条随举盾时间往下走: 3.4 / 3.5 秒时剩 %.1f%%(应 ≈ 2.9%%)" % pc34, absf(pc34 - 0.1 / 3.5 * 100.0) < 0.6)
 	_s._t += 0.2
 	_s._equip_sys._eq_tick(u, 0.016)
 	_ok("① ★3.6 秒 → 落盾, 双抗按【自己给的那一份】撤回到 0",
@@ -351,6 +358,10 @@ func _t081_guard() -> void:
 	_hit(atk, u, 700)
 	_ok("① 落盾后再挨 700 → 充能条重新从 0 开始计, 现在 700",
 		absf(_charge081(u) - 700.0) < 0.51, "charge=%.1f" % _charge081(u))
+	var st81b: Dictionary = (u["eq_state"] as Dictionary).get("p2eq_081", {})
+	_ok("① 落盾后条回到攒充能(不再是金色), 700 / 3000 = 23.3%",
+		not bool(st81b.get("guard_on", true)) and absf(float(st81b.get("chg_pct", -1.0)) - 700.0 / 3000.0 * 100.0) < 0.1,
+		"guard_on=%s chg_pct=%.1f" % [str(st81b.get("guard_on")), float(st81b.get("chg_pct", -1.0))])
 
 
 ## ① 081 · 第九批 D2: 护盾随落盾到期、不跨次叠加
