@@ -171,6 +171,10 @@ func on_spawn(u: Dictionary, eid: String, si: int) -> void:
 	match eid:
 		"p2eq_112":   # 三棱刺: 攻击和技能无视目标 X% 护甲(百分比破甲通道, 各件相加)
 			u["armor_pen_pct"] = float(u.get("armor_pen_pct", 0.0)) + float(PIERCE_PCT[si])
+			var ck112: String = battle._equip_sys.key_of(u, "p2eq_112")
+			var st112: Dictionary = (u["eq_state"] as Dictionary).get(ck112, {})
+			st112["pierce"] = float(PIERCE_PCT[si])   # 面板「本局」读(11-28 逐件审: 原来写「暂无记录」)
+			u["eq_state"][ck112] = st112
 		"p2eq_114":
 			_ritual_spawn(u, si)
 		"p2eq_115":

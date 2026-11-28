@@ -9806,3 +9806,6 @@ msgstr "+15/28/48 Attack · +150/280/450 Health"
 
 msgid "+生命100/200/350·暴击10/18/30%"
 msgstr "+100/200/350 Health · +10/18/30% Crit"
+
+msgid "无视目标 %d%% 护甲"
+msgstr "Ignores %d%% of target Armor"
