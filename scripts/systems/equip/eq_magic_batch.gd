@@ -50,7 +50,7 @@ const STORM_N := 3
 const STORM_FLAT := [60.0, 70.0, 120.0]   # 11-28 逐件审: ★1 40 → 60
 const STORM_ATK := 0.4
 # ── 122 治愈圣典 ──
-const HOLY_FLAT := [20.0, 35.0, 60.0]
+const HOLY_FLAT := [30.0, 35.0, 60.0]   # 11-28 逐件审: ★1 20 → 30
 const HOLY_ATK := [0.10, 0.15, 0.20]
 const HOLY_SEC_PER_EN := 0.1
 # ── 123 亡者之书 ──
