@@ -1095,7 +1095,7 @@ func _open_item_card() -> void:
 	if stats.is_empty():
 		stats.append(["", "无属性加成", Color("#a89c86")])
 	var img := str(edef.get("img", ""))
-	var tp := str(Phase2Types.type_of(eid))
+	var tp := Phase2Types.types_label(eid)   # 两条羁绊的件(093 / 114)两条都写, 同图鉴副标
 	var tag_bb := "[color=#ffd93d]%s[/color]  %s" % ["★".repeat(clampi(star, 1, 3)), CostTag.mark(int(edef.get("cost", 1)))]   # 费用 = 深海币图标 + 数字(11-28)
 	if tp != "":
 		tag_bb += "  ·  " + tp   # 11-28 羁绊名不带小图标(同图鉴副标; 用户「这个盾的图标…到底适合放这吗」)

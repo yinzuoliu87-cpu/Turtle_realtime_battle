@@ -21,8 +21,25 @@ func _ready() -> void:
 	gs.candy_jar_count = 0
 	gs.persistent_equipped = {"basic": [], "stone": [], "ninja": []}
 	var star := int(OS.get_environment("EQ_STAR")) if OS.get_environment("EQ_STAR").is_valid_int() else 1
-	gs.persistent_bench = [{"id": OS.get_environment("EQ_ID"), "star": star}]
 	gs.dual_lineup = {}
+	## EQ_IDS=a,b,c: 一个进程逐件拍 inv_<id>.png(逐件审批量出图, 免得起 100 多个进程)
+	if OS.get_environment("EQ_IDS") != "":
+		for eid in OS.get_environment("EQ_IDS").split(",", false):
+			gs.persistent_bench = [{"id": eid, "star": star}]
+			var inv_l = load("res://scenes/Inventory.tscn").instantiate()
+			add_child(inv_l)
+			await _frames(20)
+			inv_l._on_bench_click(0)
+			await _frames(12)
+			await RenderingServer.frame_post_draw
+			var p_l := "%s/inv_%s.png" % [OS.get_environment("SHOT_DIR"), eid]
+			get_viewport().get_texture().get_image().save_png(p_l)
+			print("[SHOT] ", p_l)
+			inv_l.queue_free()
+			await _frames(4)
+		get_tree().quit()
+		return
+	gs.persistent_bench = [{"id": OS.get_environment("EQ_ID"), "star": star}]
 	var inv = load("res://scenes/Inventory.tscn").instantiate()
 	add_child(inv)
 	await _frames(20)

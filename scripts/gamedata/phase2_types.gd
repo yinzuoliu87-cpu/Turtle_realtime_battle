@@ -635,6 +635,15 @@ static func type_of(eid: String) -> String:
 	return str(ts[0]) if not ts.is_empty() else ""
 
 
+## 装备卡标签行里的羁绊名: 全部羁绊按顺序、用 sep 隔开(商店 / 背包 / 对局卡三处共用; 图鉴副标同样逐条写)。
+## ★11-28: 093 香火石 / 114 仪式匕首各属两条羁绊, 原来三处卡片都只写首要那条, 跟图鉴对不上。
+static func types_label(eid: String, sep: String = "  ·  ") -> String:
+	var out := PackedStringArray()
+	for t in types_of(eid):
+		out.append(str(t))
+	return sep.join(out)
+
+
 ## 某装备 id 的【全部类型】。单类型也返回单元素数组; 没登记返回空数组。
 static func types_of(eid: String) -> Array:
 	_ensure_loaded()

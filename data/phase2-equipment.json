@@ -593,10 +593,10 @@
     "baseStats1": "+攻20/50/120·护穿5/11/18",
     "shopAvailable": 1,
     "emoji": "🐚",
-    "effectDesc1": "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发随机分布的子弹，每发对命中的敌人造成 10/12/14% 攻击力的物理伤害，并使其永久失去 1/2/3 护甲，对单一目标累计最多降低 15/25/40 护甲。",
+    "effectDesc1": "每 {C:EquipSystem.GATLING_IV} 秒打出 30/40/60 发随机分布的子弹，每发对命中的敌人造成 12/14/14% 攻击力的物理伤害，并使其永久失去 1/2/3 护甲，对单一目标累计最多降低 15/25/40 护甲。",
     "effectDesc3": "",
     "img": "equip/ghost-gatling.png",
-    "effectBrief": "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发子弹，命中的目标永久失去 1/2/3 护甲。"
+    "effectBrief": "每 {C:EquipSystem.GATLING_IV} 秒打出 30/40/60 发子弹，命中的目标永久失去 1/2/3 护甲。"
   },
   {
     "id": "p2eq_051",
@@ -677,7 +677,7 @@
     "baseStats1": "+攻18/30/70·护穿10/16/30",
     "shopAvailable": 1,
     "emoji": "🔭",
-    "effectDesc1": "每 {C:EquipSystem.SNIPER_IV} 秒锁定生命值百分比最低的敌人并蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，随后开枪，对这条直线上的敌人各造成 200/300/700% 攻击力的物理伤害。\n若这一枪造成击杀，则重新选择生命值最低的目标再开一枪，每一枪均需重新蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，最多连续 {C:EquipSystem.SNIPER_MAX_CHAIN} 次。",
+    "effectDesc1": "每 {C:EquipSystem.SNIPER_IV} 秒锁定生命值百分比最低的敌人并蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，随后开枪，对这条直线上的敌人各造成 400/500/700% 攻击力的物理伤害。\n若这一枪造成击杀，则重新选择生命值最低的目标再开一枪，每一枪均需重新蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，最多连续 {C:EquipSystem.SNIPER_MAX_CHAIN} 次。",
     "effectDesc3": "",
     "img": "equip/sniper-barrel.png",
     "effectBrief": "每 {C:EquipSystem.SNIPER_IV} 秒狙击生命值百分比最低的敌人。若这一枪造成击杀，则重新蓄力再开一枪。"
@@ -725,10 +725,10 @@
     "baseStats1": "+射程50·+攻速15/30/50%",
     "shopAvailable": 1,
     "emoji": "🐌",
-    "effectDesc1": "每次攻击命中时额外造成目标最大生命值 1.4/2/3% 的魔法伤害，并施加 1/1/2 层【破损】，单个目标最多叠加 {C:EqSpiritBatch.BREACH_CAP} 层，破损永久保留。\n目标已有 {C:EqSpiritBatch.BREACH_CAP} 层破损时，此伤害转化为真实伤害。",
+    "effectDesc1": "每次攻击命中时额外造成目标最大生命值 2/2.5/3% 的魔法伤害，并施加 1/1/2 层【破损】，单个目标最多叠加 {C:EqSpiritBatch.BREACH_CAP} 层，破损永久保留。\n目标已有 {C:EqSpiritBatch.BREACH_CAP} 层破损时，此伤害转化为真实伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_061.png",
-    "effectBrief": "攻击额外造成目标 1.4/2/3% 最大生命值的魔法伤害并施加破损，在 {C:EqSpiritBatch.BREACH_CAP} 层时转化为真实伤害。"
+    "effectBrief": "攻击额外造成目标 2/2.5/3% 最大生命值的魔法伤害并施加破损，在 {C:EqSpiritBatch.BREACH_CAP} 层时转化为真实伤害。"
   },
   {
     "id": "p2eq_062",
@@ -905,7 +905,7 @@
     "baseStats1": "+攻20/50/115·+吸血6/11/18%·+暴伤15/28/50%",
     "shopAvailable": 1,
     "emoji": "🎯",
-    "effectDesc1": "被动：仅在弓箭羁绊激活时生效，每 {C:EqBowBatch.CORRODE_EVERY} 次攻击对目标施加 1 层【腐蚀】，与弓箭羁绊共用层数。\n主动：释放技能后，每 {C:EqBowBatch.VOLLEY_IV} 秒射出一支箭，箭数=本次技能消耗的龟能÷{C:EqBowBatch.ENERGY_PER_SHOT}。\n箭沿直线飞行，贯穿沿途敌人，每支造成 5/6/8% 攻击力的物理伤害与 9/13/16 真实伤害。每穿过一个敌人，伤害降低 {C:BowEqVfx.PIERCE_DECAY_DOWN%}%（最低 {C:BowEqVfx.PIERCE_FLOOR%}%），并从该敌人身上为携带者偷取 0.5/0.5/1 龟能。",
+    "effectDesc1": "被动：仅在弓箭羁绊激活时生效，每 {C:EqBowBatch.CORRODE_EVERY} 次攻击对目标施加 1 层【腐蚀】，与弓箭羁绊共用层数。\n主动：释放技能后，每 {C:EqBowBatch.VOLLEY_IV} 秒射出一支箭，箭数=本次技能消耗的龟能÷{C:EqBowBatch.ENERGY_PER_SHOT}。\n箭沿直线飞行，贯穿沿途敌人，每支造成 10/12/14% 攻击力的物理伤害与 18/24/30 真实伤害。每穿过一个敌人，伤害降低 {C:BowEqVfx.PIERCE_DECAY_DOWN%}%（最低 {C:BowEqVfx.PIERCE_FLOOR%}%），并从该敌人身上为携带者偷取 0.5/0.5/1 龟能。",
     "effectDesc3": "",
     "img": "equip/p2eq_076.png",
     "effectBrief": "释放技能后连续射出竹箭贯穿敌人，每穿过一个敌人偷取 0.5/0.5/1 龟能。"

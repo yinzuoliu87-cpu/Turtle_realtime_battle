@@ -427,8 +427,9 @@ func volley_shot(u: Dictionary, si: int) -> int:
 			continue
 		line.append({"u": o, "d": along})
 	line.sort_custom(func(a, b): return float(a["d"]) < float(b["d"]))
-	var phys: float = float(u.get("atk", 0.0)) * [0.05, 0.06, 0.08][si]
-	var tru: float = [9.0, 13.0, 16.0][si]
+	## 11-28 4 费实测后加(小龟 · 20 秒 ★1/★2 只有同费一半): (5/6/8% + 9/13/16) → (10/12/14% + 18/24/30)
+	var phys: float = float(u.get("atk", 0.0)) * [0.10, 0.12, 0.14][si]
+	var tru: float = [18.0, 24.0, 30.0][si]
 	## ★2026-08-12 用户削弱: 每穿一人偷 1/1/2 → 0.5/0.5/1 点龟能
 	var steal: float = [0.5, 0.5, 1.0][si]
 	var cuts: Array = []

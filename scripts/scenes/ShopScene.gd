@@ -997,7 +997,7 @@ func _open_detail_card() -> void:
 	if stats.is_empty():
 		stats.append(["", "无属性加成", Color("#a89c86")])
 	var img := str(edef.get("img", ""))
-	var tp := str(Phase2Types.type_of(eid))
+	var tp := Phase2Types.types_label(eid)   # 两条羁绊的件(093 / 114)两条都写, 同图鉴副标
 	## 标签 = 「[深海币]N  ·  羁绊」(11-28 起费用写深海币图标 + 数字, 与背包 / 图鉴 / 对局卡同一份 CostTag; 门禁 ⑫ 解析它)
 	var tag_bb := ("[color=#ffd93d]%s[/color]" % "★".repeat(clampi(star, 1, 3))) if own else CostTag.mark(_price(edef))
 	if tp != "":

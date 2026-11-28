@@ -4649,8 +4649,8 @@ msgstr "Every {C:EquipSystem.HANDGUN_IV} seconds, fires 4/5/6 bullets, each deal
 msgid "每 {C:EquipSystem.XBOW_IV} 秒朝最远的敌人连射 1/2/3 发，伤害随目标已损失生命值提升。"
 msgstr "Every {C:EquipSystem.XBOW_IV} seconds, fires 3/4/5 bolts at the farthest enemy. Damage increases with the target's missing health."
 
-msgid "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发子弹，命中的目标永久失去 1/2/3 护甲。"
-msgstr "Every {C:EquipSystem.GATLING_IV} seconds, fires 20/30/60 bullets. Targets hit permanently lose 1/2/3 Armor."
+msgid "每 {C:EquipSystem.GATLING_IV} 秒打出 30/40/60 发子弹，命中的目标永久失去 1/2/3 护甲。"
+msgstr "Every {C:EquipSystem.GATLING_IV} seconds, fires 30/40/60 bullets. Targets hit permanently lose 1/2/3 Armor."
 
 msgid "攻击和技能每段命中有 50/75/100% 几率追加一次 70/80/100% 攻击力刺击。"
 msgstr "Each attack and ability hit has a 50/75/100% chance to add a stab dealing 70/80/100% Attack."
@@ -4685,8 +4685,8 @@ msgstr "The umbrella opens for {C:EqSpiritBatch.PARASOL_OPEN} seconds after bein
 msgid "每 {C:EquipTickSystem.SWORD_STORM_IV} 秒召出一排剑穿过全体敌人，各造成（70/100/400 + 80/130/400% 攻击力）物理伤害。"
 msgstr "Every {C:EquipTickSystem.SWORD_STORM_IV} seconds, summons a row of swords that pass through all enemies, each dealing (70/100/400 + 80/130/400% Attack) physical damage."
 
-msgid "攻击额外造成目标 1.4/2/3% 最大生命值的魔法伤害并施加破损，在 {C:EqSpiritBatch.BREACH_CAP} 层时转化为真实伤害。"
-msgstr "Attacks deal bonus magic damage equal to 1.4/2/3% of the target's max health and apply Fracture. At {C:EqSpiritBatch.BREACH_CAP} stacks, this becomes true damage."
+msgid "攻击额外造成目标 2/2.5/3% 最大生命值的魔法伤害并施加破损，在 {C:EqSpiritBatch.BREACH_CAP} 层时转化为真实伤害。"
+msgstr "Attacks deal bonus magic damage equal to 2/2.5/3% of the target's max health and apply Fracture. At {C:EqSpiritBatch.BREACH_CAP} stacks, this becomes true damage."
 
 msgid "释放技能后，下次攻击额外造成物理伤害并回复其中 {C:EqSpiritBatch.MANTIS_LEECH%}% 的生命值，伤害随技能消耗的龟能提高。"
 msgstr "After casting an ability, the next attack deals bonus physical damage and heals for {C:EqSpiritBatch.MANTIS_LEECH%}% of it. Damage scales with the Energy the ability cost."
@@ -5255,8 +5255,8 @@ msgstr "Every {C:EquipSystem.HANDGUN_IV} seconds, fires 4/5/6 bullets in sequenc
 msgid "每 {C:EquipSystem.XBOW_IV} 秒朝距离自己最远的敌人方向依次连射 3/4/5 发，每发命中沿途第一个敌人，按目标已损失生命值造成 {C:EquipSystem.XBOW_MIN_COEF%}~{C:EquipSystem.XBOW_MAX_COEF%}% 攻击力的物理伤害，目标已损失 {C:EquipSystem.XBOW_LOST_FULL%}% 生命时伤害达到最大。"
 msgstr "Every {C:EquipSystem.XBOW_IV} seconds, fires 3/4/5 bolts in sequence toward the farthest enemy. Each hits the first enemy in its path for {C:EquipSystem.XBOW_MIN_COEF%}–{C:EquipSystem.XBOW_MAX_COEF%}% Attack as physical damage based on the target's missing health, maxing out at {C:EquipSystem.XBOW_LOST_FULL%}% health missing."
 
-msgid "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发随机分布的子弹，每发对命中的敌人造成 10/12/14% 攻击力的物理伤害，并使其永久失去 1/2/3 护甲，对单一目标累计最多降低 15/25/40 护甲。"
-msgstr "Every {C:EquipSystem.GATLING_IV} seconds, sprays 20/30/60 bullets. Each deals 10/12/14% Attack as physical damage to the enemy hit and permanently removes 1/2/3 Armor, up to 15/25/40 per target."
+msgid "每 {C:EquipSystem.GATLING_IV} 秒打出 30/40/60 发随机分布的子弹，每发对命中的敌人造成 12/14/14% 攻击力的物理伤害，并使其永久失去 1/2/3 护甲，对单一目标累计最多降低 15/25/40 护甲。"
+msgstr "Every {C:EquipSystem.GATLING_IV} seconds, sprays 30/40/60 bullets. Each deals 12/14/14% Attack as physical damage to the enemy hit and permanently removes 1/2/3 Armor, up to 15/25/40 per target."
 
 msgid "攻击和技能每段命中后，有 50/75/100% 几率追加一次刺击，造成 70/80/100% 攻击力的物理伤害。"
 msgstr "Each attack and ability hit has a 50/75/100% chance to add a stab dealing 70/80/100% Attack as physical damage."
@@ -5276,8 +5276,8 @@ msgstr "After dealing {C:HookBombSystem.TRIGGER_DMG} total damage this battle, f
 msgid "任何敌人被己方击飞时，为其施加【靶子】标记，该标记不会自行消失。\n携带者每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出 1 枚飞镖，造成（130/190/600 + 150/300/900% 攻击力）物理伤害并施加 {C:EquipSystem.DART_BLEED_COEF%}% 攻击力的流血层数，命中后移除该敌人的靶子。\n此外提供 40/80/150% 攻击速度，且携带者每第 {C:EquipSystem.DART_EVERY} 次攻击命中时将目标击飞 {C:EquipSystem.DART_KNOCKUP_SEC} 秒。"
 msgstr "Whenever your team knocks up an enemy, it gets a [Target] mark that doesn't expire on its own.\nEvery {C:RealtimeBattle3DScene.EQ_TICK} seconds, throws 1 dart at each marked enemy, dealing (130/190/600 + 150/300/900% Attack) physical damage and Bleed stacks equal to {C:EquipSystem.DART_BLEED_COEF%}% of Attack. A hit removes the mark.\nAlso grants 40/80/150% attack speed, and every {C:EquipSystem.DART_EVERY}th attack hit knocks the target up for {C:EquipSystem.DART_KNOCKUP_SEC} seconds."
 
-msgid "每 {C:EquipSystem.SNIPER_IV} 秒锁定生命值百分比最低的敌人并蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，随后开枪，对这条直线上的敌人各造成 200/300/700% 攻击力的物理伤害。\n若这一枪造成击杀，则重新选择生命值最低的目标再开一枪，每一枪均需重新蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，最多连续 {C:EquipSystem.SNIPER_MAX_CHAIN} 次。"
-msgstr "Every {C:EquipSystem.SNIPER_IV} seconds, locks onto the enemy with the lowest health percentage, aims for {C:EquipSystem.SNIPER_WINDUP} seconds, then fires, dealing 200/300/700% Attack as physical damage to each enemy on the line.\nIf the shot kills, it picks the new lowest-health target and fires again, aiming for {C:EquipSystem.SNIPER_WINDUP} seconds each time (up to {C:EquipSystem.SNIPER_MAX_CHAIN} in a row)."
+msgid "每 {C:EquipSystem.SNIPER_IV} 秒锁定生命值百分比最低的敌人并蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，随后开枪，对这条直线上的敌人各造成 400/500/700% 攻击力的物理伤害。\n若这一枪造成击杀，则重新选择生命值最低的目标再开一枪，每一枪均需重新蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，最多连续 {C:EquipSystem.SNIPER_MAX_CHAIN} 次。"
+msgstr "Every {C:EquipSystem.SNIPER_IV} seconds, locks onto the enemy with the lowest health percentage, aims for {C:EquipSystem.SNIPER_WINDUP} seconds, then fires, dealing 400/500/700% Attack as physical damage to each enemy on the line.\nIf the shot kills, it picks the new lowest-health target and fires again, aiming for {C:EquipSystem.SNIPER_WINDUP} seconds each time (up to {C:EquipSystem.SNIPER_MAX_CHAIN} in a row)."
 
 msgid "登场时召唤一座不可移动的炮台。炮台拥有 650/1400/2500 外加 {C:EquipSystem.TURRET_HP_PER_ATK}×自身攻击力 的最大生命值、70/120/180 外加 1×自身攻击力 的攻击力、每秒 {C:EquipSystem.TURRET_ASPD} 次的攻击速度与 {C:EquipSystem.TURRET_RANGE} 码射程。\n炮台的攻击造成 100% 攻击力物理伤害，并使炮台永久获得 {C:EquipSystem.TURRET_CRIT_PER_SHOT%}% 暴击率，持续到本战场结束。\n自身存活时炮台获得 70/85/100 护甲与魔抗。自身位于炮台附近时，自身获得 {C:EquipSystem.TURRET_BUFF_ASPD%}% 攻击速度。"
 msgstr "On spawn, summons an immobile turret with 650/1400/2500 + {C:EquipSystem.TURRET_HP_PER_ATK} × the holder's Attack max health, 70/120/180 + 1 × the holder's Attack attack damage, {C:EquipSystem.TURRET_ASPD} attacks per second and {C:EquipSystem.TURRET_RANGE} range.\nThe turret's attacks deal 100% Attack as physical damage and permanently grant it {C:EquipSystem.TURRET_CRIT_PER_SHOT%}% Crit Chance until the battle ends.\nWhile the holder is alive, the turret has 70/85/100 Armor and Magic Resist. While the holder is near the turret, the holder gains {C:EquipSystem.TURRET_BUFF_ASPD%}% attack speed."
@@ -5291,8 +5291,8 @@ msgstr "The umbrella opens after being closed for {C:EqSpiritBatch.PARASOL_IDLE}
 msgid "每 {C:EquipTickSystem.SWORD_STORM_IV} 秒召出一排剑穿过全体敌人，对每名敌人造成（70/100/400 + 80/130/400% 攻击力）物理伤害。"
 msgstr "Every {C:EquipTickSystem.SWORD_STORM_IV} seconds, summons a row of swords that pass through all enemies, dealing (70/100/400 + 80/130/400% Attack) physical damage to each."
 
-msgid "每次攻击命中时额外造成目标最大生命值 1.4/2/3% 的魔法伤害，并施加 1/1/2 层【破损】，单个目标最多叠加 {C:EqSpiritBatch.BREACH_CAP} 层，破损永久保留。\n目标已有 {C:EqSpiritBatch.BREACH_CAP} 层破损时，此伤害转化为真实伤害。"
-msgstr "Each attack hit deals bonus magic damage equal to 1.4/2/3% of the target's max health and applies 1/1/2 [Fracture] stacks, up to {C:EqSpiritBatch.BREACH_CAP} per target. Fracture is permanent.\nOnce the target has {C:EqSpiritBatch.BREACH_CAP} Fracture stacks, this damage becomes true damage."
+msgid "每次攻击命中时额外造成目标最大生命值 2/2.5/3% 的魔法伤害，并施加 1/1/2 层【破损】，单个目标最多叠加 {C:EqSpiritBatch.BREACH_CAP} 层，破损永久保留。\n目标已有 {C:EqSpiritBatch.BREACH_CAP} 层破损时，此伤害转化为真实伤害。"
+msgstr "Each attack hit deals bonus magic damage equal to 2/2.5/3% of the target's max health and applies 1/1/2 [Fracture] stacks, up to {C:EqSpiritBatch.BREACH_CAP} per target. Fracture is permanent.\nOnce the target has {C:EqSpiritBatch.BREACH_CAP} Fracture stacks, this damage becomes true damage."
 
 msgid "释放技能后，下次攻击额外造成（60/90/140% 攻击力 + 3/5/9% 目标最大生命值）物理伤害，并回复此伤害 {C:EqSpiritBatch.MANTIS_LEECH%}% 的生命值。\n本次技能每消耗 1 龟能，此伤害提高 {C:EqSpiritBatch.MANTIS_PER_ENERGY%}%。"
 msgstr "After casting an ability, the next attack deals (60/90/140% Attack + 3/5/9% of the target's max health) bonus physical damage and heals for {C:EqSpiritBatch.MANTIS_LEECH%}% of it.\nThis damage increases by {C:EqSpiritBatch.MANTIS_PER_ENERGY%}% for each Energy that ability cost."
@@ -5339,8 +5339,8 @@ msgstr "Each attack grants a (9/16/25 + 2.5/3.5/4.5% max health) shield for {C:B
 msgid "每 {C:EqBowBatch.RAIN_IV} 秒在敌人最密集处降下一轮箭雨，持续 {C:EqBowBatch.RAIN_SEC} 秒，每 {C:EqBowBatch.RAIN_HOP_IV} 秒造成 25/35/50% 攻击力的物理伤害并施加 3/4/5 层流血。\n被动：目标与携带者的距离每有 {C:EqBowBatch.AMP_PER_PX} 码，攻击和技能对其造成的伤害提升 3/4/5%，无上限。此效果同样作用于箭雨。"
 msgstr "Every {C:EqBowBatch.RAIN_IV} seconds, rains arrows on the densest group of enemies for {C:EqBowBatch.RAIN_SEC} seconds, dealing 25/35/50% Attack as physical damage and applying 3/4/5 Bleed every {C:EqBowBatch.RAIN_HOP_IV} seconds.\nPassive: for every {C:EqBowBatch.AMP_PER_PX} units between the holder and the target, attacks and abilities deal 3/4/5% more damage to it, with no cap. This also applies to the arrow rain."
 
-msgid "被动：仅在弓箭羁绊激活时生效，每 {C:EqBowBatch.CORRODE_EVERY} 次攻击对目标施加 1 层【腐蚀】，与弓箭羁绊共用层数。\n主动：释放技能后，每 {C:EqBowBatch.VOLLEY_IV} 秒射出一支箭，箭数=本次技能消耗的龟能÷{C:EqBowBatch.ENERGY_PER_SHOT}。\n箭沿直线飞行，贯穿沿途敌人，每支造成 5/6/8% 攻击力的物理伤害与 9/13/16 真实伤害。每穿过一个敌人，伤害降低 {C:BowEqVfx.PIERCE_DECAY_DOWN%}%（最低 {C:BowEqVfx.PIERCE_FLOOR%}%），并从该敌人身上为携带者偷取 0.5/0.5/1 龟能。"
-msgstr "Passive: only while the Bow synergy is active, every {C:EqBowBatch.CORRODE_EVERY} attacks apply 1 [Corrosion] stack to the target, shared with the Bow synergy.\nActive: after casting an ability, fires an arrow every {C:EqBowBatch.VOLLEY_IV} seconds; arrows = Energy that ability cost ÷ {C:EqBowBatch.ENERGY_PER_SHOT}.\nArrows fly straight and pierce enemies, each dealing 5/6/8% Attack as physical damage plus 9/13/16 true damage. Each enemy pierced reduces damage by {C:BowEqVfx.PIERCE_DECAY_DOWN%}% (minimum {C:BowEqVfx.PIERCE_FLOOR%}%) and steals 0.5/0.5/1 Energy from that enemy for the holder."
+msgid "被动：仅在弓箭羁绊激活时生效，每 {C:EqBowBatch.CORRODE_EVERY} 次攻击对目标施加 1 层【腐蚀】，与弓箭羁绊共用层数。\n主动：释放技能后，每 {C:EqBowBatch.VOLLEY_IV} 秒射出一支箭，箭数=本次技能消耗的龟能÷{C:EqBowBatch.ENERGY_PER_SHOT}。\n箭沿直线飞行，贯穿沿途敌人，每支造成 10/12/14% 攻击力的物理伤害与 18/24/30 真实伤害。每穿过一个敌人，伤害降低 {C:BowEqVfx.PIERCE_DECAY_DOWN%}%（最低 {C:BowEqVfx.PIERCE_FLOOR%}%），并从该敌人身上为携带者偷取 0.5/0.5/1 龟能。"
+msgstr "Passive: only while the Bow synergy is active, every {C:EqBowBatch.CORRODE_EVERY} attacks apply 1 [Corrosion] stack to the target, shared with the Bow synergy.\nActive: after casting an ability, fires an arrow every {C:EqBowBatch.VOLLEY_IV} seconds; arrows = Energy that ability cost ÷ {C:EqBowBatch.ENERGY_PER_SHOT}.\nArrows fly straight and pierce enemies, each dealing 10/12/14% Attack as physical damage plus 18/24/30 true damage. Each enemy pierced reduces damage by {C:BowEqVfx.PIERCE_DECAY_DOWN%}% (minimum {C:BowEqVfx.PIERCE_FLOOR%}%) and steals 0.5/0.5/1 Energy from that enemy for the holder."
 
 msgid "每 {C:EqGunBatch.EEL_IV} 秒交替射击，仅在附近有敌人时开火。\n左管发射锥形霰弹，造成（15/25/40 + 30/60/100% 攻击力）物理伤害。\n右管发射电击弹，对首个目标造成 {C:EqGunBatch.EEL_BOLT_ATK%}% 攻击力的物理伤害与 50/100/180 魔法伤害。魔法伤害依次连锁至所有未被击中的敌人，每次跳跃降低 20/15/10%。\n金弹从轮到的那管射出并继承其效果，额外造成本段伤害 60/80/100% 的真实伤害（随枪羁绊件数），对电击弹首个目标与每次跳跃均生效。"
 msgstr "The two barrels fire in turn every {C:EqGunBatch.EEL_IV} seconds, only when enemies are nearby.\nThe left barrel fires a cone of buckshot dealing (15/25/40 + 30/60/100% Attack) physical damage.\nThe right barrel fires a shock round dealing {C:EqGunBatch.EEL_BOLT_ATK%}% Attack as physical damage and 50/100/180 magic damage to the first target. The magic damage chains to every enemy not yet hit, dropping 20/15/10% per bounce.\nGolden Bullets come from whichever barrel is up and keep its effects, dealing bonus true damage equal to 60/80/100% of the hit (scales with Gun count), applied to the shock round's first target and every bounce."

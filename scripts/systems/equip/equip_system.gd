@@ -402,7 +402,7 @@ func _eq_gatling_burst(u: Dictionary, si: int) -> void:   # 加特林050: 每8�
 	if not u.get("alive", false): return
 	var g_shred: float = [1.0, 2.0, 3.0][si]
 	var g_cap: float = [15.0, 25.0, 40.0][si]
-	var g_mul: float = [0.1, 0.12, 0.14][si]
+	var g_mul: float = [0.12, 0.14, 0.14][si]   # 11-28 4 费实测后加(小龟 · 20 秒 ★1/★2 只有同费一半): 10/12/14% → 12/14/14%
 	var fire50 := func():
 		if not u.get("alive", false): return
 		var es50 = battle._targeting._pick_enemies_of(u)
@@ -411,7 +411,7 @@ func _eq_gatling_burst(u: Dictionary, si: int) -> void:   # 加特林050: 每8�
 		battle._muzzle_flash(u["pos"], (o50["pos"] - u["pos"]), Color("#d0ffff"))
 		battle._spawn_eq_bolt(u, o50, battle._atk_dmg(u, g_mul, o50), "res://assets/sprites/vfx/bullet.png", Color("#d0ffff"), false, 0, 0.02)
 		battle._equip_tick_sys.gatling_shred_on_land(u, o50, g_shred, g_cap)
-	battle._queue_shots([20, 30, 60][si], 0.03, fire50, u, "p2eq_050")
+	battle._queue_shots([30, 40, 60][si], 0.03, fire50, u, "p2eq_050")   # 20/30/60 → 30/40/60 发(11-28 4 费实测后)
 
 func _eq_laser_pistol(u: Dictionary, si: int) -> void:   # 激光手枪051: 每8秒穿透红激光, 首敌满伤+流血, 身后敌半伤半流血
 	if not u.get("alive", false): return
@@ -2459,7 +2459,7 @@ func _eq_sniper(u: Dictionary, si: int, depth: int, locked = null) -> void:
 	for o in battle._targeting._enemies_of(u):
 		if battle._on_line(u["pos"], dir, o["pos"], 36.0):
 			var before: bool = o["alive"]
-			battle._damage._apply_damage_from(u, o, battle._atk_dmg(u, [2.0, 3.0, 7.0][si], o), Color("#ff4444"), 0.0, false, true)
+			battle._damage._apply_damage_from(u, o, battle._atk_dmg(u, [4.0, 5.0, 7.0][si], o), Color("#ff4444"), 0.0, false, true)   # 11-28 4 费实测后加(小龟 · 20 秒 ★1/★2 只有同费一半): 200/300/700% → 400/500/700%
 			if before and not o["alive"]:
 				killed = true
 	if killed:
