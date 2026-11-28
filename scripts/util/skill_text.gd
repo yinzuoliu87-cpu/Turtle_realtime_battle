@@ -78,6 +78,8 @@ const KEYWORD_RULES := [
 	## ★★`(?!止)`(2026-10-10): 中文没有词边界, 052 左轮手枪「子弹为 0 时停止射击」里的「时停」
 	##   是「时 + 停止」, 原来被染成控制色, 读着像这件装备会时停。守卫: tools/keyword_false_positive_audit.py
 	["(?<!\">)时停(?!止|<)", "val-stun"],
+	## 11-28 用户「整个物理护盾要染色…魔法护盾也要全部染色」: 整词一种颜色, 跟它挡的伤害类型(排在「物理 / 魔法 / 护盾」单字规则前)
+	["(?<!\">)物理护盾(?!<)", "val-normal"], ["(?<!\">)魔法护盾(?!<)", "val-magic"],
 	["物理伤害", "val-normal"], ["魔法伤害", "val-magic"], ["真实伤害", "val-true"],
 	["(?<!\">)真实(?!伤害|<)", "val-true"], ["(?<!\">)物理(?!伤害|<)", "val-normal"],
 	## ★★`(?!波|光线)`(2026-10-10): 「魔法波」(双头龟融合技, 实际打的是物理/真实伤害)、
@@ -136,6 +138,7 @@ const KEYWORD_RULES_EN := [
 	[_W0 + "(?i:chill(?:ed)?)" + _W1, "val-stun"],
 	[_W0 + "(?i:freez(?:e|es|ing)|frozen)" + _W1, "val-stun"],
 	[_W0 + "Time Stop" + _W1, "val-stun"],
+	[_W0 + "(?i:physical shield)" + _W1, "val-normal"], [_W0 + "(?i:magic shield)" + _W1, "val-magic"],   # 11-28 同中文: 整词跟伤害类型色
 	[_W0 + "(?i:physical damage)" + _W1, "val-normal"],
 	[_W0 + "(?i:magic damage)" + _W1, "val-magic"],
 	[_W0 + "(?i:true damage)" + _W1, "val-true"],
@@ -682,6 +685,12 @@ static func _span_color(tag: String) -> String:
 		if h != "":
 			return h
 	return "#ffffff"
+
+## 属性图标的内联 HTML 标签(纯白模板; html_to_bbcode 转换时按 stat_icon_color_of 上色)。
+## 别的脚本要往文案里插属性图标就调它, 别自己拼 sprites/stats 路径(verify_stat_icon_color ⑥ 守「拼了路径就得自己染」)。
+static func stat_img_html(key: String) -> String:
+	return "<img src=\"res://assets/sprites/stats/%s-icon.png\"/>" % key
+
 
 ## 从 <img src="..."/> 抽 src 路径。
 static func _img_src(tag: String) -> String:

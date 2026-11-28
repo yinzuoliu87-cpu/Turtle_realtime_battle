@@ -91,6 +91,6 @@ static func _fill_unknown(t: String, u: Dictionary) -> String:
 		var stat: String = m.get_string(3)
 		var base: float = float(who.get("atk", 0.0)) if stat == "攻击力" else float(who.get("maxHp", 0.0))
 		var v: int = roundi(coef / 100.0 * base)
-		out += t.substr(last, m.get_start() - last) + "%d（<img src=\"res://assets/sprites/stats/%s-icon.png\"/>）" % [v, str(_ICON[stat])]
+		out += t.substr(last, m.get_start() - last) + "%d（%s）" % [v, SkillText.stat_img_html(str(_ICON[stat]))]
 		last = m.get_end()
 	return out + t.substr(last)
