@@ -1157,6 +1157,14 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 		"gas_mask":
 			if int(st.get("move", 0)) > 0:
 				out.append(Lang.t("获得 %d%% 移动速度") % int(st.get("move", 0)))
+		"brew":
+			out.append(Lang.t("药水：已饮用") if bool(st.get("brew_done", false)) else Lang.t("药水：待命"))
+		"mirror":
+			if int(st.get("mirror_echo_n", 0)) > 0:
+				out.append(Lang.t("再释放 %d 次") % int(st.get("mirror_echo_n", 0)))
+		"fox":
+			if int(st.get("fox_hits", 0)) > 0:
+				out.append(Lang.t("增伤生效 %d 次，最近一次 +%d%%") % [int(st.get("fox_hits", 0)), int(round(float(st.get("fox_amp", 0.0)) * 100.0))])
 		"venice":
 			out.append(Lang.t("复活：待命") if bool(st.get("ready", false)) else Lang.t("复活：已用"))
 		"vine":

@@ -306,6 +306,31 @@ func _ready() -> void:
 	var e5: int = _ms._echo.size()
 	_ok("124 本路首次 ⇒ 排再放; 第二次不排; 再放那次不存不排; 存满 %.0f 后下一次 ⇒ 排" % float(M.MIRROR_THR[2]),
 		e1 == 1 and e2 == 1 and e3 == 1 and e4 == 1 and e5 == 2, "%d %d %d %d %d" % [e1, e2, e3, e4, e5])
+	## 11-28 逐件审查出: 携带者自己的施法定身(channel_until, 小龟「打击」等)原来也算「被控」⇒ 再释放永远作废。
+	##   现在: 自己定身 ⇒ 等定身结束再放(记「再释放 N 次」); 真被眩晕 ⇒ 仍作废
+	for case in ["channel", "stun"]:
+		var mm: Dictionary = _mk("left", c, ["p2eq_124"])
+		var tt: Dictionary = _mk("right", c + Vector2(200, 0))
+		_place([mm, tt])
+		## 合成单位没有 active_skills ⇒ 借小龟的那一招(真实战里就是小龟「打击」施法定身才查出来的)
+		var _bsk: Array = _s._resolve_active_skills("basic", false)
+		var msk: String = str(_bsk[0]) if not _bsk.is_empty() else ""
+		_ms.on_unit_cast(mm, tt, msk, 50.0, false)   # 本路首次 ⇒ 排一次再放
+		if case == "channel":
+			mm["channel_until"] = float(_s._t) + 1.0
+		else:
+			mm["stun_until"] = float(_s._t) + 1.0
+		var mck: String = _s._equip_sys.key_of(mm, "p2eq_124")
+		_adv(0.6, [mm])
+		var n_mid: int = int((mm["eq_state"].get(mck, {}) as Dictionary).get("mirror_echo_n", 0))
+		var q_mid: int = _ms._echo.size()
+		_adv(0.8, [mm])
+		var n_end: int = int((mm["eq_state"].get(mck, {}) as Dictionary).get("mirror_echo_n", 0))
+		if case == "channel":
+			_ok("★124 自己施法定身时再释放【等定身结束再放】(原来直接作废): 定身中 %d 次 · 排队 %d · 定身后 %d 次" % [n_mid, q_mid, n_end],
+				msk != "" and n_mid == 0 and q_mid == 1 and n_end == 1, "技能「%s」" % msk)
+		else:
+			_ok("124 真被眩晕时再释放仍作废: 眩晕中排队 %d · 之后 %d 次" % [q_mid, n_end], q_mid == 0 and n_end == 0)
 
 	## ── 125 禁咒全书 ──
 	me = _mk("left", c + Vector2(-200, 0), ["p2eq_125"])

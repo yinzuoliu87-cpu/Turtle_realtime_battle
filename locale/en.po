@@ -9746,3 +9746,33 @@ msgstr "In %d attacks: %s"
 
 msgid "射出魔法飞弹"
 msgstr "fire a magic missile"
+
+msgid "药水：已饮用"
+msgstr "Potion: drunk"
+
+msgid "药水：待命"
+msgstr "Potion: ready"
+
+msgid "再释放 %d 次"
+msgstr "Recast %d times"
+
+msgid "增伤生效 %d 次，最近一次 +%d%%"
+msgstr "Damage boost applied %d times, last +%d%%"
+
+msgid "复活：待命"
+msgstr "Revive: ready"
+
+msgid "复活：已用"
+msgstr "Revive: used"
+
+msgid "潜行：已用"
+msgstr "Stealth: used"
+
+msgid "潜行：待命"
+msgstr "Stealth: ready"
+
+msgid "潜行中"
+msgstr "Stealthed"
+
+msgid "金色护罩：已触发"
+msgstr "Golden Barrier: triggered"

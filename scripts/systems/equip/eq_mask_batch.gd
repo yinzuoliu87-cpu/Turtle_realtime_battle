@@ -308,7 +308,15 @@ func on_hit(src: Dictionary, tgt: Dictionary, _dmg: float, eid: String, _si: int
 	if eid != "p2eq_128" or not tgt.get("alive", false):
 		return
 	var mx: float = float(src.get("_fox_max", 0.0))
-	if mx > 0.0 and fox_amp(src, tgt) >= mx * 0.5:
+	var amp: float = fox_amp(src, tgt)
+	if amp > 0.0:
+		## 「本局」读数(11-28 逐件审: 原来面板写「暂无记录」): 增伤生效几次 + 最近一次多少
+		var fck: String = battle._equip_sys.key_of(src, "p2eq_128")
+		var fst: Dictionary = (src.get("eq_state", {}) as Dictionary).get(fck, {})
+		fst["fox_hits"] = int(fst.get("fox_hits", 0)) + 1
+		fst["fox_amp"] = amp
+		src["eq_state"][fck] = fst
+	if mx > 0.0 and amp >= mx * 0.5:
 		_fx("fox_fire", [tgt])
 
 

@@ -476,7 +476,7 @@ func _mirror(u: Dictionary, tgt, stype: String, cost: float, si: int, ck: String
 	st["mirror_armed"] = _acc(u, "marmed:" + ck) > 0.0
 	u["eq_state"][ck] = st
 	if go and stype != "":
-		_echo.append({"u": u, "tgt": tgt, "stype": stype, "at": float(battle._t) + ECHO_DELAY, "tl": battle._equip_sys.tally.capture()})
+		_echo.append({"u": u, "tgt": tgt, "stype": stype, "at": float(battle._t) + ECHO_DELAY, "tl": battle._equip_sys.tally.capture(), "ck": ck})
 		_fx("mirror_echo", [u, ECHO_DELAY])
 
 
@@ -491,8 +491,16 @@ func _tick_echo() -> void:
 	_echo = keep
 	for r in due:
 		var u: Dictionary = r["u"]
-		if not u.get("alive", false) or battle._damage.is_controlled(u):
-			continue   # 被控就作废(同双头延后施法)
+		if not u.get("alive", false):
+			continue
+		if battle._damage.is_controlled(u):
+			## ★11-28 逐件审查出: 携带者自己的施法定身(小龟「打击」等 channel_until)也算「被控」 ⇒ 再释放永远被作废,
+			##   小龟带镜像魔典一次都没再放过。自己施法定身 ⇒ 等定身结束再放; 真被控(眩晕 / 击飞)仍作废(同双头延后施法)
+			var real_cc: bool = float(battle._t) < float(u.get("stun_until", 0.0)) or bool(u.get("airborne", false)) or bool(u.get("_assembling", false))
+			if not real_cc:
+				r["at"] = float(u.get("channel_until", battle._t))
+				_echo.append(r)
+			continue
 		var tg = r["tgt"]
 		if not (tg is Dictionary) or not (tg as Dictionary).get("alive", false):
 			tg = battle._targeting._nearest_enemy(u)
@@ -502,6 +510,11 @@ func _tick_echo() -> void:
 		if not battle._cast_skill(u, tg, stype):
 			continue
 		stat["echo"] += 1
+		## 「本局」再释放几次(读数, 11-28 逐件审: 原来只有批里的总数, 面板写「暂无记录」)
+		var eck: String = str(r.get("ck", ""))
+		if eck != "" and (u.get("eq_state", {}) as Dictionary).has(eck):
+			var est: Dictionary = u["eq_state"][eck]
+			est["mirror_echo_n"] = int(est.get("mirror_echo_n", 0)) + 1
 		var tl0: Array = battle._equip_sys.tally.capture()
 		battle._equip_sys._eq_on_cast(u, tg)
 		battle._equip_sys.tally.pop(tl0)
