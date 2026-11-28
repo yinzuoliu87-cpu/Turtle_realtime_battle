@@ -282,8 +282,6 @@ func _eq_apply_flags(u: Dictionary, item_id: String, star: int, ck: String = "")
 			stt["dart_hits"] = 0        # 普攻计数(每 5 下强化一次)
 		"p2eq_016":   # 铁壁盾: 每段非真实伤害固定减 3/6/10 (flat_dr, 叠加多件取和·用户2026-07-19)
 			u["flat_dr"] = float(u.get("flat_dr", 0.0)) + [3.0, 6.0, 10.0][si]
-		"p2eq_024":   # 龙蛋: 装备即3层吐息
-			stt["dragon_stacks"] = 3
 		"p2eq_039":   # 竹弓: 生长充能数 (6/10/15 次·用户2026-07-19 从 1/1/3 提上来)
 			stt["bamboo_charges"] = [6, 10, 15][si]   # 用户2026-07-19: 1/1/3 → 6/10/15 (一局重置: eq_state每场重建)
 		"p2eq_052":   # 左轮: 6发子弹

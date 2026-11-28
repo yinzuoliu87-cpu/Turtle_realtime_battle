@@ -332,6 +332,8 @@ func _eq_summon_skeleton(u: Dictionary, si: int, ck: String = "p2eq_032") -> voi
 ##   分发口仍然只有 `fire_equip_effect` 一个(方案书 §1.3 铁律: 不许再造周期分发)。
 ## ★法器三件(088/089/090)【不在表里】—— 它们的触发时机是"法力条满", 由 StaffSynergySystem
 ##   走同一个 `fire_equip_effect`。给它们排周期就会变成"既定时又法力满"两套行为。
+## 024 龙蛋: 每几秒召唤一条喷火龙(用户 11-28「不要搞这个吐息层数了…干脆改成每八秒」; 原来 3 层吐息 × 2.5 秒节拍 = 7.5 秒)
+const DRAGON_IV := 8.0
 const EQ_IV_BATCH1 := {
 	# ★p2eq_062 原来在这里(旧「雾行海葵」每 2.5 秒叠雾隐)。2026-08-05 用户把 062 整条重做成
 	#   【螳螂虾钳】(闪避后蓄一发强化普攻), 它不再是周期类 ⇒ 从这张表里摘掉。
@@ -344,6 +346,7 @@ const EQ_IV_BATCH1 := {
 	#   ★四件里只有 075 是【周期到点触发一次】这个形状。073 的攻速 buff 到期与
 	#   076 的 0.25 秒逐发连射都要【比 0.25 秒更细的精度】, 走 EqBowBatch.tick() 每帧推进
 	#   (自带 t_next 累加器, 帧率无关) —— 给它们排周期反而把精度降到 0.25 秒。
+	"p2eq_024": DRAGON_IV,   # 龙蛋: 每 8 秒一条喷火龙(11-28 逐件审: 取消吐息层数)
 	"p2eq_075": EqBowBatch.RAIN_IV,   # 银色箭袋: 每 6 秒一轮箭雨(用户原文「每 6 秒」·2026-08-20 更名: 本注释原写「测距绳结」, 与 json 的名字对不上)
 	# ★★批④(2026-08-06)把 077/079/080/081/087/091/094 七件【全部从这张表摘掉】——
 	#   摘掉不是"改间隔", 是这七件的形状变了, EQ_PERIOD 这张"每 id 一个常数"的表装不下:
@@ -2699,11 +2702,8 @@ func _eq_tick(u: Dictionary, delta: float) -> void:
 				pass
 			"p2eq_021":   # 蚌壳: 移到 _tick_barnacle(每5秒连接→自己+最高攻友军 +10龟能+10%攻速本场, 用户2026-07-02); 周期tick不处理
 				pass
-			"p2eq_024":   # 龙蛋: 每周期+1吐息, 满3→喷火龙直线扫射
-				stt["dragon_stacks"] = int(stt.get("dragon_stacks", 0)) + 1
-				if int(stt["dragon_stacks"]) >= 3:
-					stt["dragon_stacks"] = 0
-					_eq_dragon_breath(u, si)
+			"p2eq_024":   # 龙蛋: 移到 _tick_eq_intervals(每 DRAGON_IV 秒一条龙, 11-28 取消吐息层数); 周期tick不处理
+				pass
 			"p2eq_025":   # 雷鸣贝壳: 移到每帧 _tick_thunder(每4秒/道间错峰/大雷/伤害在雷中段跳, 用户2026-07-02); 周期tick不处理
 				pass
 			"p2eq_027":   # 电击器: 移到on_cast(施法后电击, 用户描述); 周期tick不处理
@@ -2845,6 +2845,7 @@ func fire_equip_effect(u: Dictionary, iid: String, star: int, stt = null) -> voi
 		# 弓箭(2026-08-05 用户逐件重做·§0.5 定稿) —— 效果本体在 eq_bow_batch.gd
 		#   只有 075 在这里: 每 6 秒一轮箭雨(落点取敌人最密集处)。
 		#   073(攻速 buff 到期) 与 076(0.25 秒逐发连射) 走 EqBowBatch.tick() 每帧推进, 不占周期口。
+		"p2eq_024": _eq_dragon_breath(u, si)
 		"p2eq_075": _bow_sys.rain_start(u, si)
 		# ── 批④(2026-08-06) 后 17 件 ────────────────────────────────────────
 		#    ★这里原来有十行(077/079/080/081/087/088/089/090/091/094), 全是 AI 编的旧效果,

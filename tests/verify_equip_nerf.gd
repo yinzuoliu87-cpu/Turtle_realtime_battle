@@ -28,8 +28,8 @@ func _ready() -> void:
 	#    (verify_trainer_magicstone 曾经就是恒真式, 把常量改坏照样 ALL PASS)。
 	_ok("★龙蛋灼烧 = [20, 35, 50]", src.contains('_apply_dot_stacks(o, "burn", [20, 35, 50][si], u)'))
 	_ok("★龙蛋灼烧旧值 30/45/70 已消失", not src.contains('"burn", [30, 45, 70][si]'))
-	_ok("★龙蛋魔法伤害 = 45/80/120 + 1×ATK", src.contains('u["atk"] * 1.0 + float([45, 80, 120][si])'))
-	_ok("★龙蛋治疗 = 45/80/120 + 1×ATK", src.contains('_heal(o, u["atk"] * 1.0 + float([45, 80, 120][si]))'))
+	_ok("★龙蛋魔法伤害 = DRAGON_FLAT + DRAGON_ATK×ATK(11-28 逐件审 30/55/85 + 40/55/70%)", src.contains('u["atk"] * float(DRAGON_ATK[si]) + float(DRAGON_FLAT[si])') and src.contains("const DRAGON_FLAT := [30.0, 55.0, 85.0]") and src.contains("const DRAGON_ATK := [0.40, 0.55, 0.70]"))
+	_ok("★龙蛋治疗 与伤害同口径", src.contains('_heal(o, u["atk"] * float(DRAGON_ATK[si]) + float(DRAGON_FLAT[si]))'))
 	_ok("★龙蛋旧的 0.7/1.0/2.0×ATK 系数已消失", not src.contains("[0.7, 1.0, 2.0][si]"))
 	_ok("★龙蛋旧的 1500 伤害 / 1000 治疗已消失",
 		not src.contains("[50, 120, 1500][si]") and not src.contains("[70, 150, 1000][si]"))
@@ -51,7 +51,7 @@ func _ready() -> void:
 	var eq := FileAccess.get_file_as_string("res://data/phase2-equipment.json")
 	_ok("★龙蛋文案含 20/35/50 层灼烧", _has_txt(eq, "20/35/50层灼烧"))
 	## 11-28 起公式里的加号两边带空格(全装备统一)
-	_ok("★龙蛋文案含 45/80/120 + 100% 攻击力", eq.contains("（45/80/120 + 100% 攻击力）魔法伤害"))
+	_ok("★龙蛋文案含 30/55/85 + 40/55/70% 攻击力", eq.contains("（30/55/85 + 40/55/70% 攻击力）魔法伤害"))
 	_ok("★龙蛋 baseStats1 镜像已同步", eq.contains("+攻20/45/70·魔穿8/15/27·+20初始龟能"))   # 10-16: 这 20 是开局龟能, 不是上限
 	_ok("★暴君文案含 100/180/400% 攻击力", eq.contains("100/180/400% 攻击力的魔法伤害"))   # 2026-10-08 技能/装备文案按 LoL 体例整体改写(copy_lol_style_lint)后, 句式变了、数值与归属没变
 	## ★2026-10-01 改: 原来钉的是「4/6/12%最大生命值×（1+暴击率）」。那句话**没说是谁的生命值**,

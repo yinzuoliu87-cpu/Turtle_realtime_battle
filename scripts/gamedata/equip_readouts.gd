@@ -35,7 +35,6 @@ const COUNT := {   # 头像下装备格右下角层数徽章: id → eq_state层
 	"gremlin_gun": "n",            # 持枪数(镜像在 eq_state.gremlin_gun.n)
 	"p2eq_034": "bears_sent",       # 已派出的小熊只数
 	"p2eq_013": "harden_stacks", "p2eq_014": "harden_stacks",   # 硬化层(0-20)
-	"p2eq_024": "dragon_stacks",   # 吐息层(0-3)
 	"p2eq_035": "coins_made",      # 本局累计产币数(原"齿轮层"已随2026-07-18改版作废·恒为0)
 	"p2eq_052": "revolver_bullets", "p2eq_027": "baton_charges", "p2eq_039": "bamboo_charges",   # 子弹/电击/生长充能
 	"p2eq_015": "thorn_empower",   # 荆棘盾牌: 攒着的"强化下一次普攻"次数(每次普攻消费一层)
