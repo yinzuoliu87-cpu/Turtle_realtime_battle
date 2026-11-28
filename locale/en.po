@@ -5291,8 +5291,8 @@ msgstr "The umbrella opens after being closed for {C:EqSpiritBatch.PARASOL_IDLE}
 msgid "每 {C:EquipTickSystem.SWORD_STORM_IV} 秒召出一排剑穿过全体敌人，对每名敌人造成（70/100/400 + 80/130/400% 攻击力）物理伤害。"
 msgstr "Every {C:EquipTickSystem.SWORD_STORM_IV} seconds, summons a row of swords that pass through all enemies, dealing (70/100/400 + 80/130/400% Attack) physical damage to each."
 
-msgid "每次攻击命中时额外造成目标最大生命值 2/2.5/3% 的魔法伤害，并施加 1/1/2 层【破损】，单个目标最多叠加 {C:EqSpiritBatch.BREACH_CAP} 层，破损永久保留。\n目标已有 {C:EqSpiritBatch.BREACH_CAP} 层破损时，此伤害转化为真实伤害。"
-msgstr "Each attack hit deals bonus magic damage equal to 2/2.5/3% of the target's max health and applies 1/1/2 [Fracture] stacks, up to {C:EqSpiritBatch.BREACH_CAP} per target. Fracture is permanent.\nOnce the target has {C:EqSpiritBatch.BREACH_CAP} Fracture stacks, this damage becomes true damage."
+msgid "每次攻击命中时额外造成目标最大生命值 2/2.5/3% 的魔法伤害，并施加 2/2/3 层【破损】，单个目标最多叠加 {C:EqSpiritBatch.BREACH_CAP} 层，破损永久保留。\n目标已有 {C:EqSpiritBatch.BREACH_CAP} 层破损时，此伤害转化为真实伤害。"
+msgstr "Each attack hit deals bonus magic damage equal to 2/2.5/3% of the target's max health and applies 2/2/3 [Fracture] stacks, up to {C:EqSpiritBatch.BREACH_CAP} per target. Fracture is permanent.\nOnce the target has {C:EqSpiritBatch.BREACH_CAP} Fracture stacks, this damage becomes true damage."
 
 msgid "释放技能后，下次攻击额外造成（60/90/140% 攻击力 + 3/5/9% 目标最大生命值）物理伤害，并回复此伤害 {C:EqSpiritBatch.MANTIS_LEECH%}% 的生命值。\n本次技能每消耗 1 龟能，此伤害提高 {C:EqSpiritBatch.MANTIS_PER_ENERGY%}%。"
 msgstr "After casting an ability, the next attack deals (60/90/140% Attack + 3/5/9% of the target's max health) bonus physical damage and heals for {C:EqSpiritBatch.MANTIS_LEECH%}% of it.\nThis damage increases by {C:EqSpiritBatch.MANTIS_PER_ENERGY%}% for each Energy that ability cost."

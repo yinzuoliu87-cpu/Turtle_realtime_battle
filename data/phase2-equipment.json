@@ -725,7 +725,7 @@
     "baseStats1": "+射程50·+攻速15/30/50%",
     "shopAvailable": 1,
     "emoji": "🐌",
-    "effectDesc1": "每次攻击命中时额外造成目标最大生命值 2/2.5/3% 的魔法伤害，并施加 1/1/2 层【破损】，单个目标最多叠加 {C:EqSpiritBatch.BREACH_CAP} 层，破损永久保留。\n目标已有 {C:EqSpiritBatch.BREACH_CAP} 层破损时，此伤害转化为真实伤害。",
+    "effectDesc1": "每次攻击命中时额外造成目标最大生命值 2/2.5/3% 的魔法伤害，并施加 2/2/3 层【破损】，单个目标最多叠加 {C:EqSpiritBatch.BREACH_CAP} 层，破损永久保留。\n目标已有 {C:EqSpiritBatch.BREACH_CAP} 层破损时，此伤害转化为真实伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_061.png",
     "effectBrief": "攻击额外造成目标 2/2.5/3% 最大生命值的魔法伤害并施加破损，在 {C:EqSpiritBatch.BREACH_CAP} 层时转化为真实伤害。"

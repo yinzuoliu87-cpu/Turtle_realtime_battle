@@ -406,14 +406,14 @@ func _t060_stats() -> void:
 
 
 # ─────────────────────────────────────────────────────────────
-# 061 钻孔螺: on-hit 额外 2/2.5/3% 目标最大生命魔法伤 + 叠 1/1/2 层破损(上限20),
+# 061 钻孔螺: on-hit 额外 2/2.5/3% 目标最大生命魔法伤 + 叠 2/2/3 层破损(上限20),
 #             目标已有 20 层时这段转真实伤害
 # ─────────────────────────────────────────────────────────────
 func _t061_drill() -> void:
 	print("── 061 钻孔螺 ──")
 	for si in range(3):
 		var pct: float = [0.02, 0.025, 0.03][si]
-		var stk: int = [1, 1, 2][si]
+		var stk: int = [2, 2, 3][si]
 		_s._units.clear()
 		var u: Dictionary = _equip(_mk("fortune", "left", Vector2(-300.0, -220.0), 3000.0), "p2eq_061", si + 1)
 		var o: Dictionary = _mk("fortune", "right", Vector2(-150.0, -220.0), 2000.0)
@@ -423,7 +423,7 @@ func _t061_drill() -> void:
 		_ok("061 si=%d 额外伤害 = 2000 × %.1f%% = %.0f(魔抗 0)" % [si, pct * 100.0, 2000.0 * pct],
 			absf(h0 - float(o["hp"]) - 2000.0 * pct) < 0.51,
 			"实掉 %.1f 期望 %.1f" % [h0 - float(o["hp"]), 2000.0 * pct])
-		_ok("061 si=%d 叠 %d 层破损(需求 1/1/2)" % [si, stk],
+		_ok("061 si=%d 叠 %d 层破损(需求 2/2/3)" % [si, stk],
 			int(o["breach_stacks"]) == stk, "实测 %d" % int(o["breach_stacks"]))
 	# ★上限 20 层
 	_s._units.clear()
