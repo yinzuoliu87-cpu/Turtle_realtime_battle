@@ -1311,7 +1311,7 @@
     "id": "p2eq_110",
     "name": "苦无",
     "cost": 2,
-    "baseStats1": "+生命80/160/300·护甲8/15/25",
+    "baseStats1": "+生命110/220/380·护甲8/15/25",
     "shopAvailable": 1,
     "emoji": "🗡️",
     "effectDesc1": "每 {C:EqDaggerBatch.KUNAI_IV} 秒朝随机敌人掷出 {C:EqDaggerBatch.KUNAI_N} 枚苦无，每枚造成（{C:EqDaggerBatch.KUNAI_FLAT} + {C:EqDaggerBatch.KUNAI_ATK%}% 攻击力）魔法伤害，并为携带者回复 {C:EqDaggerBatch.KUNAI_HEAL} 生命值。",
