@@ -29,7 +29,8 @@ const NOTE_FLAT := [30.0, 80.0, 130.0]
 const NOTE_ATK := [0.35, 0.45, 0.6]
 const NOTE_SPD := 900.0
 # ── 118 羊皮咒卷 ──
-const SCROLL_SHIELD := [60.0, 110.0, 200.0]
+## 护盾 = 这次技能消耗的龟能 × 它(11-28 逐件审用户选方案 B; 原固定 60/110/200, 1 费肉装里最弱, 且只有它不跟消耗龟能挂钩)
+const SCROLL_SHIELD_PER_EN := [1.5, 2.5, 4.0]
 const SCROLL_SEC := 4.0
 # ── 119 烈焰法典 ──
 const FIRE_FLAT := [50.0, 90.0, 150.0]
@@ -323,7 +324,7 @@ func on_unit_cast(u: Dictionary, tgt, stype: String, cost: float, echo: bool) ->
 		var ck: String = es.key_of(u, eid)
 		var tl: Array = es.tally.push(u, ck)
 		match eid:
-			"p2eq_118": _scroll(u, si)
+			"p2eq_118": _scroll(u, si, cost)
 			"p2eq_119": _fireball(u, si, cost)
 			"p2eq_120": _frost_nova(u, si, cost)
 			"p2eq_122": _holy(u, si, cost)
@@ -340,9 +341,9 @@ func on_unit_cast(u: Dictionary, tgt, stype: String, cost: float, echo: bool) ->
 
 
 ## 118 羊皮咒卷: 护盾 4 秒
-func _scroll(u: Dictionary, si: int) -> void:
+func _scroll(u: Dictionary, si: int, cost: float) -> void:
 	stat["scroll"] += 1
-	battle._damage._grant_shield(u, float(SCROLL_SHIELD[si]), SCROLL_SEC)
+	battle._damage._grant_shield(u, cost * float(SCROLL_SHIELD_PER_EN[si]), SCROLL_SEC)
 	_fx("scroll_shield", [u])
 
 

@@ -258,6 +258,10 @@ func _edit_unit_from_setup(s: Dictionary) -> Dictionary:
 		_edit_set_ai(u, bool(s.get("ai", false)))
 	if float(s.get("atk", 0.0)) > 0.0:
 		u["atk"] = float(s["atk"]); u["base_atk"] = float(s["atk"]); u["_edit_atk"] = float(s["atk"])   # 演示台: 攻击力覆盖(靶子打得动人)
+	if s.has("res") and float(s["res"]) >= 0.0:   # 演示台: 护甲与魔抗一起覆盖(量肉装按实战体量, 11-28 逐件审)
+		for _k in ["def", "base_def", "mr", "base_mr"]:
+			u[_k] = float(s["res"])
+		u["_edit_res"] = float(s["res"])
 	if bool(s.get("plain", false)):
 		u["active_skills"] = []; u["_edit_plain"] = true   # 只会普攻(用户 11-24「只能攻击, 不应该有任何除了攻击以外的东西」)
 	if bool(s.get("idle", false)):
@@ -317,6 +321,7 @@ func _edit_snapshot_setup() -> void:
 			"idle": bool(u.get("_edit_idle", false)),
 			"revive": bool(u.get("_edit_revive", false)),
 			"hp_pct": float(u.get("_edit_hp_pct", 1.0)),
+			"res": float(u.get("_edit_res", -1.0)),
 		})
 
 # ----------------------------------------------------------------------------
@@ -837,7 +842,7 @@ func _edit_save_setup() -> void:
 	var lds = {}
 	for s in battle._edit_paused_setup:
 		var pos: Vector2 = s.get("pos", Vector2())
-		arr.append({"id": str(s.get("id", "")), "side": str(s.get("side", "")), "px": pos.x, "py": pos.y, "hp": float(s.get("hp", 500.0)), "killable": bool(s.get("killable", true)), "equips": s.get("equips", []), "minion": bool(s.get("minion", false)), "role": str(s.get("role", "front")), "level": int(s.get("level", 1)), "ghost_eq": str(s.get("ghost_eq", "")), "ai": bool(s.get("ai", false)), "fe": bool(s.get("fe", false)), "hold": bool(s.get("hold", false)), "atk": float(s.get("atk", 0.0)), "plain": bool(s.get("plain", false)), "idle": bool(s.get("idle", false)), "hp_pct": float(s.get("hp_pct", 1.0)), "revive": bool(s.get("revive", false))})
+		arr.append({"id": str(s.get("id", "")), "side": str(s.get("side", "")), "px": pos.x, "py": pos.y, "hp": float(s.get("hp", 500.0)), "killable": bool(s.get("killable", true)), "equips": s.get("equips", []), "minion": bool(s.get("minion", false)), "role": str(s.get("role", "front")), "level": int(s.get("level", 1)), "ghost_eq": str(s.get("ghost_eq", "")), "ai": bool(s.get("ai", false)), "fe": bool(s.get("fe", false)), "hold": bool(s.get("hold", false)), "atk": float(s.get("atk", 0.0)), "plain": bool(s.get("plain", false)), "idle": bool(s.get("idle", false)), "hp_pct": float(s.get("hp_pct", 1.0)), "revive": bool(s.get("revive", false)), "res": float(s.get("res", -1.0))})
 		var _id = str(s.get("id", ""))
 		if GameState != null and GameState.loadouts.has(_id): lds[_id] = GameState.loadouts[_id]
 	var f = FileAccess.open(SETUP_PATH, FileAccess.WRITE)

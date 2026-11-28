@@ -34,6 +34,7 @@ static func _u(id: String, side: String, d: Vector2, extra: Dictionary = {}) -> 
 
 
 var _team_shot := false
+var _death_t := -1.0   # 携带者阵亡时刻(开打后秒数; -1 = 活到最后)
 
 
 func _ready() -> void:
@@ -55,7 +56,10 @@ func _ready() -> void:
 		eqs.append({"id": kv[0], "star": int(kv[1]) if kv.size() > 1 else 1})
 	var carrier := OS.get_environment("EQ_CARRIER") if OS.has_environment("EQ_CARRIER") else "__minion__"
 	## HOLD=1: 携带者站在原地(远程类装备看弹道飞行); 默认走过去近战
-	var me := _u(carrier, "left", Vector2(-160, 0), {"equips": eqs, "hp": 8000.0, "level": 3, "hold": OS.get_environment("HOLD") == "1", "killable": true})   # killable: 调试场「打不死」是锁满血 ⇒ 回血类装备记不到治疗(11-28 守护贝壳)
+	## CARRIER_HP / CARRIER_RES: 携带者血量与双抗(默认 8000 血是看特效用的; 量肉装强度用实战体量 1200 血 / 双抗 15, 用户 11-28)
+	var me := _u(carrier, "left", Vector2(-160, 0), {"equips": eqs, "hp": float(OS.get_environment("CARRIER_HP")) if OS.has_environment("CARRIER_HP") else 8000.0, "level": 3, "hold": OS.get_environment("HOLD") == "1", "killable": true})
+	if OS.has_environment("CARRIER_RES"):
+		me["res"] = float(OS.get_environment("CARRIER_RES"))   # killable: 调试场「打不死」是锁满血 ⇒ 回血类装备记不到治疗(11-28 守护贝壳)
 	if carrier == "__minion__":
 		me.merge({"minion": true, "role": "front", "plain": true}, true)
 	var units: Array = [me,
@@ -101,6 +105,10 @@ func _process(d: float) -> void:
 		return
 	if not _started:
 		return
+	if _death_t < 0.0:
+		var cu: Dictionary = _carrier()
+		if not cu.is_empty() and (not bool(cu.get("alive", true)) or float(cu.get("hp", 1.0)) <= 0.0):
+			_death_t = _el
 	if not _team_shot and _el >= (float(OS.get_environment("TEAM_SHOT_AT")) if OS.has_environment("TEAM_SHOT_AT") else 3.5):
 		_team_shot = true
 		get_viewport().get_texture().get_image().save_png("%s/teamcol.png" % _dir)
@@ -170,6 +178,7 @@ func _finish() -> void:
 		get_tree().quit(1)
 		return
 	print("[REVIEW] 携带者 _st_eq: ", JSON.stringify(u.get("_st_eq", {}).get(_eid, {})))
+	print("[REVIEW] 携带者阵亡: ", ("%.1f 秒" % _death_t) if _death_t >= 0.0 else "活到最后")
 	print("[REVIEW] eq_state: ", JSON.stringify(u.get("eq_state", {}).get(_eid, {}) if u.get("eq_state", {}) is Dictionary else {}))
 	# ① 携带者面板 + 装备小卡
 	_b._hud._show_unit_info_panel(u)

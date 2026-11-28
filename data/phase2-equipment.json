@@ -1410,7 +1410,7 @@
     "baseStats1": "+生命80/160/300·魔抗8/15/25",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "释放技能时获得 {C:EqMagicBatch.SCROLL_SHIELD} 护盾，持续 {C:EqMagicBatch.SCROLL_SEC} 秒。",
+    "effectDesc1": "释放技能时获得相当于这次消耗龟能 {C:EqMagicBatch.SCROLL_SHIELD_PER_EN} 倍的护盾，持续 {C:EqMagicBatch.SCROLL_SEC} 秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_118.png",
     "effectBrief": "释放技能时获得护盾。"
