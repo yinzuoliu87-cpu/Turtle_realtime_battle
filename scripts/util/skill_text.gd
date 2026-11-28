@@ -950,6 +950,7 @@ const EQ_SUMMON_SUBJECT := ["p2eq_096"]
 static func live_formula_bb(t: String, vars: Dictionary, font_px: int = 0, carrier_ctx: bool = false) -> Dictionary:
 	var ipx := ICON_PX if font_px <= 0 else maxi(12, roundi(float(font_px) * 1.15))
 	var rows: Array = []
+	t = _live_energy_mult(t, vars, rows, ipx)   # 11-28 118 羊皮咒卷「消耗龟能 X 倍」
 	t = _live_formula_more(t, vars, rows, ipx, false, carrier_ctx)   # 11-28: 先换掉原换算不认的几种句式(见函数头), 剩下的照原来那条走
 	var out := ""
 	var last := 0
@@ -995,6 +996,29 @@ const _LIVE_STAT := {"攻击力": ["ATK", "atk"], "最大生命值": ["HP", "hp"
 const _LIVE_DMG := ["物理伤害", "魔法伤害", "真实伤害"]
 static var _live_more_re: RegEx = null
 static var _live_term_re: RegEx = null
+static var _en_mult_re: RegEx = null
+
+
+## 「相当于这次消耗龟能 X 倍的护盾」(118 羊皮咒卷) → 「N 护盾」+ 拆解行「护盾: X×龟能消耗(C) = N」。
+##   C = vars.EN_COST: 携带者当前这一招的龟能花费(info_panel 开装备小卡时按面板龟能条同一个数填); 没填(无主动技) ⇒ 照留公式。
+##   用户 11-28「龟能消耗有的时候会变化…要补上的」: 换招 / 禁咒全书减消耗都跟着面板龟能条的上限走。
+static func _live_energy_mult(t: String, vars: Dictionary, rows: Array, ipx: int) -> String:
+	if not vars.has("EN_COST") or float(vars["EN_COST"]) <= 0.0:
+		return t
+	if _en_mult_re == null:
+		_en_mult_re = RegEx.create_from_string("相当于这次消耗的?龟能\\s*(?<x>%s?\\d+(?:\\.\\d+)?%s?)\\s*倍的(?<n>护盾)" % [char(0xE000), char(0xE001)])
+	var cost: float = float(vars["EN_COST"])
+	var out := ""
+	var last := 0
+	for m in _en_mult_re.search_all(t):
+		var xs: String = m.get_string("x").replace(char(0xE000), "").replace(char(0xE001), "")
+		var val: int = roundi(float(xs) * cost)
+		var before: String = t.substr(last, m.get_start() - last)
+		var sp := " " if before != "" and not " \n（(".contains(before.right(1)) else ""   # 「获得 128 护盾」数字两边留空格(同全项目)
+		out += before + sp + "%d %s" % [val, m.get_string("n")]
+		rows.append([html_to_bbcode("%s: %s×龟能消耗(%d) = %d" % [m.get_string("n"), xs, roundi(cost), val], ipx), ""])
+		last = m.get_end()
+	return out + t.substr(last)
 
 
 ## formula_only = 图鉴用: 不算结果, 只把公式整理成「数 + 数% [图标]」(图鉴规矩 10-15), 不出拆解行。

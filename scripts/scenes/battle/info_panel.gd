@@ -2435,7 +2435,12 @@ func _open_equip_card(u: Dictionary, eid: String, star: int, anchor: Control, ck
 	var st_txt := eq_stats_text_live(u, ck)   # 本局统计按这一件(份号)取
 	## ★对局里按结果写(用户 10-15「对局内就是按结果的写法」): 正文只留这一星的数、公式换成穿戴者算出来的结果,
 	##   公式进拆解行(与龟技能卡底部同一个样子)。图鉴那边没有穿戴者, 写公式不写结果。
-	var live: Dictionary = SkillText.equip_live_bb(edef, star, SkillText.build_vars(u, {}), 14)
+	var lvars: Dictionary = SkillText.build_vars(u, {})
+	## 「消耗龟能 X 倍」类(118 羊皮咒卷): 龟能消耗 = 面板龟能条的上限(当前这一招, 含禁咒全书减的量)
+	var _acts: Array = u.get("active_skills", [])
+	if not battle._is_passive_pick(u) and _acts.size() > 0:
+		lvars["EN_COST"] = float(_energy_state(u, str(_acts[0]))[1])
+	var live: Dictionary = SkillText.equip_live_bb(edef, star, lvars, 14)
 	var lv: Dictionary = card().open("eq:" + eid, anchor, {
 		"icon": ("res://assets/sprites/" + img) if img.ends_with(".png") else "",
 		"title": str(edef.get("name", eid)),

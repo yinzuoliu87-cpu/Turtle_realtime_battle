@@ -97,6 +97,19 @@ func _ready() -> void:
 	## ⑨ 「获得 X% 攻击速度」是结果本身 ⇒ 不碰(021 蚌壳)
 	var i := _live("p2eq_021")
 	_ok("⑨ 021 攻击速度百分比原样保留, 没有拆解行", i["body"].contains("10%") and (i["rows"] as PackedStringArray).is_empty(), i["body"])
+	## ⑪ 118 羊皮咒卷「相当于这次消耗龟能 1.6 倍的护盾」: 有当前招的龟能花费(80) ⇒ 写「128 护盾」+ 拆解行; 没有主动技 ⇒ 照留公式(11-28 用户「公式可以补上…要补上的」)
+	var e118: Dictionary = DataRegistry.phase2_equipment_by_id.get("p2eq_118", {})
+	var v80: Dictionary = V.duplicate()
+	v80["EN_COST"] = 80.0
+	var r118: Dictionary = SkillText.equip_live_bb(e118, 1, v80, 14)
+	var b118: String = _plain(str(r118["body"]))
+	var rw118: PackedStringArray = []
+	for x in (r118["rows"] as Array):
+		rw118.append(_plain(str(x[0])))
+	_ok("★⑪ 118 对局小卡写结果「获得 128 护盾」(1.6 × 80)", b118.contains("获得 128 护盾") and not b118.contains("倍的护盾"), b118)
+	_ok("★⑪ 118 拆解行「护盾: 1.6×龟能消耗(80) = 128」", " | ".join(rw118).contains("护盾: 1.6×龟能消耗(80) = 128"), " | ".join(rw118))
+	var r118n: Dictionary = SkillText.equip_live_bb(e118, 1, V, 14)
+	_ok("⑪ 118 携带者没有主动技(无龟能消耗) ⇒ 照留公式", _plain(str(r118n["body"])).contains("倍的护盾"), _plain(str(r118n["body"])))
 	_full_sweep()
 	print("")
 	print("  (共 %d 条断言)" % _n)
