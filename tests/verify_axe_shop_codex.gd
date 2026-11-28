@@ -576,8 +576,11 @@ func _t_desc_complete(gs) -> void:
 	_ok("★★装备文案不再列各形态 / 造物的效果(「【石斧】：…」这种行一条都没有)", listed.is_empty() and not sf.contains("以下效果"), str(listed))
 	_ok("★装备文案写每次进化的属性, 生命值写成「最大生命值」", sf.contains("每次进化") and sf.contains("%d 最大生命值" % int(AE.PASSIVE_HP)), sf.substr(maxi(0, sf.find("每次进化")), 50))
 	_ok("★装备文案还讲得清最终造物在商店里选", sf.contains("最终造物"))
-	_ok("★灰字规则排在最末尾", sf.find("只能持有") > sf.find("每次进化") and sf.find("每次进化") > 0,
-		"规则 @%d 进化 @%d" % [sf.find("只能持有"), sf.find("每次进化")])
+	## 11-28 用户「灰字不如直接融入…」: 规则全写进白字, 「超出的砍伐经验不计入下一次进化」不写
+	_ok("★规则并进白字: 没有灰字块, 写着只能持有 1 把 / 无法升星 / 大轮重置",
+		not sf.contains(SkillText.AXE_GREY_OPEN) and sf.contains("只能持有 1 把") and sf.contains("无法升星") and sf.contains("大轮开始时"),
+		sf.substr(0, 80))
+	_ok("★不写「超出的砍伐经验不计入下一次进化」", not sf.contains("超出的砍伐经验"))
 	## 参与击杀的定义并进白字(11-28 用户「融入到上面的白字描述中」), 灰字里不再单独解释
 	_ok("★参与击杀写在白字砍伐经验那一句里, 灰字没有「参与击杀：」", sf.contains("秒内被【斧头】命中过") and not sf.contains("参与击杀："))
 	## ★分母: 别的装备没被这段文案污染
