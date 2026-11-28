@@ -1302,7 +1302,9 @@ func _equip_readout_text(u: Dictionary, eid: String, ck: String = "") -> String:
 		var c: Array = EquipReadouts.CHARGE[eid]
 		var cap: float = float(c[1])
 		var cur: float = clampf(float(stt.get(str(c[0]), 0.0)), 0.0, cap)
-		if EquipReadouts.CHARGE_FMT.has(eid):
+		if c.size() > 3 and bool(stt.get(str(c[3]), false)):
+			pass   # 效果进行中(081 举盾): 条是「还剩多久」, 不写「充能 N%」(11-28 #19)
+		elif EquipReadouts.CHARGE_FMT.has(eid):
 			if cur > 0.0 and str(EquipReadouts.CHARGE_FMT[eid]) != "":
 				parts.append(Lang.t(str(EquipReadouts.CHARGE_FMT[eid])) % int(ceil(cur)))
 		elif str(c[0]) == "mana_pct":
