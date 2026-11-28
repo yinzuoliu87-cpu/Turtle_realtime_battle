@@ -8198,11 +8198,11 @@ msgstr "After each battlefield begins, the first attack applies {C:EqDaggerBatch
 msgid "柳叶飞刀"
 msgstr "Willow-Leaf Knife"
 
-msgid "定时朝最远的敌人射出飞刀，造成可以暴击的魔法伤害。"
-msgstr "Periodically throws a knife toward the farthest enemy, dealing magic damage that can crit."
+msgid "定时朝最远的敌人射出飞刀，造成魔法伤害。"
+msgstr "Periodically throws a knife toward the farthest enemy, dealing magic damage."
 
-msgid "每 {C:EqDaggerBatch.KNIFE_IV} 秒朝最远的敌人射出一把柳叶飞刀，命中途经的第一个敌人，造成（{C:EqDaggerBatch.KNIFE_FLAT} + {C:EqDaggerBatch.KNIFE_ATK%}% 攻击力）魔法伤害，可以暴击。"
-msgstr "Every {C:EqDaggerBatch.KNIFE_IV} seconds, throws a willow-leaf knife toward the farthest enemy. It hits the first enemy in its path, dealing ({C:EqDaggerBatch.KNIFE_FLAT} + {C:EqDaggerBatch.KNIFE_ATK%}% Attack) magic damage. This damage can crit."
+msgid "每 {C:EqDaggerBatch.KNIFE_IV} 秒朝最远的敌人射出一把柳叶飞刀，命中途经的第一个敌人，造成（{C:EqDaggerBatch.KNIFE_FLAT} + {C:EqDaggerBatch.KNIFE_ATK%}% 攻击力）魔法伤害。"
+msgstr "Every {C:EqDaggerBatch.KNIFE_IV} seconds, throws a willow-leaf knife toward the farthest enemy. It hits the first enemy in its path, dealing ({C:EqDaggerBatch.KNIFE_FLAT} + {C:EqDaggerBatch.KNIFE_ATK%}% Attack) magic damage."
 
 msgid "苦无"
 msgstr "Kunai"

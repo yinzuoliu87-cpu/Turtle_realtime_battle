@@ -1302,10 +1302,10 @@
     "baseStats1": "+攻6/12/20·暴击4/6/10%",
     "shopAvailable": 1,
     "emoji": "🗡️",
-    "effectDesc1": "每 {C:EqDaggerBatch.KNIFE_IV} 秒朝最远的敌人射出一把柳叶飞刀，命中途经的第一个敌人，造成（{C:EqDaggerBatch.KNIFE_FLAT} + {C:EqDaggerBatch.KNIFE_ATK%}% 攻击力）魔法伤害，可以暴击。",
+    "effectDesc1": "每 {C:EqDaggerBatch.KNIFE_IV} 秒朝最远的敌人射出一把柳叶飞刀，命中途经的第一个敌人，造成（{C:EqDaggerBatch.KNIFE_FLAT} + {C:EqDaggerBatch.KNIFE_ATK%}% 攻击力）魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_109.png",
-    "effectBrief": "定时朝最远的敌人射出飞刀，造成可以暴击的魔法伤害。"
+    "effectBrief": "定时朝最远的敌人射出飞刀，造成魔法伤害。"
   },
   {
     "id": "p2eq_110",
