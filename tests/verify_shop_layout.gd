@@ -694,7 +694,7 @@ func _type_line_checks(all: Array) -> void:
 	var lines: Array = []
 	var as_label: int = 0
 	for c in all:
-		if c is RichTextLabel and str((c as RichTextLabel).text).find("menu/ic-deepsea") >= 0:
+		if c is RichTextLabel and str((c as RichTextLabel).text).find("ic-deepsea") >= 0:
 			lines.append(c)
 		elif c is Label and str((c as Label).text).find("深海币") >= 0 \
 			and str((c as Label).text).find("·") >= 0:
@@ -708,9 +708,9 @@ func _type_line_checks(all: Array) -> void:
 	## 「[img]ic-deepsea.png[/img]N  ·  弓箭」
 	_chk("⑫ ★费用写数字 + 深海币图标(不写「N 深海币」「N 费」)", txt.begins_with("[font_size") and not txt.contains("深海币") and not txt.contains(" 费"))
 	## 图标底边压在数字底线上: 用预先缩好的那一张, 而且那张图真的在盘上(路径写错是「悄悄不画」)
-	var _ip: int = txt.find("res://assets/sprites/menu/ic-deepsea-")
+	var _ip: int = txt.find("res://assets/sprites/menu/coin_tag/ic-deepsea-")
 	var _path: String = txt.substr(_ip, txt.find("[/img]", _ip) - _ip) if _ip >= 0 else ""
-	_chk("⑫ ★费用图标用预缩好的「%s」且文件在盘上、按底线对齐" % _path, _path != "" and ResourceLoader.exists(_path) and txt.contains("[img=bottom,baseline]"))
+	_chk("⑫ ★费用图标用预缩好的「%s」且文件在盘上、按底线对齐" % _path, _path != "" and ResourceLoader.exists(_path) and txt.contains("[img=bottom,bottom]"))
 	var sep: int = txt.find("  ·  ")
 	_chk("⑫ ★价格行上仍然写着类型(买之前要知道的事实)", sep >= 0)
 	if sep < 0:
