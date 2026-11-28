@@ -989,10 +989,10 @@
     "baseStats1": "+攻18/42/92·+暴击10/18/30%",
     "shopAvailable": 1,
     "emoji": "🗡️",
-    "effectDesc1": "每损失 1% 生命值，获得 0.2/0.3/0.4% 攻击速度。\n连续命中同一目标时，每次叠加一层，最多 {C:EqBladeBatch.RAPIER_CAP} 层，每层提供 1/1.5/2% 增伤与 {C:EqBladeBatch.RAPIER_LS_PER%}% 生命偷取。切换目标或目标死亡时重置层数。\n剑羁绊【剑士】的追击计入连续命中。",
+    "effectDesc1": "每损失 1% 生命值，获得 0.4/0.6/0.8% 攻击速度。\n连续命中同一目标时，每次叠加一层，最多 {C:EqBladeBatch.RAPIER_CAP} 层，每层提供 2/3/4% 增伤与 {C:EqBladeBatch.RAPIER_LS_PER%}% 生命偷取。切换目标或目标死亡时重置层数。\n剑羁绊【剑士】的追击计入连续命中。",
     "effectDesc3": "",
     "img": "equip/p2eq_083.png",
-    "effectBrief": "每损失 1% 生命值获得 0.2/0.3/0.4% 攻击速度。连续命中同一目标时叠加增伤。"
+    "effectBrief": "每损失 1% 生命值获得 0.4/0.6/0.8% 攻击速度。连续命中同一目标时叠加增伤。"
   },
   {
     "id": "p2eq_084",

@@ -702,18 +702,18 @@ func _t083_passive() -> void:
 		"aspd_perm=%.4f" % float(u["aspd_perm"]))
 	u["hp"] = 5000.0
 	_s._equip_sys._eq_tick(u, 0.016)
-	_ok("③ 3★ 剩 50% 血 → +20% 攻速(50 × 0.4%)", absf(float(u["aspd_perm"]) - 1.20) < 1e-4,
+	_ok("③ 3★ 剩 50% 血 → +40% 攻速(50 × 0.8%, 11-28)", absf(float(u["aspd_perm"]) - 1.40) < 1e-4,
 		"aspd_perm=%.4f" % float(u["aspd_perm"]))
 	u["hp"] = 1000.0
 	_s._equip_sys._eq_tick(u, 0.016)
-	_ok("③ ★实时跟随: 掉到剩 10% 血 → +36% 攻速(90 × 0.4%), 不是在旧值上叠",
-		absf(float(u["aspd_perm"]) - 1.36) < 1e-4, "aspd_perm=%.4f" % float(u["aspd_perm"]))
+	_ok("③ ★实时跟随: 掉到剩 10% 血 → +72% 攻速(90 × 0.8%), 不是在旧值上叠",
+		absf(float(u["aspd_perm"]) - 1.72) < 1e-4, "aspd_perm=%.4f" % float(u["aspd_perm"]))
 	u["hp"] = 10000.0
 	_s._equip_sys._eq_tick(u, 0.016)
 	_ok("③ 血回满 → 攻速加成退回 0(撤旧贡献是镜像的, 不留残值)",
 		absf(float(u["aspd_perm"]) - 1.0) < 1e-6, "aspd_perm=%.4f" % float(u["aspd_perm"]))
 	## 1★ / 2★
-	for pair in [[1, 0.2], [2, 0.3]]:
+	for pair in [[1, 0.4], [2, 0.6]]:
 		_s._units.clear()
 		var c: Dictionary = _mk("fortune", "left", Vector2(-200.0, 0.0), 10000.0)
 		_equip(c, "p2eq_083", int(pair[0]))
@@ -727,7 +727,7 @@ func _t083_passive() -> void:
 
 
 func _t083_stacks() -> void:
-	print("── ③ 083: 连续命中同一目标叠层(≤20)· 每层 +1/1.5/2% 增伤 + 0.5% 吸血 ──")
+	print("── ③ 083: 连续命中同一目标叠层(≤10)· 每层 +2/3/4% 增伤 + 1.5% 吸血(11-28) ──")
 	_s._units.clear()
 	var u: Dictionary = _mk("fortune", "left", Vector2(-200.0, 0.0))
 	var t1: Dictionary = _mk("fortune", "right", Vector2(200.0, 0.0))
@@ -740,21 +740,21 @@ func _t083_stacks() -> void:
 	for k in range(3):
 		_hit(u, t1, 100)
 	_ok("③ 连打同一目标 3 下 → 3 层", _blade().b83_stacks(u) == 3, "stacks=%d" % _blade().b83_stacks(u))
-	_ok("③ 3 层 3★ → 增伤 6%(3×2%) + 吸血 1.5%(3×0.5%)",
-		absf(float(u["damage_amp"]) - 0.06) < 1e-6 and absf(float(u["lifesteal"]) - 0.015) < 1e-6,
+	_ok("③ 3 层 3★ → 增伤 12%(3×4%) + 吸血 4.5%(3×1.5%)",
+		absf(float(u["damage_amp"]) - 0.12) < 1e-6 and absf(float(u["lifesteal"]) - 0.045) < 1e-6,
 		"amp=%.4f ls=%.4f" % [float(u["damage_amp"]), float(u["lifesteal"])])
 	_hit(u, t2, 100)
 	_ok("③ ★切换目标 → 层数清空后从 1 起算", _blade().b83_stacks(u) == 1,
 		"stacks=%d" % _blade().b83_stacks(u))
-	_ok("③ 切目标后增伤/吸血跟着回到 1 层的量(2% / 0.5%)",
-		absf(float(u["damage_amp"]) - 0.02) < 1e-6 and absf(float(u["lifesteal"]) - 0.005) < 1e-6,
+	_ok("③ 切目标后增伤/吸血跟着回到 1 层的量(4% / 1.5%)",
+		absf(float(u["damage_amp"]) - 0.04) < 1e-6 and absf(float(u["lifesteal"]) - 0.015) < 1e-6,
 		"amp=%.4f ls=%.4f" % [float(u["damage_amp"]), float(u["lifesteal"])])
 	for k in range(30):
 		_hit(u, t2, 100)
-	_ok("③ ★打 31 下同一目标 → 层数封顶 20(不是 31)", _blade().b83_stacks(u) == 20,
+	_ok("③ ★打 31 下同一目标 → 层数封顶 10(不是 31)", _blade().b83_stacks(u) == 10,
 		"stacks=%d" % _blade().b83_stacks(u))
-	_ok("③ 满 20 层 3★ → 增伤 40% + 吸血 10%(0.5%×20, 不随星级变)",
-		absf(float(u["damage_amp"]) - 0.40) < 1e-6 and absf(float(u["lifesteal"]) - 0.10) < 1e-6,
+	_ok("③ 满 10 层 3★ → 增伤 40% + 吸血 15%(1.5%×10, 不随星级变)",
+		absf(float(u["damage_amp"]) - 0.40) < 1e-6 and absf(float(u["lifesteal"]) - 0.15) < 1e-6,
 		"amp=%.4f ls=%.4f" % [float(u["damage_amp"]), float(u["lifesteal"])])
 	## 目标死亡 → 清空(走每帧真入口 _eq_tick)
 	t2["alive"] = false
@@ -764,7 +764,7 @@ func _t083_stacks() -> void:
 			and absf(float(u["lifesteal"])) < 1e-9,
 		"stacks=%d amp=%.4f ls=%.4f" % [_blade().b83_stacks(u), float(u["damage_amp"]), float(u["lifesteal"])])
 	## 1★ / 2★ 每层增伤
-	for pair in [[1, 0.01], [2, 0.015]]:
+	for pair in [[1, 0.02], [2, 0.03]]:
 		_s._units.clear()
 		var c: Dictionary = _mk("fortune", "left", Vector2(-200.0, 0.0))
 		var tt: Dictionary = _mk("fortune", "right", Vector2(200.0, 0.0))

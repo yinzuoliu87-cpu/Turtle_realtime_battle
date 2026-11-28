@@ -546,8 +546,8 @@ func b82_reflects(u: Dictionary) -> int:
 #          切换目标或目标死亡即清空
 #    ✅ 用户 2026-08-06:「算, 算, 可以」= 剑羁绊【剑士】的追打【计入】连续命中
 # ══════════════════════════════════════════════════════════════════════
-const RAPIER_CAP := 20        # 层数硬顶(规格单值)
-const RAPIER_LS_PER := 0.005  # 每层 0.5% 生命偷取(★不随星级变, §0.5 明写"满层 10% 吸血, 三档一样")
+const RAPIER_CAP := 10        # 层数硬顶(规格单值) · 11-28 逐件审用户「层数改为 10 层叠满」(原 20)
+const RAPIER_LS_PER := 0.015  # 每层 1.5% 生命偷取(11-28 逐件审「需要加强」: 0.5% → 1.5%, 满 10 层 15%)(★不随星级变, §0.5 明写"满层 10% 吸血, 三档一样")
 
 
 func _spawn083(u: Dictionary, si: int) -> void:
@@ -590,7 +590,7 @@ func _b83_reapply(u: Dictionary, stacks: int, sx: int) -> void:
 	var old_ls: float = float(st.get("ls_given", 0.0))
 	u["damage_amp"] = maxf(0.0, float(u.get("damage_amp", 0.0)) - old_amp)
 	u["lifesteal"] = maxf(0.0, float(u.get("lifesteal", 0.0)) - old_ls)
-	var per: float = [0.01, 0.015, 0.02][sx]
+	var per: float = [0.02, 0.03, 0.04][sx]   # 11-28: 层数 20 → 10, 每层增伤翻倍保持满层不变(20/30/40%)
 	var amp: float = per * float(stacks)
 	st["amp_coef"] = per        # 面板公式行读; 纯显示
 	var ls: float = RAPIER_LS_PER * float(stacks)
@@ -614,7 +614,7 @@ func _t083(u: Dictionary, _delta: float) -> void:
 	# 被动: 每损失 1% 生命 → +0.2/0.3/0.4% 攻速。走 aspd_perm(项目的永久攻速加法通道)。
 	var mx: float = maxf(1.0, float(u.get("maxHp", 1.0)))
 	var lost_pct: float = clampf(1.0 - float(u.get("hp", 0.0)) / mx, 0.0, 1.0) * 100.0
-	var coef: float = [0.2, 0.3, 0.4][sx]
+	var coef: float = [0.4, 0.6, 0.8][sx]   # 11-28 逐件审「损失生命加攻速加强」: 0.2/0.3/0.4 → 0.4/0.6/0.8
 	var want: float = lost_pct * coef / 100.0
 	var given: float = float(st.get("aspd_given", 0.0))
 	if absf(want - given) > 1e-6:

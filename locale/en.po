@@ -4763,8 +4763,8 @@ msgstr "For every 40/35/30% of max health taken as damage, raises its shield for
 msgid "每受到一段攻击反伤 5/10/15 点。每反伤 {C:EqBladeBatch.CLAM_PER_CHARGE} 次获得一层充能，攻击消耗充能并回复生命值。"
 msgstr "Reflects 5/10/15 damage per hit taken. Every {C:EqBladeBatch.CLAM_PER_CHARGE} reflects grants a charge; attacks spend charges to heal."
 
-msgid "每损失 1% 生命值获得 0.2/0.3/0.4% 攻击速度。连续命中同一目标时叠加增伤。"
-msgstr "Gains 0.2/0.3/0.4% attack speed for every 1% health lost. Hitting the same target repeatedly builds Damage Amp."
+msgid "每损失 1% 生命值获得 0.4/0.6/0.8% 攻击速度。连续命中同一目标时叠加增伤。"
+msgstr "Gains 0.4/0.6/0.8% attack speed for every 1% health lost. Hitting the same target repeatedly builds Damage Amp."
 
 msgid "近战携带：技能替换为十字斩，射程变为 {C:EqBladeBatch.HH_MELEE_RANGE}，并获得增伤。远程携带：射程转化为生命值、攻击力与生命偷取，并获得减伤。"
 msgstr "Melee holder: ability becomes Cross Slash, range becomes {C:EqBladeBatch.HH_MELEE_RANGE}, and gains Damage Amp. Ranged holder: range converts into health, attack damage and Lifesteal, and gains Damage Reduction."
@@ -5366,8 +5366,8 @@ msgstr "For every 40/35/30% of max health taken as damage, raises the shield for
 msgid "每受到一段攻击，对攻击者造成 5/10/15 魔法伤害。\n每反伤 {C:EqBladeBatch.CLAM_PER_CHARGE} 次获得一层充能。携带者的攻击消耗一层充能，回复其最大生命值的 5/7/10%，并附带其 100% 魔抗的魔法伤害。"
 msgstr "Each attack hit taken deals 5/10/15 magic damage to the attacker.\nEvery {C:EqBladeBatch.CLAM_PER_CHARGE} reflects grants a charge. The holder's attacks spend a charge to heal 5/7/10% of max health and deal bonus magic damage equal to 100% of the holder's Magic Resist."
 
-msgid "每损失 1% 生命值，获得 0.2/0.3/0.4% 攻击速度。\n连续命中同一目标时，每次叠加一层，最多 {C:EqBladeBatch.RAPIER_CAP} 层，每层提供 1/1.5/2% 增伤与 {C:EqBladeBatch.RAPIER_LS_PER%}% 生命偷取。切换目标或目标死亡时重置层数。\n剑羁绊【剑士】的追击计入连续命中。"
-msgstr "Gains 0.2/0.3/0.4% attack speed for every 1% health lost.\nEach consecutive hit on the same target adds a stack (max {C:EqBladeBatch.RAPIER_CAP}), each granting 1/1.5/2% Damage Amp and {C:EqBladeBatch.RAPIER_LS_PER%}% Lifesteal. Stacks reset when switching targets or when the target dies.\nSword synergy [Swordsman] follow-ups count as consecutive hits."
+msgid "每损失 1% 生命值，获得 0.4/0.6/0.8% 攻击速度。\n连续命中同一目标时，每次叠加一层，最多 {C:EqBladeBatch.RAPIER_CAP} 层，每层提供 2/3/4% 增伤与 {C:EqBladeBatch.RAPIER_LS_PER%}% 生命偷取。切换目标或目标死亡时重置层数。\n剑羁绊【剑士】的追击计入连续命中。"
+msgstr "Gains 0.4/0.6/0.8% attack speed for every 1% health lost.\nEach consecutive hit on the same target adds a stack (max {C:EqBladeBatch.RAPIER_CAP}), each granting 2/3/4% Damage Amp and {C:EqBladeBatch.RAPIER_LS_PER%}% Lifesteal. Stacks reset when switching targets or when the target dies.\nSword synergy [Swordsman] follow-ups count as consecutive hits."
 
 msgid "效果随携带者为近战或远程而改变。\n近战携带：射程变为 {C:EqBladeBatch.HH_MELEE_RANGE} 码，并获得 {C:EqBladeBatch.HH_MELEE_AMP%}% 增伤。技能替换为消耗 {C:EqBladeBatch.HH_ENERGY} 龟能的【十字斩】：横斩扫过，造成（40/70/130 + 60/90/140% 攻击力）物理伤害，横波再造成（25/45/85 + 40/60/90% 攻击力）物理伤害。随后竖斩造成（50/85/160 + 70/110/170% 攻击力）物理伤害，竖波再造成（30/55/100 + 50/70/110% 攻击力）物理伤害。\n远程携带：射程固定为 {C:EqBladeBatch.HH_RANGED_RANGE} 码，获得 {C:EqBladeBatch.HH_RANGED_DR%}% 减伤。另获得 {C:EqBladeBatch.HH_RANGED_HP} 最大生命值、登场时攻击力的 10/15/20% 作为额外攻击力与 10/12.5/15% 生命偷取，每转化 {C:EqBladeBatch.HH_CONV_PER} 码射程，这三项属性提升 {C:EqBladeBatch.HH_CONV_BONUS%}%。主动技能不替换。"
 msgstr "The effect depends on whether the holder is melee or ranged.\nMelee holder: range becomes {C:EqBladeBatch.HH_MELEE_RANGE} and gains {C:EqBladeBatch.HH_MELEE_AMP%}% Damage Amp. Its ability becomes [Cross Slash] costing {C:EqBladeBatch.HH_ENERGY} Energy: a horizontal slash deals (40/70/130 + 60/90/140% Attack) physical damage, and its horizontal wave deals another (25/45/85 + 40/60/90% Attack). Then a vertical slash deals (50/85/160 + 70/110/170% Attack), and its vertical wave deals another (30/55/100 + 50/70/110% Attack), all as physical damage.\nRanged holder: range is fixed at {C:EqBladeBatch.HH_RANGED_RANGE} and gains {C:EqBladeBatch.HH_RANGED_DR%}% Damage Reduction. Also gains {C:EqBladeBatch.HH_RANGED_HP} Max Health, bonus Attack equal to 10/15/20% of its Attack on spawn, and 10/12.5/15% Lifesteal; these three increase by {C:EqBladeBatch.HH_CONV_BONUS%}% for every {C:EqBladeBatch.HH_CONV_PER} range converted. The ability isn't replaced."
