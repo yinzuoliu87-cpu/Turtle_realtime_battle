@@ -45,7 +45,7 @@ func _crystal_line_seg(u: Dictionary, si: int, dir: Vector2) -> void:
 	for o in battle._targeting._enemies_of(u):
 		if not o.get("alive", false): continue
 		if battle._on_line(origin, dir, o["pos"], LINE_HALF_W):
-			battle._damage._apply_damage_from(u, o, battle._resolve_dmg(u, float([30, 35, 40][si]), o, true), Color("#bfa8ff"), 0.0, false, true)
+			battle._damage._apply_damage_from(u, o, battle._resolve_dmg(u, float([50, 65, 85][si]), o, true), Color("#bfa8ff"), 0.0, false, true)
 			battle._equip_sys._eq_crystal_stack(u, o, si)
 
 func _crystal_spark(pos2d: Vector2, h: float = 0.9) -> void:

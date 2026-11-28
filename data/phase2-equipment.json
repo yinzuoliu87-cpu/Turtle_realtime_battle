@@ -354,7 +354,7 @@
     "baseStats1": "+攻7/12/20·生命20/40/80·魔穿5/8/13",
     "shopAvailable": 1,
     "emoji": "🔮",
-    "effectDesc1": "【法力】充满时，朝最近的敌人发射 2/2/3 道贯穿光束，每道对直线上的敌人造成 30/35/40 魔法伤害，并施加 1 层【迷你水晶】。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。",
+    "effectDesc1": "【法力】充满时，朝最近的敌人发射 2/2/3 道贯穿光束，每道对直线上的敌人造成 50/65/85 魔法伤害，并施加 1 层【迷你水晶】。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_030.png",
     "effectBrief": "【法力】充满时发射贯穿光束。【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆。"
