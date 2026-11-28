@@ -34,7 +34,7 @@ const SCROLL_SHIELD_PER_EN := [1.6, 2.7, 4.3]   # 用户 11-28 在方案 B(1.5/2
 const SCROLL_SEC := 4.0
 # ── 119 烈焰法典 ──
 const FIRE_FLAT := [50.0, 90.0, 150.0]
-const FIRE_ATK := 0.6
+const FIRE_ATK := 0.8   # 11-28 逐件审用户「攻击力加成给多一点」: 60% → 80%
 const FIRE_BURN_PER_EN := [0.25, 0.35, 0.50]   # 11-28 逐件审用户「再给多一点点」10/15/25% → 15/20/30% → 「灼烧层数 more」25/35/50%
 const FIRE_SPD := 800.0
 # ── 120 霜语魔典 ──
