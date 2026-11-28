@@ -63,6 +63,10 @@ const SRC := {
 	"p2eq_138": ["acc", "_spear_acc", "harp:", EqSpearBatch.HARPOON_IV],
 	"p2eq_139": ["acc", "_spear_acc", "jav:", EqSpearBatch.JAV_IV],
 	"p2eq_144": ["acc", "_spear_acc", "atl:", EqSpearBatch.ATL_IV],
+	## 11-28 逐件审 #30 起补接(原台账「待逐件审到时接」)
+	"p2eq_027": ["fn", "baton"],
+	"p2eq_078": ["fn", "eel"],
+	"p2eq_126": ["fn", "pages"],
 }
 
 ## 文案写着「每 X 秒」却不进上表的, 逐件写原因(只许变短: 接上了就删)。
@@ -71,18 +75,15 @@ const LEDGER := {
 	"p2eq_024": "跟全局 2.5 秒装备节拍(EQ_TICK)叠层, 是持续成长不是一次释放",
 	"p2eq_036": "跟全局节拍每秒回血, 持续效果不是一次释放",
 	"p2eq_056": "跟全局 2.5 秒装备节拍, 且只在有靶子时出手",
-	"p2eq_027": "「每 3 秒充能就绪」是攻击触发件的冷却, 待逐件审到时接",
 	"p2eq_055": "计时挂在被钩住的敌人身上, 不是携带者的周期",
-	"p2eq_068": "按 battle._t 排程(can_t0), 待逐件审到时接",
+	"p2eq_068": "装备格已有自己的充能条(can_pct: 受伤存进的充能), 不再叠一条周期条",
 	"p2eq_076": "技能后 0.15 秒一支的连射, 不是周期件",
-	"p2eq_078": "节拍 2 秒且满格后等敌人进射程, 待逐件审到时接",
 	"p2eq_080": "计时在旋翼机召唤物身上(看召唤物面板)",
-	"p2eq_086": "生成计时只在不满 6 门时走, 待逐件审到时接",
-	"p2eq_087": "偷技能计时按星级且偷完即停, 待逐件审到时接",
+	"p2eq_086": "装备格已有自己的充能条(shots_pct: 离终极射线还差几发), 不再叠一条周期条",
+	"p2eq_087": "装备格已有自己的充能条(ballast_pct: 压载舱), 不再叠一条周期条",
 	"p2eq_091": "节拍 0.25 秒(持续回血), 倒计时没有意义",
 	"p2eq_092": "节拍 0.25 秒(毒雾), 倒计时没有意义",
 	"p2eq_094": "阵亡后墓碑的计时, 携带者已不在场",
-	"p2eq_126": "书页只在没满时补, 待逐件审到时接",
 	"p2eq_129": "已有自己的「N 秒后换脸」",
 	"p2eq_142": "已有自己的「N 秒后举盾」",
 	"p2eq_146": "已有自己的「N 秒后引导」",
@@ -135,7 +136,7 @@ static func left(battle, u: Dictionary, e: Dictionary, ck: String) -> Vector3:
 	return Vector3(HIDE, 0, 1)
 
 
-static func _special(battle, u: Dictionary, e: Dictionary, _ck: String, stt: Dictionary, si: int, nm: String) -> Vector3:
+static func _special(battle, u: Dictionary, e: Dictionary, ck: String, stt: Dictionary, si: int, nm: String) -> Vector3:
 	match nm:
 		"fortress":
 			## 硬化没叠满之前不汲取(计时预置满格等着) ⇒ 不显示倒计时, 叠满后才开始
@@ -156,6 +157,26 @@ static func _special(battle, u: Dictionary, e: Dictionary, _ck: String, stt: Dic
 			if bool(stt.get("pa_open", false)):
 				return Vector3(EqSpiritBatch.PARASOL_OPEN - float(stt.get("pa_t", 0.0)), 1, EqSpiritBatch.PARASOL_OPEN)
 			return Vector3(EqSpiritBatch.PARASOL_IDLE - float(stt.get("pa_t", 0.0)), 0, EqSpiritBatch.PARASOL_IDLE)
+		"baton":
+			## 027 电击器: 没在就绪时冷却 3 秒往上攒; 就绪了就满格等下一次攻击; 电击层数用完 ⇒ 不显示
+			if int(stt.get("baton_charges", 0)) <= 0:
+				return Vector3(HIDE, 0, 1)
+			if bool(stt.get("baton_ready", false)):
+				return Vector3(0.0, 0, 3.0)
+			return Vector3(3.0 - float(stt.get("baton_cd", 0.0)), 0, 3.0)
+		"eel":
+			## 078 双管枪: 单位上的累加器 _g078_t 往 EEL_IV 攒(满格后等敌人进射程)
+			return Vector3(EqGunBatch.EEL_IV - float(u.get("_g078_t", 0.0)), 0, EqGunBatch.EEL_IV)
+		"pages":
+			## 126 浮空魔典: 只有远程携带(pmode 2)才补书页; 书页满了不补 ⇒ 不显示
+			var mk: String = "pmode:" + ck
+			var macc = u.get("_magic_acc", {})
+			if not (macc is Dictionary) or int(float((macc as Dictionary).get(mk, 0.0))) != 2:
+				return Vector3(HIDE, 0, 1)
+			if float((macc as Dictionary).get("pages:" + ck, 0.0)) >= float(EqMagicBatch.PAGE_N[si]):
+				return Vector3(HIDE, 0, 1)
+			var rg: float = float(EqMagicBatch.PAGE_REGEN[si])
+			return Vector3(rg - float((macc as Dictionary).get("pregen:" + ck, 0.0)), 0, rg)
 		"tide":
 			## 041 潮汐药水: 登场 TIDE_DELAY 秒后涨潮(到点时刻 tide_due, 登场时记) → 涨潮中(tide_end, 涨潮时记) → 退潮后不再显示。
 			##   两个时刻只供显示(EquipStatsApply 记下, 结算走 _pending_shots, 不读它们)

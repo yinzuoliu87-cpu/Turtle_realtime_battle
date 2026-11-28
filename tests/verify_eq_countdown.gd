@@ -86,6 +86,9 @@ func _period(battle, id: String) -> float:
 		"p2eq_095": return ShieldSynergySystem.HOLY_PERIOD
 		"p2eq_060": return EqSpiritBatch.PARASOL_IDLE + EqSpiritBatch.PARASOL_OPEN
 		"p2eq_041": return EquipSystem.TIDE_DELAY + 12.0
+		"p2eq_027": return 3.0
+		"p2eq_078": return EqGunBatch.EEL_IV
+		"p2eq_126": return float(EqMagicBatch.PAGE_REGEN[0])
 	return 0.0
 
 
@@ -112,6 +115,9 @@ func _arena(id: String) -> Dictionary:
 	u["range_add"] = float(u.get("range_add", 0.0)) + 400.0
 	## 锁住龟能: 小龟攒满会放「打击」施法定身 1.9 秒, 周期件按被控规则等它放完 ⇒ 间隔被拉长(不是倒计时的错)
 	u["energy_lock_until"] = 1.0e9
+	if id == "p2eq_126":
+		## 浮空魔典只有远程携带才补书页: 摆成远程、书页清空(真实开战由 on_spawn 按近战 / 远程定 pmode)
+		u["_magic_acc"] = {"pmode:" + id: 2.0, "pages:" + id: 0.0}
 	if id == "p2eq_014":
 		## 深海堡垒甲叠满硬化才开始汲取(没叠满时不显示倒计时, 见 EqCountdown._special)
 		var st: Dictionary = u["eq_state"].get(id, {})
@@ -177,6 +183,9 @@ func _live() -> void:
 				ok_w = wraps.size() >= 3 and absf(float(wraps[0]) - EqSpiritBatch.PARASOL_IDLE) <= 0.25 \
 					and absf(float(wraps[1]) - float(wraps[0]) - EqSpiritBatch.PARASOL_OPEN) <= 0.25 \
 					and absf(float(wraps[2]) - float(wraps[1]) - EqSpiritBatch.PARASOL_IDLE) <= 0.25
+			"p2eq_027":
+				## 就绪后满格等下一次攻击才放 ⇒ 两次清空的间隔 = 3 秒 + 等攻击(不超过一个攻击间隔)
+				ok_w = wraps.size() >= 2 and gap >= 3.0 - 0.25 and gap <= 3.0 + 1.6
 			"p2eq_117":
 				## 按攻击次数(不是秒): 每 3 次一发 ⇒ 条只有 0 / 33 / 67 三格, 至少清空一次
 				ok_w = not wraps.is_empty() and seen.has("0@0") and seen.has("33@0") and seen.has("67@0") and seen.size() == 3
