@@ -4781,7 +4781,7 @@ msgstr "[Mana] When full, sticks a [Talisman] on the nearest enemy, dealing 400/
 msgid "【法力】充满时跃起猛砸地面，造成伤害并眩晕 2/3/8 秒。"
 msgstr "[Mana] When full, leaps up and slams the ground, dealing damage and stunning for 2/3/8 seconds."
 
-msgid "攻击和技能命中时积累充能，达到 {C:EquipSystem.BLADE_FULL} 点时朝敌群斩出一道弧形刀光。只命中 1 名敌人时伤害提高 100/150/200%。"
+msgid "攻击时积累充能，达到 {C:EquipSystem.BLADE_FULL} 点时朝敌群斩出一道弧形刀光。只命中 1 名敌人时伤害提高 100/150/200%。"
 msgstr "Attack and ability hits build charge. At {C:EquipSystem.BLADE_FULL}, slashes an arc of light at the enemy group. Deals 100/150/200% more damage if it hits only 1 enemy."
 
 msgid "每 {C:EqRelicBatch.SCUTE_IV} 秒回复（1/2/3 + 0.1/0.15/0.2% 最大生命值）生命值，生命值低于 {C:EqRelicBatch.SCUTE_LOW_GATE%}% 时回复效果提升至 {C:EqRelicBatch.SCUTE_LOW_MULT} 倍。"
@@ -5384,8 +5384,8 @@ msgstr "[Mana] When full, sticks a [Talisman] on the nearest enemy, dealing 400/
 msgid "【法力】充满时，跃向空中后猛砸地面，对附近的敌人造成（150/300/4000 + 100% 攻击力）魔法伤害，并使其眩晕 2/3/8 秒、击飞 {C:EqArcaneBatch.PESTLE_KB_SEC} 秒。\n被动：每 {C:EqArcaneBatch.PESTLE_EVERY} 次攻击发射一道浪潮，在友军与敌军之间弹跳，至多 4/5/8 次，每个单位只命中一次。浪潮对敌人造成 40/70/140 魔法伤害，为友军回复 20/40/80 生命值。\n<span style=\"color:#8a93a0\">猛砸造成伤害后才开始回复法力。</span>"
 msgstr "[Mana] When full, leaps into the air and slams the ground, dealing (150/300/4000 + 100% Attack) magic damage to nearby enemies, stunning them for 2/3/8 seconds and knocking them up for {C:EqArcaneBatch.PESTLE_KB_SEC} seconds.\nPassive: every {C:EqArcaneBatch.PESTLE_EVERY} attacks, sends out a wave that bounces between allies and enemies up to 4/5/8 times, hitting each unit once. It deals 40/70/140 magic damage to enemies and heals allies for 20/40/80.\n<span style=\"color:#8a93a0\">Mana starts regenerating only after the slam deals damage.</span>"
 
-msgid "攻击和技能每段命中积累 20/20/25 点充能，同一时刻命中多名敌人时，第二名起只积累一半。\n充能达到 {C:EquipSystem.BLADE_FULL} 点时，朝敌群斩出一道 {C:EquipSystem.BLADE_ARC_DEG}° 的弧形刀光，对范围内的每名敌人造成 30/45/60 真实伤害与 50/70/90% 攻击力的物理伤害。\n只命中 1 名敌人时，伤害提高 100/150/200%。"
-msgstr "Each attack and ability hit builds 20/20/25 charge; when hitting several enemies at once, the second onward build half.\nAt {C:EquipSystem.BLADE_FULL} charge, slashes a {C:EquipSystem.BLADE_ARC_DEG}° arc of light at the enemy group, dealing 30/45/60 true damage and 50/70/90% Attack as physical damage to each enemy in range.\nIf it hits only 1 enemy, damage is increased by 100/150/200%."
+msgid "每次攻击积累 20/20/25 点充能。\n充能达到 {C:EquipSystem.BLADE_FULL} 点时，朝敌群斩出一道 {C:EquipSystem.BLADE_ARC_DEG}° 的弧形刀光，对范围内的每名敌人造成 30/45/60 真实伤害与 50/70/90% 攻击力的物理伤害。\n只命中 1 名敌人时，伤害提高 100/150/200%。"
+msgstr "Each attack builds 20/20/25 charge.\nAt {C:EquipSystem.BLADE_FULL} charge, slashes a {C:EquipSystem.BLADE_ARC_DEG}° arc of light at the enemy group, dealing 30/45/60 true damage and 50/70/90% Attack as physical damage to each enemy in range.\nIf it hits only 1 enemy, damage is increased by 100/150/200%."
 
 msgid "每 {C:EqRelicBatch.SCUTE_IV} 秒回复（1/2/3 + 0.1/0.15/0.2% 最大生命值）生命值。生命值低于 {C:EqRelicBatch.SCUTE_LOW_GATE%}% 时，该回复效果提升至 {C:EqRelicBatch.SCUTE_LOW_MULT} 倍。"
 msgstr "Every {C:EqRelicBatch.SCUTE_IV} seconds, restores (1/2/3 + 0.1/0.15/0.2% max health) health. Below {C:EqRelicBatch.SCUTE_LOW_GATE%}% health, this healing is multiplied by {C:EqRelicBatch.SCUTE_LOW_MULT}."

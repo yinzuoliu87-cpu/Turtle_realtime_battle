@@ -49,8 +49,8 @@ func _ready() -> void:
 	await _t_food_potion_beam()
 	await _t_aoe_step_key()
 	print("")
-	## 分母: ①×2 各 5 + ② 3 + ③ 3 + ④ 4 + ⑤ 2 + ⑥ 4 = 26(第一版写成 30, 26 条全绿却没打 ALL PASS)
-	if _fail == 0 and _n >= 26:
+	## 分母: ①×2 各 5 + ② 3 + ③ 3 + ④ 4 + ⑤ 2 + ⑥ 3 = 25(第一版写成 30, 26 条全绿却没打 ALL PASS; 11-28 ⑥ 改守 009 只由攻击充能, 4 → 3 条)
+	if _fail == 0 and _n >= 25:
 		print("ALL PASS (%d 条)" % _n)
 		get_tree().quit(0)
 	else:
@@ -379,7 +379,7 @@ func _t_food_potion_beam() -> void:
 #    30fps 下一帧两步 sim: 相邻两步各打一个目标, 修前被判成范围。
 # ─────────────────────────────────────────────────────────────
 func _t_aoe_step_key() -> void:
-	print("── ⑥ 009 范围判定按 sim 步号 ──")
+	print("── ⑥ 009 月之刃只由攻击充能 ──")
 	var s = await _scene()
 	var c: Vector2 = s.ARENA.position + s.ARENA.size * 0.5
 	s._units.clear()
@@ -389,28 +389,18 @@ func _t_aoe_step_key() -> void:
 	for x in [a, b1, b2]:
 		s._units.append(x)
 	a["equips"] = [{"id": "p2eq_009", "star": 1}]
-	## 对照组: 同一步里连打两个不同目标 → 第二下算范围 ⇒ 20 + 20×0.5 = 30(证明判定没被整个关掉)
+	## 11-28 逐件审用户「充能改为只有攻击参与，不再有技能伤害参与…攻击是只能对一个人进行的」:
+	##   原来这里守「同一步两个目标 ⇒ 第二下算范围减半」, 规则删了 ⇒ 改守新规则: 攻击每下都充满额、技能命中不充
 	a["eq_state"] = {"p2eq_009": {}}
-	a["_onhit_fr"] = -999
 	s._equip_sys._eq_on_hit(a, b1, 10, true, false)
 	var e1: float = float(a["eq_state"]["p2eq_009"].get("blade_energy", 0.0))
 	s._equip_sys._eq_on_hit(a, b2, 10, true, false)
 	var e_same: float = float(a["eq_state"]["p2eq_009"].get("blade_energy", 0.0))
-	## 相邻两步各打一个目标, 中间【不】等引擎帧 —— 正是 30fps 一帧跑两步 sim 的情形
 	a["eq_state"] = {"p2eq_009": {}}
-	a["_onhit_fr"] = -999
-	s._equip_sys._eq_on_hit(a, b1, 10, true, false)
-	var n0: int = int(s._sim_step_n)
-	var f0: int = Engine.get_process_frames()
-	s._sim_step(float(s.SIM_DT), false, false)
-	var n1: int = int(s._sim_step_n)
-	var f1: int = Engine.get_process_frames()
-	s._equip_sys._eq_on_hit(a, b2, 10, true, false)
-	var e_two: float = float(a["eq_state"]["p2eq_009"].get("blade_energy", 0.0))
-	_ok("⑥ ★分母: 第一下单体命中充能 20(1 星)", absf(e1 - 20.0) < 0.001, "实测 %.2f" % e1)
-	_ok("⑥ ★分母: 两次命中之间 sim 步号 +1、引擎帧号没动", n1 - n0 == 1 and f1 == f0,
-		"步号 %d→%d · 帧号 %d→%d" % [n0, n1, f0, f1])
-	_ok("⑥ 对照: 同一步里两个目标 → 第二下按范围减半 ⇒ 30", absf(e_same - 30.0) < 0.001, "实测 %.2f" % e_same)
-	_ok("⑥ ★★相邻两步各一个目标 → 两下都是单体 ⇒ 40(修前按帧号判成范围: 30)",
-		absf(e_two - 40.0) < 0.001, "实测 %.2f" % e_two)
+	s._equip_sys._eq_on_hit(a, b1, 10, false, false)
+	s._equip_sys._eq_on_hit(a, b2, 10, false, false)
+	var e_skill: float = float(a["eq_state"]["p2eq_009"].get("blade_energy", 0.0))
+	_ok("⑥ ★分母: 一次攻击充能 20(1 星)", absf(e1 - 20.0) < 0.001, "实测 %.2f" % e1)
+	_ok("⑥ ★★同一步里再攻击一次 ⇒ 不再减半, 40", absf(e_same - 40.0) < 0.001, "实测 %.2f" % e_same)
+	_ok("⑥ ★★技能命中不充能 ⇒ 0", absf(e_skill) < 0.001, "实测 %.2f" % e_skill)
 	await _free(s)

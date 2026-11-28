@@ -148,8 +148,8 @@ func _ready() -> void:
 	#  ⑦ 文案里写死的数字 ↔ 代码常量
 	# ══════════════════════════════════════════════════════════════
 	print("-- 7 文案数字 ↔ 常量 --")
-	_ok("BLADE_AOE_FACTOR = 0.5 (文案:范围技能减半)", absf(EQ.BLADE_AOE_FACTOR - 0.5) < 1e-6,
-		"实际 %.3f" % EQ.BLADE_AOE_FACTOR)
+	## 11-28 起只有攻击充能(技能命中不充), 原「范围技能减半」常量已删
+	_ok("BLADE_AOE_FACTOR 已删(充能只看攻击)", not FileAccess.get_file_as_string("res://scripts/systems/equip/equip_system.gd").contains("const BLADE_AOE_FACTOR"))
 	_ok("BLADE_ARC_DEG = 60 (文案用占位符取它)", absf(EQ.BLADE_ARC_DEG - 60.0) < 1e-6,
 		"实际 %.1f" % EQ.BLADE_ARC_DEG)
 	_ok("BLADE_FULL = 100 (文案用占位符取它)", absf(EQ.BLADE_FULL - 100.0) < 1e-6,

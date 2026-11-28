@@ -649,7 +649,6 @@ const PISTOL_LASER_FALLOFF := 0.5 # 首个之后的敌人受到的比例
 const REVOLVER_AMMO := 6      # 初始弹数 = 上限(同一个数)
 const REVOLVER_IV := 4.0      # 每几秒射一发(主场景 _EQ_CUSTOM_IV 引用本常量)
 const BLADE_FULL := 100.0        # 刃能满值
-const BLADE_AOE_FACTOR := 0.5    # 范围技能充能减半
 const BLADE_R_IN := 500.0        # 扇形带内半径(码)
 const BLADE_R_OUT := 800.0       # 扇形带外半径(码)
 const BLADE_ARC_DEG := 60.0      # 扇面全角(度)·判定用半角 = 它的一半
@@ -1515,13 +1514,7 @@ func _eq_on_hit(src: Dictionary, tgt: Dictionary, dmg: int, basic: bool = false,
 	if src.get("equips", []).is_empty():
 		return
 	src["_hit_serial"] = int(src.get("_hit_serial", 0)) + 1   # 这一次命中的序号(同上, 093)
-	# AoE 判定(启发式): 同一步 sim 内 src 命中≥2个不同目标 → 范围技能(009 充能减半用; 首个目标算单体)。★按 sim 步号不按引擎帧号: 30fps 一帧两步, 帧号会把相邻两步的两次单体命中算成范围
-	var _fr: int = int(battle._sim_step_n)
-	if int(src.get("_onhit_fr", -1)) != _fr:
-		src["_onhit_fr"] = _fr; src["_onhit_tgts"] = []
-	var _otl: Array = src["_onhit_tgts"]
-	if not battle._arr_has_unit(_otl, tgt): _otl.append(tgt)
-	var is_aoe: bool = _otl.size() >= 2
+	src["_onhit_fr"] = int(battle._sim_step_n)   # 入口标记: 这一 sim 步进过 on-hit(门禁 verify_eq_bow_batch / verify_equip_vfx_clock 拿它当探针; 原来顺带给 009 判范围, 11-28 起 009 只认攻击, 那段删了)
 	# ★暴击态快照(批② 074 骨簇箭袋 / 076 腐蚀重弩要用)。
 	#   `battle._last_atk_crit` 是【全局·最近一次暴击掷骰】, 而下面的循环里别的装备会调
 	#   `_atk_dmg`/`_resolve_dmg`(005 双生匕首就是)把它改写 ⇒ 必须在进循环【之前】抓一次。
@@ -1633,8 +1626,12 @@ func _eq_on_hit(src: Dictionary, tgt: Dictionary, dmg: int, basic: bool = false,
 				##   主动(火焰波)由法力满触发, 见 fire_equip_effect 的 "p2eq_023" 分支。
 				##   add_mana 自带 `_staff_busy` 闸 ⇒ 火焰波打出的灼烧不会回充法力(防连放)。
 				battle._staff_syn.add_mana(src, CORAL_MANA_PER_HIT)
-			"p2eq_009":   # 宽刃弯刀: 充刃能, 满100→直线伤害
-				_eq_charge(stt, "blade_energy", [20.0, 20.0, 25.0][si] * (BLADE_AOE_FACTOR if is_aoe else 1.0), BLADE_FULL, func(): _eq_wide_blade(src, tgt, si))
+			"p2eq_009":   # 月之刃: 每次攻击充能, 满 100 → 弧形刀光
+				## 11-28 逐件审用户「充能改为只有攻击参与，不再有技能伤害参与…攻击是只能对一个人进行的」:
+				##   技能命中不充能; 原来「同一时刻命中多名敌人第二名起减半」(BLADE_AOE_FACTOR)一起去掉
+				if not basic:
+					continue
+				_eq_charge(stt, "blade_energy", [20.0, 20.0, 25.0][si], BLADE_FULL, func(): _eq_wide_blade(src, tgt, si))
 			"p2eq_026":   # 雷电法杖(被动): 每段伤害为【法器法力条】充能 15(用户 2026-08-12 削弱: 原 25)
 				## ★★2026-08-31 用户:「雷电法杖也是改为普攻获得法力」—— 同 023 一道闸。
 				##   充能量原样不动(用户「不要补」)。技能伤害仍会经"造成伤害×0.1"那一路涨法力,
