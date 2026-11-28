@@ -690,11 +690,11 @@ func _done(sc) -> void:
 ##   ④ 那张图**真的在盘上** —— 路径写错也是"悄悄不画", 不报错
 func _type_line_checks(all: Array) -> void:
 	var P2T = load("res://scripts/gamedata/phase2_types.gd")
-	## 价格行的识别位 = 产品自己写的单位「深海币」(不是我为测试加的标记)。
+	## 价格行的识别位 = 产品自己画的深海币图标(11-28 起费用写「[深海币图标]N」, CostTag; 不是我为测试加的标记)。
 	var lines: Array = []
 	var as_label: int = 0
 	for c in all:
-		if c is RichTextLabel and str((c as RichTextLabel).text).find("深海币") >= 0:
+		if c is RichTextLabel and str((c as RichTextLabel).text).find(CostTag.ICON) >= 0:
 			lines.append(c)
 		elif c is Label and str((c as Label).text).find("深海币") >= 0 \
 			and str((c as Label).text).find("·") >= 0:
@@ -705,7 +705,8 @@ func _type_line_checks(all: Array) -> void:
 		return
 	var txt: String = str((lines[0] as RichTextLabel).text)
 	print("     ⑫ 价格行原文: %s" % txt)
-	## 「N 深海币  ·  [img=16x16]res://...tags/tag-bow.png 弓箭」
+	## 「[img]ic-deepsea.png[/img]N  ·  弓箭」
+	_chk("⑫ ★费用写深海币图标 + 数字(不写「N 深海币」「N 费」)", txt.begins_with("[img") and not txt.contains("深海币") and not txt.contains(" 费"))
 	var sep: int = txt.find("  ·  ")
 	_chk("⑫ ★价格行上仍然写着类型(买之前要知道的事实)", sep >= 0)
 	if sep < 0:
