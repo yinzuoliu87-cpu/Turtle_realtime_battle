@@ -826,7 +826,9 @@ func tick_unit(u: Dictionary, delta: float) -> void:
 						u["_ghost_hidden"] = true
 						u["untargetable_until"] = maxf(float(u.get("untargetable_until", 0.0)), float(u["_ghost_end"]))
 						_fx("ghost_hide", [u, float(u["_ghost_end"]) - tg0])
+					var tl132: Array = es.tally.push(u, ck)   # ④ 潜行回血记给这一件(11-28 逐件审: 原来没记, 装备统计里回血一直是 0)
 					battle._damage._heal(u, float(u.get("maxHp", 0.0)) * float(u.get("_ghost_regen", 0.0)) * delta)
+					es.tally.pop(tl132)
 				elif bool(u.get("_ghost_hidden", false)):
 					u["_ghost_hidden"] = false
 					_fx("ghost_reveal", [u])
