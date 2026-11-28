@@ -267,7 +267,7 @@ const BOLT_HIT_DELAY := 0.25      # 025 伤害落在闪电动画中段(秒·游�
 var _bolt_q: Array = []
 
 const THUNDER_IV := 4.0         # 025 雷鸣贝壳: 每几秒降一次雷
-const THUNDER_ATK_COEF := 1.0   # 025 每道雷 ×攻击力 真实伤害(文案占位符读它)
+const THUNDER_ATK_COEF := [1.0, 1.1, 1.2]   # 025 每道雷 ×攻击力 真实伤害(文案占位符读它; 11-28 逐件审 100% → 100/110/120%)
 ## 035 黄铜齿轮(用户 2026-10-19「每10/8/6秒获得一枚深海币，在一个对局内最多获得3/5/8枚深海币」):
 ##   按星级: 每 GEAR_IV 秒 +1 枚, 每件每场(上路+下路+决胜)至多 GEAR_CAP 枚。
 const GEAR_IV := [10, 8, 6]
@@ -410,7 +410,7 @@ func _tick_thunder(u: Dictionary, delta: float) -> void:
 		## ★写清这条链: `text_claim_audit` 跟调用图收证据, 中间隔着通用队列时
 		##   名字不会出现在函数体里, 证据链会断(它当场把选靶那条报成对不上)。
 		for d in range([1, 2, 3][si]):                # 道间错峰
-			_bolt_q.append({"at": battle._t + float(d) * BOLT_GAP, "u": u,
+			_bolt_q.append({"at": battle._t + float(d) * BOLT_GAP, "u": u, "si": si,
 				"kind": "bolt", "o": null, "_tl": battle._equip_sys.tally.capture()})
 	battle._equip_sys.ck_restore(_ckp365)
 
@@ -848,19 +848,19 @@ func _egg_add_progress(u: Dictionary, amt: float) -> void:   # 温泉蛋(036): �
 
 ## ── 025 雷鸣贝壳: 从主文件搬来(CLAUDE.md §5「装备效果去 scripts/systems/equip/」) ──
 ## ★两层延时原来都是 tween; 现在都挂 `_bolt_q`, 由 `_drain_bolts()` 按 `battle._t` 结算。
-func _tick_thunder_bolt(u: Dictionary) -> void:
+func _tick_thunder_bolt(u: Dictionary, si: int = 0) -> void:
 	if not u.get("alive", false): return
 	var es = battle._targeting._pick_enemies_of(u)   # battle 无类型 ⇒ := 推不出来
 	if es.is_empty(): return
 	var o = es[battle._battle_rng.randi() % es.size()]
 	battle._lightning_sys._lightning_strike(o["pos"], Color("#8fd4ff"), 4.6)   # 大雷(中心≈2.2=飘字高度)
 	## ★伤害落在闪电动画中段 —— 同样改游戏钟队列, 不用 tween。
-	_bolt_q.append({"at": battle._t + BOLT_HIT_DELAY, "u": u,
+	_bolt_q.append({"at": battle._t + BOLT_HIT_DELAY, "u": u, "si": si,
 		"kind": "hit", "o": o, "_tl": battle._equip_sys.tally.capture()})
 
-func _tick_thunder_hit(u: Dictionary, o: Dictionary) -> void:
+func _tick_thunder_hit(u: Dictionary, o: Dictionary, si: int = 0) -> void:
 	if not (u.get("alive", false) and o.get("alive", false)): return
-	battle._damage._apply_damage_from(u, o, int(u["atk"] * THUNDER_ATK_COEF), Color("#cfefff"), 0.0, true, true)   # 1×ATK真实伤害(白字,飘在2.2=雷中间)
+	battle._damage._apply_damage_from(u, o, int(u["atk"] * float(THUNDER_ATK_COEF[clampi(si, 0, 2)])), Color("#cfefff"), 0.0, true, true)   # 1/1.1/1.2×ATK真实伤害(白字,飘在2.2=雷中间)
 
 
 ## 排队到点的雷 —— 由 `_tick_thunder` 每帧调(它本来就每帧被调)。
@@ -883,9 +883,9 @@ func _drain_bolts() -> void:
 			i -= 1
 			continue
 		if str(it["kind"]) == "bolt":
-			_tick_thunder_bolt(it["u"])
+			_tick_thunder_bolt(it["u"], int(it.get("si", 0)))
 		else:
-			_tick_thunder_hit(it["u"], it["o"])
+			_tick_thunder_hit(it["u"], it["o"], int(it.get("si", 0)))
 		i -= 1
 	battle._equip_sys.tally.pop(_tl0)
 
