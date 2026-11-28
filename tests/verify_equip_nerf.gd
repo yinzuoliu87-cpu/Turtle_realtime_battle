@@ -26,7 +26,7 @@ func _ready() -> void:
 	# ── 龙蛋 削弱二(用户 2026-07-29): 属性 / 伤害 / 治疗 / 灼烧 四处一起削 ──
 	#    ★这里写的是【用户口述的需求值】, 不是从代码常量读回来的 —— 拿代码跟自己比等于没查
 	#    (verify_trainer_magicstone 曾经就是恒真式, 把常量改坏照样 ALL PASS)。
-	_ok("★龙蛋灼烧 = [20, 35, 50]", src.contains('_apply_dot_stacks(o, "burn", [20, 35, 50][si], u)'))
+	_ok("★龙蛋灼烧 = [10, 18, 28](11-28 逐件审)", src.contains('_apply_dot_stacks(o, "burn", [10, 18, 28][si], u)'))
 	_ok("★龙蛋灼烧旧值 30/45/70 已消失", not src.contains('"burn", [30, 45, 70][si]'))
 	_ok("★龙蛋魔法伤害 = DRAGON_FLAT + DRAGON_ATK×ATK(11-28 逐件审 30/55/85 + 40/55/70%)", src.contains('u["atk"] * float(DRAGON_ATK[si]) + float(DRAGON_FLAT[si])') and src.contains("const DRAGON_FLAT := [30.0, 55.0, 85.0]") and src.contains("const DRAGON_ATK := [0.40, 0.55, 0.70]"))
 	_ok("★龙蛋治疗 与伤害同口径", src.contains('_heal(o, u["atk"] * float(DRAGON_ATK[si]) + float(DRAGON_FLAT[si]))'))
@@ -49,7 +49,7 @@ func _ready() -> void:
 
 	# ── tooltip 同步(effectDesc1 里出现新数字) ──
 	var eq := FileAccess.get_file_as_string("res://data/phase2-equipment.json")
-	_ok("★龙蛋文案含 20/35/50 层灼烧", _has_txt(eq, "20/35/50层灼烧"))
+	_ok("★龙蛋文案含 10/18/28 层灼烧", _has_txt(eq, "10/18/28层灼烧"))
 	## 11-28 起公式里的加号两边带空格(全装备统一)
 	_ok("★龙蛋文案含 30/55/85 + 40/55/70% 攻击力", eq.contains("（30/55/85 + 40/55/70% 攻击力）魔法伤害"))
 	_ok("★龙蛋 baseStats1 镜像已同步", eq.contains("+攻20/45/70·魔穿8/15/27·+20初始龟能"))   # 10-16: 这 20 是开局龟能, 不是上限

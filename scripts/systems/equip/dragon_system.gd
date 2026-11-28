@@ -48,7 +48,7 @@ func _dragon_hit_enemy(u: Dictionary, o: Dictionary, si: int, expl: Texture2D, b
 	## 11-28 逐件审用户「基础值和攻击加成都削, 攻击加成改成三档」: (45/80/120 + 1×ATK) → (30/55/85 + 0.4/0.55/0.7×ATK)
 	var base_e: float = u["atk"] * float(DRAGON_ATK[si]) + float(DRAGON_FLAT[si])
 	battle._damage._apply_damage_from(u, o, battle._resolve_dmg(u, base_e, o, true), Color("#c86bff"), 0.0, false, true)   # 魔法伤害
-	battle._damage._apply_dot_stacks(o, "burn", [20, 35, 50][si], u)   # 灼烧 30/45/70 → 20/35/50(用户2026-07-29; 更早 2026-07-23 从 0.67×ATK 改成固定层)
+	battle._damage._apply_dot_stacks(o, "burn", [10, 18, 28][si], u)   # 灼烧 30/45/70 → 20/35/50(用户2026-07-29) → 10/18/28(11-28 逐件审); 更早 2026-07-23 从 0.67×ATK 改成固定层
 	if expl != null:
 		battle.play_sheet_vfx(o["pos"], expl, 8, 150.0, 0.5, 0.7)
 	battle._ground_fire(o["pos"], burn, 82.0)
