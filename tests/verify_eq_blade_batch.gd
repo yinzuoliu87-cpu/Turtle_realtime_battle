@@ -531,13 +531,13 @@ func _t082_reflect() -> void:
 		_blade().b82_reflects(u) == 0 and _blade().b82_reflects(atk) == 0)
 	var hp0: float = float(atk["hp"])
 	_hit(atk, u, 500)
-	_ok("② 3★ 每受一段攻击反伤 8 点魔法给攻击者(攻击者魔抗 0 ⇒ 实扣 8)",
-		absf(hp0 - float(atk["hp"]) - 8.0) < 0.51, "攻击者掉血 %.1f" % (hp0 - float(atk["hp"])))
+	_ok("② 3★ 每受一段攻击反伤 15 点魔法给攻击者(攻击者魔抗 0 ⇒ 实扣 15)",
+		absf(hp0 - float(atk["hp"]) - 15.0) < 0.51, "攻击者掉血 %.1f" % (hp0 - float(atk["hp"])))
 	_ok("② 携带者记 1 次反伤", _blade().b82_reflects(u) == 1, "n=%d" % _blade().b82_reflects(u))
 	_ok("② ★★反伤【不】触发对方的反伤(反伤打出去的那一下不再触发反伤 · U3 之后靠 _refl082_depth 挡): 攻击者反伤次数仍为 0",
 		_blade().b82_reflects(atk) == 0, "n=%d" % _blade().b82_reflects(atk))
-	## 逐星 1★=3 / 2★=5
-	for pair in [[1, 3.0], [2, 5.0]]:
+	## 逐星 1★=5 / 2★=10(11-28 逐件审)
+	for pair in [[1, 5.0], [2, 10.0]]:
 		_s._units.clear()
 		var c: Dictionary = _mk("fortune", "left", Vector2(-200.0, 0.0))
 		var a: Dictionary = _mk("fortune", "right", Vector2(200.0, 0.0))
@@ -605,7 +605,7 @@ func _t08x_equip_hits() -> void:
 	_s._damage._apply_damage_from(a, c, 50, Color.WHITE, 0.0, false, true)
 	_ok("U3 ★★082: 挨一段【装备】伤害 → 反伤 1 次(修前是 0)", _blade().b82_reflects(c) == 1,
 		"n=%d" % _blade().b82_reflects(c))
-	_ok("U3 082: 反伤真的打到攻击者身上(3★ 8 点魔法, 攻击者魔抗 0)", absf(ha - float(a["hp"]) - 8.0) < 0.51,
+	_ok("U3 082: 反伤真的打到攻击者身上(3★ 15 点魔法, 攻击者魔抗 0)", absf(ha - float(a["hp"]) - 15.0) < 0.51,
 		"攻击者掉血 %.1f" % (ha - float(a["hp"])))
 
 	_s._units.clear()
@@ -619,7 +619,7 @@ func _t08x_equip_hits() -> void:
 	_ok("U3 ★★两边都带 082: 装备打一段 → p 反伤 1 次、q 不再反回来(反伤不触发反伤, 不成环)",
 		_blade().b82_reflects(p) == 1 and _blade().b82_reflects(q) == 0,
 		"p=%d q=%d" % [_blade().b82_reflects(p), _blade().b82_reflects(q)])
-	_ok("U3 两边都带 082: q 只挨了那一下反伤 8 点", absf(hq - float(q["hp"]) - 8.0) < 0.51,
+	_ok("U3 两边都带 082: q 只挨了那一下反伤 15 点", absf(hq - float(q["hp"]) - 15.0) < 0.51,
 		"q 掉血 %.1f" % (hq - float(q["hp"])))
 
 

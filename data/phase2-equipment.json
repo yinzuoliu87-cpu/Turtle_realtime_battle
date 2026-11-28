@@ -977,10 +977,10 @@
     "baseStats1": "+生命70/170/380·+魔抗8/17/30",
     "shopAvailable": 1,
     "emoji": "🐚",
-    "effectDesc1": "每受到一段攻击，对攻击者造成 3/5/8 魔法伤害。\n每反伤 {C:EqBladeBatch.CLAM_PER_CHARGE} 次获得一层充能。携带者的攻击消耗一层充能，回复其最大生命值的 5/7/10%，并附带其 100% 魔抗的魔法伤害。",
+    "effectDesc1": "每受到一段攻击，对攻击者造成 5/10/15 魔法伤害。\n每反伤 {C:EqBladeBatch.CLAM_PER_CHARGE} 次获得一层充能。携带者的攻击消耗一层充能，回复其最大生命值的 5/7/10%，并附带其 100% 魔抗的魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_082.png",
-    "effectBrief": "每受到一段攻击反伤 3/5/8 点。每反伤 {C:EqBladeBatch.CLAM_PER_CHARGE} 次获得一层充能，攻击消耗充能并回复生命值。"
+    "effectBrief": "每受到一段攻击反伤 5/10/15 点。每反伤 {C:EqBladeBatch.CLAM_PER_CHARGE} 次获得一层充能，攻击消耗充能并回复生命值。"
   },
   {
     "id": "p2eq_083",

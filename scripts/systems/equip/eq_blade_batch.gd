@@ -476,7 +476,7 @@ func _damaged082(u: Dictionary, src) -> void:
 	if battle._is_untouchable(src):
 		return                                   # §UNTOUCHABLE: 攻击者是训龟大师 ⇒ 不反伤(它不被任何东西选作目标)
 	var sx: int = int(u.get("_b82_si", 0))
-	var d: int = battle._resolve_dmg(u, [3.0, 5.0, 8.0][sx], src, true)   # 魔法 ⇒ 吃对方魔抗
+	var d: int = battle._resolve_dmg(u, [5.0, 10.0, 15.0][sx], src, true)   # 魔法 ⇒ 吃对方魔抗 · 11-28 逐件审用户: 3/5/8 → 5/10/15
 	# ★from_equip = true: 不回钩 on-hit; 对方身上的 082 由 `_refl082_depth` 挡住(用户拍板: 反伤不触发反伤)
 	_refl082_depth += 1
 	battle._damage._apply_damage_from(u, src, d, Color("#9ff0d8"), 0.0, false, true)
