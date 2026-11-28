@@ -777,10 +777,8 @@ static func equip_full_src(edef: Dictionary) -> String:
 	return _axe_full_src(edef, base)
 
 
-## ★★096 小木斧的完整说明(2026-10-22 重写): 四个形态 + 四个最终造物【一律全部列出】,
-##   已进化到的形态 / 选中的造物正常显示, 没到的压暗(用户「上面全亮就好了」)。
-##   原来「按已解锁条数取前 N 行」把后面几档藏起来; LoL 斯莫德 Q 是把 25 / 125 / 225 层的效果全列出来的。
-## ★顺序照 LoL: 正文 → 四个形态(effectDesc2) → 四个造物(effectDesc3) → 灰字规则与「斧头拥有」。
+## ★★096 小木斧的完整说明: 正文 → 每次进化的属性(effectDesc2 第 0 行) → 灰字规则。
+##   11-28 起各形态 / 最终造物的效果不再列(用户: 图鉴斧头页已有), 取代 10-22「四个形态 + 四个造物全部列出」。
 ##   灰字那一截写在 effectDesc1 里(第一个灰字 span 起到结尾), 这里把它挪到最后。
 ## ★图鉴不再另拼 effectDesc3(detail_views 对 096 跳过), 否则造物出现两遍。
 const AXE_GREY_OPEN := "<span style=\"color:#8a93a0\">"
@@ -788,28 +786,14 @@ const AXE_DIM := "#7d8ea0"   # 与图鉴星级「非当前档」同一个暗色(
 
 
 static func _axe_full_src(edef: Dictionary, base: String) -> String:
-	var gs = Engine.get_main_loop().root.get_node_or_null("/root/GameState") if Engine.get_main_loop() != null else null
-	var AE = load("res://scripts/gamedata/axe_evolution.gd")
-	var pv := 0
-	var fin := ""
-	if gs != null and AE != null:
-		pv = int(AE.passives_at(int(gs.get("axe_stage"))))
-		fin = str(gs.get("axe_final"))
 	var cut := base.find(AXE_GREY_OPEN)
 	var parts: PackedStringArray = [base if cut < 0 else base.substr(0, cut).strip_edges()]
-	## 形态: 第 0 行是「每次进化额外获得…」总述, 永远亮; 第 i 行 = 第 i 档, i 大于已解锁条数 ⇒ 压暗
+	## 形态: 只留第 0 行「每次进化额外获得…」总述。各形态 / 最终造物的效果不在装备文案里列(图鉴斧头召唤物页每种一页;
+	##   用户 11-28 装备逐件审 #24「这边就不要写获得以下效果…图鉴里面已经有提示了」)。
+	##   effectDesc2 第 1 行起 / effectDesc3 仍是局内斧头面板「当前形态」那格的来源(axe_panel_lines), 数据不删。
 	var stage_lines := render_consts(str(edef.get("effectDesc2", ""))).split("\n", false)
-	for i in range(stage_lines.size()):
-		parts.append(_axe_dim(str(stage_lines[i])) if i > pv else str(stage_lines[i]))
-	## 造物: 按行首【造物名】认是哪一个(不按行号, 调了顺序也不会对错行); 没选、或不是选中那个 ⇒ 压暗
-	var fin_name := ""
-	if AE != null:
-		for f in AE.FINALS:
-			if str((f as Dictionary)["key"]) == fin:
-				fin_name = str((f as Dictionary)["name"])
-	for ln in render_consts(str(edef.get("effectDesc3", ""))).split("\n", false):
-		var lit: bool = fin_name != "" and str(ln).begins_with("【%s】" % fin_name)
-		parts.append(str(ln) if lit else _axe_dim(str(ln)))
+	if stage_lines.size() > 0:
+		parts.append(str(stage_lines[0]))
 	if cut >= 0:
 		parts.append(base.substr(cut))
 	return "\n".join(parts)

@@ -207,7 +207,7 @@ static func _axe(ci: int) -> Dictionary:
 		"ember": skill += Lang.t("随后点燃【余烬之光】：{C:AxeFinalStats.EMBER_LIGHT_TIME} 秒内获得 {C:AxeFinalStats.EMBER_LIGHT_LIFESTEAL%}% 生命偷取、{C:AxeFinalStats.EMBER_LIGHT_DR%}% 减伤和 {C:AxeFinalStats.EMBER_LIGHT_ASPD%}% 攻击速度，并免疫控制效果。期间仍会积累龟能，再次施放时效果独立叠加。")
 		"undead": skill += Lang.t("随后开始【蓄力猛砸】，蓄力 {C:AxeEvolution.CHARGE_TIME} 秒，期间获得 {C:AxeEvolution.CHARGE_DR%}% 减伤。蓄力结束时砸下，对前方区域内的每个敌人造成（{C:AxeEvolution.SLAM_ATK%}%×攻击力({ATK}) = {N:AxeEvolution.SLAM_ATK*ATK}）物理伤害，将其击飞并眩晕 {C:AxeEvolution.SLAM_STUN} 秒。")
 	var ps: Array = [{"name": "砍伐成长", "icon": "passive/summon-axe-grow-icon.png",
-		"desc": "斧头额外获得（{C:AxeEvolution.MINION_HP_PER_EXP}×砍伐经验）生命值和（{C:AxeEvolution.MINION_ATK_PER_EXP}×砍伐经验）攻击力。"}]
+		"desc": "斧头额外获得（{C:AxeEvolution.MINION_HP_PER_EXP}×砍伐经验）最大生命值和（{C:AxeEvolution.MINION_ATK_PER_EXP}×砍伐经验）攻击力。"}]
 	## 重击按时间触发 ⇒ 被动(用户 11-27「这个应该属于被动吧」); 竖劈 / 横扫按第几次攻击 ⇒ 留在斧击(同大熊冲击波)
 	if stage >= 1:
 		ps.append({"name": "重击", "icon": "passive/summon-axe-smash-icon.png",

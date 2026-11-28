@@ -528,25 +528,22 @@ func _t_icon_single_exit(gs) -> void:
 ##   判据问的是"每一类机制在不在", 不是字数。
 func _t_desc_complete(gs) -> void:
 	print("--- ⑥ 描述完整性 ---")
+	## ★★11-28 用户(装备逐件审 #24)「这边就不要写获得以下效果…图鉴里面已经有提示了」:
+	##   各形态 / 最终造物的效果不在装备文案里列, 读图鉴斧头召唤物页(九种形态各一页)。
+	##   ⇒ 09-01 那条「玩家一个字都读不到」的判据挪到【九页斧头图鉴】上量, 取代 10-22「装备文案全部列出 + 压暗」。
 	var eq: Dictionary = DataRegistry.phase2_equipment_by_id.get(EID, {})
-	## ★★图鉴看到的是【当前档位的全文 + 四个造物那一段】。
-	##   商店/对局内只给 desc1(按档位生长) —— 因为那两个框小得多(商店 246 px),
-	##   一次把八条全塞进去会**静默截断**(排版门禁当场抓到: 要 520 px)。
-	var bak_st: int = int(gs.axe_stage)
-	gs.axe_stage = AE.STAGES.size() - 1        # 钻石斧: 四条被动全解锁
-	var full: String = SkillText.equip_full(eq) + "
-" + str(eq.get("effectDesc3", ""))
-	full = SkillText.render_consts(full)
-	_ok("★分母: 渲染后拿到 %d 字(为 0 就是消费方压根没读到)" % full.length(),
-		full.length() > 200, full.substr(0, 40))
-	## ★★占位符必须**全部展开** —— 展不开会把 {C:AxeFinalStats.XXX} 原样显示给玩家
-	var re := RegEx.create_from_string("[{]C:([^}]+)[}]")
-	var leftover: Array = []
-	for m in re.search_all(full):
-		leftover.append(m.get_string(1))
-	_ok("★★没有一个占位符漏展开(漏了会把 {C:...} 原样显示给玩家)",
-		leftover.is_empty(), str(leftover))
-	## ★★逐条: 每一类机制都要在渲染后的文本里
+	var SCE = load("res://scripts/gamedata/summon_codex_equip.gd")
+	var pages := ""
+	for ci in range(SCE.AXE_IDS.size()):
+		var d: Dictionary = SCE._axe(ci)
+		pages += str(d.get("name", "")) + "\n"
+		for k in ["basic", "skill"]:
+			if d.get(k) is Dictionary:
+				pages += str((d[k] as Dictionary).get("desc", "")) + "\n"
+		for ps in d.get("passives", []):
+			pages += str((ps as Dictionary).get("name", "")) + "：" + str((ps as Dictionary).get("desc", "")) + "\n"
+	pages = SkillText.render_consts(pages)
+	_ok("★分母: 九页斧头图鉴渲染后拿到 %d 字(为 0 就是没读到)" % pages.length(), pages.length() > 400, pages.substr(0, 40))
 	var need := {
 		"被动3 强化砍(每 9 秒)": ["%d 秒" % int(AE.SMASH_IV), "击退"],
 		"被动4 竖劈(流血)": ["竖劈", "%d 层流血" % AE.CLEAVE_BLEED],
@@ -555,55 +552,36 @@ func _t_desc_complete(gs) -> void:
 		"最终造物·亡灵之斧": ["亡灵之斧", "复活"],
 		"最终造物·炽天使": ["炽天使", "回旋镖"],
 		"最终造物·全息斧": ["全息斧", "友军"],
-		"最终造物·余烬": ["余烬", "斩杀线"],
+		"最终造物·余烬": ["余烬", "处决"],
 	}
 	for k in need:
 		var miss: Array = []
 		for kw in (need[k] as Array):
-			if not full.contains(str(kw)):
+			if not pages.contains(str(kw)):
 				miss.append(str(kw))
-		_ok("★★玩家读得到【%s】" % k, miss.is_empty(), "缺: %s" % str(miss))
+		_ok("★★玩家在斧头图鉴里读得到【%s】" % k, miss.is_empty(), "缺: %s" % str(miss))
+	## 装备文案: 只写召唤 + 砍伐经验 + 进化 / 最终造物 + 每次进化的属性, 不列各形态 / 造物的效果
+	var bak_st: int = int(gs.axe_stage)
+	var bak_fin: String = str(gs.axe_final)
+	gs.axe_stage = AE.STAGES.size() - 1
+	gs.axe_final = "ember"
+	var sf: String = SkillText.render_consts(SkillText.equip_full_src(eq))
+	var listed: Array = []
+	for st in AE.STAGES.slice(1):
+		if sf.contains("【%s】：" % str(st["name"])):
+			listed.append(str(st["name"]))
+	for f in AE.FINALS:
+		if sf.contains("【%s】：" % str(f["name"])):
+			listed.append(str(f["name"]))
+	_ok("★★装备文案不再列各形态 / 造物的效果(「【石斧】：…」这种行一条都没有)", listed.is_empty() and not sf.contains("以下效果"), str(listed))
+	_ok("★装备文案写每次进化的属性, 生命值写成「最大生命值」", sf.contains("每次进化") and sf.contains("%d 最大生命值" % int(AE.PASSIVE_HP)), sf.substr(maxi(0, sf.find("每次进化")), 50))
+	_ok("★装备文案还讲得清最终造物在商店里选", sf.contains("最终造物"))
+	_ok("★灰字规则排在最末尾", sf.find("参与击杀：") > sf.find("每次进化") and sf.find("每次进化") > 0,
+		"规则 @%d 进化 @%d" % [sf.find("参与击杀："), sf.find("每次进化")])
 	## ★分母: 别的装备没被这段文案污染
 	var other: Dictionary = DataRegistry.phase2_equipment_by_id.get("p2eq_058", {})
 	_ok("★分母: 别的装备(058)的描述里没有斧头的字",
 		not SkillText.equip_full(other).contains("亡灵之斧"),
 		SkillText.equip_full(other).substr(0, 30))
-
-	## ★★★四个形态 / 四个造物【一律列出】, 没到的压暗(用户 2026-10-22「上面全亮就好了」;
-	##   原来「随档位生长」把后面几档藏起来, 木斧那一屏看不到它会进化成什么)。判据量源文本里的压暗 span。
-	var DIM_OPEN := "<span style=\"color:%s\">" % SkillText.AXE_DIM
-	var bak_fin: String = str(gs.axe_final)
-	gs.axe_final = ""
-	gs.axe_stage = 0
-	var s0: String = SkillText.equip_full_src(eq)
-	var all_names: Array = []
-	for st in AE.STAGES.slice(1):
-		all_names.append(str(st["name"]))
-	for f in AE.FINALS:
-		all_names.append(str(f["name"]))
-	var miss0: Array = []
-	var lit0: Array = []
-	for nm in all_names:
-		if not s0.contains("【%s】" % nm):
-			miss0.append(nm)
-		elif not s0.contains(DIM_OPEN + "【%s】" % nm):
-			lit0.append(nm)
-	_ok("★★木斧那一屏也列出全部四个形态与四个造物(分母 %d 个名字)" % all_names.size(), miss0.is_empty(), str(miss0))
-	_ok("★★木斧时八条全部压暗", lit0.is_empty(), "没压暗: %s" % str(lit0))
-	gs.axe_stage = 2
-	var s2: String = SkillText.equip_full_src(eq)
-	_ok("★★铁斧时: 石斧 / 铁斧 正常亮, 金斧 / 钻石斧 压暗",
-		not s2.contains(DIM_OPEN + "【石斧】") and not s2.contains(DIM_OPEN + "【铁斧】")
-		and s2.contains(DIM_OPEN + "【金斧】") and s2.contains(DIM_OPEN + "【钻石斧】"))
-	gs.axe_stage = AE.STAGES.size() - 1
-	gs.axe_final = "ember"
-	var sf: String = SkillText.equip_full_src(eq)
-	_ok("★★选了余烬: 四个形态全亮, 余烬亮, 其余三个造物压暗",
-		not sf.contains(DIM_OPEN + "【钻石斧】") and not sf.contains(DIM_OPEN + "【余烬】")
-		and sf.contains(DIM_OPEN + "【亡灵之斧】") and sf.contains(DIM_OPEN + "【炽天使】") and sf.contains(DIM_OPEN + "【全息斧】"))
-	_ok("★★灰字规则排在最末尾(在最后一个造物之后)",
-		sf.find("参与击杀：") > sf.find("【余烬】：") and sf.find("【余烬】：") > 0,
-		"规则 @%d 余烬 @%d" % [sf.find("参与击杀："), sf.find("【余烬】：")])
-	_ok("★分母: 每个造物只出现一遍(图鉴不再另拼 effectDesc3)", sf.count("【炽天使】：") == 1, "%d 次" % sf.count("【炽天使】："))
 	gs.axe_final = bak_fin
 	gs.axe_stage = bak_st
