@@ -35,7 +35,7 @@ const SCROLL_SEC := 4.0
 # ── 119 烈焰法典 ──
 const FIRE_FLAT := [50.0, 90.0, 150.0]
 const FIRE_ATK := 0.6
-const FIRE_BURN_PER_EN := [0.10, 0.15, 0.25]
+const FIRE_BURN_PER_EN := [0.15, 0.20, 0.30]   # 11-28 逐件审用户「再给多一点点」: 10/15/25% → 15/20/30%
 const FIRE_SPD := 800.0
 # ── 120 霜语魔典 ──
 const FROST_R := 300.0

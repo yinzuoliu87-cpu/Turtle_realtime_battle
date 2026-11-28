@@ -959,7 +959,8 @@ const EQ_SUMMON_SUBJECT := ["p2eq_096"]
 static func live_formula_bb(t: String, vars: Dictionary, font_px: int = 0, carrier_ctx: bool = false) -> Dictionary:
 	var ipx := ICON_PX if font_px <= 0 else maxi(12, roundi(float(font_px) * 1.15))
 	var rows: Array = []
-	t = _live_energy_mult(t, vars, rows, ipx)   # 11-28 118 羊皮咒卷「消耗龟能 X 倍」
+	var en_rows: Array = []   # 龟能换算的拆解行排在伤害行后面(与正文先伤害后灼烧的顺序一致, 11-28 119)
+	t = _live_energy_mult(t, vars, en_rows, ipx)   # 11-28 118 羊皮咒卷「消耗龟能 X 倍」 / 119 烈焰法典「龟能的 X% 层灼烧」
 	t = _live_atk_range(t, vars, rows, ipx)    # 11-28 049 手弩「A~B% 攻击力的物理伤害」
 	t = _live_formula_more(t, vars, rows, ipx, false, carrier_ctx)   # 11-28: 先换掉原换算不认的几种句式(见函数头), 剩下的照原来那条走
 	var out := ""
@@ -991,7 +992,7 @@ static func live_formula_bb(t: String, vars: Dictionary, font_px: int = 0, carri
 			out += before + sp + "<span class=\"%s\">%s %s</span>" % [cls, fml, dmg]
 		last = m.get_end()
 	out += t.substr(last)
-	return {"body": plain_to_bb(out, font_px), "rows": rows}
+	return {"body": plain_to_bb(out, font_px), "rows": rows + en_rows}
 
 
 ## ★11-28 对局装备小卡「上面写结果、下一行写公式」扩到原换算不认的句式(用户「对局内部不是上面写多少层，然后下面写公式…吗」;
@@ -1007,6 +1008,7 @@ const _LIVE_DMG := ["物理伤害", "魔法伤害", "真实伤害"]
 static var _live_more_re: RegEx = null
 static var _live_term_re: RegEx = null
 static var _en_mult_re: RegEx = null
+static var _en_pct_re: RegEx = null
 
 
 ## 「A~B% 攻击力的X伤害」(049 手弩, 按目标已损生命在区间里取) → 「a~b X伤害」+ 公式行「X伤害: a~b = A~B% [攻击力图标]」。
@@ -1057,6 +1059,19 @@ static func _live_energy_mult(t: String, vars: Dictionary, rows: Array, ipx: int
 		var sp := " " if before != "" and not " \n（(".contains(before.right(1)) else ""   # 「获得 128 护盾」数字两边留空格(同全项目)
 		out += before + sp + "%d %s" % [val, m.get_string("n")]
 		rows.append([html_to_bbcode("%s: %s×龟能消耗(%d) = %d" % [m.get_string("n"), xs, roundi(cost), val], ipx), ""])
+		last = m.get_end()
+	t = out + t.substr(last)
+	## 「并施加灼烧，层数等于这次技能消耗龟能的 X%」(119 烈焰法典) → 「并施加 N 层灼烧」+ 拆解行「灼烧层数: X%×龟能消耗(C) = N」
+	##   N 向下取整, 与 EqMagicBatch 结算同口径(floor)。用户 11-28「这里应该也用公式吧」。
+	if _en_pct_re == null:
+		_en_pct_re = RegEx.create_from_string("并施加(?<n>灼烧|流血|中毒)，层数等于这次技能消耗的?龟能的\\s*(?<x>%s?\\d+(?:\\.\\d+)?%s?)\\s*%%" % [char(0xE000), char(0xE001)])
+	out = ""
+	last = 0
+	for m in _en_pct_re.search_all(t):
+		var ps: String = m.get_string("x").replace(char(0xE000), "").replace(char(0xE001), "")
+		var n: int = int(floor(cost * float(ps) / 100.0 + 0.0001))
+		out += t.substr(last, m.get_start() - last) + "并施加 %d 层%s" % [n, m.get_string("n")]
+		rows.append([html_to_bbcode("%s层数: %s%%×龟能消耗(%d) = %d" % [m.get_string("n"), ps, roundi(cost), n], ipx), ""])
 		last = m.get_end()
 	return out + t.substr(last)
 
