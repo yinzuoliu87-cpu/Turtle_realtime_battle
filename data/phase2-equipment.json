@@ -557,10 +557,10 @@
     "baseStats1": "+生命120/250/500",
     "shopAvailable": 1,
     "emoji": "🔨",
-    "effectDesc1": "获得（1/2/3% 携带者最大生命值）额外攻击力。",
+    "effectDesc1": "获得相当于携带者 1/2/3% 最大生命值的攻击力。",
     "effectDesc3": "",
     "img": "equip/p2eq_047.png",
-    "effectBrief": "获得（1/2/3% 携带者最大生命值）额外攻击力。"
+    "effectBrief": "获得相当于携带者 1/2/3% 最大生命值的攻击力。"
   },
   {
     "id": "p2eq_048",

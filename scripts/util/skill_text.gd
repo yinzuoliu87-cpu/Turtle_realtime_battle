@@ -1040,7 +1040,7 @@ static func _live_formula_more(t: String, vars: Dictionary, rows: Array, ipx: in
 		var e := "(?:携带者\\s*)?%s(?:\\s*\\+\\s*%s)*" % [term, term]
 		_live_more_re = RegEx.create_from_string(
 			"[（(]\\s*(?<p>%s)\\s*[）)]\\s*(?<pn>物理伤害|魔法伤害|真实伤害|层灼烧|层流血|层中毒|生命值|护盾)" % e
-			+ "|(?<eq>相当于\\s*)?(?<d>%s)\\s*的?\\s*(?<dn>物理伤害|魔法伤害|真实伤害|伤害|流血层数|灼烧层数|中毒层数|魔法护盾|物理护盾|护盾|生命值)" % e   # 「的」可省: 051「150% 攻击力物理伤害」
+			+ "|(?<eq>相当于\\s*)?(?<d>%s)\\s*的?\\s*(?<dn>物理伤害|魔法伤害|真实伤害|伤害|流血层数|灼烧层数|中毒层数|魔法护盾|物理护盾|护盾|生命值|攻击力)" % e   # 「的」可省: 051「150% 攻击力物理伤害」
 			+ "|回复\\s*(?<h>(?:携带者\\s*|自身\\s*)?%s\\s*%%\\s*最大生命值)(?![的\\d])" % num)
 		_live_term_re = RegEx.create_from_string("^(%s)(?:\\s*(%%)\\s*(%s)|\\s*(×)\\s*暴击率|\\s*%%\\s*((?:目标|该敌人)最大生命值))?$" % [num, stat])
 	var out := ""
@@ -1049,6 +1049,9 @@ static func _live_formula_more(t: String, vars: Dictionary, rows: Array, ipx: in
 		var kind := "p" if m.get_string("p") != "" else ("d" if m.get_string("d") != "" else "h")
 		var expr := m.get_string(kind)
 		var noun := m.get_string("pn") if kind == "p" else (m.get_string("dn") if kind == "d" else "生命值")
+		## 「相当于 …的攻击力」(047 战锤, 11-28): 只认带「相当于」的, 别的「X% 最大生命值攻击力」类句式不碰
+		if kind == "d" and noun == "攻击力" and m.get_string("eq") == "":
+			continue
 		## 原换算认得的那种(括号 + 伤害名词, 项里没有暴击率 / 之和)留给它, 这里不碰 ⇒ 拆解行格式与原来逐字一样
 		if kind == "p" and _LIVE_DMG.has(noun) and not expr.contains("暴击率") and not expr.contains("之和") and not expr.contains("最大生命值"):
 			continue

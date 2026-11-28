@@ -2997,7 +2997,6 @@ scripts/systems/equip/eq_countdown.gd|lit|计时在旋翼机召唤物身上(看�
 scripts/systems/equip/eq_countdown.gd|lit|计时挂在被钩住的敌人身上, 不是携带者的周期
 scripts/systems/equip/eq_countdown.gd|lit|跟全局 2.5 秒装备节拍(EQ_TICK)叠层, 是持续成长不是一次释放
 scripts/systems/equip/eq_countdown.gd|lit|跟全局 2.5 秒装备节拍, 且只在有靶子时出手
-scripts/systems/equip/eq_countdown.gd|lit|跟全局节拍每秒回血, 持续效果不是一次释放
 scripts/systems/equip/eq_countdown.gd|lit|阵亡后墓碑的计时, 携带者已不在场
 scripts/systems/equip/eq_dagger_batch.gd|lit|仪式
 scripts/systems/equip/eq_dagger_batch.gd|lit|影子忍者
@@ -3413,7 +3412,7 @@ scripts/util/skill_text.gd|lit|[（(]([^（）()]*%[^（）()]*)[）)]\\s*(物�
 scripts/util/skill_text.gd|lit|[（(]\\s*(?<p>%s)\\s*[）)]\\s*(?<pn>物理伤害|魔法伤害|真实伤害|层灼烧|层流血|层中毒|生命值|护盾)
 scripts/util/skill_text.gd|lit|^(%s)(?:(%%)\\s*(攻击力|护甲|魔抗|最大生命值|目标最大生命值|该敌人最大生命值))?$
 scripts/util/skill_text.gd|lit|^(%s)(?:\\s*(%%)\\s*(%s)|\\s*(×)\\s*暴击率|\\s*%%\\s*((?:目标|该敌人)最大生命值))?$
-scripts/util/skill_text.gd|lit||(?<eq>相当于\\s*)?(?<d>%s)\\s*的?\\s*(?<dn>物理伤害|魔法伤害|真实伤害|伤害|流血层数|灼烧层数|中毒层数|魔法护盾|物理护盾|护盾|生命值)
+scripts/util/skill_text.gd|lit||(?<eq>相当于\\s*)?(?<d>%s)\\s*的?\\s*(?<dn>物理伤害|魔法伤害|真实伤害|伤害|流血层数|灼烧层数|中毒层数|魔法护盾|物理护盾|护盾|生命值|攻击力)
 scripts/util/skill_text.gd|lit||回复\\s*(?<h>(?:携带者\\s*|自身\\s*)?%s\\s*%%\\s*最大生命值)(?![的\\d])
 scripts/util/skill_text.gd|lit|【蓄力猛砸】替换为
 scripts/util/skill_text.gd|lit|之和

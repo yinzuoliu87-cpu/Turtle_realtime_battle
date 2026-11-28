@@ -5126,8 +5126,8 @@ msgstr "Cyber Turtle hacks a random enemy, making it fight for Cyber Turtle's si
 msgid "每 {C:EquipTickSystem.GEAR_IV} 秒获得 1 枚深海币，每局至多 {C:EquipTickSystem.GEAR_CAP} 枚。"
 msgstr "Gains 1 Abyss Coin every {C:EquipTickSystem.GEAR_IV} seconds, up to {C:EquipTickSystem.GEAR_CAP} per match."
 
-msgid "获得（1/2/3% 携带者最大生命值）额外攻击力。"
-msgstr "Gains (1/2/3% of own max health) bonus attack damage."
+msgid "获得相当于携带者 1/2/3% 最大生命值的攻击力。"
+msgstr "Gains Attack equal to 1/2/3% of own max health."
 
 msgid "造成的伤害无视闪避。"
 msgstr "Damage dealt can't be dodged."
