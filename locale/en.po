@@ -4652,8 +4652,8 @@ msgstr "Every {C:EquipSystem.XBOW_IV} seconds, fires 1/2/3 bolts at the farthest
 msgid "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发子弹，命中的目标永久失去 1/2/3 护甲。"
 msgstr "Every {C:EquipSystem.GATLING_IV} seconds, fires 20/30/60 bullets. Targets hit permanently lose 1/2/3 Armor."
 
-msgid "攻击和技能每段命中有 50/75/100% 几率追加一次 70/80/100% 攻击力刺击。"
-msgstr "Each attack and ability hit has a 50/75/100% chance to add a stab dealing 70/80/100% Attack."
+msgid "攻击和技能每段命中有 50/75/100% 几率追加一次 65/70/75% 攻击力刺击。"
+msgstr "Each attack and ability hit has a 50/75/100% chance to add a stab dealing 65/70/75% Attack."
 
 msgid "每 {C:EquipSystem.PISTOL_IV} 秒打出一道贯穿激光，对首个敌人造成 150/200/280% 攻击力的伤害并施加流血。"
 msgstr "Every {C:EquipSystem.PISTOL_IV} seconds, fires a piercing laser that deals 150/200/280% Attack to the first enemy and applies Bleed."
@@ -5258,8 +5258,8 @@ msgstr "Every {C:EquipSystem.XBOW_IV} seconds, fires 1/2/3 bolts in sequence tow
 msgid "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发随机分布的子弹，每发对命中的敌人造成 10/12/14% 攻击力的物理伤害，并使其永久失去 1/2/3 护甲，对单一目标累计最多降低 15/25/40 护甲。"
 msgstr "Every {C:EquipSystem.GATLING_IV} seconds, sprays 20/30/60 bullets. Each deals 10/12/14% Attack as physical damage to the enemy hit and permanently removes 1/2/3 Armor, up to 15/25/40 per target."
 
-msgid "攻击和技能每段命中后，有 50/75/100% 几率追加一次刺击，造成 70/80/100% 攻击力的物理伤害。"
-msgstr "Each attack and ability hit has a 50/75/100% chance to add a stab dealing 70/80/100% Attack as physical damage."
+msgid "攻击和技能每段命中后，有 50/75/100% 几率追加一次刺击，造成 65/70/75% 攻击力的物理伤害。"
+msgstr "Each attack and ability hit has a 50/75/100% chance to add a stab dealing 65/70/75% Attack as physical damage."
 
 msgid "每 {C:EquipSystem.PISTOL_IV} 秒朝最近的敌人打出一道无限穿透的激光，命中这条直线上的所有敌人：第一个敌人受到 150/200/280% 攻击力的物理伤害并被施加 50/50/60% 攻击力的流血层数，其身后的敌人各受到 {C:EquipSystem.PISTOL_LASER_FALLOFF%}% 效果。"
 msgstr "Every {C:EquipSystem.PISTOL_IV} seconds, fires an infinitely piercing laser at the nearest enemy, hitting every enemy on the line: the first takes 150/200/280% Attack as physical damage and Bleed stacks equal to 50/50/60% of Attack; enemies behind it take {C:EquipSystem.PISTOL_LASER_FALLOFF%}% of the effect."

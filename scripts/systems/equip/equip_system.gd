@@ -1614,7 +1614,7 @@ func _eq_on_hit(src: Dictionary, tgt: Dictionary, dmg: int, basic: bool = false,
 						battle._vfx._hit_spark(o)   # 每个被溅射敌人身上一记立式火花(胸高billboard·地板高度盖不住)
 			"p2eq_005":   # 双生匕首: 命中概率追加一刀双生刺击
 				if battle._battle_rng.randf() < [0.5, 0.75, 1.0][si]:
-					battle._damage._apply_damage_from(src, tgt, battle._atk_dmg(src, [0.7, 0.8, 1.0][si], tgt), Color("#ff4444"), 0.0, false, true)
+					battle._damage._apply_damage_from(src, tgt, battle._atk_dmg(src, [0.65, 0.70, 0.75][si], tgt), Color("#ff4444"), 0.0, false, true)   # 005 双生匕首追加刺击(11-28 逐件审用户: 70/80/100% → 65/70/75%)
 					battle._vfx.twin_strike(tgt["pos"])   # ★追加刺击要看得见(2026-09-07: 实拍确认原本零演出)
 			"p2eq_023":   # 火珊瑚(被动): 每段额外灼烧 + 充能
 				## ★★2026-08-31 用户:「炽热火珊瑚改为每段普攻施加灼烧和获得法力而不是每段伤害」
