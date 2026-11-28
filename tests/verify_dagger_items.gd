@@ -113,11 +113,11 @@ func _ready() -> void:
 	var mid := _mk("right", c + Vector2(0, 0))
 	var far := _mk("right", c + Vector2(400, 0))
 	_place([me, mid, far])
-	_adv(5.9, [me])
+	_adv(D.KNIFE_IV - 0.1, [me])
 	var early: int = int(_ds.stat["knife"])
 	_adv(2.0, [me])
 	var w109: float = float(D.KNIFE_FLAT[2]) + D.KNIFE_ATK * 100.0
-	_ok("109 第 6 秒射(5.9 秒没射); 挡在中间的挨 %.0f 魔法, 最远的不挨" % w109,
+	_ok("109 第 %.0f 秒射(早 0.1 秒没射); 挡在中间的挨 %.0f 魔法, 最远的不挨" % [D.KNIFE_IV, w109],
 		early == 0 and int(_ds.stat["knife"]) == 1 and _near(_lost(mid), w109) and _lost(far) == 0.0,
 		"早 %d · 射 %d · 中 %.0f · 远 %.0f" % [early, int(_ds.stat["knife"]), _lost(mid), _lost(far)])
 
