@@ -440,6 +440,14 @@ func _apply_basic_hit_from(src: Dictionary, u: Dictionary, dmg: int, col: Color,
 	_apply_damage_from(src, u, dmg, col, extra_ls, raw, false, false, false, false, true)
 
 
+## 054 本局「无视闪避 N 次」(11-28 逐件审: 原来永远「暂无记录」): 目标有闪避、这一下被瞄准镜跳过判定 ⇒ 记这一下【本该被闪掉的概率】。
+##   不掷骰(不碰随机流 ⇒ 不改对局结果), 所以记期望: 打 12 下 50% 闪避的敌人 = 6 次, 不是 12 次(原来每下记 1, 把没闪的也算进去, 11-28 #14 自查)
+##   (从 _apply_damage_from 挪出来: 那个函数行数上限 250, arch_budget)
+func _tally_dodge_ign(src: Dictionary, u: Dictionary, no_dodge: bool) -> void:
+	if not no_dodge and float(u.get("dodge_bonus", 0.0)) > 0.0 and bool(src.get("eq_cannot_be_dodged", false)):
+		battle._equip_sys.tally.credit(src, battle._equip_sys.key_of(src, "p2eq_054"), "dodge_ign", minf(1.0, float(u["dodge_bonus"])))
+
+
 ## ★★伤害类型在【函数第一行】就取走(`_dtv`) —— 本函数后面会跑 `_ink_link_transfer`
 ##   (连笔: 受伤 30% 传导给连接对象)、`_staff_syn.add_mana`(法器涨法力可触发技能) 等
 ##   **会自己打伤害**的逻辑; 那些嵌套伤害各自走一遍 `_resolve_dmg`, 等回到这里时
@@ -467,12 +475,8 @@ func _apply_damage_from(src: Dictionary, u: Dictionary, dmg: int, _col: Color, e
 	# pre_crit=true: 该 raw 段的暴击已在上游算进 dmg(如手里剑真伤段=暴击总伤的一部分)→ 此处不再掷真伤暴击(防二次暴击)
 	if u.get("_assembling", false):   # 机甲组装期免疫一切攻击(用户2026-07-16)
 		return
-	# 闪避 (目标 dodge_bonus); 瞄准镜054: 攻击者伤害无视闪避 (必中)
-	# no_dodge: 吸取类必中(用户2026-07-22「吸取不可以被闪避或暴击」)
-	## 054 本局「无视闪避 N 次」(11-28 逐件审: 原来永远「暂无记录」): 目标有闪避、这一下被瞄准镜跳过判定 ⇒ 记这一下【本该被闪掉的概率】。
-	##   不掷骰(不碰随机流 ⇒ 不改对局结果), 所以记期望: 打 12 下 50% 闪避的敌人 = 6 次, 不是 12 次(原来每下记 1, 把没闪的也算进去, 11-28 #14 自查)
-	if not no_dodge and float(u.get("dodge_bonus", 0.0)) > 0.0 and bool(src.get("eq_cannot_be_dodged", false)):
-		battle._equip_sys.tally.credit(src, battle._equip_sys.key_of(src, "p2eq_054"), "dodge_ign", minf(1.0, float(u["dodge_bonus"])))
+	# 闪避 (目标 dodge_bonus); 瞄准镜054: 攻击者伤害无视闪避 (必中); no_dodge: 吸取类必中(用户2026-07-22「吸取不可以被闪避或暴击」)
+	_tally_dodge_ign(src, u, no_dodge)   # 054 本局「无视闪避 N 次」(见函数头注)
 	if not no_dodge and u.get("dodge_bonus", 0.0) > 0.0 and not src.get("eq_cannot_be_dodged", false) and battle._battle_rng.randf() < u["dodge_bonus"]:
 		battle._vfx._float_text(u["pos"] + Vector2(0, -40), "闪避", battle._VC.color_of("dodge-num"))   # 走飘字色表, 不再手抄 #a0e8ff
 		AttackRhythm.play_passive(battle, u, "dodge")   # 有闪避动作的龟(猎人)闪一下

@@ -4535,8 +4535,8 @@ msgstr "[Mana] When full, slashes random enemies 5/6/8 times. Overflow healing b
 msgid "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾。每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
 msgstr "On spawn, gains a Magic Shield equal to {C:MagicShield.SEAWEED_MAXHP_PCT%}% of max health. Every {C:EquipTickSystem.JELLY_IV} seconds, gains a {C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% max health shield for {C:BattleDamage.COMMON_SHIELD_SEC} seconds."
 
-msgid "每次被攻击或技能命中时叠加 1 层硬化，每层提供 1/1.5/2 护甲和魔抗（上限 {C:EquipSystem.URCHIN_CAP} 层），层数达到上限时获得护盾。"
-msgstr "Gains 1 Harden stack whenever hit by an attack or ability. Each stack grants 1/1.5/2 Armor and Magic Resist (max {C:EquipSystem.URCHIN_CAP} stacks). At max stacks, gains a shield."
+msgid "每次被攻击或技能命中时叠加 1 层硬化，每层提供 2/3/4 护甲和魔抗（上限 {C:EquipSystem.URCHIN_CAP} 层），层数达到上限时获得护盾。"
+msgstr "Gains 1 Harden stack whenever hit by an attack or ability. Each stack grants 2/3/4 Armor and Magic Resist (max {C:EquipSystem.URCHIN_CAP} stacks). At max stacks, gains a shield."
 
 msgid "每次被攻击或技能命中时叠加 1 层硬化，每层提供 {C:EquipTickSystem.FORTRESS_HARDEN_INC} 护甲和魔抗。达到 {C:EquipTickSystem.FORTRESS_CAP} 层后，每 {C:EquipTickSystem.FORTRESS_IV} 秒对全体敌人汲取生命。"
 msgstr "Gains 1 Harden stack whenever hit by an attack or ability, each granting {C:EquipTickSystem.FORTRESS_HARDEN_INC} Armor and Magic Resist. At {C:EquipTickSystem.FORTRESS_CAP} stacks, drains health from all enemies every {C:EquipTickSystem.FORTRESS_IV} seconds."
@@ -4556,8 +4556,8 @@ msgstr "Every {C:EquipTickSystem.SHELL_IV} seconds, heals 30/45/60 + 5/9/15% of 
 msgid "每 {C:EquipTickSystem.ANEMONE_IV} 秒治疗携带者与生命百分比最低的友军。每累计提供 200/180/150 点治疗获得 1 层海葵。"
 msgstr "Every {C:EquipTickSystem.ANEMONE_IV} seconds, heals itself and the ally with the lowest health percentage. Gains 1 Anemone stack for every 200/180/150 healing provided."
 
-msgid "每 {C:EquipTickSystem.DUMBBELL_IV} 秒获得 1 层锻炼，使最大生命值+40/75/110，并投掷哑铃击飞最近的敌人。"
-msgstr "Every {C:EquipTickSystem.DUMBBELL_IV} seconds, gains 1 Workout stack for +40/75/110 Max Health and throws a dumbbell that knocks up the nearest enemy."
+msgid "每 {C:EquipTickSystem.DUMBBELL_IV} 秒获得 1 层锻炼，提供 40/75/110 最大生命值，并投掷哑铃击飞最近的敌人。"
+msgstr "Every {C:EquipTickSystem.DUMBBELL_IV} seconds, gains 1 Workout stack granting 40/75/110 Max Health and throws a dumbbell that knocks up the nearest enemy."
 
 msgid "攻击命中后，施加 7.5/10/15% 攻击力的流血层数。"
 msgstr "On hit, applies Bleed stacks equal to 7.5/10/15% of Attack."
@@ -4598,7 +4598,7 @@ msgstr "Each attack and ability hit splashes 15/28/50% of its damage around the 
 msgid "【法力】充满时进行 {C:CrystalSystem.SWEEP_ARC_DEG}° 水晶射线扫射并偷取魔抗。【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆。"
 msgstr "[Mana] When full, sweeps a crystal ray across {C:CrystalSystem.SWEEP_ARC_DEG}° and steals Magic Resist. [Mini Crystal] Detonates at {C:CrystalSystem.MINI_STACK_MAX} stacks."
 
-msgid "登场时召唤一只【亡灵骷髅】，其受到的任何攻击均只造成 1 点伤害。"
+msgid "登场时召唤一只【亡灵骷髅】，其受到的任何攻击均只造成 1 伤害。"
 msgstr "On spawn, summons an [Undead Skeleton] that takes only 1 damage from any attack."
 
 msgid "彻底阵亡时在原位变为一只【海螺虫】继续战斗，并随机携带 3 件装备。"
@@ -4607,8 +4607,8 @@ msgstr "When the holder dies for good, it turns into a [Conch Bug] that fights o
 msgid "每 {C:EquipTickSystem.DOLL_IV} 秒派出小熊撞击最近的敌人。派出 {C:EquipTickSystem.DOLL_BEARS_TO_SUMMON} 只小熊后召唤一只【大熊】。"
 msgstr "Every {C:EquipTickSystem.DOLL_IV} seconds, sends a little bear to ram the nearest enemy. After sending {C:EquipTickSystem.DOLL_BEARS_TO_SUMMON} little bears, summons a [Big Bear]."
 
-msgid "每秒回复 2/5/10+携带者最大生命值 0.3/0.8/1.2% 的生命值。孵化进度满 {C:EquipTickSystem.EGG_FULL} 时获得 1 点临时等级，上限 3/4/5 级。"
-msgstr "Heals 2/5/10 + 0.3/0.8/1.2% of max health per second. Gains 1 temporary level each time hatching reaches {C:EquipTickSystem.EGG_FULL}, up to 3/4/5 levels."
+msgid "每秒回复（2/5/10 + 0.3/0.8/1.2% 最大生命值）生命值。孵化进度满 {C:EquipTickSystem.EGG_FULL} 时获得 1 点临时等级，上限 3/4/5 级。"
+msgstr "Heals (2/5/10 + 0.3/0.8/1.2% max health) per second. Gains 1 temporary level each time hatching reaches {C:EquipTickSystem.EGG_FULL}, up to 3/4/5 levels."
 
 msgid "蜡烛每 {C:EquipSystem.CANDLE_IV} 秒切换阶段：微弱阶段持续治疗，燃烧阶段爆燃并施加灼烧。"
 msgstr "The candle switches phase every {C:EquipSystem.CANDLE_IV} seconds: the Flicker phase heals over time; the Blaze phase flares up and applies Burn."
@@ -4616,8 +4616,8 @@ msgstr "The candle switches phase every {C:EquipSystem.CANDLE_IV} seconds: the F
 msgid "攻击叠加放大层数，每层提供 1/2/5% 增伤。每 {C:SignalWaveSystem.EVERY} 层爆发一道弧形电磁波。"
 msgstr "Attacks build Amplify stacks, each granting 1/2/5% Damage Amp. Every {C:SignalWaveSystem.EVERY} stacks, releases an arcing electromagnetic wave."
 
-msgid "每 3 次攻击射出竹箭，命中后永久提升最大生命值 50/70/90。"
-msgstr "Every 3 attacks, fires a bamboo arrow. On hit, permanently gains 50/70/90 Max Health."
+msgid "每 3 次攻击射出竹箭，命中后提升最大生命值 50/70/90，持续到本局对局结束。"
+msgstr "Every 3 attacks, fires a bamboo arrow. On hit, gains 50/70/90 Max Health until the match ends."
 
 msgid "登场时给予 1/2/3 名敌人各一把古灵精怪枪。之后每 {C:EquipSystem.FPGA_IV} 秒随机抽取 1/2/4 个状态。"
 msgstr "On spawn, gives 1/2/3 enemies a Trickster Gun each. Then draws 1/2/4 random statuses every {C:EquipSystem.FPGA_IV} seconds."
@@ -4652,19 +4652,19 @@ msgstr "Every {C:EquipSystem.XBOW_IV} seconds, fires 1/2/3 bolts at the farthest
 msgid "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发子弹，命中的目标永久失去 1/2/3 护甲。"
 msgstr "Every {C:EquipSystem.GATLING_IV} seconds, fires 20/30/60 bullets. Targets hit permanently lose 1/2/3 Armor."
 
-msgid "攻击和技能每段命中有 50/75/100% 概率追加一次 70/80/100% 攻击力刺击。"
+msgid "攻击和技能每段命中有 50/75/100% 几率追加一次 70/80/100% 攻击力刺击。"
 msgstr "Each attack and ability hit has a 50/75/100% chance to add a stab dealing 70/80/100% Attack."
 
 msgid "每 {C:EquipSystem.PISTOL_IV} 秒打出一道贯穿激光，对首个敌人造成 150/200/280% 攻击力的伤害并施加流血。"
 msgstr "Every {C:EquipSystem.PISTOL_IV} seconds, fires a piercing laser that deals 150/200/280% Attack to the first enemy and applies Bleed."
 
-msgid "每 {C:EquipSystem.REVOLVER_IV} 秒射出 1 发子弹，造成 150/310/1200 点物理伤害。"
+msgid "每 {C:EquipSystem.REVOLVER_IV} 秒射出 1 发子弹，造成 150/310/1200 物理伤害。"
 msgstr "Every {C:EquipSystem.REVOLVER_IV} seconds, fires 1 bullet that deals 150/310/1200 physical damage."
 
 msgid "每 {C:EquipSystem.SHOTGUN_IV} 秒打出 12/14/18 颗弹珠。被 {C:EquipSystem.SHOTGUN_STUN_HITS} 颗及以上弹珠命中的敌人眩晕 {C:RealtimeBattle3DScene.CTRL_SEC} 秒。"
 msgstr "Every {C:EquipSystem.SHOTGUN_IV} seconds, fires 12/14/18 pellets. Enemies hit by {C:EquipSystem.SHOTGUN_STUN_HITS} or more pellets are stunned for {C:RealtimeBattle3DScene.CTRL_SEC} seconds."
 
-msgid "累计造成 {C:HookBombSystem.TRIGGER_DMG} 点伤害后投出钩索炸弹，持续造成伤害，直到目标死亡。"
+msgid "累计造成 {C:HookBombSystem.TRIGGER_DMG} 伤害后投出钩索炸弹，持续造成伤害，直到目标死亡。"
 msgstr "After dealing {C:HookBombSystem.TRIGGER_DMG} total damage, throws a hook bomb that keeps dealing damage until the target dies."
 
 msgid "被击飞的敌人获得靶子标记。每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出一枚飞镖。"
@@ -4697,7 +4697,7 @@ msgstr "Gains attack speed after casting an ability. Attacks apply a [Spirit Fla
 msgid "生命值首次低于 {C:EqSpiritBatch.GHOST_HP_LINE%}% 时获得 50/80/160% 最大生命值的幽灵护盾，破碎时诅咒敌人。"
 msgstr "The first time health drops below {C:EqSpiritBatch.GHOST_HP_LINE%}%, gains a Ghost Shield equal to 50/80/160% of max health. When it breaks, it curses enemies."
 
-msgid "每次攻击获得 {C:EqPotionBatch.LIVER_ENERGY} 点龟能与 3/5/7% 攻击速度，可无限叠加。"
+msgid "每次攻击获得 {C:EqPotionBatch.LIVER_ENERGY} 龟能与 3/5/7% 攻击速度，可无限叠加。"
 msgstr "Each attack grants {C:EqPotionBatch.LIVER_ENERGY} Energy and 3/5/7% attack speed, stacking infinitely."
 
 msgid "登场第 {C:EqPotionBatch.BREW_AT} 秒饮用药水：免疫控制效果直到本战场结束，并提升多项属性。"
@@ -4733,7 +4733,7 @@ msgstr "Each attack grants a shield and deals bonus magic damage."
 msgid "每 {C:EqBowBatch.RAIN_IV} 秒在敌人最密集处降下一轮箭雨。目标每远离 {C:EqBowBatch.AMP_PER_PX} 码，攻击、技能与箭雨对其造成的伤害提升 3/4/5%。"
 msgstr "Every {C:EqBowBatch.RAIN_IV} seconds, rains arrows on the densest group of enemies. For every {C:EqBowBatch.AMP_PER_PX} units of distance, attacks, abilities and arrow rain deal 3/4/5% more damage to the target."
 
-msgid "释放技能后连续射出竹箭贯穿敌人，每穿过一个敌人偷取 0.5/0.5/1 点龟能。"
+msgid "释放技能后连续射出竹箭贯穿敌人，每穿过一个敌人偷取 0.5/0.5/1 龟能。"
 msgstr "After casting an ability, fires a burst of bamboo arrows that pierce enemies, stealing 0.5/0.5/1 Energy per enemy pierced."
 
 msgid "生成一把【小手枪】协同攻击。"
@@ -4742,8 +4742,8 @@ msgstr "Creates a [Little Pistol] that attacks alongside."
 msgid "附近有敌人时，每 {C:EqGunBatch.EEL_IV} 秒左右两管交替开火：左管发射锥形霰弹，右管发射可连锁全场的电击弹。"
 msgstr "With enemies nearby, the two barrels fire in turn every {C:EqGunBatch.EEL_IV} seconds: the left fires a cone of buckshot, the right fires a shock round that can chain across the field."
 
-msgid "在身后生成一座【急救塔】，攻击对敌人造成伤害，并为生命百分比最低的友军回复生命值。"
-msgstr "Creates an [Aid Tower] behind it. Its attacks damage enemies and heal the ally with the lowest health percentage."
+msgid "在身后生成一座【急救塔】。"
+msgstr "Creates an [Aid Tower] behind it."
 
 msgid "登场时召唤一架直升机进行扫射。直升机龟能满时沿航线发动地毯轰炸。"
 msgstr "On spawn, summons a gyrocopter that strafes enemies. At full Energy, it carpet-bombs along its route."
@@ -4796,7 +4796,7 @@ msgstr "Every {C:IncenseStoneSystem.EMP_IV} seconds, empowers the next {C:Incens
 msgid "阵亡时立起墓碑：全队获得 12/22/35% 增伤，并每 {C:EqRelicBatch.STELE_BOLT_IV} 秒砸下石雷。"
 msgstr "On death, raises an Tombstone: the team gains 12/22/35% Damage Amp, and it drops a stone bolt every {C:EqRelicBatch.STELE_BOLT_IV} seconds."
 
-msgid "每 {C:ShieldSynergySystem.HOLY_PERIOD} 秒获得 {C:ShieldSynergySystem.HOLY_AMOUNT} 点圣光护盾。圣光护盾存在时，携带者每次被攻击或技能命中，对攻击者造成 {C:ShieldSynergySystem.RIPOSTE_FLAT} 点真实伤害。"
+msgid "每 {C:ShieldSynergySystem.HOLY_PERIOD} 秒获得 {C:ShieldSynergySystem.HOLY_AMOUNT} 点圣光护盾。圣光护盾存在时，携带者每次被攻击或技能命中，对攻击者造成 {C:ShieldSynergySystem.RIPOSTE_FLAT} 真实伤害。"
 msgstr "Gains {C:ShieldSynergySystem.HOLY_AMOUNT} Holy Shield every {C:ShieldSynergySystem.HOLY_PERIOD} seconds. While the Holy Shield holds, each attack or ability hit taken deals {C:ShieldSynergySystem.RIPOSTE_FLAT} true damage to the attacker."
 
 msgid "登场时召唤【斧头】。小木斧会随【砍伐经验】进化。"
@@ -5141,17 +5141,17 @@ msgstr "[Mana] When full, slashes random enemies 5/6/8 times, each dealing (40/5
 msgid "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾，该护盾只吸收魔法伤害。\n每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
 msgstr "On spawn, gains a Magic Shield equal to {C:MagicShield.SEAWEED_MAXHP_PCT%}% of max health that absorbs only magic damage.\nEvery {C:EquipTickSystem.JELLY_IV} seconds, gains a shield of {C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% of max health for {C:BattleDamage.COMMON_SHIELD_SEC} seconds."
 
-msgid "每次被攻击或技能命中时获得 1 层硬化，每层提供 1/1.5/2 护甲和魔抗（上限 {C:EquipSystem.URCHIN_CAP} 层）。\n层数达到上限时获得【海胆护盾】，护盾值为 100/170/250+携带者最大生命值的 5/12/20%，该护盾在 {C:EquipSystem.URCHIN_DECAY} 秒内逐渐衰减。"
-msgstr "Gains 1 Harden stack whenever hit by an attack or ability. Each stack grants 1/1.5/2 Armor and Magic Resist (max {C:EquipSystem.URCHIN_CAP} stacks).\nAt max stacks, gains an [Urchin Shield] of 100/170/250 + 5/12/20% of max health that decays over {C:EquipSystem.URCHIN_DECAY} seconds."
+msgid "每次被攻击或技能命中时获得 1 层硬化，每层提供 2/3/4 护甲和魔抗（上限 {C:EquipSystem.URCHIN_CAP} 层）。\n层数达到上限时获得（200/350/500 + 10/15/25% 最大生命值）【海胆护盾】，该护盾在 {C:EquipSystem.URCHIN_DECAY} 秒内逐渐衰减。"
+msgstr "Gains 1 Harden stack whenever hit by an attack or ability. Each stack grants 2/3/4 Armor and Magic Resist (max {C:EquipSystem.URCHIN_CAP} stacks).\nAt max stacks, gains an [Urchin Shield] of (200/350/500 + 10/15/25% max health) that decays over {C:EquipSystem.URCHIN_DECAY} seconds."
 
-msgid "每次被攻击或技能命中时获得 1 层硬化，每层提供 {C:EquipTickSystem.FORTRESS_HARDEN_INC} 护甲和魔抗（上限 {C:EquipTickSystem.FORTRESS_CAP} 层）。\n硬化层数达到上限时立即汲取一次，此后每 {C:EquipTickSystem.FORTRESS_IV} 秒对全体敌人汲取生命，每名敌人受到相当于 80/100/250% 护甲与魔抗之和的魔法伤害。每汲取 1 名敌人，回复 50/100/250 点生命值，外加相当于携带者已损失生命值 {C:EquipTickSystem.FORTRESS_HEAL_LOST%}% 的生命值。\n汲取对训龟大师与屏障中的龟蛋无效。"
-msgstr "Gains 1 Harden stack whenever hit by an attack or ability, each granting {C:EquipTickSystem.FORTRESS_HARDEN_INC} Armor and Magic Resist (max {C:EquipTickSystem.FORTRESS_CAP} stacks).\nAt max stacks, drains immediately, then drains health from all enemies every {C:EquipTickSystem.FORTRESS_IV} seconds. Each enemy takes magic damage equal to 80/100/250% of the holder's combined Armor and Magic Resist. For each enemy drained, heals 50/100/250 plus {C:EquipTickSystem.FORTRESS_HEAL_LOST%}% of own missing health.\nThe drain doesn't affect the Turtle Trainer or shielded Turtle Eggs."
+msgid "每次被攻击或技能命中时获得 1 层硬化，每层提供 {C:EquipTickSystem.FORTRESS_HARDEN_INC} 护甲和魔抗（上限 {C:EquipTickSystem.FORTRESS_CAP} 层）。\n硬化层数达到上限时立即汲取一次，此后每 {C:EquipTickSystem.FORTRESS_IV} 秒对全体敌人汲取生命，每名敌人受到相当于 80/100/250% 护甲与魔抗之和的魔法伤害。每汲取 1 名敌人，回复 50/100/250 生命值，外加相当于携带者已损失生命值 {C:EquipTickSystem.FORTRESS_HEAL_LOST%}% 的生命值。"
+msgstr "Gains 1 Harden stack whenever hit by an attack or ability, each granting {C:EquipTickSystem.FORTRESS_HARDEN_INC} Armor and Magic Resist (max {C:EquipTickSystem.FORTRESS_CAP} stacks).\nAt max stacks, drains immediately, then drains health from all enemies every {C:EquipTickSystem.FORTRESS_IV} seconds. Each enemy takes magic damage equal to 80/100/250% of the holder's combined Armor and Magic Resist. For each enemy drained, heals 50/100/250 plus {C:EquipTickSystem.FORTRESS_HEAL_LOST%}% of own missing health."
 
-msgid "每累计反伤 300/270/230 点伤害，便获得 50/70/200 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并使下次攻击命中时对目标施加 30/50/90 层流血。\n反伤命中时，对目标施加 {C:ThornCut.AMP_CUT%}% 治疗削减和护盾削减，持续 {C:ThornCut.CUT_SEC} 秒。"
+msgid "每累计反伤 300/270/230 伤害，便获得 50/70/200 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并使下次攻击命中时对目标施加 30/50/90 层流血。\n反伤命中时，对目标施加 {C:ThornCut.AMP_CUT%}% 治疗削减和护盾削减，持续 {C:ThornCut.CUT_SEC} 秒。"
 msgstr "For every 300/270/230 damage reflected, gains a 50/70/200 shield for {C:BattleDamage.COMMON_SHIELD_SEC} seconds, and the next attack hit applies 30/50/90 Bleed.\nReflected hits apply {C:ThornCut.AMP_CUT%}% Grievous Wounds and shield reduction for {C:ThornCut.CUT_SEC} seconds."
 
-msgid "每段受到的非真实伤害减少 3/6/10 点。\n每 {C:EquipTickSystem.IRONWALL_IV} 秒生成总量为 100/250/400+携带者最大生命值 {C:EquipTickSystem.IRONWALL_MAXHP_PCT%}% 的护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，由包括携带者在内的全队平均分摊，龟蛋与训龟大师除外。"
-msgstr "Reduces each instance of non-true damage taken by 3/6/10.\nEvery {C:EquipTickSystem.IRONWALL_IV} seconds, creates a shield totaling 100/250/400 + {C:EquipTickSystem.IRONWALL_MAXHP_PCT%}% of max health for {C:BattleDamage.COMMON_SHIELD_SEC} seconds, split evenly across the whole team including the holder (Turtle Eggs and the Turtle Trainer excluded)."
+msgid "每段受到的非真实伤害减少 3/6/10 点。\n每 {C:EquipTickSystem.IRONWALL_IV} 秒生成总量为（100/250/400 + {C:EquipTickSystem.IRONWALL_MAXHP_PCT%}% 最大生命值）的护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，由包括携带者在内的全队平均分摊。"
+msgstr "Reduces each instance of non-true damage taken by 3/6/10.\nEvery {C:EquipTickSystem.IRONWALL_IV} seconds, creates a shield totaling 100/250/400 + {C:EquipTickSystem.IRONWALL_MAXHP_PCT%}% of max health for {C:BattleDamage.COMMON_SHIELD_SEC} seconds, split evenly across the whole team including the holder."
 
 msgid "免疫击飞与斩杀。\n每 {C:EquipTickSystem.ANCHOR_IV} 秒为生命百分比最低的友军回复相当于携带者最大生命值 0.1/0.2/3% 的生命值，累计治疗达到 {C:EquipTickSystem.ANCHOR_ACC_PER_CHARGE} 点时获得 1 点沉锚充能。\n持有沉锚充能时，攻击速度提升 {C:EquipTickSystem.ANCHOR_ASPD%}%。\n攻击时消耗 1 点充能，击飞最近的敌人，造成（40/60/300% 护甲与魔抗之和 + 6/15/70% 目标最大生命值）物理伤害，并使其眩晕 {C:RealtimeBattle3DScene.CTRL_SEC} 秒。"
 msgstr "Immune to knock-ups and executes.\nEvery {C:EquipTickSystem.ANCHOR_IV} seconds, heals the lowest-health ally for 0.1/0.2/3% of the holder's max health. Gains 1 Anchor charge for every {C:EquipTickSystem.ANCHOR_ACC_PER_CHARGE} healing done.\nWhile holding Anchor charges, gains {C:EquipTickSystem.ANCHOR_ASPD%}% attack speed.\nAttacks spend 1 charge to knock up the nearest enemy, dealing (40/60/300% of combined Armor and Magic Resist + 6/15/70% of the target's max health) physical damage and stunning it for {C:RealtimeBattle3DScene.CTRL_SEC} seconds."
@@ -5159,11 +5159,11 @@ msgstr "Immune to knock-ups and executes.\nEvery {C:EquipTickSystem.ANCHOR_IV} s
 msgid "每 {C:EquipTickSystem.SHELL_IV} 秒回复（30/45/60 + 5/9/15% 最大生命值）生命值，受治疗增幅影响。"
 msgstr "Every {C:EquipTickSystem.SHELL_IV} seconds, heals 30/45/60 + 5/9/15% of max health. Affected by healing amplification."
 
-msgid "每 {C:EquipTickSystem.ANEMONE_IV} 秒为携带者和生命百分比最低的友军回复 30/45/60+目标已损失生命值 12/14/18% 的生命值。\n每累计提供 200/180/150 点实际治疗获得 1 层海葵，每层使治疗与护盾强度+8/9/10%。"
-msgstr "Every {C:EquipTickSystem.ANEMONE_IV} seconds, heals itself and the ally with the lowest health percentage for 30/45/60 + 12/14/18% of the target's missing health.\nGains 1 Anemone stack for every 200/180/150 actual healing provided; each stack grants +8/9/10% Heal Power and Shield Power."
+msgid "每 {C:EquipTickSystem.ANEMONE_IV} 秒为携带者和生命百分比最低的友军回复（30/45/60 + 12/14/18% 目标已损失生命值）生命值。\n每累计提供 200/180/150 点实际治疗获得 1 层海葵，每层提供 8/9/10% 治疗与护盾强度。"
+msgstr "Every {C:EquipTickSystem.ANEMONE_IV} seconds, heals itself and the ally with the lowest health percentage for (30/45/60 + 12/14/18% of the target's missing health).\nGains 1 Anemone stack for every 200/180/150 actual healing provided; each stack grants 8/9/10% Heal Power and Shield Power."
 
-msgid "每 {C:EquipTickSystem.DUMBBELL_IV} 秒获得 1 层锻炼，每层使最大生命值与当前生命值+40/75/110。锻炼层数在本局对局中保留到下路与终极战场，开始新对局时重置。获得锻炼时立即投掷哑铃砸向最近的敌人，造成相当于携带者最大生命值 5/7/10% 的物理伤害，并将其击飞。"
-msgstr "Every {C:EquipTickSystem.DUMBBELL_IV} seconds, gains 1 Workout stack for +40/75/110 max and current health. Workout stacks carry into the Bottom Lane and Final Battle of the same match and reset in a new match. Each time it gains a stack, it throws a dumbbell at the nearest enemy, dealing physical damage equal to 5/7/10% of own max health and knocking it up."
+msgid "每 {C:EquipTickSystem.DUMBBELL_IV} 秒获得 1 层锻炼，每层提供 40/75/110 最大生命值并回复等量生命值。锻炼层数在本局对局中保留到下路与终极战场，开始新对局时重置。获得锻炼时立即投掷哑铃砸向最近的敌人，造成相当于携带者最大生命值 5/7/10% 的物理伤害，并将其击飞。"
+msgstr "Every {C:EquipTickSystem.DUMBBELL_IV} seconds, gains 1 Workout stack granting 40/75/110 Max Health and healing the same amount. Workout stacks carry into the Bottom Lane and Final Battle of the same match and reset in a new match. Each time it gains a stack, it throws a dumbbell at the nearest enemy, dealing physical damage equal to 5/7/10% of own max health and knocking it up."
 
 msgid "攻击命中后，对目标施加相当于 7.5/10/15% 攻击力的流血层数。"
 msgstr "On hit, applies Bleed stacks equal to 7.5/10/15% of Attack to the target."
@@ -5174,7 +5174,7 @@ msgstr "Every {C:EquipTickSystem.BARNACLE_IV} seconds, tethers to the ally with 
 msgid "每 {C:EquipSystem.EMBER_IV} 秒向最近的敌人抛出一个火瓶，命中时造成 40/60/100 真实伤害，施加（20/35/60 + 10/15/20% 攻击力）层灼烧，并施加【真火】，持续 {C:EquipSystem.EMBER_TRUEFIRE_SEC} 秒。【真火】使目标受到的灼烧伤害转化为真实伤害，对龟蛋的灼烧伤害降低 {C:EquipSystem.EMBER_TRUEFIRE_EGG_REDUCE}%。"
 msgstr "Every {C:EquipSystem.EMBER_IV} seconds, throws a fire flask at the nearest enemy. On hit, deals 40/60/100 true damage, applies (20/35/60 + 10/15/20% Attack) Burn, and applies [True Flame] for {C:EquipSystem.EMBER_TRUEFIRE_SEC} seconds. [True Flame] makes Burn damage the target takes true damage; Burn damage to Turtle Eggs is reduced by {C:EquipSystem.EMBER_TRUEFIRE_EGG_REDUCE}%."
 
-msgid "被动：攻击命中时额外施加（2/5/8 + 7/11/15% 攻击力）层灼烧。\n【法力】充满时，蓄力后朝敌方挥出一道火焰波，在 {C:EquipSystem.CORAL_ARC_DEG} 度扇形内推进，对扫过的敌人施加 40/60/90 层灼烧。\n<span style=\"color:#8a93a0\">攻击命中时回复 {C:EquipSystem.CORAL_MANA_PER_HIT} 点法力，火焰波施加的灼烧不回复法力。</span>"
+msgid "被动：攻击命中时额外施加（2/5/8 + 7/11/15% 攻击力）层灼烧。\n【法力】充满时，蓄力后朝敌方挥出一道火焰波，在 {C:EquipSystem.CORAL_ARC_DEG} 度扇形内推进，对扫过的敌人施加 40/60/90 层灼烧。\n<span style=\"color:#8a93a0\">攻击命中时回复 {C:EquipSystem.CORAL_MANA_PER_HIT} 法力，火焰波施加的灼烧不回复法力。</span>"
 msgstr "Passive: attack hits apply (2/5/8 + 7/11/15% Attack) bonus Burn.\n[Mana] When full, charges up and sweeps a fire wave toward the enemy across a {C:EquipSystem.CORAL_ARC_DEG}° cone, applying 40/60/90 Burn to enemies it passes.\n<span style=\"color:#8a93a0\">Attack hits restore {C:EquipSystem.CORAL_MANA_PER_HIT} mana; Burn from the fire wave doesn't restore mana.</span>"
 
 msgid "装备时即拥有 3 层吐息，之后每 {C:RealtimeBattle3DScene.EQ_TICK} 秒获得 1 层。\n达到 3 层时重置层数，召唤喷火龙从携带者位置飞向最靠近敌群中心的敌人，直至飞过最远的敌人。龙经过的直线上，敌人受到（45/80/120 + 100% 攻击力）魔法伤害并被施加 20/35/50 层灼烧，友军与携带者回复（45/80/120 + 100% 攻击力）生命值。"
@@ -5183,7 +5183,7 @@ msgstr "Starts with 3 Breath stacks when equipped, then gains 1 every {C:Realtim
 msgid "每 {C:EquipTickSystem.THUNDER_IV} 秒降下 1/2/3 道雷，每道雷电击 1 名随机敌人，造成 100% 攻击力的真实伤害。"
 msgstr "Every {C:EquipTickSystem.THUNDER_IV} seconds, calls down 1/2/3 lightning bolts, each striking 1 random enemy for 100% Attack as true damage."
 
-msgid "【法力】充满时，朝随机敌人发射连锁闪电，造成（25/40/70 + {C:EquipSystem.CHAIN_ATK_COEF%}% 攻击力）魔法伤害，在敌人之间跳跃，共命中 7/10/15 次，优先跳向未命中的敌人，可重复命中同一目标。\n<span style=\"color:#8a93a0\">攻击命中时回复 {C:EquipSystem.THUNDER_MANA_PER_HIT} 点法力。</span>"
+msgid "【法力】充满时，朝随机敌人发射连锁闪电，造成（25/40/70 + {C:EquipSystem.CHAIN_ATK_COEF%}% 攻击力）魔法伤害，在敌人之间跳跃，共命中 7/10/15 次，优先跳向未命中的敌人，可重复命中同一目标。\n<span style=\"color:#8a93a0\">攻击命中时回复 {C:EquipSystem.THUNDER_MANA_PER_HIT} 法力。</span>"
 msgstr "[Mana] When full, fires chain lightning at a random enemy, dealing (25/40/70 + {C:EquipSystem.CHAIN_ATK_COEF%}% Attack) magic damage and bouncing between enemies for 7/10/15 hits in total. It prefers enemies not yet hit and can hit the same target again.\n<span style=\"color:#8a93a0\">Attack hits restore {C:EquipSystem.THUNDER_MANA_PER_HIT} mana.</span>"
 
 msgid "每 3 秒充能就绪，下一次攻击命中时对目标追加 30/40/50 魔法伤害并使其眩晕 2.5/2.5/3 秒，消耗 1 层电击。装备时拥有 3/4/5 层电击，层数每个战场重置。层数为 0 时效果停止，装备保留。"
@@ -5192,17 +5192,17 @@ msgstr "Charges up every 3 seconds. The next attack hit deals 30/40/50 bonus mag
 msgid "每 {C:IceSystem.VIAL_IV} 秒向最近的敌人抛出一个冰瓶，命中时造成（{C:IceSystem.VIAL_DMG_BASE} + {C:IceSystem.VIAL_DMG_ATK%}% 攻击力 + {C:IceSystem.VIAL_DMG_MAXHP%}% 目标最大生命值）魔法伤害并将其击退，同时施加冰寒，使其移动速度降低 {C:IceSystem.VIAL_MOVE_DOWN%}%、攻击速度降低 {C:IceSystem.VIAL_ASPD_DOWN%}%，持续 {C:IceSystem.VIAL_CHILL_SEC} 秒。"
 msgstr "Every {C:IceSystem.VIAL_IV} seconds, throws an ice flask at the nearest enemy. On hit, deals ({C:IceSystem.VIAL_DMG_BASE} + {C:IceSystem.VIAL_DMG_ATK%}% Attack + {C:IceSystem.VIAL_DMG_MAXHP%}% of the target's max health) magic damage, knocks it back, and applies Chill, reducing its move speed by {C:IceSystem.VIAL_MOVE_DOWN%}% and attack speed by {C:IceSystem.VIAL_ASPD_DOWN%}% for {C:IceSystem.VIAL_CHILL_SEC} seconds."
 
-msgid "【法力】充满时，获得 100/160/250 护盾，直到被打破，并朝最近的敌人推出一条冰道。冰道经过的敌人受到 25/40/60 魔法伤害，被击飞 {C:IceSystem.FISSURE_KNOCK_SEC} 秒并冰封 1/1.8/2.5 秒。"
-msgstr "[Mana] When full, gains a 100/160/250 shield until broken and sends an ice path toward the nearest enemy. Enemies it passes take 25/40/60 magic damage, are knocked up for {C:IceSystem.FISSURE_KNOCK_SEC} seconds, and are frozen for 1/1.8/2.5 seconds."
+msgid "【法力】充满时，获得 100/160/250 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并朝最近的敌人推出一条冰道。冰道经过的敌人受到 25/40/60 魔法伤害，被击飞 {C:IceSystem.FISSURE_KNOCK_SEC} 秒并冰封 1/1.8/2.5 秒。"
+msgstr "[Mana] When full, gains a 100/160/250 shield for {C:BattleDamage.COMMON_SHIELD_SEC} seconds and sends an ice path toward the nearest enemy. Enemies it passes take 25/40/60 magic damage, are knocked up for {C:IceSystem.FISSURE_KNOCK_SEC} seconds, and are frozen for 1/1.8/2.5 seconds."
 
-msgid "【法力】充满时，朝最近的敌人发射 2/2/3 道贯穿光束，每道对直线上的敌人造成 30/35/40 魔法伤害，并施加 1 层【迷你水晶】。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。\n<span style=\"color:#8a93a0\">每道间隔 {C:CrystalSystem.LINE_SEG_GAP} 秒。</span>"
-msgstr "[Mana] When full, fires 2/2/3 piercing beams at the nearest enemy. Each deals 30/35/40 magic damage to enemies in a line and applies 1 [Mini Crystal] stack.\n[Mini Crystal] detonates at {C:CrystalSystem.MINI_STACK_MAX} stacks, dealing magic damage equal to 14/17/20% of the target's max health.\n<span style=\"color:#8a93a0\">Beams fire {C:CrystalSystem.LINE_SEG_GAP} seconds apart.</span>"
+msgid "【法力】充满时，朝最近的敌人发射 2/2/3 道贯穿光束，每道对直线上的敌人造成 30/35/40 魔法伤害，并施加 1 层【迷你水晶】。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。"
+msgstr "[Mana] When full, fires 2/2/3 piercing beams at the nearest enemy. Each deals 30/35/40 magic damage to enemies in a line and applies 1 [Mini Crystal] stack.\n[Mini Crystal] detonates at {C:CrystalSystem.MINI_STACK_MAX} stacks, dealing magic damage equal to 14/17/20% of the target's max health."
 
 msgid "攻击和技能每段命中后，向目标周围的敌人各溅射 15/28/50% 本段伤害的物理伤害。"
 msgstr "Each attack and ability hit splashes physical damage equal to 15/28/50% of that hit to each enemy around the target."
 
-msgid "【法力】充满时，以携带者为中心进行 {C:CrystalSystem.SWEEP_ARC_DEG}° 水晶射线扫射，对扫中的敌人造成 60/130/250 魔法伤害，施加 1 层【迷你水晶】，并偷取其 {C:CrystalSystem.MINI_MR_STEAL%}% 魔抗，持续到本战场结束。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。\n<span style=\"color:#8a93a0\">扫射持续 {C:CrystalSystem.SWEEP_SEC} 秒，跟随携带者移动。</span>"
-msgstr "[Mana] When full, sweeps a crystal ray across {C:CrystalSystem.SWEEP_ARC_DEG}° around itself, dealing 60/130/250 magic damage to enemies hit, applying 1 [Mini Crystal] stack, and stealing {C:CrystalSystem.MINI_MR_STEAL%}% of their Magic Resist until the battle ends.\n[Mini Crystal] detonates at {C:CrystalSystem.MINI_STACK_MAX} stacks, dealing magic damage equal to 14/17/20% of the target's max health.\n<span style=\"color:#8a93a0\">The sweep lasts {C:CrystalSystem.SWEEP_SEC} seconds and follows the holder.</span>"
+msgid "【法力】充满时，以携带者为中心进行持续 {C:CrystalSystem.SWEEP_SEC} 秒的 {C:CrystalSystem.SWEEP_ARC_DEG}° 水晶射线扫射，对扫中的敌人造成 60/130/250 魔法伤害，施加 1 层【迷你水晶】，并偷取其 {C:CrystalSystem.MINI_MR_STEAL%}% 魔抗，持续到本战场结束。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。"
+msgstr "[Mana] When full, sweeps a crystal ray across {C:CrystalSystem.SWEEP_ARC_DEG}° around itself for {C:CrystalSystem.SWEEP_SEC} seconds, dealing 60/130/250 magic damage to enemies hit, applying 1 [Mini Crystal] stack, and stealing {C:CrystalSystem.MINI_MR_STEAL%}% of their Magic Resist until the battle ends.\n[Mini Crystal] detonates at {C:CrystalSystem.MINI_STACK_MAX} stacks, dealing magic damage equal to 14/17/20% of the target's max health."
 
 msgid "登场时召唤一只【亡灵骷髅】。亡灵骷髅受到的任何伤害（包括真实伤害）都只有 1 点，阵亡或存在一段时间后爆炸，对周围的敌人造成真实伤害。"
 msgstr "On spawn, summons an [Undead Skeleton]. It takes only 1 damage from anything, true damage included, and explodes when it dies or after a while, dealing true damage to nearby enemies."
@@ -5210,25 +5210,25 @@ msgstr "On spawn, summons an [Undead Skeleton]. It takes only 1 damage from anyt
 msgid "所有复活机会用尽、彻底阵亡时，在原位变形为一只【海螺虫】。海螺虫诞生时随机携带 3 件 1/2/3 星的 {C:EquipSystem.CONCH_COST_MIN} 费或 {C:EquipSystem.CONCH_COST_MAX} 费装备。"
 msgstr "When all revives are used up and the holder dies for good, it turns into a [Conch Bug] in place. The bug is born carrying 3 random 1/2/3-star {C:EquipSystem.CONCH_COST_MIN}- or {C:EquipSystem.CONCH_COST_MAX}-cost items."
 
-msgid "每 {C:EquipTickSystem.DOLL_IV} 秒向最近敌人派出小熊，造成（100/200/500% 攻击力+100/210/1000）物理伤害并将其击飞。派出 {C:EquipTickSystem.DOLL_BEARS_TO_SUMMON} 只小熊后装备销毁，携带者蓄力 {C:EquipTickSystem.DOLL_CHARGE_SEC} 秒后在空位召唤一只【大熊】。若无空位，继续派出小熊直至有空位。"
-msgstr "Every {C:EquipTickSystem.DOLL_IV} seconds, sends a little bear at the nearest enemy, dealing (100/200/500% Attack + 100/210/1000) physical damage and knocking it up. After {C:EquipTickSystem.DOLL_BEARS_TO_SUMMON} little bears have been sent, the item is destroyed and after channeling for {C:EquipTickSystem.DOLL_CHARGE_SEC} seconds the holder summons a [Big Bear] in an empty spot. If there's no empty spot, it keeps sending little bears until there is."
+msgid "每 {C:EquipTickSystem.DOLL_IV} 秒向最近敌人派出小熊，造成（100/210/1000 + 100/200/500% 攻击力）物理伤害并将其击飞。派出 {C:EquipTickSystem.DOLL_BEARS_TO_SUMMON} 只小熊后装备销毁，携带者蓄力 {C:EquipTickSystem.DOLL_CHARGE_SEC} 秒后在空位召唤一只【大熊】。若无空位，继续派出小熊直至有空位。"
+msgstr "Every {C:EquipTickSystem.DOLL_IV} seconds, sends a little bear at the nearest enemy, dealing (100/210/1000 + 100/200/500% Attack) physical damage and knocking it up. After {C:EquipTickSystem.DOLL_BEARS_TO_SUMMON} little bears have been sent, the item is destroyed and after channeling for {C:EquipTickSystem.DOLL_CHARGE_SEC} seconds the holder summons a [Big Bear] in an empty spot. If there's no empty spot, it keeps sending little bears until there is."
 
-msgid "每秒回复 2/5/10+携带者最大生命值 0.3/0.8/1.2% 的生命值。\n持续获得孵化进度：每 {C:RealtimeBattle3DScene.EQ_TICK} 秒获得 {C:EquipTickSystem.EGG_PER_CYCLE}，敌方单位阵亡时获得 {C:EquipTickSystem.EGG_ON_FOE_DEATH}，己方单位阵亡时获得 {C:EquipTickSystem.EGG_ON_ALLY_DEATH}，造成的伤害×{C:EquipTickSystem.EGG_DMG_RATIO} 与承受的伤害×{C:EquipTickSystem.EGG_DMG_RATIO} 计入进度。进度满 {C:EquipTickSystem.EGG_FULL} 时获得 1 点临时等级，每级提升 {C:EquipTickSystem.EGG_LV_GROWTH%}% 基础属性（上限 3/4/5 级）。临时等级在本局对局中保留到下路与终极战场，开始新对局时重置。\n孵满后为全队均摊 300/400/600 护盾，直到被打破，仅触发一次，龟蛋与训龟大师不参与分摊。"
-msgstr "Heals 2/5/10 + 0.3/0.8/1.2% of max health per second.\nBuilds hatching progress: {C:EquipTickSystem.EGG_PER_CYCLE} every {C:RealtimeBattle3DScene.EQ_TICK} seconds, {C:EquipTickSystem.EGG_ON_FOE_DEATH} when an enemy unit dies, {C:EquipTickSystem.EGG_ON_ALLY_DEATH} when an allied unit dies, plus damage dealt × {C:EquipTickSystem.EGG_DMG_RATIO} and damage taken × {C:EquipTickSystem.EGG_DMG_RATIO}. Each time progress reaches {C:EquipTickSystem.EGG_FULL}, gains 1 temporary level, each raising base stats by {C:EquipTickSystem.EGG_LV_GROWTH%}% (up to 3/4/5 levels). Temporary levels carry into the Bottom Lane and Final Battle of the same match and reset in a new match.\nWhen fully hatched, splits a 300/400/600 shield across the team until broken. Triggers once; Turtle Eggs and the Turtle Trainer don't share it."
+msgid "每秒回复（2/5/10 + 0.3/0.8/1.2% 最大生命值）生命值。\n持续获得孵化进度：每 {C:RealtimeBattle3DScene.EQ_TICK} 秒获得 {C:EquipTickSystem.EGG_PER_CYCLE}，敌方单位阵亡时获得 {C:EquipTickSystem.EGG_ON_FOE_DEATH}，己方单位阵亡时获得 {C:EquipTickSystem.EGG_ON_ALLY_DEATH}，造成的伤害×{C:EquipTickSystem.EGG_DMG_RATIO} 与承受的伤害×{C:EquipTickSystem.EGG_DMG_RATIO} 计入进度。进度满 {C:EquipTickSystem.EGG_FULL} 时获得 1 点临时等级，每级提升 {C:EquipTickSystem.EGG_LV_GROWTH%}% 基础属性（上限 3/4/5 级）。临时等级在本局对局中保留到下路与终极战场，开始新对局时重置。\n孵满后为全队均摊 300/400/600 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，仅触发一次。"
+msgstr "Heals (2/5/10 + 0.3/0.8/1.2% max health) per second.\nBuilds hatching progress: {C:EquipTickSystem.EGG_PER_CYCLE} every {C:RealtimeBattle3DScene.EQ_TICK} seconds, {C:EquipTickSystem.EGG_ON_FOE_DEATH} when an enemy unit dies, {C:EquipTickSystem.EGG_ON_ALLY_DEATH} when an allied unit dies, plus damage dealt × {C:EquipTickSystem.EGG_DMG_RATIO} and damage taken × {C:EquipTickSystem.EGG_DMG_RATIO}. Each time progress reaches {C:EquipTickSystem.EGG_FULL}, gains 1 temporary level, each raising base stats by {C:EquipTickSystem.EGG_LV_GROWTH%}% (up to 3/4/5 levels). Temporary levels carry into the Bottom Lane and Final Battle of the same match and reset in a new match.\nWhen fully hatched, splits a 300/400/600 shield across the team for {C:BattleDamage.COMMON_SHIELD_SEC} seconds. Triggers once."
 
 msgid "蜡烛在 {C:EquipSystem.CANDLE_PHASES} 个阶段间循环，每 {C:EquipSystem.CANDLE_IV} 秒切换并触发对应效果。熄灭阶段无效果。\n微弱阶段：携带者在 {C:EquipSystem.CANDLE_IV} 秒内持续回复共（20/30/44 + 50/70/100% 攻击力）生命值，附近的友军各持续回复其一半。\n燃烧阶段：蜡烛爆燃，对携带者附近的所有敌人造成（20/30/44 + 50/70/100% 攻击力）魔法伤害并施加 20/30/40 层灼烧。"
 msgstr "The candle cycles through {C:EquipSystem.CANDLE_PHASES} phases, switching every {C:EquipSystem.CANDLE_IV} seconds and triggering that phase's effect. The Out phase has no effect.\nFlicker phase: heals the holder for a total of (20/30/44 + 50/70/100% Attack) over {C:EquipSystem.CANDLE_IV} seconds; nearby allies each heal half that.\nBlaze phase: the candle flares, dealing (20/30/44 + 50/70/100% Attack) magic damage and applying 20/30/40 Burn to all enemies near the holder."
 
-msgid "提供 {C:SignalWaveSystem.ASPD_FLAT%}% 攻击速度。\n每次攻击获得 1 层放大，每层使携带者获得 1/2/5% 增伤和 {C:SignalWaveSystem.ASPD_PER_STACK%}% 攻击速度，最多叠加 {C:SignalWaveSystem.MAX_STACKS} 层。\n每获得 {C:SignalWaveSystem.EVERY} 层，由携带者中心朝目标爆发一道张角 {C:SignalWaveSystem.ARC_STEP_DEG} 度、缓慢移动的弧形电磁波，对命中的敌人造成 125/250/500 魔法伤害并眩晕 {C:SignalWaveSystem.WAVE_STUN} 秒。\n每释放一次，电磁波张角增加 {C:SignalWaveSystem.ARC_STEP_DEG} 度（最多 {C:SignalWaveSystem.ARC_MAX_DEG} 度），并使携带者永久获得 5/7/10 点魔法穿透。"
+msgid "提供 {C:SignalWaveSystem.ASPD_FLAT%}% 攻击速度。\n每次攻击获得 1 层放大，每层使携带者获得 1/2/5% 增伤和 {C:SignalWaveSystem.ASPD_PER_STACK%}% 攻击速度，最多叠加 {C:SignalWaveSystem.MAX_STACKS} 层。\n每获得 {C:SignalWaveSystem.EVERY} 层，由携带者中心朝目标爆发一道张角 {C:SignalWaveSystem.ARC_STEP_DEG} 度、缓慢移动的弧形电磁波，对命中的敌人造成 125/250/500 魔法伤害并眩晕 {C:SignalWaveSystem.WAVE_STUN} 秒。\n每释放一次，电磁波张角增加 {C:SignalWaveSystem.ARC_STEP_DEG} 度（最多 {C:SignalWaveSystem.ARC_MAX_DEG} 度），并使携带者永久获得 5/7/10 魔法穿透。"
 msgstr "Grants {C:SignalWaveSystem.ASPD_FLAT%}% attack speed.\nEach attack grants 1 Amplify stack, each giving 1/2/5% Damage Amp and {C:SignalWaveSystem.ASPD_PER_STACK%}% attack speed, up to {C:SignalWaveSystem.MAX_STACKS} stacks.\nEvery {C:SignalWaveSystem.EVERY} stacks, releases a slow-moving electromagnetic arc of {C:SignalWaveSystem.ARC_STEP_DEG}° from itself toward the target, dealing 125/250/500 magic damage to enemies hit and stunning them for {C:SignalWaveSystem.WAVE_STUN} seconds.\nEach release widens the arc by {C:SignalWaveSystem.ARC_STEP_DEG}° (up to {C:SignalWaveSystem.ARC_MAX_DEG}°) and permanently grants 5/7/10 Magic Pen."
 
-msgid "获得 6/10/15 次生长充能，在本局对局中保留到下路与终极战场，开始新对局时重置。\n每 3 次攻击消耗 1 次充能，向最近的敌人射出一支强化竹箭，造成 25/30/35 + {C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% 携带者最大生命值的魔法伤害。命中后回复携带者 {C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% 最大生命值，并使其最大生命值永久提升 50/70/90，此效果持续到本局对局结束。"
-msgstr "Gains 6/10/15 Growth charges, which carry into the Bottom Lane and Final Battle of the same match and reset in a new match.\nEvery 3 attacks, spends 1 charge to fire an empowered bamboo arrow at the nearest enemy, dealing 25/30/35 + {C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% of own max health as magic damage. On hit, heals {C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% of max health and permanently gains 50/70/90 Max Health until the match ends."
+msgid "获得 6/10/15 次生长充能，在本局对局中保留到下路与终极战场，开始新对局时重置。\n每 3 次攻击消耗 1 次充能，向最近的敌人射出一支强化竹箭，造成（25/30/35 + {C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% 最大生命值）魔法伤害。命中后回复携带者 {C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% 最大生命值，并使其最大生命值提升 50/70/90，持续到本局对局结束。"
+msgstr "Gains 6/10/15 Growth charges, which carry into the Bottom Lane and Final Battle of the same match and reset in a new match.\nEvery 3 attacks, spends 1 charge to fire an empowered bamboo arrow at the nearest enemy, dealing (25/30/35 + {C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% max health) magic damage. On hit, heals {C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% of max health and gains 50/70/90 Max Health until the match ends."
 
 msgid "每 {C:EquipSystem.FPGA_IV} 秒随机抽取 {C:EquipSystem.FPGA_PICKS} 个可重复的 2-bit 状态：00=回复携带者最大生命值 {C:EquipSystem.FPGA_00_HEAL_PCT%}%，累计提升 {C:EquipSystem.FPGA_00_RESIST} 双抗。\n01=累计提升 {C:EquipSystem.FPGA_01_ATK} 攻击力与 {C:EquipSystem.FPGA_01_LIFESTEAL%}% 生命偷取。\n10={C:EquipSystem.FPGA_BUFF_SEC} 秒内增伤 {C:EquipSystem.FPGA_10_AMP%}%。11={C:EquipSystem.FPGA_BUFF_SEC} 秒内减伤 {C:EquipSystem.FPGA_11_DR%}%（真实伤害除外）。\n00、01 的加成持续到本战场结束。\n登场时给随机 1/2/3 名敌人各一把【古灵精怪枪】：持枪者获得 {C:GremlinGun.ATK_PER_GUN} 攻击力、{C:GremlinGun.HP_PER_GUN} 最大生命值和 {C:GremlinGun.ASPD_PCT_PER_GUN%}% 攻击速度，但每次攻击对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害，可致死。"
 msgstr "Every {C:EquipSystem.FPGA_IV} seconds, draws {C:EquipSystem.FPGA_PICKS} random 2-bit states (repeats allowed): 00 = heal {C:EquipSystem.FPGA_00_HEAL_PCT%}% of max health and gain {C:EquipSystem.FPGA_00_RESIST} Armor and Magic Resist (cumulative).\n01 = gain {C:EquipSystem.FPGA_01_ATK} Attack and {C:EquipSystem.FPGA_01_LIFESTEAL%}% Lifesteal (cumulative).\n10 = {C:EquipSystem.FPGA_10_AMP%}% Damage Amp for {C:EquipSystem.FPGA_BUFF_SEC} seconds. 11 = {C:EquipSystem.FPGA_11_DR%}% Damage Reduction for {C:EquipSystem.FPGA_BUFF_SEC} seconds (except true damage).\nBonuses from 00 and 01 last until the battle ends.\nOn spawn, gives 1/2/3 random enemies a [Trickster Gun] each: the holder gains {C:GremlinGun.ATK_PER_GUN} Attack, {C:GremlinGun.HP_PER_GUN} Max Health and {C:GremlinGun.ASPD_PCT_PER_GUN%}% attack speed, but every attack deals true damage to itself equal to {C:GremlinGun.SELF_TRUE_PCT%}% of its max health, which can kill."
 
-msgid "攻击和技能可处决生命值低于斩杀线的敌人，斩杀线为目标最大生命值的 4/6/12%×（1+暴击率）。击杀敌人后回复 {C:EquipSystem.FANG_EXEC_ENERGY} 点龟能，无龟能的单位转而回复 {C:EquipSystem.FANG_EXEC_HEAL} 点生命值。\n此外，每 {C:EquipSystem.FANG_IV} 秒向最近的敌人射出一颗剧毒獠牙，造成 100/180/400% 攻击力的魔法伤害，并回复相当于该伤害 {C:EquipSystem.FANG_LIFESTEAL%}% 的生命值。"
+msgid "攻击和技能可处决生命值低于斩杀线的敌人，斩杀线为目标最大生命值的 4/6/12%×（1+暴击率）。击杀敌人后回复 {C:EquipSystem.FANG_EXEC_ENERGY} 龟能，无龟能的单位转而回复 {C:EquipSystem.FANG_EXEC_HEAL} 生命值。\n此外，每 {C:EquipSystem.FANG_IV} 秒向最近的敌人射出一颗剧毒獠牙，造成 100/180/400% 攻击力的魔法伤害，并回复相当于该伤害 {C:EquipSystem.FANG_LIFESTEAL%}% 的生命值。"
 msgstr "Attacks and abilities execute enemies below the execute threshold: 4/6/12% × (1 + Crit Chance) of the target's max health. Kills restore {C:EquipSystem.FANG_EXEC_ENERGY} Energy; units without Energy heal {C:EquipSystem.FANG_EXEC_HEAL} instead.\nAlso, every {C:EquipSystem.FANG_IV} seconds, fires a venom fang at the nearest enemy, dealing 100/180/400% Attack as magic damage and healing for {C:EquipSystem.FANG_LIFESTEAL%}% of that damage."
 
 msgid "登场 {C:EquipSystem.TIDE_DELAY} 秒后进入【涨潮】：获得 500/1100/2000 最大生命值与 16/31/60 攻击力，体积增大 {C:EquipSystem.TIDE_SIZE_UP%}%，攻击射程提升 {C:EquipSystem.TIDE_RANGE_UP} 码，持续 12/16/22 秒。\n持续时间结束后进入【退潮】，上述加成全部还原。【退潮】不会致死，仅将生命值降至新的上限。"
@@ -5258,7 +5258,7 @@ msgstr "Every {C:EquipSystem.XBOW_IV} seconds, fires 1/2/3 bolts in sequence tow
 msgid "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发随机分布的子弹，每发对命中的敌人造成 10/12/14% 攻击力的物理伤害，并使其永久失去 1/2/3 护甲，对单一目标累计最多降低 15/25/40 护甲。"
 msgstr "Every {C:EquipSystem.GATLING_IV} seconds, sprays 20/30/60 bullets. Each deals 10/12/14% Attack as physical damage to the enemy hit and permanently removes 1/2/3 Armor, up to 15/25/40 per target."
 
-msgid "攻击和技能每段命中后，有 50/75/100% 概率追加一次刺击，造成 70/80/100% 攻击力的物理伤害。"
+msgid "攻击和技能每段命中后，有 50/75/100% 几率追加一次刺击，造成 70/80/100% 攻击力的物理伤害。"
 msgstr "Each attack and ability hit has a 50/75/100% chance to add a stab dealing 70/80/100% Attack as physical damage."
 
 msgid "每 {C:EquipSystem.PISTOL_IV} 秒朝最近的敌人打出一道无限穿透的激光，命中这条直线上的所有敌人：第一个敌人受到 150/200/280% 攻击力物理伤害并被施加 50/50/60% 攻击力的流血层数，其身后的敌人各受到 {C:EquipSystem.PISTOL_LASER_FALLOFF%}% 效果。"
@@ -5270,8 +5270,8 @@ msgstr "Starts with {C:EquipSystem.REVOLVER_AMMO} bullets. Gains 1 bullet whenev
 msgid "每 {C:EquipSystem.SHOTGUN_IV} 秒朝最近的敌人打出 12/14/18 颗弹珠，相邻两颗夹角 {C:RealtimeBattle3DScene.SHOTGUN_PELLET_DEG} 度，均匀分布在中线两侧。\n每颗弹珠沿各自的直线飞行，命中路径上的第一个敌人时造成 {C:EquipSystem.SHOTGUN_COEF%}% 攻击力的物理伤害并消失。\n同一次齐射中被 {C:EquipSystem.SHOTGUN_STUN_HITS} 颗及以上弹珠命中的敌人眩晕 {C:RealtimeBattle3DScene.CTRL_SEC} 秒。"
 msgstr "Every {C:EquipSystem.SHOTGUN_IV} seconds, fires 12/14/18 pellets at the nearest enemy, {C:RealtimeBattle3DScene.SHOTGUN_PELLET_DEG}° apart and spread evenly around the center line.\nEach pellet flies straight and deals {C:EquipSystem.SHOTGUN_COEF%}% Attack as physical damage to the first enemy in its path, then disappears.\nEnemies hit by {C:EquipSystem.SHOTGUN_STUN_HITS} or more pellets from the same volley are stunned for {C:RealtimeBattle3DScene.CTRL_SEC} seconds."
 
-msgid "本战场累计造成 {C:HookBombSystem.TRIGGER_DMG} 点伤害后，向最近的 1/1/2 名敌人发射钩索炸弹：炸弹附着在敌人身上，每 {C:HookBombSystem.BOMB_TICK} 秒对其造成其最大生命值 3/6/6% 的物理伤害，直到该敌人死亡。\n若携带炸弹的敌人死亡，则朝所有敌方单位发射钩索，眩晕 {C:HookBombSystem.PULL_STUN} 秒后将其拉向该敌人倒下处，聚拢后产生一次爆炸，造成 120/250/400 + {C:HookBombSystem.BLAST_MAXHP_PCT%}% 目标最大生命值的物理伤害。训龟大师、龟蛋与免控单位不受钩索影响。"
-msgstr "After dealing {C:HookBombSystem.TRIGGER_DMG} total damage this battle, fires hook bombs at the 1/1/2 nearest enemies. A bomb sticks to the enemy and deals physical damage equal to 3/6/6% of its max health every {C:HookBombSystem.BOMB_TICK} seconds until it dies.\nWhen an enemy carrying a bomb dies, hooks fly at every enemy unit, stunning them for {C:HookBombSystem.PULL_STUN} seconds and pulling them to where it fell, then an explosion deals 120/250/400 + {C:HookBombSystem.BLAST_MAXHP_PCT%}% of the target's max health as physical damage. The Turtle Trainer, Turtle Eggs and units immune to crowd control aren't hooked."
+msgid "本战场累计造成 {C:HookBombSystem.TRIGGER_DMG} 伤害后，向最近的 1/1/2 名敌人发射钩索炸弹：炸弹附着在敌人身上，每 {C:HookBombSystem.BOMB_TICK} 秒对其造成其最大生命值 3/6/6% 的物理伤害，直到该敌人死亡。\n若携带炸弹的敌人死亡，则朝所有敌方单位发射钩索，眩晕 {C:HookBombSystem.PULL_STUN} 秒后将其拉向该敌人倒下处，聚拢后产生一次爆炸，造成（120/250/400 + {C:HookBombSystem.BLAST_MAXHP_PCT%}% 目标最大生命值）物理伤害。"
+msgstr "After dealing {C:HookBombSystem.TRIGGER_DMG} total damage this battle, fires hook bombs at the 1/1/2 nearest enemies. A bomb sticks to the enemy and deals physical damage equal to 3/6/6% of its max health every {C:HookBombSystem.BOMB_TICK} seconds until it dies.\nWhen an enemy carrying a bomb dies, hooks fly at every enemy unit, stunning them for {C:HookBombSystem.PULL_STUN} seconds and pulling them to where it fell, then an explosion deals (120/250/400 + {C:HookBombSystem.BLAST_MAXHP_PCT%}% of the target's max health) physical damage."
 
 msgid "任何敌人被己方击飞时，为其施加【靶子】标记，该标记不会自行消失。\n携带者每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出 1 枚飞镖，造成（130/190/600 + 150/300/900% 攻击力）物理伤害并施加 {C:EquipSystem.DART_BLEED_COEF%}% 攻击力的流血层数，命中后移除该敌人的靶子。\n此外提供 40/80/150% 攻击速度，且携带者每第 {C:EquipSystem.DART_EVERY} 次攻击命中时将目标击飞 {C:EquipSystem.DART_KNOCKUP_SEC} 秒。"
 msgstr "Whenever your team knocks up an enemy, it gets a [Target] mark that doesn't expire on its own.\nEvery {C:RealtimeBattle3DScene.EQ_TICK} seconds, throws 1 dart at each marked enemy, dealing (130/190/600 + 150/300/900% Attack) physical damage and Bleed stacks equal to {C:EquipSystem.DART_BLEED_COEF%}% of Attack. A hit removes the mark.\nAlso grants 40/80/150% attack speed, and every {C:EquipSystem.DART_EVERY}th attack hit knocks the target up for {C:EquipSystem.DART_KNOCKUP_SEC} seconds."
@@ -5282,7 +5282,7 @@ msgstr "Every {C:EquipSystem.SNIPER_IV} seconds, locks onto the enemy with the l
 msgid "登场时召唤一座不可移动的炮台。炮台拥有 650/1400/2500 外加 {C:EquipSystem.TURRET_HP_PER_ATK}×自身攻击力 的最大生命值、70/120/180 外加 1×自身攻击力 的攻击力、每秒 {C:EquipSystem.TURRET_ASPD} 次的攻击速度与 {C:EquipSystem.TURRET_RANGE} 码射程。\n炮台的攻击造成 100% 攻击力物理伤害，并使炮台永久获得 {C:EquipSystem.TURRET_CRIT_PER_SHOT%}% 暴击率，持续到本战场结束。\n自身存活时炮台获得 70/85/100 护甲与魔抗。自身位于炮台附近时，自身获得 {C:EquipSystem.TURRET_BUFF_ASPD%}% 攻击速度。"
 msgstr "On spawn, summons an immobile turret with 650/1400/2500 + {C:EquipSystem.TURRET_HP_PER_ATK} × the holder's Attack max health, 70/120/180 + 1 × the holder's Attack attack damage, {C:EquipSystem.TURRET_ASPD} attacks per second and {C:EquipSystem.TURRET_RANGE} range.\nThe turret's attacks deal 100% Attack as physical damage and permanently grant it {C:EquipSystem.TURRET_CRIT_PER_SHOT%}% Crit Chance until the battle ends.\nWhile the holder is alive, the turret has 70/85/100 Armor and Magic Resist. While the holder is near the turret, the holder gains {C:EquipSystem.TURRET_BUFF_ASPD%}% attack speed."
 
-msgid "登场第 {C:TimestopSystem.TS_START_T} 秒开始蓄力，{C:TimestopSystem.TS_CHARGE} 秒后释放【时间停止】：全场其他单位、弹道与特效全部定格，持续 4/7/20 秒。\n此期间只有携带全场最高星级沙漏的龟可以自由攻击、施法与移动，敌我均适用，同星级的沙漏可并存，伤害立即生效，龟能充能速度变为 1.5/2/3 倍，且在时间停止开始时立即获得 40/150/300 点龟能。\n若场上存在更高星级的沙漏，低星级的沙漏在本战场不会生效。\n上路战场、下路战场与终极战场各可触发一次。"
+msgid "登场第 {C:TimestopSystem.TS_START_T} 秒开始蓄力，{C:TimestopSystem.TS_CHARGE} 秒后释放【时间停止】：全场其他单位、弹道与特效全部定格，持续 4/7/20 秒。\n此期间只有携带全场最高星级沙漏的龟可以自由攻击、施法与移动，敌我均适用，同星级的沙漏可并存，伤害立即生效，龟能充能速度变为 1.5/2/3 倍，且在时间停止开始时立即获得 40/150/300 龟能。\n若场上存在更高星级的沙漏，低星级的沙漏在本战场不会生效。\n上路战场、下路战场与终极战场各可触发一次。"
 msgstr "At {C:TimestopSystem.TS_START_T} seconds after spawning, starts charging, and after {C:TimestopSystem.TS_CHARGE} seconds casts [Time Stop]: every other unit, projectile and effect on the field freezes for 4/7/20 seconds.\nMeanwhile, only turtles holding the highest-star Hourglass on the field can attack, cast and move freely (either side; Hourglasses of the same star level can coexist). Their damage applies instantly, their Energy charges 1.5/2/3× faster, and they gain 40/150/300 Energy when Time Stop begins.\nIf a higher-star Hourglass is on the field, lower-star ones don't activate this battle.\nTriggers once each in the Top Lane, Bottom Lane and Final Battle."
 
 msgid "伞收起 {C:EqSpiritBatch.PARASOL_IDLE} 秒后撑开：携带者与附近的队友获得 11/22/35% 减伤与 {C:EqSpiritBatch.PARASOL_DODGE%}% 闪避，持续 {C:EqSpiritBatch.PARASOL_OPEN} 秒。\n效果结束时携带者回复 50/80/130 生命值，{C:EqSpiritBatch.PARASOL_IDLE} 秒后再次撑开。"
@@ -5294,20 +5294,20 @@ msgstr "Every {C:EquipTickSystem.SWORD_STORM_IV} seconds, summons a row of sword
 msgid "每次攻击命中时额外造成目标最大生命值 2/2.5/3% 的魔法伤害，并施加 1/1/2 层【破损】，单个目标最多叠加 {C:EqSpiritBatch.BREACH_CAP} 层，破损永久保留。\n目标已有 {C:EqSpiritBatch.BREACH_CAP} 层破损时，此伤害转化为真实伤害。"
 msgstr "Each attack hit deals bonus magic damage equal to 2/2.5/3% of the target's max health and applies 1/1/2 [Fracture] stacks, up to {C:EqSpiritBatch.BREACH_CAP} per target. Fracture is permanent.\nOnce the target has {C:EqSpiritBatch.BREACH_CAP} Fracture stacks, this damage becomes true damage."
 
-msgid "释放技能后，下次攻击额外造成 60/90/140% 攻击力 + 3/5/9% 目标最大生命值的物理伤害，并回复此伤害 {C:EqSpiritBatch.MANTIS_LEECH%}% 的生命值。\n本次技能每消耗 1 点龟能，此伤害提高 {C:EqSpiritBatch.MANTIS_PER_ENERGY%}%。"
-msgstr "After casting an ability, the next attack deals 60/90/140% Attack + 3/5/9% of the target's max health as bonus physical damage and heals for {C:EqSpiritBatch.MANTIS_LEECH%}% of it.\nThis damage increases by {C:EqSpiritBatch.MANTIS_PER_ENERGY%}% for each Energy that ability cost."
+msgid "释放技能后，下次攻击额外造成（60/90/140% 攻击力 + 3/5/9% 目标最大生命值）物理伤害，并回复此伤害 {C:EqSpiritBatch.MANTIS_LEECH%}% 的生命值。\n本次技能每消耗 1 龟能，此伤害提高 {C:EqSpiritBatch.MANTIS_PER_ENERGY%}%。"
+msgstr "After casting an ability, the next attack deals (60/90/140% Attack + 3/5/9% of the target's max health) bonus physical damage and heals for {C:EqSpiritBatch.MANTIS_LEECH%}% of it.\nThis damage increases by {C:EqSpiritBatch.MANTIS_PER_ENERGY%}% for each Energy that ability cost."
 
-msgid "释放技能后获得 30/60/100% 攻击速度，持续时间为本次技能消耗的龟能×{C:EqSpiritBatch.RING_SEC_PER_ENERGY} 秒。\n携带者的攻击会对敌人施加一层【灵火】，在 3 层时引爆，对该敌人造成（15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% 攻击力+2.5/4/6% 该敌人最大生命值）真实伤害。"
+msgid "释放技能后获得 30/60/100% 攻击速度，持续时间为本次技能消耗的龟能×{C:EqSpiritBatch.RING_SEC_PER_ENERGY} 秒。\n携带者的攻击会对敌人施加一层【灵火】，在 3 层时引爆，对该敌人造成（15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% 攻击力 + 2.5/4/6% 目标最大生命值）真实伤害。"
 msgstr "After casting an ability, gains 30/60/100% attack speed for (Energy that ability cost × {C:EqSpiritBatch.RING_SEC_PER_ENERGY}) seconds.\nAttacks apply a [Spirit Flame] stack to enemies. At 3 stacks it detonates, dealing (15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% Attack + 2.5/4/6% of that enemy's max health) true damage."
 
-msgid "生命值首次降至 {C:EqSpiritBatch.GHOST_HP_LINE%}% 以下时，获得携带者最大生命值 50/80/160% 的【幽灵护盾】，此护盾会在 {C:EqSpiritBatch.GHOST_DECAY} 秒内线性衰减。\n持有该护盾期间获得 {C:EqSpiritBatch.GHOST_DODGE%}% 闪避与 30/60/120 点双抗。\n该护盾被击破或自然衰减耗尽时会爆炸，使附近的敌人陷入 {C:EqSpiritBatch.GHOST_CURSE_SEC} 秒【诅咒】。\n每个战场一次。"
+msgid "生命值首次降至 {C:EqSpiritBatch.GHOST_HP_LINE%}% 以下时，获得携带者最大生命值 50/80/160% 的【幽灵护盾】，此护盾会在 {C:EqSpiritBatch.GHOST_DECAY} 秒内线性衰减。\n持有该护盾期间获得 {C:EqSpiritBatch.GHOST_DODGE%}% 闪避与 30/60/120 双抗。\n该护盾被击破或自然衰减耗尽时会爆炸，使附近的敌人陷入 {C:EqSpiritBatch.GHOST_CURSE_SEC} 秒【诅咒】。\n每个战场一次。"
 msgstr "The first time health drops below {C:EqSpiritBatch.GHOST_HP_LINE%}%, gains a [Ghost Shield] equal to 50/80/160% of max health that decays steadily over {C:EqSpiritBatch.GHOST_DECAY} seconds.\nWhile it holds, gains {C:EqSpiritBatch.GHOST_DODGE%}% Dodge and 30/60/120 Armor and Magic Resist.\nWhen the shield breaks or fully decays, it explodes, applying [Curse] to nearby enemies for {C:EqSpiritBatch.GHOST_CURSE_SEC} seconds.\nOnce per battle."
 
-msgid "每次攻击后获得 {C:EqPotionBatch.LIVER_ENERGY} 点龟能与 3/5/7% 攻击速度。攻击速度加成可无限叠加，换路时重置。"
+msgid "每次攻击后获得 {C:EqPotionBatch.LIVER_ENERGY} 龟能与 3/5/7% 攻击速度。攻击速度加成可无限叠加，换路时重置。"
 msgstr "After each attack, gains {C:EqPotionBatch.LIVER_ENERGY} Energy and 3/5/7% attack speed. The attack speed bonus stacks infinitely and resets when switching lanes."
 
-msgid "登场第 {C:EqPotionBatch.BREW_AT} 秒饮用药水：免疫控制效果直到本战场结束，并获得生命偷取 8/13/20%、最大生命值 100/200/400、护甲与魔抗 12/17/25、攻击速度 10/17/25%、暴击率 10/17/25%、暴击伤害 7/13/18%、龟能充能 5/7/10%、攻击力 13/18/25、护甲穿透与魔法穿透 4/7/10，体型额外+{C:EqPotionBatch.BREW_SIZE_UP%}%。\n每个战场仅生效一次。"
-msgstr "At {C:EqPotionBatch.BREW_AT} seconds after spawning, drinks the potion: immune to crowd control until the battle ends, and gains 8/13/20% Lifesteal, 100/200/400 Max Health, 12/17/25 Armor and Magic Resist, 10/17/25% attack speed, 10/17/25% Crit Chance, 7/13/18% Crit Damage, 5/7/10% Energy Charge, 13/18/25 Attack, 4/7/10 Armor Pen and Magic Pen, and +{C:EqPotionBatch.BREW_SIZE_UP%}% size.\nOnce per battle."
+msgid "登场第 {C:EqPotionBatch.BREW_AT} 秒饮用药水：免疫控制效果直到本战场结束，并获得生命偷取 8/13/20%、最大生命值 100/200/400、护甲与魔抗 12/17/25、攻击速度 10/17/25%、暴击率 10/17/25%、暴击伤害 7/13/18%、龟能充能 5/7/10%、攻击力 13/18/25、护甲穿透与魔法穿透 4/7/10，体型增大 {C:EqPotionBatch.BREW_SIZE_UP%}%。\n每个战场仅生效一次。"
+msgstr "At {C:EqPotionBatch.BREW_AT} seconds after spawning, drinks the potion: immune to crowd control until the battle ends, and gains 8/13/20% Lifesteal, 100/200/400 Max Health, 12/17/25 Armor and Magic Resist, 10/17/25% attack speed, 10/17/25% Crit Chance, 7/13/18% Crit Damage, 5/7/10% Energy Charge, 13/18/25 Attack, 4/7/10 Armor Pen and Magic Pen, and grows {C:EqPotionBatch.BREW_SIZE_UP%}% larger.\nOnce per battle."
 
 msgid "每 {C:EquipSystem.VIAL_IV} 秒向敌人最密集处投掷一个药瓶，对落点附近的敌人施加 40/70/110 层中毒。攻击额外施加 {C:VenomDroneSystem.POISON_STACKS} 层中毒。\n携带者存活时，对中毒的敌人施加 {C:EqPotionBatch.VIAL_CUT%}% 治疗削减和护盾削减。"
 msgstr "Every {C:EquipSystem.VIAL_IV} seconds, throws a vial at the densest group of enemies, applying 40/70/110 Poison to enemies near where it lands. Attacks also apply {C:VenomDroneSystem.POISON_STACKS} Poison.\nWhile the holder is alive, poisoned enemies have {C:EqPotionBatch.VIAL_CUT%}% Grievous Wounds and shield reduction."
@@ -5315,8 +5315,8 @@ msgstr "Every {C:EquipSystem.VIAL_IV} seconds, throws a vial at the densest grou
 msgid "受到伤害的 60/100/200% 存入专属充能条，充能条上限为最大生命值的 30/50/100%。\n登场第 {C:EqPotionBatch.CAN_PERIOD} 秒起，每 {C:EqPotionBatch.CAN_PERIOD} 秒消耗全部充能：获得充能值 100/120/300% 的法力护盾，该护盾在 {C:EqPotionBatch.CAN_SHIELD_DECAY} 秒内衰减完毕，并朝最远的敌人发射一道法力激光，持续 {C:PotionEqVfx.BEAM_SEC} 秒。激光会转向追踪该敌人，目标死亡后转向当前最远的敌人，共造成充能值 100/120/600% 的魔法伤害，由被扫到的敌人按照射时长分摊。\n法力护盾存在期间，充能条锁定。\n攻击额外获得 {C:EqPotionBatch.CAN_HIT_ENERGY} 龟能并回复 20/35/50 生命值。"
 msgstr "Stores 60/100/200% of damage taken in a dedicated charge bar, capped at 30/50/100% of max health.\nFrom {C:EqPotionBatch.CAN_PERIOD} seconds after spawning, every {C:EqPotionBatch.CAN_PERIOD} seconds it spends all charge: gains a mana shield equal to 100/120/300% of the charge that fully decays over {C:EqPotionBatch.CAN_SHIELD_DECAY} seconds, and fires a mana laser at the farthest enemy for {C:PotionEqVfx.BEAM_SEC} seconds. The laser turns to track that enemy, switching to the current farthest enemy if it dies, and deals magic damage totaling 100/120/600% of the charge, split among enemies swept by time in the beam.\nThe charge bar is locked while the mana shield holds.\nAttacks also grant {C:EqPotionBatch.CAN_HIT_ENERGY} Energy and heal 20/35/50."
 
-msgid "携带 {C:EqFoodBatch.CAKE_COUNT} 块蛋糕，生命值首次低于 {C:EqFoodBatch.CAKE_LINE_1%}%、{C:EqFoodBatch.CAKE_LINE_2%}%、{C:EqFoodBatch.CAKE_LINE_3%}% 时各吃下一块。\n第一块：获得 200/400/600 最大生命值，并在 {C:EqFoodBatch.CAKE_HOT1_SEC} 秒内每秒回复携带者 0.6/0.8/1% 最大生命值。\n第二块：获得 {C:EqFoodBatch.CAKE_LIFESTEAL%}% 生命偷取与 10/21/40 攻击力。\n第三块：获得 150/250/400 护盾与 {C:EqFoodBatch.CAKE_ENERGY} 龟能，攻击速度提高 40/60/80%，持续 {C:EqFoodBatch.CAKE_ASPD_SEC} 秒，并在 {C:EqFoodBatch.CAKE_HOT3_SEC} 秒内每秒回复携带者 1.3/1.6/2% 最大生命值。\n一次掉血跌过多条线时连续吃下多块。护盾直到被打破，其余加成持续到本战场结束。"
-msgstr "Carries {C:EqFoodBatch.CAKE_COUNT} slices of cake, eating one the first time health drops below {C:EqFoodBatch.CAKE_LINE_1%}%, {C:EqFoodBatch.CAKE_LINE_2%}% and {C:EqFoodBatch.CAKE_LINE_3%}%.\nFirst slice: gains 200/400/600 Max Health and heals 0.6/0.8/1% of max health per second for {C:EqFoodBatch.CAKE_HOT1_SEC} seconds.\nSecond slice: gains {C:EqFoodBatch.CAKE_LIFESTEAL%}% Lifesteal and 10/21/40 Attack.\nThird slice: gains a 150/250/400 shield and {C:EqFoodBatch.CAKE_ENERGY} Energy, +40/60/80% attack speed for {C:EqFoodBatch.CAKE_ASPD_SEC} seconds, and heals 1.3/1.6/2% of max health per second for {C:EqFoodBatch.CAKE_HOT3_SEC} seconds.\nIf one hit crosses several lines, it eats several slices in a row. The shield lasts until broken; other bonuses last until the battle ends."
+msgid "携带 {C:EqFoodBatch.CAKE_COUNT} 块蛋糕，生命值首次低于 {C:EqFoodBatch.CAKE_LINE_1%}%、{C:EqFoodBatch.CAKE_LINE_2%}%、{C:EqFoodBatch.CAKE_LINE_3%}% 时各吃下一块。\n第一块：获得 200/400/600 最大生命值，并在 {C:EqFoodBatch.CAKE_HOT1_SEC} 秒内每秒回复携带者 0.6/0.8/1% 最大生命值。\n第二块：获得 {C:EqFoodBatch.CAKE_LIFESTEAL%}% 生命偷取与 10/21/40 攻击力。\n第三块：获得 150/250/400 护盾与 {C:EqFoodBatch.CAKE_ENERGY} 龟能，攻击速度提高 40/60/80%，持续 {C:EqFoodBatch.CAKE_ASPD_SEC} 秒，并在 {C:EqFoodBatch.CAKE_HOT3_SEC} 秒内每秒回复携带者 1.3/1.6/2% 最大生命值。\n一次掉血跌过多条线时连续吃下多块。护盾持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，其余加成持续到本战场结束。"
+msgstr "Carries {C:EqFoodBatch.CAKE_COUNT} slices of cake, eating one the first time health drops below {C:EqFoodBatch.CAKE_LINE_1%}%, {C:EqFoodBatch.CAKE_LINE_2%}% and {C:EqFoodBatch.CAKE_LINE_3%}%.\nFirst slice: gains 200/400/600 Max Health and heals 0.6/0.8/1% of max health per second for {C:EqFoodBatch.CAKE_HOT1_SEC} seconds.\nSecond slice: gains {C:EqFoodBatch.CAKE_LIFESTEAL%}% Lifesteal and 10/21/40 Attack.\nThird slice: gains a 150/250/400 shield and {C:EqFoodBatch.CAKE_ENERGY} Energy, +40/60/80% attack speed for {C:EqFoodBatch.CAKE_ASPD_SEC} seconds, and heals 1.3/1.6/2% of max health per second for {C:EqFoodBatch.CAKE_HOT3_SEC} seconds.\nIf one hit crosses several lines, it eats several slices in a row. The shield lasts {C:BattleDamage.COMMON_SHIELD_SEC} seconds; other bonuses last until the battle ends."
 
 msgid "每次攻击附带携带者 3/4.5/7% 最大生命值的物理伤害，并对目标周围的敌人造成携带者 1/1.5/2% 最大生命值的物理伤害。\n被动：受到伤害的 30/40/50% 存入灰色血条，每秒将灰色血条的 {C:EqFoodBatch.GREY_CONVERT%}% 转化为生命回复。携带者每有 100 最大生命值，获得 1% 攻击速度。"
 msgstr "Each attack deals bonus physical damage equal to 3/4.5/7% of own max health, and physical damage equal to 1/1.5/2% of own max health to enemies around the target.\nPassive: 30/40/50% of damage taken is stored in a gray health bar, and {C:EqFoodBatch.GREY_CONVERT%}% of the gray bar turns into healing each second. Gains 1% attack speed per 100 max health."
@@ -5324,7 +5324,7 @@ msgstr "Each attack deals bonus physical damage equal to 3/4.5/7% of own max hea
 msgid "每 {C:EquipTickSystem.BROADSWORD_IV} 秒朝最近的敌人方向挥出一道剑气墙，贯穿直线上的所有敌人，对每名敌人造成（20/35/60 + 50/80/110% 攻击力）物理伤害。\n携带者获得相当于本次总伤害 50/75/100% 的护盾。"
 msgstr "Every {C:EquipTickSystem.BROADSWORD_IV} seconds, swings a wall of sword energy toward the nearest enemy that pierces every enemy on the line, dealing (20/35/60 + 50/80/110% Attack) physical damage to each.\nGains a shield equal to 50/75/100% of the total damage."
 
-msgid "每个战场开始时，为包括携带者在内的所有友军提供其最大生命值 10/18/25% 的【奶油护盾】，该护盾持续到被打破为止。\n奶油护盾被打破时，对附近的敌人造成 70/100/150 点魔法伤害，随后该友军获得 {C:EqFoodBatch.CREAM_RESIST} 双抗、20/30/40% 攻击速度和 {C:EqFoodBatch.CREAM_RANGE} 射程，持续到本战场结束。\n携带者每累计受到相当于其最大生命值 {C:EqFoodBatch.CREAM_LOSS_STEP%}% 的伤害，再次为全队提供一次奶油护盾，每个战场共 {C:EqFoodBatch.CREAM_TIMES} 次。"
+msgid "每个战场开始时，为包括携带者在内的所有友军提供其最大生命值 10/18/25% 的【奶油护盾】，该护盾持续到被打破为止。\n奶油护盾被打破时，对附近的敌人造成 70/100/150 魔法伤害，随后该友军获得 {C:EqFoodBatch.CREAM_RESIST} 双抗、20/30/40% 攻击速度和 {C:EqFoodBatch.CREAM_RANGE} 射程，持续到本战场结束。\n携带者每累计受到相当于其最大生命值 {C:EqFoodBatch.CREAM_LOSS_STEP%}% 的伤害，再次为全队提供一次奶油护盾，每个战场共 {C:EqFoodBatch.CREAM_TIMES} 次。"
 msgstr "At the start of each battle, gives every ally, including the holder, a [Cream Shield] equal to 10/18/25% of its max health that lasts until broken.\nWhen a Cream Shield breaks, it deals 70/100/150 magic damage to nearby enemies, and that ally gains {C:EqFoodBatch.CREAM_RESIST} Armor and Magic Resist, 20/30/40% attack speed and {C:EqFoodBatch.CREAM_RANGE} range until the battle ends.\nEach time the holder has taken damage equal to {C:EqFoodBatch.CREAM_LOSS_STEP%}% of its max health, it gives the team Cream Shields again, {C:EqFoodBatch.CREAM_TIMES} times per battle."
 
 msgid "获得最大生命值 50/80/120% 的永久【终极护盾】。\n护盾存在时，携带者化为蛋糕礼盒：属性不变，射程变为近战，攻击与技能替换为礼盒效果。\n礼盒嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 双抗。攻击造成 {C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力物理伤害。技能召唤蛋糕法阵，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。\n终极护盾破碎时，携带者脱离礼盒。\n携带者阵亡时分裂出两个【蛋糕礼盒】。"
@@ -5339,17 +5339,17 @@ msgstr "Each attack grants a (9/16/25 + 2.5/3.5/4.5% max health) shield for {C:B
 msgid "每 {C:EqBowBatch.RAIN_IV} 秒在敌人最密集处降下一轮箭雨，持续 {C:EqBowBatch.RAIN_SEC} 秒，每 {C:EqBowBatch.RAIN_HOP_IV} 秒造成 25/35/50% 攻击力的物理伤害并施加 3/4/5 层流血。\n被动：目标与携带者的距离每有 {C:EqBowBatch.AMP_PER_PX} 码，攻击和技能对其造成的伤害提升 3/4/5%，无上限。此效果同样作用于箭雨。"
 msgstr "Every {C:EqBowBatch.RAIN_IV} seconds, rains arrows on the densest group of enemies for {C:EqBowBatch.RAIN_SEC} seconds, dealing 25/35/50% Attack as physical damage and applying 3/4/5 Bleed every {C:EqBowBatch.RAIN_HOP_IV} seconds.\nPassive: for every {C:EqBowBatch.AMP_PER_PX} units between the holder and the target, attacks and abilities deal 3/4/5% more damage to it, with no cap. This also applies to the arrow rain."
 
-msgid "被动：仅在弓箭羁绊激活时生效，每 {C:EqBowBatch.CORRODE_EVERY} 次攻击对目标施加 1 层【腐蚀】，与弓箭羁绊共用层数。\n主动：释放技能后，每 {C:EqBowBatch.VOLLEY_IV} 秒射出一支箭，箭数=本次技能消耗的龟能÷{C:EqBowBatch.ENERGY_PER_SHOT}。\n箭沿直线飞行，贯穿沿途敌人，每支造成 5/6/8% 攻击力的物理伤害加 9/13/16 点真实伤害。每穿过一个敌人，伤害降低 {C:BowEqVfx.PIERCE_DECAY_DOWN%}%（最低 {C:BowEqVfx.PIERCE_FLOOR%}%），并从该敌人身上为携带者偷取 0.5/0.5/1 点龟能。"
+msgid "被动：仅在弓箭羁绊激活时生效，每 {C:EqBowBatch.CORRODE_EVERY} 次攻击对目标施加 1 层【腐蚀】，与弓箭羁绊共用层数。\n主动：释放技能后，每 {C:EqBowBatch.VOLLEY_IV} 秒射出一支箭，箭数=本次技能消耗的龟能÷{C:EqBowBatch.ENERGY_PER_SHOT}。\n箭沿直线飞行，贯穿沿途敌人，每支造成 5/6/8% 攻击力的物理伤害与 9/13/16 真实伤害。每穿过一个敌人，伤害降低 {C:BowEqVfx.PIERCE_DECAY_DOWN%}%（最低 {C:BowEqVfx.PIERCE_FLOOR%}%），并从该敌人身上为携带者偷取 0.5/0.5/1 龟能。"
 msgstr "Passive: only while the Bow synergy is active, every {C:EqBowBatch.CORRODE_EVERY} attacks apply 1 [Corrosion] stack to the target, shared with the Bow synergy.\nActive: after casting an ability, fires an arrow every {C:EqBowBatch.VOLLEY_IV} seconds; arrows = Energy that ability cost ÷ {C:EqBowBatch.ENERGY_PER_SHOT}.\nArrows fly straight and pierce enemies, each dealing 5/6/8% Attack as physical damage plus 9/13/16 true damage. Each enemy pierced reduces damage by {C:BowEqVfx.PIERCE_DECAY_DOWN%}% (minimum {C:BowEqVfx.PIERCE_FLOOR%}%) and steals 0.5/0.5/1 Energy from that enemy for the holder."
 
-msgid "两管共享计数，每 {C:EqGunBatch.EEL_IV} 秒交替射击，仅在附近有敌人时开火。\n左管发射锥形霰弹，造成 15/25/40 + 30/60/100% 攻击力的物理伤害。\n右管发射电击弹，对首个目标造成 {C:EqGunBatch.EEL_BOLT_ATK%}% 攻击力的物理伤害+50/100/180 魔法伤害。魔法伤害依次连锁至所有未被击中的敌人，每次跳跃降低 20/15/10%。\n金弹从轮到的那管射出并继承其效果，额外造成本段伤害 60/80/100% 的真实伤害（随枪羁绊件数），对电击弹首个目标与每次跳跃均生效。"
-msgstr "The two barrels share a counter and fire in turn every {C:EqGunBatch.EEL_IV} seconds, only when enemies are nearby.\nThe left barrel fires a cone of buckshot dealing 15/25/40 + 30/60/100% Attack as physical damage.\nThe right barrel fires a shock round dealing {C:EqGunBatch.EEL_BOLT_ATK%}% Attack as physical damage + 50/100/180 magic damage to the first target. The magic damage chains to every enemy not yet hit, dropping 20/15/10% per bounce.\nGolden Bullets come from whichever barrel is up and keep its effects, dealing bonus true damage equal to 60/80/100% of the hit (scales with Gun count), applied to the shock round's first target and every bounce."
+msgid "每 {C:EqGunBatch.EEL_IV} 秒交替射击，仅在附近有敌人时开火。\n左管发射锥形霰弹，造成（15/25/40 + 30/60/100% 攻击力）物理伤害。\n右管发射电击弹，对首个目标造成 {C:EqGunBatch.EEL_BOLT_ATK%}% 攻击力的物理伤害与 50/100/180 魔法伤害。魔法伤害依次连锁至所有未被击中的敌人，每次跳跃降低 20/15/10%。\n金弹从轮到的那管射出并继承其效果，额外造成本段伤害 60/80/100% 的真实伤害（随枪羁绊件数），对电击弹首个目标与每次跳跃均生效。"
+msgstr "The two barrels fire in turn every {C:EqGunBatch.EEL_IV} seconds, only when enemies are nearby.\nThe left barrel fires a cone of buckshot dealing (15/25/40 + 30/60/100% Attack) physical damage.\nThe right barrel fires a shock round dealing {C:EqGunBatch.EEL_BOLT_ATK%}% Attack as physical damage and 50/100/180 magic damage to the first target. The magic damage chains to every enemy not yet hit, dropping 20/15/10% per bounce.\nGolden Bullets come from whichever barrel is up and keep its effects, dealing bonus true damage equal to 60/80/100% of the hit (scales with Gun count), applied to the shock round's first target and every bounce."
 
-msgid "在携带者后方生成一座【急救塔】，攻击敌人，并为生命百分比最低的友军回复生命值。\n急救塔单独计算枪羁绊的金弹。"
-msgstr "Creates an [Aid Tower] behind the holder that attacks enemies and heals the ally with the lowest health percentage.\nThe tower counts the Gun synergy's Golden Bullets separately."
+msgid "在携带者后方生成一座【急救塔】。"
+msgstr "Creates an [Aid Tower] behind the holder."
 
-msgid "登场时召唤无法被选中且完全免疫的直升机，在战场上空盘旋，拥有独立龟能条。\n每 {C:EqGunBatch.HELI_FIRE_IV} 秒向正下方最近的敌人扫射 3/4/10 发机炮，每发造成 {C:EqGunBatch.HELI_SHOT_COEF%}% 攻击力的物理伤害，每发命中获得 {C:EqGunBatch.HELI_EN_PER_HIT} 点龟能（上限 {C:EqGunBatch.HELI_EN_MAX}）。\n龟能满时发动【地毯轰炸】：沿覆盖敌人最多的航线飞过，投下 8/10/14 枚炸弹，每枚对落点附近敌人造成 40/70/150% 攻击力的物理伤害+50/100/120 魔法伤害。\n机炮与炸弹均计入枪羁绊【金弹】计数。\n携带者阵亡后，直升机继续飞行 {C:EqGunBatch.DOOM_SEC} 秒，随后坠向随机敌人并爆炸，对附近敌人造成 200/300/500 物理伤害并施加 {C:EqGunBatch.CRASH_BURN} 层灼烧。"
-msgstr "On spawn, summons an untargetable, fully immune gyrocopter that circles over the battlefield with its own Energy bar.\nEvery {C:EqGunBatch.HELI_FIRE_IV} seconds, it strafes the nearest enemy below with 3/4/10 cannon rounds, each dealing {C:EqGunBatch.HELI_SHOT_COEF%}% Attack as physical damage and granting {C:EqGunBatch.HELI_EN_PER_HIT} Energy on hit (max {C:EqGunBatch.HELI_EN_MAX}).\nAt full Energy, it launches [Carpet Bombing]: flies the route covering the most enemies and drops 8/10/14 bombs, each dealing 40/70/150% Attack as physical damage + 50/100/120 magic damage to enemies near where it lands.\nCannon rounds and bombs both count toward the Gun synergy's [Golden Bullet].\nAfter the holder dies, the gyrocopter keeps flying for {C:EqGunBatch.DOOM_SEC} seconds, then crashes into a random enemy and explodes, dealing 200/300/500 physical damage and applying {C:EqGunBatch.CRASH_BURN} Burn to nearby enemies."
+msgid "登场时召唤无法被选中且完全免疫的直升机，在战场上空盘旋，拥有独立龟能条。\n每 {C:EqGunBatch.HELI_FIRE_IV} 秒向正下方最近的敌人扫射 3/4/10 发机炮，每发造成 {C:EqGunBatch.HELI_SHOT_COEF%}% 攻击力的物理伤害，每发命中获得 {C:EqGunBatch.HELI_EN_PER_HIT} 龟能（上限 {C:EqGunBatch.HELI_EN_MAX}）。\n龟能满时发动【地毯轰炸】：沿覆盖敌人最多的航线飞过，投下 8/10/14 枚炸弹，每枚对落点附近敌人造成 40/70/150% 攻击力的物理伤害与 50/100/120 魔法伤害。\n机炮与炸弹均计入枪羁绊【金弹】计数。\n携带者阵亡后，直升机继续飞行 {C:EqGunBatch.DOOM_SEC} 秒，随后坠向随机敌人并爆炸，对附近敌人造成 200/300/500 物理伤害并施加 {C:EqGunBatch.CRASH_BURN} 层灼烧。"
+msgstr "On spawn, summons an untargetable, fully immune gyrocopter that circles over the battlefield with its own Energy bar.\nEvery {C:EqGunBatch.HELI_FIRE_IV} seconds, it strafes the nearest enemy below with 3/4/10 cannon rounds, each dealing {C:EqGunBatch.HELI_SHOT_COEF%}% Attack as physical damage and granting {C:EqGunBatch.HELI_EN_PER_HIT} Energy on hit (max {C:EqGunBatch.HELI_EN_MAX}).\nAt full Energy, it launches [Carpet Bombing]: flies the route covering the most enemies and drops 8/10/14 bombs, each dealing 40/70/150% Attack as physical damage and 50/100/120 magic damage to enemies near where it lands.\nCannon rounds and bombs both count toward the Gun synergy's [Golden Bullet].\nAfter the holder dies, the gyrocopter keeps flying for {C:EqGunBatch.DOOM_SEC} seconds, then crashes into a random enemy and explodes, dealing 200/300/500 physical damage and applying {C:EqGunBatch.CRASH_BURN} Burn to nearby enemies."
 
 msgid "每 {C:EquipTickSystem.CORAL_IV} 秒向距离携带者最远的敌人发射一根珊瑚尖刺，命中时造成（100/120/150% 攻击力）物理伤害，外加相当于目标最大生命值 8/12/18% 的魔法伤害。"
 msgstr "Every {C:EquipTickSystem.CORAL_IV} seconds, fires a coral spike at the farthest enemy. On hit, deals (100/120/150% Attack) physical damage plus magic damage equal to 8/12/18% of the target's max health."
@@ -5357,14 +5357,14 @@ msgstr "Every {C:EquipTickSystem.CORAL_IV} seconds, fires a coral spike at the f
 msgid "每累计受到 40/35/30% 最大生命值的伤害，举盾 2.5/3/3.5 秒，期间获得 60/100/160 护盾与 50/80/140 双抗。"
 msgstr "For every 40/35/30% of max health taken as damage, raises the shield for 2.5/3/3.5 seconds, gaining a 60/100/160 shield and 50/80/140 Armor and Magic Resist."
 
-msgid "【护心反伤】携带者每受到一段攻击，对攻击者造成 3/5/8 点魔法伤害。持续伤害不触发此效果，多段攻击每段独立计数，此反伤不会触发攻击者的反伤效果。\n每反伤 {C:EqBladeBatch.CLAM_PER_CHARGE} 次获得一层充能。携带者的攻击消耗一层充能，回复其最大生命值的 5/7/10%，并附带其 100% 魔抗的魔法伤害。"
-msgstr "[Heartguard Thorns] Each attack hit taken deals 3/5/8 magic damage to the attacker. Damage over time doesn't trigger it; each hit of a multi-hit attack counts separately; this doesn't trigger the attacker's Thorns.\nEvery {C:EqBladeBatch.CLAM_PER_CHARGE} reflects grants a charge. The holder's attacks spend a charge to heal 5/7/10% of max health and deal bonus magic damage equal to 100% of the holder's Magic Resist."
+msgid "每受到一段攻击，对攻击者造成 3/5/8 魔法伤害。\n每反伤 {C:EqBladeBatch.CLAM_PER_CHARGE} 次获得一层充能。携带者的攻击消耗一层充能，回复其最大生命值的 5/7/10%，并附带其 100% 魔抗的魔法伤害。"
+msgstr "Each attack hit taken deals 3/5/8 magic damage to the attacker.\nEvery {C:EqBladeBatch.CLAM_PER_CHARGE} reflects grants a charge. The holder's attacks spend a charge to heal 5/7/10% of max health and deal bonus magic damage equal to 100% of the holder's Magic Resist."
 
 msgid "每损失 1% 生命值，获得 0.2/0.3/0.4% 攻击速度。\n连续命中同一目标时，每次叠加一层（最多 {C:EqBladeBatch.RAPIER_CAP} 层），每层提供 1/1.5/2% 增伤与 {C:EqBladeBatch.RAPIER_LS_PER%}% 生命偷取。切换目标或目标死亡时重置层数。\n剑羁绊【剑士】的追击计入连续命中。"
 msgstr "Gains 0.2/0.3/0.4% attack speed for every 1% health lost.\nEach consecutive hit on the same target adds a stack (max {C:EqBladeBatch.RAPIER_CAP}), each granting 1/1.5/2% Damage Amp and {C:EqBladeBatch.RAPIER_LS_PER%}% Lifesteal. Stacks reset when switching targets or when the target dies.\nSword synergy [Swordsman] follow-ups count as consecutive hits."
 
-msgid "效果随携带者为近战或远程而改变。\n近战携带：射程变为 {C:EqBladeBatch.HH_MELEE_RANGE} 码，并获得 {C:EqBladeBatch.HH_MELEE_AMP%}% 增伤。技能替换为消耗 {C:EqBladeBatch.HH_ENERGY} 龟能的【十字斩】：横斩扫过，造成 40/70/130 + 60/90/140% 攻击力的物理伤害，横波再造成 25/45/85 + 40/60/90% 攻击力的物理伤害。随后竖斩造成 50/85/160 + 70/110/170% 攻击力的物理伤害，竖波再造成 30/55/100 + 50/70/110% 攻击力的物理伤害。\n远程携带：射程固定为 {C:EqBladeBatch.HH_RANGED_RANGE} 码，获得 {C:EqBladeBatch.HH_RANGED_DR%}% 减伤。另获得 {C:EqBladeBatch.HH_RANGED_HP} 最大生命值、登场时攻击力的 10/15/20% 作为额外攻击力与 10/12.5/15% 生命偷取，每转化 {C:EqBladeBatch.HH_CONV_PER} 码射程，这三项属性提升 {C:EqBladeBatch.HH_CONV_BONUS%}%。主动技能不替换。"
-msgstr "The effect depends on whether the holder is melee or ranged.\nMelee holder: range becomes {C:EqBladeBatch.HH_MELEE_RANGE} and gains {C:EqBladeBatch.HH_MELEE_AMP%}% Damage Amp. Its ability becomes [Cross Slash] costing {C:EqBladeBatch.HH_ENERGY} Energy: a horizontal slash deals 40/70/130 + 60/90/140% Attack as physical damage, and its horizontal wave deals another 25/45/85 + 40/60/90% Attack. Then a vertical slash deals 50/85/160 + 70/110/170% Attack, and its vertical wave deals another 30/55/100 + 50/70/110% Attack, all as physical damage.\nRanged holder: range is fixed at {C:EqBladeBatch.HH_RANGED_RANGE} and gains {C:EqBladeBatch.HH_RANGED_DR%}% Damage Reduction. Also gains {C:EqBladeBatch.HH_RANGED_HP} Max Health, bonus Attack equal to 10/15/20% of its Attack on spawn, and 10/12.5/15% Lifesteal; these three increase by {C:EqBladeBatch.HH_CONV_BONUS%}% for every {C:EqBladeBatch.HH_CONV_PER} range converted. The ability isn't replaced."
+msgid "效果随携带者为近战或远程而改变。\n近战携带：射程变为 {C:EqBladeBatch.HH_MELEE_RANGE} 码，并获得 {C:EqBladeBatch.HH_MELEE_AMP%}% 增伤。技能替换为消耗 {C:EqBladeBatch.HH_ENERGY} 龟能的【十字斩】：横斩扫过，造成（40/70/130 + 60/90/140% 攻击力）物理伤害，横波再造成（25/45/85 + 40/60/90% 攻击力）物理伤害。随后竖斩造成（50/85/160 + 70/110/170% 攻击力）物理伤害，竖波再造成（30/55/100 + 50/70/110% 攻击力）物理伤害。\n远程携带：射程固定为 {C:EqBladeBatch.HH_RANGED_RANGE} 码，获得 {C:EqBladeBatch.HH_RANGED_DR%}% 减伤。另获得 {C:EqBladeBatch.HH_RANGED_HP} 最大生命值、登场时攻击力的 10/15/20% 作为额外攻击力与 10/12.5/15% 生命偷取，每转化 {C:EqBladeBatch.HH_CONV_PER} 码射程，这三项属性提升 {C:EqBladeBatch.HH_CONV_BONUS%}%。主动技能不替换。"
+msgstr "The effect depends on whether the holder is melee or ranged.\nMelee holder: range becomes {C:EqBladeBatch.HH_MELEE_RANGE} and gains {C:EqBladeBatch.HH_MELEE_AMP%}% Damage Amp. Its ability becomes [Cross Slash] costing {C:EqBladeBatch.HH_ENERGY} Energy: a horizontal slash deals (40/70/130 + 60/90/140% Attack) physical damage, and its horizontal wave deals another (25/45/85 + 40/60/90% Attack). Then a vertical slash deals (50/85/160 + 70/110/170% Attack), and its vertical wave deals another (30/55/100 + 50/70/110% Attack), all as physical damage.\nRanged holder: range is fixed at {C:EqBladeBatch.HH_RANGED_RANGE} and gains {C:EqBladeBatch.HH_RANGED_DR%}% Damage Reduction. Also gains {C:EqBladeBatch.HH_RANGED_HP} Max Health, bonus Attack equal to 10/15/20% of its Attack on spawn, and 10/12.5/15% Lifesteal; these three increase by {C:EqBladeBatch.HH_CONV_BONUS%}% for every {C:EqBladeBatch.HH_CONV_PER} range converted. The ability isn't replaced."
 
 msgid "将受到伤害的 5/9/15% 转化为龟能，每秒最多转化 20/40/60 龟能。"
 msgstr "Converts 5/9/15% of damage taken into Energy, up to 20/40/60 per second."
@@ -5372,13 +5372,13 @@ msgstr "Converts 5/9/15% of damage taken into Energy, up to 20/40/60 per second.
 msgid "登场后每 {C:EqGadgetBatch.SEXT_GEN_IV} 秒生成一个环绕携带者的浮游炮，最多 {C:EqGadgetBatch.SEXT_CAP} 个。\n浮游炮每 {C:EqGadgetBatch.SEXT_FIRE_IV} 秒攻击一次随机敌人，造成携带者 30/40/50% 攻击力的物理伤害。\n每个浮游炮为携带者提供 10/15/20 魔抗。\n所有浮游炮累计发射 40/30/20 次攻击后，全部散开至战场随机位置，并向随机目标齐射贯穿的终极射线，每条对直线上的敌人各造成（130/260/500 + {C:EqGadgetBatch.SEXT_RAY_ATK_COEF%}% 攻击力）魔法伤害。"
 msgstr "After spawning, creates a drone cannon orbiting the holder every {C:EqGadgetBatch.SEXT_GEN_IV} seconds, up to {C:EqGadgetBatch.SEXT_CAP}.\nEach drone attacks a random enemy every {C:EqGadgetBatch.SEXT_FIRE_IV} seconds for 30/40/50% of the holder's Attack as physical damage.\nEach drone grants the holder 10/15/20 Magic Resist.\nAfter the drones have fired 40/30/20 attacks in total, they all scatter to random spots on the field and fire piercing ultimate rays at random targets together, each dealing (130/260/500 + {C:EqGadgetBatch.SEXT_RAY_ATK_COEF%}% Attack) magic damage to every enemy on its line."
 
-msgid "效果一：每 15/10/4 秒从训龟大师的主动技能中随机偷取一个并释放。每个战场内不会偷取重复的技能，全部偷取并释放过后不再偷取。\n效果二：压载舱容量为携带者最大生命值的 60/90/150%，受到的伤害先存入压载舱，压载舱满后才扣除生命值。\n每 {C:EqGadgetBatch.DIVE_PUMP_IV} 秒将舱内 {C:EqGadgetBatch.DIVE_PUMP_FRAC%}% 的储量抽出并转化为生命值，同时向最远的敌人喷出水柱，造成抽出量的魔法伤害。\n舱内每储存携带者最大生命值的 {C:EqGadgetBatch.DIVE_STACK_FRAC%}%，携带者获得 {C:EqGadgetBatch.DIVE_MOVE_PER%}% 移动速度与 {C:EqGadgetBatch.DIVE_DEF_PER} 点护甲（最多 {C:EqGadgetBatch.DIVE_STACK_CAP} 层）。"
+msgid "效果一：每 15/10/4 秒从训龟大师的主动技能中随机偷取一个并释放。每个战场内不会偷取重复的技能，全部偷取并释放过后不再偷取。\n效果二：压载舱容量为携带者最大生命值的 60/90/150%，受到的伤害先存入压载舱，压载舱满后才扣除生命值。\n每 {C:EqGadgetBatch.DIVE_PUMP_IV} 秒将舱内 {C:EqGadgetBatch.DIVE_PUMP_FRAC%}% 的储量抽出并转化为生命值，同时向最远的敌人喷出水柱，造成抽出量的魔法伤害。\n舱内每储存携带者最大生命值的 {C:EqGadgetBatch.DIVE_STACK_FRAC%}%，携带者获得 {C:EqGadgetBatch.DIVE_MOVE_PER%}% 移动速度与 {C:EqGadgetBatch.DIVE_DEF_PER} 护甲（最多 {C:EqGadgetBatch.DIVE_STACK_CAP} 层）。"
 msgstr "Effect 1: every 15/10/4 seconds, steals a random active ability from the Turtle Trainer and casts it. It won't steal the same ability twice in a battle, and stops once it has stolen and cast them all.\nEffect 2: has a ballast tank holding 60/90/150% of max health. Damage taken fills the tank first; health is only lost once the tank is full.\nEvery {C:EqGadgetBatch.DIVE_PUMP_IV} seconds, pumps out {C:EqGadgetBatch.DIVE_PUMP_FRAC%}% of the tank's contents as healing and sprays a water jet at the farthest enemy for that much magic damage.\nFor every {C:EqGadgetBatch.DIVE_STACK_FRAC%}% of max health stored in the tank, gains {C:EqGadgetBatch.DIVE_MOVE_PER%}% move speed and {C:EqGadgetBatch.DIVE_DEF_PER} Armor (max {C:EqGadgetBatch.DIVE_STACK_CAP} stacks)."
 
 msgid "【法力】充满时，在脚下立起一块潮汐碑，持续 {C:EqArcaneBatch.STELE_SEC} 秒。碑内敌人每秒受到 15/25/40 魔法伤害，碑内友军每秒获得 20/35/55 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并获得 10/15/25% 攻击速度。\n<span style=\"color:#8a93a0\">攻击速度只在范围内生效。潮汐碑存在期间不回复法力。</span>"
 msgstr "[Mana] When full, raises a Tide Stele underfoot for {C:EqArcaneBatch.STELE_SEC} seconds. Enemies inside take 15/25/40 magic damage per second; allies inside gain a 20/35/55 shield for {C:BattleDamage.COMMON_SHIELD_SEC} seconds every second and 10/15/25% attack speed.\n<span style=\"color:#8a93a0\">The attack speed only applies inside the area. Mana doesn't regenerate while the stele stands.</span>"
 
-msgid "【法力】充满时，对最近的敌人贴上【符纸】，在 {C:EqArcaneBatch.TALISMAN_SEC} 秒内共造成 400/700/1000 魔法伤害，并每秒降低其 {C:EqArcaneBatch.TALISMAN_MR_PER_TICK} 点魔抗，持续到本战场结束。\n<span style=\"color:#8a93a0\">【符纸】可叠加。目标死亡时，符纸以剩余持续时间转移给最近的敌人。</span>"
+msgid "【法力】充满时，对最近的敌人贴上【符纸】，在 {C:EqArcaneBatch.TALISMAN_SEC} 秒内共造成 400/700/1000 魔法伤害，并每秒降低其 {C:EqArcaneBatch.TALISMAN_MR_PER_TICK} 魔抗，持续到本战场结束。\n<span style=\"color:#8a93a0\">【符纸】可叠加。目标死亡时，符纸以剩余持续时间转移给最近的敌人。</span>"
 msgstr "[Mana] When full, sticks a [Talisman] on the nearest enemy, dealing 400/700/1000 magic damage over {C:EqArcaneBatch.TALISMAN_SEC} seconds and removing {C:EqArcaneBatch.TALISMAN_MR_PER_TICK} Magic Resist per second until the battle ends.\n<span style=\"color:#8a93a0\">[Talisman] stacks. When the target dies, it moves to the nearest enemy with its remaining duration.</span>"
 
 msgid "【法力】充满时，跃向空中后猛砸地面，对附近的敌人造成（150/300/4000 + 100% 攻击力）魔法伤害，并使其眩晕 2/3/8 秒、击飞 {C:EqArcaneBatch.PESTLE_KB_SEC} 秒。\n被动：每 {C:EqArcaneBatch.PESTLE_EVERY} 次攻击发射一道浪潮，在友军与敌军之间弹跳，至多 4/5/8 次，每个单位只命中一次。浪潮对敌人造成 40/70/140 魔法伤害，为友军回复 20/40/80 生命值。\n<span style=\"color:#8a93a0\">猛砸造成伤害后才开始回复法力。</span>"
@@ -5393,16 +5393,16 @@ msgstr "Every {C:EqRelicBatch.SCUTE_IV} seconds, restores (1/2/3 + 0.1/0.15/0.2%
 msgid "召唤一只无法被选中的剧毒飞行物，携带者阵亡后飞行物随之阵亡。\n飞行物缓慢飞向随机目标，穿过目标并落至其另一侧后，再飞向下一个目标，如此往复。\n飞行物每 {C:VenomDroneSystem.BEAT} 秒在路径上留下一团持续 {C:VenomDroneSystem.FOG_LIFE} 秒的毒雾。毒雾每 {C:VenomDroneSystem.BEAT} 秒对接触的敌方单位施加 {C:VenomDroneSystem.POISON_STACKS} 层中毒与一层剧毒缓速。\n每个单位最多叠加 {C:VenomDroneSystem.VSLOW_CAP} 层剧毒缓速，每层降低目标 {C:VenomDroneSystem.VSLOW_MOVE_PER%}% 移动速度与 {C:VenomDroneSystem.VSLOW_MR_PER%}% 魔抗。若目标 {C:VenomDroneSystem.VSLOW_GRACE} 秒内未被施加剧毒缓速，则每 {C:VenomDroneSystem.BEAT} 秒失去一层。"
 msgstr "Summons an untargetable venomous flyer that dies when the holder dies.\nThe flyer slowly flies at a random target, passes through it to land on the far side, then flies to the next target, over and over.\nEvery {C:VenomDroneSystem.BEAT} seconds, it leaves a poison fog on its path that lasts {C:VenomDroneSystem.FOG_LIFE} seconds. Every {C:VenomDroneSystem.BEAT} seconds, the fog applies {C:VenomDroneSystem.POISON_STACKS} Poison and 1 Venom Slow stack to enemy units touching it.\nEach unit can have up to {C:VenomDroneSystem.VSLOW_CAP} Venom Slow stacks, each reducing move speed by {C:VenomDroneSystem.VSLOW_MOVE_PER%}% and Magic Resist by {C:VenomDroneSystem.VSLOW_MR_PER%}%. If a target isn't hit by Venom Slow for {C:VenomDroneSystem.VSLOW_GRACE} seconds, it loses a stack every {C:VenomDroneSystem.BEAT} seconds."
 
-msgid "主动：每 {C:IncenseStoneSystem.EMP_IV} 秒强化接下来的 {C:IncenseStoneSystem.EMP_SHOTS} 次攻击，这 {C:IncenseStoneSystem.EMP_SHOTS} 次攻击获得 {C:IncenseStoneSystem.EMP_ASPD%}% 攻击速度，并附带 30/50/80+目标最大生命值 1/1.5/2% 的物理伤害，回复相当于该附带伤害 {C:IncenseStoneSystem.EMP_LS%}% 的生命值。"
-msgstr "Active: every {C:IncenseStoneSystem.EMP_IV} seconds, empowers the next {C:IncenseStoneSystem.EMP_SHOTS} attacks. Those {C:IncenseStoneSystem.EMP_SHOTS} attacks gain {C:IncenseStoneSystem.EMP_ASPD%}% attack speed and deal 30/50/80 + 1/1.5/2% of the target's max health as bonus physical damage, healing for {C:IncenseStoneSystem.EMP_LS%}% of that bonus damage."
+msgid "每 {C:IncenseStoneSystem.EMP_IV} 秒强化接下来的 {C:IncenseStoneSystem.EMP_SHOTS} 次攻击，这 {C:IncenseStoneSystem.EMP_SHOTS} 次攻击获得 {C:IncenseStoneSystem.EMP_ASPD%}% 攻击速度，并附带（30/50/80 + 1/1.5/2% 目标最大生命值）物理伤害，回复相当于该附带伤害 {C:IncenseStoneSystem.EMP_LS%}% 的生命值。"
+msgstr "Every {C:IncenseStoneSystem.EMP_IV} seconds, empowers the next {C:IncenseStoneSystem.EMP_SHOTS} attacks. Those {C:IncenseStoneSystem.EMP_SHOTS} attacks gain {C:IncenseStoneSystem.EMP_ASPD%}% attack speed and deal (30/50/80 + 1/1.5/2% of the target's max health) bonus physical damage, healing for {C:IncenseStoneSystem.EMP_LS%}% of that bonus damage."
 
 msgid "阵亡时在原地立起一座不可选中的墓碑，持续到本战场结束。\n墓碑为全体友军提供 12/22/35% 增伤与 18/32/50 双抗，并每 {C:EqRelicBatch.STELE_BOLT_IV} 秒向最近的敌人砸下一道石雷，造成 130/260/500 魔法伤害。"
 msgstr "On death, raises an untargetable Tombstone in place that lasts until the battle ends.\nThe stele gives all allies 12/22/35% Damage Amp and 18/32/50 Armor and Magic Resist, and drops a stone bolt on the nearest enemy every {C:EqRelicBatch.STELE_BOLT_IV} seconds for 130/260/500 magic damage."
 
-msgid "每 {C:ShieldSynergySystem.HOLY_PERIOD} 秒为携带者提供 {C:ShieldSynergySystem.HOLY_AMOUNT} 点圣光护盾值。圣光护盾存在时，携带者每次被攻击或技能命中，对攻击者造成 {C:ShieldSynergySystem.RIPOSTE_FLAT} 点真实伤害。"
+msgid "每 {C:ShieldSynergySystem.HOLY_PERIOD} 秒为携带者提供 {C:ShieldSynergySystem.HOLY_AMOUNT} 点圣光护盾值。圣光护盾存在时，携带者每次被攻击或技能命中，对攻击者造成 {C:ShieldSynergySystem.RIPOSTE_FLAT} 真实伤害。"
 msgstr "Every {C:ShieldSynergySystem.HOLY_PERIOD} seconds, gains {C:ShieldSynergySystem.HOLY_AMOUNT} Holy Shield. While the Holy Shield holds, each attack or ability hit taken deals {C:ShieldSynergySystem.RIPOSTE_FLAT} true damage to the attacker."
 
-msgid "每隔一个攻击间隔朝最近的敌人斩出一道 {C:EquipSystem.LASER_ARC_DEG}° 扇形激光，半径等于携带者攻击射程，3 星时翻倍。若携带者为近战单位，半径额外+{C:EquipSystem.LASER_MELEE_BONUS} 码。\n对扇形内每名敌人造成（15/32/100 + 55/100/300% 攻击力）物理伤害。\n若仅命中 1 名敌人，则朝该敌人追加一道直线斩击，对沿途每名敌人各造成一次全额伤害。\n携带者回复相当于本次总伤害 25/40/60% 的生命值。"
+msgid "每隔一个攻击间隔朝最近的敌人斩出一道 {C:EquipSystem.LASER_ARC_DEG}° 扇形激光，半径等于携带者攻击射程，3 星时翻倍。若携带者为近战单位，半径额外增加 {C:EquipSystem.LASER_MELEE_BONUS} 码。\n对扇形内每名敌人造成（15/32/100 + 55/100/300% 攻击力）物理伤害。\n若仅命中 1 名敌人，则朝该敌人追加一道直线斩击，对沿途每名敌人各造成一次全额伤害。\n携带者回复相当于本次总伤害 25/40/60% 的生命值。"
 msgstr "Every attack interval, slashes a {C:EquipSystem.LASER_ARC_DEG}° fan of laser at the nearest enemy, with a radius equal to the holder's attack range (doubled at 3 stars). Melee holders get +{C:EquipSystem.LASER_MELEE_BONUS} radius.\nDeals (15/32/100 + 55/100/300% Attack) physical damage to each enemy in the fan.\nIf it hits only 1 enemy, adds a straight slash toward it that deals full damage once to each enemy in its path.\nThe holder heals for 25/40/60% of the total damage."
 
 msgid "小龟对敌人造成的所有伤害按目标的稀有度提升：\n<span style=\"color:#06d6a0\">C</span> +{C:BasicConsts.RARITY_AMP_C%}%　<span style=\"color:#4cc9f0\">B</span> +{C:BasicConsts.RARITY_AMP_B%}%　<span style=\"color:#3a9abf\">A</span> +{C:BasicConsts.RARITY_AMP_A%}%　<span style=\"color:#c77dff\">S</span> +{C:BasicConsts.RARITY_AMP_S%}%　<span style=\"color:#ffd93d\">SS</span> +{C:BasicConsts.RARITY_AMP_SS%}%　<span style=\"color:#ff6b6b\">SSS</span> +{C:BasicConsts.RARITY_AMP_SSS%}%。\n每 {C:BasicConsts.SHIELD_CD} 秒，小龟的下一次攻击额外造成（{C:BasicConsts.SHIELD_ATK_COEF%}%×攻击力({ATK}) = {N:BasicConsts.SHIELD_ATK_COEF*ATK}）外加 {C:BasicConsts.SHIELD_LOST_PCT%}% 目标已损失生命值的物理伤害，将目标击飞 {C:BasicConsts.SHIELD_KNOCK_SEC} 秒，并获得相当于该伤害 {C:BasicConsts.SHIELD_GAIN_PCT%}% 的护盾。"
@@ -8117,29 +8117,29 @@ msgstr "Every {C:EqBombBatch.TIMER_IV} seconds, straps a time bomb to the neares
 msgid "炮筒"
 msgstr "Cannon"
 
-msgid "召唤一门高血量【炮筒】，龟能满时进入重炮状态，直线击退并流血。"
-msgstr "Summons a high-health [Cannon]. When its Energy is full it enters Heavy Shot mode, knocking back and bleeding enemies in a line."
+msgid "召唤一门【炮筒】。"
+msgstr "Summons a [Cannon]."
 
-msgid "登场时在己方后方召唤一门【炮筒】。炮筒龟能满时进入重炮状态，炮弹沿直线飞过整个战场，击退直线上的敌人并施加流血。"
-msgstr "On spawn, summons a [Cannon] behind your side. When its Energy is full it enters Heavy Shot mode: shells fly in a straight line across the whole battlefield, knocking back enemies in the line and applying Bleed."
+msgid "登场时在己方后方召唤一门【炮筒】。"
+msgstr "On spawn, summons a [Cannon] behind your side."
 
 msgid "遥控炸弹"
 msgstr "Remote Bomb"
 
-msgid "召唤一枚持续追踪敌人的【遥控炸弹】，阵亡时大范围爆炸。"
-msgstr "Summons a [Remote Bomb] that keeps chasing enemies and explodes over a large area when it dies."
+msgid "召唤一枚【遥控炸弹】。"
+msgstr "Summons a [Remote Bomb]."
 
-msgid "登场时在己方前排召唤一枚【遥控炸弹】。遥控炸弹会持续追踪一名敌人，不会攻击，阵亡时大范围爆炸，造成物理伤害和基于携带者最大生命值的真实伤害，并施加流血。"
-msgstr "On spawn, summons a [Remote Bomb] in your front line. It keeps chasing one enemy without attacking, and when it dies it explodes over a large area, dealing physical damage plus true damage based on the holder's max health, and applying Bleed."
+msgid "登场时在己方前排召唤一枚【遥控炸弹】。"
+msgstr "On spawn, summons a [Remote Bomb] in your front line."
 
 msgid "武士刀"
 msgstr "Katana"
 
-msgid "召唤一名【武士刀小将】，前三次技能挥剑气波，第四次蓄力回血后吹出龙卷风。"
-msgstr "Summons a [Katana Minion]. Its first three casts swing sword waves, and the fourth charges up to heal, then blows tornadoes."
+msgid "召唤一名【武士刀小将】。"
+msgstr "Summons a [Katana Minion]."
 
-msgid "登场时召唤一名【武士刀小将】。武士刀小将龟能满时释放技能，四次一循环：前三次向前方挥出一道剑气波，第四次蓄力并回复自身生命值，随后向前方吹出龙卷风，击飞敌人。"
-msgstr "On spawn, summons a [Katana Minion]. When its Energy is full it casts its ability in a 4-cast cycle: the first three send a sword wave forward, and the fourth charges up while healing itself, then blows tornadoes forward that knock enemies up."
+msgid "登场时召唤一名【武士刀小将】。"
+msgstr "On spawn, summons a [Katana Minion]."
 
 msgid "护甲 -%d"
 msgstr "Armor -%d"
@@ -8210,7 +8210,7 @@ msgstr "Kunai"
 msgid "定时朝随机敌人掷出苦无，每命中一枚为携带者回复生命值。"
 msgstr "Periodically throws kunai at random enemies, restoring health for each one that hits."
 
-msgid "每 {C:EqDaggerBatch.KUNAI_IV} 秒朝随机敌人掷出 {C:EqDaggerBatch.KUNAI_N} 枚苦无，每枚造成（{C:EqDaggerBatch.KUNAI_FLAT} + {C:EqDaggerBatch.KUNAI_ATK%}% 攻击力）魔法伤害，并为携带者回复 {C:EqDaggerBatch.KUNAI_HEAL} 点生命值。"
+msgid "每 {C:EqDaggerBatch.KUNAI_IV} 秒朝随机敌人掷出 {C:EqDaggerBatch.KUNAI_N} 枚苦无，每枚造成（{C:EqDaggerBatch.KUNAI_FLAT} + {C:EqDaggerBatch.KUNAI_ATK%}% 攻击力）魔法伤害，并为携带者回复 {C:EqDaggerBatch.KUNAI_HEAL} 生命值。"
 msgstr "Every {C:EqDaggerBatch.KUNAI_IV} seconds, throws {C:EqDaggerBatch.KUNAI_N} kunai at random enemies. Each deals ({C:EqDaggerBatch.KUNAI_FLAT} + {C:EqDaggerBatch.KUNAI_ATK%}% Attack) magic damage and restores {C:EqDaggerBatch.KUNAI_HEAL} health to the carrier."
 
 msgid "毒牙匕首"
@@ -8252,11 +8252,11 @@ msgstr "Attacks and abilities execute enemies below {C:EqDaggerBatch.RITUAL_EXEC
 msgid "暗影匕首"
 msgstr "Shadow Dagger"
 
-msgid "召唤【暗影忍者】，影袭背刺生命值最低的敌人，半血时分出影子一起掷出手里剑。"
-msgstr "Summons a [Shadow Ninja] that backstabs the lowest-health enemy. At half health it splits off a shadow, and both throw shurikens."
+msgid "召唤一名【暗影忍者】。"
+msgstr "Summons a [Shadow Ninja]."
 
-msgid "登场时召唤一名【暗影忍者】。暗影忍者登场时隐身，龟能满时化为黑烟，背刺生命值比例最低的敌人并掷出手里剑。暗影忍者的生命值首次低于一半时，分出一名影子忍者。"
-msgstr "On spawn, summons a [Shadow Ninja]. It enters stealthed, and when its Energy is full it vanishes into black smoke, backstabs the enemy with the lowest health ratio and throws a shuriken. The first time it drops below half health, it splits off a shadow clone."
+msgid "登场时召唤一名【暗影忍者】。"
+msgstr "On spawn, summons a [Shadow Ninja]."
 
 msgid "黑曜石匕首"
 msgstr "Obsidian Dagger"
@@ -8264,7 +8264,7 @@ msgstr "Obsidian Dagger"
 msgid "暴击时把黑曜石匕首插进敌人身上，足以致命时一起拔出并回复生命值。"
 msgstr "Critical strikes lodge obsidian daggers in the enemy. Once they can kill, they are ripped out together and restore health."
 
-msgid "造成暴击时，在目标身上插入一把黑曜石匕首，匕首不会自行拔出。目标身上全部匕首一起拔出的伤害足以击杀目标时，立即全部拔出：每把造成（{C:EqDaggerBatch.OBS_FLAT} + {C:EqDaggerBatch.OBS_ATK%}% 攻击力+目标 {C:EqDaggerBatch.OBS_MAXHP%}% 最大生命值）物理伤害，并为携带者回复 {C:EqDaggerBatch.OBS_HEAL} 点生命值。"
+msgid "造成暴击时，在目标身上插入一把黑曜石匕首，匕首不会自行拔出。目标身上全部匕首一起拔出的伤害足以击杀目标时，立即全部拔出：每把造成（{C:EqDaggerBatch.OBS_FLAT} + {C:EqDaggerBatch.OBS_ATK%}% 攻击力 + {C:EqDaggerBatch.OBS_MAXHP%}% 目标最大生命值）物理伤害，并为携带者回复 {C:EqDaggerBatch.OBS_HEAL} 生命值。"
 msgstr "Critical strikes lodge an obsidian dagger in the target; daggers never come out on their own. As soon as ripping out all daggers in the target would kill it, they are all ripped out at once: each deals ({C:EqDaggerBatch.OBS_FLAT} + {C:EqDaggerBatch.OBS_ATK%}% Attack + {C:EqDaggerBatch.OBS_MAXHP%}% of the target's max health) physical damage and restores {C:EqDaggerBatch.OBS_HEAL} health to the carrier."
 
 msgid "血契 %d / %d"
@@ -8348,8 +8348,8 @@ msgstr "Forbidden Codex"
 msgid "浮空魔典"
 msgstr "Floating Tome"
 
-msgid "释放技能后获得 {C:EqMagicBatch.TOME_HP} 点最大生命值并回复等量生命值，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.TOME_SEC_PER_EN} 秒。近战单位携带时，{C:EqMagicBatch.PAGE_N} 张书页环绕携带者，每张书页碰到敌人时对其造成（{C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% 攻击力）魔法伤害，每次碰到获得 {C:EqMagicBatch.PAGE_SHIELD} 护盾，持续 {C:EqMagicBatch.PAGE_SHIELD_SEC} 秒，至多 {C:EqMagicBatch.PAGE_SHIELD_CAP} 点。远程单位携带时，身后悬浮至多 {C:EqMagicBatch.PAGE_N} 张书页，每 {C:EqMagicBatch.PAGE_REGEN} 秒补充一张。受到不低于携带者 {C:EqMagicBatch.PAGE_BLOCK_PCT%}% 最大生命值的单次攻击或技能伤害时，消耗一张书页抵挡至多 {C:EqMagicBatch.PAGE_BLOCK_MAX} 点伤害，持续伤害不会触发。"
-msgstr "Casting an ability grants {C:EqMagicBatch.TOME_HP} maximum Health and restores the same amount of Health for (energy spent on that ability × {C:EqMagicBatch.TOME_SEC_PER_EN}) seconds. On a melee carrier, {C:EqMagicBatch.PAGE_N} pages orbit you, each page dealing ({C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% Attack) magic damage to an enemy it touches and granting a {C:EqMagicBatch.PAGE_SHIELD} Shield for {C:EqMagicBatch.PAGE_SHIELD_SEC} seconds per touch, up to {C:EqMagicBatch.PAGE_SHIELD_CAP}. On a ranged carrier, up to {C:EqMagicBatch.PAGE_N} pages float behind you, regrowing one every {C:EqMagicBatch.PAGE_REGEN} seconds. When a single attack or ability deals damage of at least {C:EqMagicBatch.PAGE_BLOCK_PCT%}% of your maximum Health, a page blocks up to {C:EqMagicBatch.PAGE_BLOCK_MAX} of it. Damage over time does not trigger it."
+msgid "释放技能后获得 {C:EqMagicBatch.TOME_HP} 点最大生命值并回复等量生命值，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.TOME_SEC_PER_EN} 秒。近战单位携带时，{C:EqMagicBatch.PAGE_N} 张书页环绕携带者，每张书页碰到敌人时对其造成（{C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% 攻击力）魔法伤害，每次碰到获得 {C:EqMagicBatch.PAGE_SHIELD} 护盾，持续 {C:EqMagicBatch.PAGE_SHIELD_SEC} 秒，至多 {C:EqMagicBatch.PAGE_SHIELD_CAP} 点。远程单位携带时，身后悬浮至多 {C:EqMagicBatch.PAGE_N} 张书页，每 {C:EqMagicBatch.PAGE_REGEN} 秒补充一张。受到不低于携带者 {C:EqMagicBatch.PAGE_BLOCK_PCT%}% 最大生命值的单次攻击或技能伤害时，消耗一张书页抵挡至多 {C:EqMagicBatch.PAGE_BLOCK_MAX} 伤害。"
+msgstr "Casting an ability grants {C:EqMagicBatch.TOME_HP} maximum Health and restores the same amount of Health for (energy spent on that ability × {C:EqMagicBatch.TOME_SEC_PER_EN}) seconds. On a melee carrier, {C:EqMagicBatch.PAGE_N} pages orbit you, each page dealing ({C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% Attack) magic damage to an enemy it touches and granting a {C:EqMagicBatch.PAGE_SHIELD} Shield for {C:EqMagicBatch.PAGE_SHIELD_SEC} seconds per touch, up to {C:EqMagicBatch.PAGE_SHIELD_CAP}. On a ranged carrier, up to {C:EqMagicBatch.PAGE_N} pages float behind you, regrowing one every {C:EqMagicBatch.PAGE_REGEN} seconds. When a single attack or ability deals damage of at least {C:EqMagicBatch.PAGE_BLOCK_PCT%}% of your maximum Health, a page blocks up to {C:EqMagicBatch.PAGE_BLOCK_MAX} of it."
 
 msgid "释放技能后提高最大生命值。近战时书页环绕伤敌并给护盾，远程时书页替携带者挡下大额伤害。"
 msgstr "Casting an ability raises maximum Health. Melee: orbiting pages cut enemies and grant Shields. Ranged: pages block big hits."
@@ -8384,7 +8384,7 @@ msgstr "Each Spellbook grants its carrier +6% Damage Amp · [Magic Missiles] now
 msgid "每件魔法书为携带者提供 +10% 增伤 · 【飞弹】每 {C:MagicbookSynergySystem.PER_ENERGY[2]} 点龟能召唤 1 枚，伤害提高至（{C:MagicbookSynergySystem.DMG_FLAT[2]}+目标 {C:MagicbookSynergySystem.DMG_MAXHP[2]%}% 最大生命值）"
 msgstr "Each Spellbook grants its carrier +10% Damage Amp · [Magic Missiles] now 1 missile per {C:MagicbookSynergySystem.PER_ENERGY[2]} energy, damage increased to ({C:MagicbookSynergySystem.DMG_FLAT[2]} + {C:MagicbookSynergySystem.DMG_MAXHP[2]%}% of the target's maximum Health)"
 
-msgid "技能的龟能消耗减少 {C:EqMagicBatch.FORB_CUT} 点。释放技能后，下一次攻击变为禁咒弹，造成（{C:EqMagicBatch.FORB_FLAT} + {C:EqMagicBatch.FORB_ATK%}% 攻击力+目标 {C:EqMagicBatch.FORB_MAXHP%}% 最大生命值）魔法伤害，并对目标周围的敌人造成其 {C:EqMagicBatch.FORB_SPLASH%}% 的伤害。"
+msgid "技能的龟能消耗减少 {C:EqMagicBatch.FORB_CUT} 点。释放技能后，下一次攻击变为禁咒弹，造成（{C:EqMagicBatch.FORB_FLAT} + {C:EqMagicBatch.FORB_ATK%}% 攻击力 + {C:EqMagicBatch.FORB_MAXHP%}% 目标最大生命值）魔法伤害，并对目标周围的敌人造成其 {C:EqMagicBatch.FORB_SPLASH%}% 的伤害。"
 msgstr "Your abilities cost {C:EqMagicBatch.FORB_CUT} less energy. After casting an ability, your next attack becomes a forbidden bolt that deals ({C:EqMagicBatch.FORB_FLAT} + {C:EqMagicBatch.FORB_ATK%}% Attack + {C:EqMagicBatch.FORB_MAXHP%}% of the target's maximum Health) magic damage, and deals {C:EqMagicBatch.FORB_SPLASH%}% of that damage to enemies around the target."
 
 msgid "技能更快就绪，释放技能后的下一次攻击变为禁咒弹。"
@@ -8480,8 +8480,8 @@ msgstr "Paper Mask"
 msgid "登场获得物理护盾，受到伤害时按护甲朝攻击者掷出纸刃。"
 msgstr "Gains a physical shield on deployment. Taking damage throws a paper blade at the attacker based on Armor."
 
-msgid "登场时获得携带者 {C:EqMaskBatch.PAPER_SHIELD_PCT%}% 最大生命值的物理护盾，该护盾只吸收物理伤害。每受到一段攻击或技能伤害，朝攻击者掷出一片纸刃，造成携带者 {C:EqMaskBatch.PAPER_COUNTER%}% 护甲的物理伤害。持续伤害不会触发此效果。"
-msgstr "On deployment, gains a physical shield equal to {C:EqMaskBatch.PAPER_SHIELD_PCT%}% of max health that only absorbs physical damage. Each instance of attack or skill damage taken throws a paper blade at the attacker, dealing physical damage equal to {C:EqMaskBatch.PAPER_COUNTER%}% of Armor. Damage over time does not trigger this effect."
+msgid "登场时获得 {C:EqMaskBatch.PAPER_SHIELD_PCT%}% 最大生命值的物理护盾，该护盾只吸收物理伤害。每受到一段攻击或技能伤害，朝攻击者掷出一片纸刃，造成携带者 {C:EqMaskBatch.PAPER_COUNTER%}% 护甲的物理伤害。"
+msgstr "On deployment, gains a physical shield equal to {C:EqMaskBatch.PAPER_SHIELD_PCT%}% of max health that only absorbs physical damage. Each instance of attack or skill damage taken throws a paper blade at the attacker, dealing physical damage equal to {C:EqMaskBatch.PAPER_COUNTER%}% of Armor."
 
 msgid "狐狸面具"
 msgstr "Fox Mask"
@@ -8498,17 +8498,17 @@ msgstr "Opera Mask"
 msgid "定时按红、黑、白轮换脸谱：红脸加真伤，黑脸减伤加双抗，白脸加攻速并偷龟能。"
 msgstr "Periodically cycles Red, Black and White faces: Red adds true damage, Black reduces damage taken and grants Armor and Magic Resist, White grants Attack Speed and steals Energy."
 
-msgid "每 {C:EqMaskBatch.FACE_IV} 秒按红、黑、白的顺序换一次脸谱。红脸：攻击额外造成 {C:EqMaskBatch.FACE_RED_TRUE%}% 攻击力的真实伤害。黑脸：每段受到的伤害减少 {C:EqMaskBatch.FACE_BLACK_FLAT} 点，并获得 {C:EqMaskBatch.FACE_BLACK_RES} 护甲和魔抗。白脸：获得 {C:EqMaskBatch.FACE_WHITE_ASPD%}% 攻击速度，攻击偷取目标 {C:EqMaskBatch.FACE_WHITE_EN} 点龟能。"
+msgid "每 {C:EqMaskBatch.FACE_IV} 秒按红、黑、白的顺序换一次脸谱。红脸：攻击额外造成 {C:EqMaskBatch.FACE_RED_TRUE%}% 攻击力的真实伤害。黑脸：每段受到的伤害减少 {C:EqMaskBatch.FACE_BLACK_FLAT} 点，并获得 {C:EqMaskBatch.FACE_BLACK_RES} 护甲和魔抗。白脸：获得 {C:EqMaskBatch.FACE_WHITE_ASPD%}% 攻击速度，攻击偷取目标 {C:EqMaskBatch.FACE_WHITE_EN} 龟能。"
 msgstr "Every {C:EqMaskBatch.FACE_IV} seconds, switches face in the order Red, Black, White. Red: attacks deal an extra {C:EqMaskBatch.FACE_RED_TRUE%}% Attack as true damage. Black: each instance of damage taken is reduced by {C:EqMaskBatch.FACE_BLACK_FLAT}, and gains {C:EqMaskBatch.FACE_BLACK_RES} Armor and Magic Resist. White: gains {C:EqMaskBatch.FACE_WHITE_ASPD%}% Attack Speed, and attacks steal {C:EqMaskBatch.FACE_WHITE_EN} Energy from the target."
 
 msgid "舞狮头"
 msgstr "Lion Dance Head"
 
-msgid "召唤一头【舞狮】，龟能满时冲撞途经的敌人，撞退并眩晕。"
-msgstr "Summons a [Lion Dancer] that charges through enemies when its Energy is full, knocking them back and stunning them."
+msgid "召唤一头【舞狮】。"
+msgstr "Summons a [Lion Dancer]."
 
-msgid "登场时召唤一头【舞狮】。舞狮龟能满时朝前方冲撞，撞退并眩晕途经的敌人。"
-msgstr "On spawn, summons a [Lion Dancer]. When its Energy is full it charges forward, knocking back and stunning enemies in its path."
+msgid "登场时召唤一头【舞狮】。"
+msgstr "On spawn, summons a [Lion Dancer]."
 
 msgid "小丑面具"
 msgstr "Clown Mask"
@@ -8516,7 +8516,7 @@ msgstr "Clown Mask"
 msgid "释放技能后嘲讽附近的敌人并获得护盾，嘲讽时间基于消耗的龟能。"
 msgstr "After casting a skill, taunts nearby enemies and gains a shield. Taunt duration is based on the Energy spent."
 
-msgid "释放技能后嘲讽附近的敌人，每消耗 100 点龟能嘲讽 {C:EqMaskBatch.CLOWN_SEC_PER_100} 秒，并获得携带者 {C:EqMaskBatch.CLOWN_SHIELD_PCT%}% 最大生命值的护盾，持续 {C:EqMaskBatch.CLOWN_SHIELD_SEC} 秒。"
+msgid "释放技能后嘲讽附近的敌人，每消耗 100 龟能嘲讽 {C:EqMaskBatch.CLOWN_SEC_PER_100} 秒，并获得携带者 {C:EqMaskBatch.CLOWN_SHIELD_PCT%}% 最大生命值的护盾，持续 {C:EqMaskBatch.CLOWN_SHIELD_SEC} 秒。"
 msgstr "After casting a skill, taunts nearby enemies for {C:EqMaskBatch.CLOWN_SEC_PER_100} seconds per 100 Energy spent, and gains a shield equal to {C:EqMaskBatch.CLOWN_SHIELD_PCT%}% of max health for {C:EqMaskBatch.CLOWN_SHIELD_SEC} seconds."
 
 msgid "鬼面"
@@ -8552,7 +8552,7 @@ msgstr "Golden Mask"
 msgid "金光钉住一名敌人持续造成递增的真实伤害直到其死亡，击杀生成深海币并让这件面具永久成长。"
 msgstr "A golden beam pins an enemy, dealing escalating true damage until it dies. Kills create Abyss Coins and permanently grow this mask."
 
-msgid "面具升空射出一道金光，{C:EqMaskBatch.GOLD_DELAY} 秒后从天而降钉住一名敌人，每秒造成（{C:EqMaskBatch.GOLD_FLAT}+目标 {C:EqMaskBatch.GOLD_PCT%}% 最大生命值）真实伤害，之后每过 1 秒，每秒伤害再提高 {C:EqMaskBatch.GOLD_RAMP%}%，直到目标死亡。目标死亡后金光冷却 {C:EqMaskBatch.GOLD_CD} 秒。金光每击杀一个单位，生成 1 枚深海币，并使这件黄金面具永久获得 1 层，每层提供 {C:EqMaskBatch.GOLD_STK_HP} 最大生命值和 {C:EqMaskBatch.GOLD_STK_ATK} 攻击力。"
+msgid "面具升空射出一道金光，{C:EqMaskBatch.GOLD_DELAY} 秒后从天而降钉住一名敌人，每秒造成（{C:EqMaskBatch.GOLD_FLAT} + {C:EqMaskBatch.GOLD_PCT%}% 目标最大生命值）真实伤害，之后每过 1 秒，每秒伤害再提高 {C:EqMaskBatch.GOLD_RAMP%}%，直到目标死亡。目标死亡后金光冷却 {C:EqMaskBatch.GOLD_CD} 秒。金光每击杀一个单位，生成 1 枚深海币，并使这件黄金面具永久获得 1 层，每层提供 {C:EqMaskBatch.GOLD_STK_HP} 最大生命值和 {C:EqMaskBatch.GOLD_STK_ATK} 攻击力。"
 msgstr "The mask rises and fires a golden beam that crashes down after {C:EqMaskBatch.GOLD_DELAY} seconds and pins an enemy, dealing ({C:EqMaskBatch.GOLD_FLAT} + {C:EqMaskBatch.GOLD_PCT%}% of the target's max health) true damage per second. Each second after that, the damage per second increases by {C:EqMaskBatch.GOLD_RAMP%}% until the target dies. After the target dies, the beam goes on a {C:EqMaskBatch.GOLD_CD}-second cooldown. Each unit the beam kills creates 1 Abyss Coin and permanently gives this Golden Mask 1 stack. Each stack grants {C:EqMaskBatch.GOLD_STK_HP} max health and {C:EqMaskBatch.GOLD_STK_ATK} Attack."
 
 msgid "千面"
@@ -8597,7 +8597,7 @@ msgstr "Lance"
 msgid "跑起来攒冲势，下一击击飞敌人。"
 msgstr "Builds Momentum while moving. The next attack knocks the enemy up."
 
-msgid "移动时积攒冲势，冲势达到上限后，下一次攻击消耗全部冲势，造成 {C:EqSpearBatch.LANCE_PCT%}% 攻击力的物理伤害，将目标击飞并眩晕 {C:EqSpearBatch.LANCE_STUN} 秒，自己回复 {C:EqSpearBatch.LANCE_EN} 点龟能。"
+msgid "移动时积攒冲势，冲势达到上限后，下一次攻击消耗全部冲势，造成 {C:EqSpearBatch.LANCE_PCT%}% 攻击力的物理伤害，将目标击飞并眩晕 {C:EqSpearBatch.LANCE_STUN} 秒，自己回复 {C:EqSpearBatch.LANCE_EN} 龟能。"
 msgstr "Builds Momentum while moving. At max Momentum, the next attack consumes all of it, dealing {C:EqSpearBatch.LANCE_PCT%}% Attack as physical damage, knocking the target up and stunning it for {C:EqSpearBatch.LANCE_STUN} seconds, and restoring {C:EqSpearBatch.LANCE_EN} Energy."
 
 msgid "长戟"
@@ -8642,7 +8642,7 @@ msgstr "Eternal Spear"
 msgid "积攒进度满后，永恒之枪从场外飞向生命值最高的敌人，将其击倒拖行，并获得临时生命值、点燃携带者周围的灼烧圈。"
 msgstr "When its charge is full, the Eternal Spear flies in from off the field at the highest-health enemy, knocking it down and dragging it, while the holder gains temporary health and ignites a Burn ring around itself."
 
-msgid "积攒进度：每秒 {C:EqSpearBatch.ETERNAL_PS} 点，每造成或受到 100 点伤害 {C:EqSpearBatch.ETERNAL_PER_DMG} 点，永恒之枪自身的伤害不计入。进度满 {C:EqSpearBatch.ETERNAL_NEED} 时，永恒之枪从场外飞向生命值最高的敌人，造成 {C:EqSpearBatch.ETERNAL_HIT_ATK%}% 攻击力 + 目标 {C:EqSpearBatch.ETERNAL_HIT_HP%}% 最大生命值的物理伤害，将其击倒滑行并眩晕 {C:EqSpearBatch.ETERNAL_STUN} 秒，滑行共造成 {C:EqSpearBatch.ETERNAL_SLIDE_ATK%}% 攻击力 + 目标 {C:EqSpearBatch.ETERNAL_SLIDE_HP%}% 最大生命值的物理伤害。滑行路径上的其他敌人受到 {C:EqSpearBatch.ETERNAL_PASS_ATK%}% 攻击力 + 其 {C:EqSpearBatch.ETERNAL_PASS_HP%}% 最大生命值的物理伤害。目标免疫控制时转而额外受到 {C:EqSpearBatch.ETERNAL_IMM_ATK%}% 攻击力 + 目标 {C:EqSpearBatch.ETERNAL_IMM_HP%}% 最大生命值的物理伤害。\n命中时携带者获得 {C:EqSpearBatch.ETERNAL_TEMP%}% 最大生命值的临时生命值，持续 {C:EqSpearBatch.ETERNAL_TEMP_SEC} 秒，周围燃起灼烧圈 {C:EqSpearBatch.ETERNAL_BURN_SEC} 秒，每秒对圈内敌人造成其 {C:EqSpearBatch.ETERNAL_BURN_PCT%}% 最大生命值的魔法伤害。临时生命值与灼烧圈均可叠加。"
+msgid "积攒进度：每秒 {C:EqSpearBatch.ETERNAL_PS} 点；每造成或受到 100 伤害，积攒 {C:EqSpearBatch.ETERNAL_PER_DMG} 点，永恒之枪自身的伤害不计入。进度满 {C:EqSpearBatch.ETERNAL_NEED} 时，永恒之枪从场外飞向生命值最高的敌人，造成（{C:EqSpearBatch.ETERNAL_HIT_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_HIT_HP%}% 目标最大生命值）物理伤害，将其击倒滑行并眩晕 {C:EqSpearBatch.ETERNAL_STUN} 秒，滑行共造成（{C:EqSpearBatch.ETERNAL_SLIDE_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_SLIDE_HP%}% 目标最大生命值）物理伤害。滑行路径上的其他敌人受到（{C:EqSpearBatch.ETERNAL_PASS_ATK%}% 攻击力 + 其 {C:EqSpearBatch.ETERNAL_PASS_HP%}% 最大生命值）物理伤害。目标免疫控制时转而额外受到（{C:EqSpearBatch.ETERNAL_IMM_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_IMM_HP%}% 目标最大生命值）物理伤害。\n命中时携带者获得 {C:EqSpearBatch.ETERNAL_TEMP%}% 最大生命值的临时生命值，持续 {C:EqSpearBatch.ETERNAL_TEMP_SEC} 秒，周围燃起灼烧圈 {C:EqSpearBatch.ETERNAL_BURN_SEC} 秒，每秒对圈内敌人造成其 {C:EqSpearBatch.ETERNAL_BURN_PCT%}% 最大生命值的魔法伤害。临时生命值与灼烧圈均可叠加。"
 msgstr "Builds charge during combat: {C:EqSpearBatch.ETERNAL_PS} per second and {C:EqSpearBatch.ETERNAL_PER_DMG} per 100 damage dealt or taken. Damage from the Eternal Spear itself does not count. At {C:EqSpearBatch.ETERNAL_NEED} charge, an Eternal Spear flies in from off the field at the highest-health enemy, dealing {C:EqSpearBatch.ETERNAL_HIT_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_HIT_HP%}% of the target's max health as physical damage, knocking it down and sliding it backward. The slide deals a total of {C:EqSpearBatch.ETERNAL_SLIDE_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_SLIDE_HP%}% of the target's max health as physical damage and stuns for {C:EqSpearBatch.ETERNAL_STUN} seconds. Other enemies in the slide path take {C:EqSpearBatch.ETERNAL_PASS_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_PASS_HP%}% of their max health as physical damage. If the target is immune to crowd control, it instead takes an extra {C:EqSpearBatch.ETERNAL_IMM_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_IMM_HP%}% of its max health as physical damage.\nOn hit, the holder gains temporary health equal to {C:EqSpearBatch.ETERNAL_TEMP%}% of max health for {C:EqSpearBatch.ETERNAL_TEMP_SEC} seconds, and a Burn ring ignites around the holder for {C:EqSpearBatch.ETERNAL_BURN_SEC} seconds, dealing magic damage equal to {C:EqSpearBatch.ETERNAL_BURN_PCT%}% of each enemy's max health per second to enemies inside. Temporary health and Burn rings both stack."
 
 msgid "圣枪"
@@ -9068,11 +9068,11 @@ msgstr "Equipping a Little Wooden Axe activates it. Duplicate Little Wooden Axes
 msgid "商店每次刷新至少出现一把小木斧的概率为 {C:AxeEvolution.SHELF_P_BASE%}%，本大轮每多打一局提高 {C:AxeEvolution.SHELF_P_PER_MATCH%}%，至多 {C:AxeEvolution.SHELF_P_CAP%}%"
 msgstr "Each shop refresh has a {C:AxeEvolution.SHELF_P_BASE%}% chance to include at least one Little Wooden Axe, +{C:AxeEvolution.SHELF_P_PER_MATCH%}% per match played this Season, up to {C:AxeEvolution.SHELF_P_CAP%}%"
 
-msgid "登场时召唤一座不可移动的【炮台】。\n携带者位于炮台附近时，获得 {C:EquipSystem.TURRET_BUFF_ASPD%}% 攻击速度。"
-msgstr "On spawn, summons an immobile [Turret].\nWhile the wearer is near the Turret, the wearer gains {C:EquipSystem.TURRET_BUFF_ASPD%}% attack speed."
+msgid "登场时召唤一座【炮台】。\n携带者位于炮台附近时，获得 {C:EquipSystem.TURRET_BUFF_ASPD%}% 攻击速度。"
+msgstr "On spawn, summons a [Turret].\nWhile the wearer is near the Turret, the wearer gains {C:EquipSystem.TURRET_BUFF_ASPD%}% attack speed."
 
-msgid "登场时召唤一座不可移动的【炮台】，携带者在炮台附近时获得攻击速度。"
-msgstr "On spawn, summons an immobile [Turret]. The wearer gains attack speed while near it."
+msgid "登场时召唤一座【炮台】，携带者在炮台附近时获得攻击速度。"
+msgstr "On spawn, summons a [Turret]. The wearer gains attack speed while near it."
 
 msgid "【百夫长】每个战场开始 {C:SpearSynergySystem.SUMMON_AT} 秒后或我方生命值低于 {C:SpearSynergySystem.TEAM_HP_LINE%}% 时召唤百夫长，每个战场一次。我方每有一件不同的长矛，按其星级每星使百夫长生命值与攻击力提高 {C:SpearSynergySystem.STAR_PCT%}%。"
 msgstr "[Centurion] {C:SpearSynergySystem.SUMMON_AT} seconds into each battlefield, or when your team drops below {C:SpearSynergySystem.TEAM_HP_LINE%}% health, summons the Centurion, once per battlefield. For each different Spear on your team, each of its stars gives the Centurion {C:SpearSynergySystem.STAR_PCT%}% more health and attack damage."

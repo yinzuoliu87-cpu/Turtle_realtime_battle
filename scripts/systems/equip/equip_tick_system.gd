@@ -840,7 +840,7 @@ func _egg_add_progress(u: Dictionary, amt: float) -> void:   # 温泉蛋(036): �
 			stt["incub_given"] = true
 			var allies: Array = battle._targeting._allies_share_pool(u)   # ★均分排除大师+龟蛋·用户2026-07-23 点4 / 2026-08-01
 			var per: float = float(stt.get("incub_shield", 300.0)) / maxf(1.0, float(allies.size()))
-			for o in allies: battle._damage._grant_shield(o, per)
+			for o in allies: battle._damage._grant_shield(o, per, BattleDamage.COMMON_SHIELD_SEC)   # 通用护盾 4 秒(11-28 用户「温泉蛋改为4秒通用」, 原来直到被打破)
 			battle._particle_burst(u["pos"])
 	if int(stt.get("egg_levels", 0)) >= cap: stt["incub"] = minf(float(stt["incub"]), EGG_FULL)   # ★原来写死 100.0
 	u["eq_state"][battle._equip_sys.key_of(u, "p2eq_036")] = stt

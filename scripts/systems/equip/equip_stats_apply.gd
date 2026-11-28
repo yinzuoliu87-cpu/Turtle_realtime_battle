@@ -251,7 +251,7 @@ func _eq_apply_flags(u: Dictionary, item_id: String, star: int, ck: String = "")
 		"p2eq_054":   # 瞄准镜: 必中 (无视目标闪避)
 			u["eq_cannot_be_dodged"] = true
 		"p2eq_013", "p2eq_014":   # 烤海胆(cap20·+1/1.5/2) / 深海堡垒甲(cap25·+1.5/2.5/6·用户2026-11-11)
-			stt["harden_inc"] = (EquipTickSystem.FORTRESS_HARDEN_INC[si] if item_id == "p2eq_014" else [1.0, 1.5, 2.0][si])
+			stt["harden_inc"] = (EquipTickSystem.FORTRESS_HARDEN_INC[si] if item_id == "p2eq_014" else [2.0, 3.0, 4.0][si])   # 013 每层双抗 1/1.5/2 → 2/3/4(11-28 用户「二费的海胆肯定是需要加强的」)
 			stt["harden_cap"] = (EquipTickSystem.FORTRESS_CAP if item_id == "p2eq_014" else EquipSystem.URCHIN_CAP)
 			stt["harden_stacks"] = 0
 			stt["harden_given"] = false

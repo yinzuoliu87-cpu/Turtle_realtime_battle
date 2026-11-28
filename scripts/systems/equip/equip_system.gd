@@ -258,7 +258,7 @@ func _eq_ice_fissure(u: Dictionary, si: int) -> void:
 	##   那球还同时违反两条硬约束(程序生成光球 + `tween_property(pixel_size)` 连续缩放像素贴图),
 	##   实拍是一个把龟整个吞掉的不透明米色实心球。共享原语到位后单件的手抄副本该删不该留
 	##   (memory [[fb-hand-rolled-copies-drift]])。
-	battle._damage._grant_shield(u, [100.0, 160.0, 250.0][si])   # 释放即上盾一次(通用罩由 _grant_shield 自己画)
+	battle._damage._grant_shield(u, [100.0, 160.0, 250.0][si], BattleDamage.COMMON_SHIELD_SEC)   # 释放即上盾一次(通用罩由 _grant_shield 自己画); 通用 4 秒(11-28 用户, 原来直到被打破)
 	var t = battle._targeting._nearest_enemy(u)
 	if t == null:
 		return
@@ -653,6 +653,7 @@ const BLADE_AOE_FACTOR := 0.5    # 范围技能充能减半
 const BLADE_R_IN := 500.0        # 扇形带内半径(码)
 const BLADE_R_OUT := 800.0       # 扇形带外半径(码)
 const BLADE_ARC_DEG := 60.0      # 扇面全角(度)·判定用半角 = 它的一半
+const BLADE_SOLO_BONUS := [1.0, 1.5, 2.0]   # 只命中 1 名敌人时伤害提高 100/150/200%(文案三元组; 原写成 ×2/2.5/3, 结果不变)
 const BLADE_SEEK := 2000.0       # 沿瞄准方向自选释放点的最大偏移(码)
 ## 009「月之刃」的两张素材: `tools/assetgen/gen_moonslash.py` 烤 → `tools/pixelize_sheet.py` 的 `steel` 锁定板。
 ##
@@ -2056,7 +2057,7 @@ func _eq_wide_blade(src: Dictionary, tgt: Dictionary, si: int) -> void:   # 宽�
 	battle._world.add_child(moon)
 	## 3) 伤害: 用**和演出同一个** org / dir 与同一个谓词(手写一份就等于抄一次永远落后一次)
 	var hits: Array = blade_hit_test(org, dir, blade_alive_enemies(src))
-	var mult: float = ([2.0, 2.5, 3.0][si]) if hits.size() <= 1 else 1.0
+	var mult: float = (1.0 + float(BLADE_SOLO_BONUS[si])) if hits.size() <= 1 else 1.0
 	for o in hits:   # 同帧两段同时结算: 物理(红)+真实(白); 飘字各自随机抛物散开(不叠, 无延时)
 		battle._damage._apply_damage_from(src, o, int(battle._atk_dmg(src, [0.5, 0.7, 0.9][si], o) * mult), Color("#ff5a5a"), 0.0, false, true)
 		battle._damage._apply_damage_from(src, o, int([30, 45, 60][si] * mult), Color("#ffffff"), 0.0, true, true)
@@ -2247,7 +2248,7 @@ func _eq_on_target(u: Dictionary, src: Dictionary, dmg: int) -> void:
 							var _usb: float = float(u.get("shield", 0.0))
 							var _uhb: float = float(u.get("_holyShieldVal", 0.0))
 							# shield-perm-ok: 013 是【特殊护盾】—— 文案写了「该护盾在 10 秒内逐渐衰减」, 下一行的 urchin_sh_rate 就是它自己的衰减机制; 走通用 4 秒过期会变成"第4秒直接归零"与文案不符
-							battle._damage._grant_shield(u, [100.0, 170.0, 250.0][si] + u["maxHp"] * [0.05, 0.12, 0.20][si])
+							battle._damage._grant_shield(u, [200.0, 350.0, 500.0][si] + u["maxHp"] * [0.10, 0.15, 0.25][si])   # 11-28 加强: 100/170/250 + 5/12/20% → 200/350/500 + 10/15/25%
 							## ★10-16: 实际获盾(经 shield_amp 后)且扣掉同次转出的盾羁绊圣光盾 —— 否则 10 秒衰减会连圣光盾一起扣
 							var _ugot: float = maxf(0.0, float(u.get("shield", 0.0)) - _usb - maxf(0.0, float(u.get("_holyShieldVal", 0.0)) - _uhb))
 							u["urchin_sh_left"] = _ugot

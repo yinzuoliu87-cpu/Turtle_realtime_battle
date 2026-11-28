@@ -181,7 +181,7 @@ func _cake_eat(u: Dictionary, si: int, stt: Dictionary, idx: int) -> void:
 			u["base_atk"] = float(u.get("base_atk", 0.0)) + [10.0, 21.0, 40.0][si]
 			battle._recalc_stats(u)
 		2:
-			battle._damage._grant_shield(u, [150.0, 250.0, 400.0][si])
+			battle._damage._grant_shield(u, [150.0, 250.0, 400.0][si], BattleDamage.COMMON_SHIELD_SEC)   # 通用护盾 4 秒(11-28 用户「草莓蛋糕也改成四秒」, 原来直到被打破)
 			_eq._eq_grant_energy(u, CAKE_ENERGY)
 			var aspd: float = [0.40, 0.60, 0.80][si]        # +40/60/80% 攻速, ★只持续 8 秒
 			u["aspd_perm"] = float(u.get("aspd_perm", 1.0)) + aspd
