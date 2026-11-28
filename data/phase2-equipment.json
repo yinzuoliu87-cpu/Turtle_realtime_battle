@@ -294,10 +294,10 @@
     "baseStats1": "+攻25/35/55",
     "shopAvailable": 1,
     "emoji": "🐚",
-    "effectDesc1": "每 {C:EquipTickSystem.THUNDER_IV} 秒降下 2/3/4 道雷，每道雷电击 1 名随机敌人，造成 150% 攻击力的真实伤害。",
+    "effectDesc1": "每 {C:EquipTickSystem.THUNDER_IV} 秒降下 2/3/4 道雷，每道雷电击 1 名随机敌人，造成 {C:EquipTickSystem.THUNDER_ATK_COEF%}% 攻击力的真实伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_025.png",
-    "effectBrief": "每 {C:EquipTickSystem.THUNDER_IV} 秒降下 2/3/4 道雷，每道造成 150% 攻击力真实伤害。"
+    "effectBrief": "每 {C:EquipTickSystem.THUNDER_IV} 秒降下 2/3/4 道雷，每道造成 {C:EquipTickSystem.THUNDER_ATK_COEF%}% 攻击力真实伤害。"
   },
   {
     "id": "p2eq_026",

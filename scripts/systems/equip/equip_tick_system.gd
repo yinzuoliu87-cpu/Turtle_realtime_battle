@@ -267,6 +267,7 @@ const BOLT_HIT_DELAY := 0.25      # 025 伤害落在闪电动画中段(秒·游�
 var _bolt_q: Array = []
 
 const THUNDER_IV := 4.0         # 025 雷鸣贝壳: 每几秒降一次雷
+const THUNDER_ATK_COEF := 1.5   # 025 每道雷 ×攻击力 真实伤害(11-28 3 费实测后 1.0 → 1.5; 文案占位符读它)
 ## 035 黄铜齿轮(用户 2026-10-19「每10/8/6秒获得一枚深海币，在一个对局内最多获得3/5/8枚深海币」):
 ##   按星级: 每 GEAR_IV 秒 +1 枚, 每件每场(上路+下路+决胜)至多 GEAR_CAP 枚。
 const GEAR_IV := [10, 8, 6]
@@ -859,7 +860,7 @@ func _tick_thunder_bolt(u: Dictionary) -> void:
 
 func _tick_thunder_hit(u: Dictionary, o: Dictionary) -> void:
 	if not (u.get("alive", false) and o.get("alive", false)): return
-	battle._damage._apply_damage_from(u, o, int(u["atk"] * 1.5), Color("#cfefff"), 0.0, true, true)   # 1.5×ATK真实伤害(11-28 3 费实测后对齐(小龟 · 6000 血 ×3 · 20 秒): 1× → 1.5×)(白字,飘在2.2=雷中间)
+	battle._damage._apply_damage_from(u, o, int(u["atk"] * THUNDER_ATK_COEF), Color("#cfefff"), 0.0, true, true)   # 1.5×ATK真实伤害(11-28 3 费实测后对齐(小龟 · 6000 血 ×3 · 20 秒): 1× → 1.5×)(白字,飘在2.2=雷中间)
 
 
 ## 排队到点的雷 —— 由 `_tick_thunder` 每帧调(它本来就每帧被调)。

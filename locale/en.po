@@ -4574,8 +4574,8 @@ msgstr "Attacks also apply Burn. [Mana] When full, sweeps out a fire wave that a
 msgid "每 {C:RealtimeBattle3DScene.EQ_TICK} 秒积累 1 层吐息，达到 3 层时召唤喷火龙贯穿全场，对沿途敌人造成（45/80/120 + 100% 攻击力）魔法伤害并施加灼烧，为沿途友军与携带者回复（45/80/120 + 100% 攻击力）生命值。"
 msgstr "Gains 1 Breath stack every {C:RealtimeBattle3DScene.EQ_TICK} seconds. At 3 stacks, summons a fire dragon that sweeps across the field, dealing (45/80/120 + 100% Attack) magic damage and applying Burn to enemies in its path, and healing allies in its path and itself for (45/80/120 + 100% Attack)."
 
-msgid "每 {C:EquipTickSystem.THUNDER_IV} 秒降下 2/3/4 道雷，每道造成 150% 攻击力真实伤害。"
-msgstr "Every {C:EquipTickSystem.THUNDER_IV} seconds, calls down 2/3/4 lightning bolts, each dealing 150% Attack as true damage."
+msgid "每 {C:EquipTickSystem.THUNDER_IV} 秒降下 2/3/4 道雷，每道造成 {C:EquipTickSystem.THUNDER_ATK_COEF%}% 攻击力真实伤害。"
+msgstr "Every {C:EquipTickSystem.THUNDER_IV} seconds, calls down 2/3/4 lightning bolts, each dealing {C:EquipTickSystem.THUNDER_ATK_COEF%}% Attack as true damage."
 
 msgid "【法力】充满时发射连锁闪电，共命中 7/10/15 次。"
 msgstr "[Mana] When full, fires chain lightning that hits 7/10/15 times in total."
@@ -5180,8 +5180,8 @@ msgstr "Passive: attack hits apply (2/5/8 + 7/11/15% Attack) bonus Burn.\n[Mana]
 msgid "装备时即拥有 3 层吐息，之后每 {C:RealtimeBattle3DScene.EQ_TICK} 秒获得 1 层。\n达到 3 层时重置层数，召唤喷火龙从携带者位置飞向最靠近敌群中心的敌人，直至飞过最远的敌人。龙经过的直线上，敌人受到（45/80/120 + 100% 攻击力）魔法伤害并被施加 8/14/22 层灼烧，友军与携带者回复（45/80/120 + 100% 攻击力）生命值。"
 msgstr "Starts with 3 Breath stacks when equipped, then gains 1 every {C:RealtimeBattle3DScene.EQ_TICK} seconds.\nAt 3 stacks, resets and summons a fire dragon that flies from the holder toward the enemy nearest the center of the enemy group, until it passes the farthest enemy. Enemies along its line take (45/80/120 + 100% Attack) magic damage and 20/35/50 Burn; allies and the holder heal for (45/80/120 + 100% Attack)."
 
-msgid "每 {C:EquipTickSystem.THUNDER_IV} 秒降下 2/3/4 道雷，每道雷电击 1 名随机敌人，造成 150% 攻击力的真实伤害。"
-msgstr "Every {C:EquipTickSystem.THUNDER_IV} seconds, calls down 2/3/4 lightning bolts, each striking 1 random enemy for 150% Attack as true damage."
+msgid "每 {C:EquipTickSystem.THUNDER_IV} 秒降下 2/3/4 道雷，每道雷电击 1 名随机敌人，造成 {C:EquipTickSystem.THUNDER_ATK_COEF%}% 攻击力的真实伤害。"
+msgstr "Every {C:EquipTickSystem.THUNDER_IV} seconds, calls down 2/3/4 lightning bolts, each striking 1 random enemy for {C:EquipTickSystem.THUNDER_ATK_COEF%}% Attack as true damage."
 
 msgid "【法力】充满时，朝随机敌人发射连锁闪电，造成（25/40/70 + {C:EquipSystem.CHAIN_ATK_COEF%}% 攻击力）魔法伤害，在敌人之间跳跃，共命中 7/10/15 次，优先跳向未命中的敌人，可重复命中同一目标。\n<span style=\"color:#8a93a0\">攻击命中时回复 {C:EquipSystem.THUNDER_MANA_PER_HIT} 法力。</span>"
 msgstr "[Mana] When full, fires chain lightning at a random enemy, dealing (25/40/70 + {C:EquipSystem.CHAIN_ATK_COEF%}% Attack) magic damage and bouncing between enemies for 7/10/15 hits in total. It prefers enemies not yet hit and can hit the same target again.\n<span style=\"color:#8a93a0\">Attack hits restore {C:EquipSystem.THUNDER_MANA_PER_HIT} mana.</span>"
