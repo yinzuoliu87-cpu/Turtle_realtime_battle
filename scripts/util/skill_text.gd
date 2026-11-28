@@ -83,7 +83,7 @@ const KEYWORD_RULES := [
 	## ★★`(?!波|光线)`(2026-10-10): 「魔法波」(双头龟融合技, 实际打的是物理/真实伤害)、
 	##   「魔法光线」(水晶球) 是技能里的称呼, 不是伤害类型 —— 染成魔法蓝会把魔法波读成魔法伤害。
 	##   「魔法护盾」(海藻, 只吸收魔法伤害) 保留上色: 那里的「魔法」说的正是伤害类型。
-	["(?<!\">)魔法(?!伤害|穿透|波|光线|<)", "val-magic"], ["防御力加成", "val-def", "def"],
+	["(?<!\">)魔法(?!伤害|穿透|波|光线|飞弹|<)", "val-magic"], ["防御力加成", "val-def", "def"],
 	["(?<!\">)攻击力(?!<)", "val-normal", "atk"], ## ★颜色走【穿透自己一族】(橙)不是 val-def(黄): `ICON_CLASS_EXTRA` 早就定了
 	##   「armorpen → val-burn」, 理由是 armorpen(裂盾) 与 def(盾) 形状 IoU 0.70,
 	##   同色就彻底分不出。这条规则第一版写 val-def, `verify_stat_icon_color ⑦` 当场红 —— 它是对的。
@@ -92,8 +92,10 @@ const KEYWORD_RULES := [
 	["(?<!\">)(?<=目标|敌人)最大生命值?(?!<)", "val-emph", ""], ["(?<!\">)(?<=其)最大生命值?(?!<)", "val-emph", ""], ["(?<!\">)最大生命值?(?!<)", "val-heal", "hp"], ["(?<!\">)最大HP(?!<)", "val-heal", "hp"],
 	["(?<!\">)治疗削减(?!<)", "val-heal-reduce"], ["(?<!\">)灼烧(?!<)", "val-burn"],
 	["(?<!\">)生命偷取(?!<)", "val-lifesteal", "lifesteal"], ["(?<!\">)眩晕(?!<)", "val-stun"],
-	## 「圣光护盾」是一个名字: 只认「护盾」时图标插在名字中间(屏上「圣光◯护盾值」, 2026-11-01 实拍) ⇒ 连「圣光」一起认, 图标在整个名字前
-	["(?<!\">)诅咒(?!<)", "val-dot"], ["(?<!\">)(?:圣光)?护盾(?!<)", "val-shield", "shield"],
+	## 「圣光护盾」是一个名字: 连「圣光」一起认, 整个名字一种颜色。
+	## ★11-28 护盾不再带行内图标(用户「英雄联盟对这种护盾值…压根也没有专门的图标啊，所以我为什么要图标呢？」):
+	##   原来那张空心八边形嵌在字里读成「〇」, 很突兀; LoL 的护盾在文案里只是带色的字。
+	["(?<!\">)诅咒(?!<)", "val-dot"], ["(?<!\">)(?:圣光)?护盾(?!<)", "val-shield"],
 	["(?<!\">)中毒(?!<)", "val-dot"], ["(?<!\">)流血(?!<)", "val-lifesteal"],
 	["(?<!\">)反伤(?!<)", "val-reflect", "reflect"],
 	["(?<!\">)暴击率(?!<)", "val-crit", "crit"], ["(?<!\">)暴击伤害(?!<)", "val-crit-dmg", "crit-dmg"],
@@ -147,7 +149,7 @@ const KEYWORD_RULES_EN := [
 	[_W0 + "Burn" + _W1, "val-burn"],
 	[_W0 + "Lifesteal" + _W1, "val-lifesteal", "lifesteal"],
 	[_W0 + "(?i:curse[ds]?)" + _W1, "val-dot"],
-	[_W0 + "(?:Holy )?(?i:shield)" + _W1, "val-shield", "shield"],
+	[_W0 + "(?:Holy )?(?i:shield)" + _W1, "val-shield"],   # 11-28 同中文: 护盾不带行内图标
 	[_W0 + "Poison" + _W1, "val-dot"],
 	[_W0 + "Bleed" + _W1, "val-lifesteal"],
 	[_W0 + "Thorns" + _W1, "val-reflect", "reflect"],
@@ -189,6 +191,7 @@ const ICON_CLASS_EXTRA := {
 	"maxenergy": "val-extra", "echarge": "val-extra",   # 龟能
 	"healamp": "val-heal", "shieldheal": "val-heal",
 	"shieldamp": "val-shield",
+	"shield": "val-shield",   # 11-28 文案里护盾不再带图标(KEYWORD_RULES 那条去掉了第三项); 战报「护盾」页签仍用这张图, 颜色同护盾字
 	"reflect": "val-reflect",                           # 与"反伤"同色类
 	"dmg-amp": "val-normal", "dmg-red": "val-reflect",
 	"tenacity": "val-stun",                             # 韧性 = 抗控制, 与控制词(眩晕/减速)同色类(2026-10-06 新图标)
@@ -282,7 +285,7 @@ static func build_vars(f: Dictionary, s: Dictionary) -> Dictionary:
 	var def_up_pct: Dictionary = ob.call("defUpPct")
 	var hot: Dictionary = ob.call("hot")
 	return {
-		"ATK": int(f.get("atk", 0)), "DEF": int(f.get("def", 0)),
+		"ATK": int(f.get("atk", 0)), "DEF": int(f.get("def", 0)), "CRIT": float(f.get("crit", 0.0)),   # CRIT: 装备「N×暴击率」项(11-28)
 		"MR": int(f.get("mr", 0)), "HP": int(f.get("maxHp", 0)),
 		"LV": int(f.get("lv", f.get("level", f.get("_level", 1)))),   # ★对局单位的等级在 "level"(battle_spawn); 原来只读 lv/_level ⇒ 对局里永远按 1 级算
 		"hits": fn.call("hits", 1.0), "power": fn.call("power"), "pierce": fn.call("pierce"), "cd": fn.call("cd"),
@@ -952,15 +955,26 @@ static func pick_star(t: String, star: int) -> String:
 ##   vars 用 build_vars(穿戴者): ATK / DEF / MR / HP。目标的属性算不出 ⇒ 整个括号照旧写公式、不进拆解行。
 ## 返回 {"body": BBCode 正文, "rows": [[行 BBCode, ""], …]}。
 static func equip_live_bb(edef: Dictionary, star: int, vars: Dictionary, font_px: int = 0) -> Dictionary:
-	return live_formula_bb(pick_star(equip_full_src(edef), star), vars, font_px)
+	var src := pick_star(equip_full_src(edef), star)
+	if EQ_SUMMON_SUBJECT.has(str(edef.get("id", ""))):
+		## 效果的主语是召唤物(096【斧头】的回复 / 护盾 / 各进化形态的攻击): 携带者的属性算不了 ⇒ 只整理成公式(同图鉴), 结果看召唤物自己的面板
+		return {"body": plain_to_bb(formula_shape_more(src), font_px), "rows": []}
+	return live_formula_bb(src, vars, font_px, true)
+
+
+## 效果主语是召唤物的装备(11-28 逐件审 #24 小木斧: 装备卡按携带者 8020 生命 / 58 攻击把斧头的护盾、石斧 / 铁斧的伤害全算错了)
+const EQ_SUMMON_SUBJECT := ["p2eq_096"]
 
 
 ## 一段已展开占位符的纯文本: 「（A+B% 攻击力）物理伤害」换成用 vars 算出的结果, 公式进拆解行。
 ## ★装备卡(equip_live_bb)与局内斧头的技能格(info_panel._axe_entries, 2026-10-22)共用这一份换算 ——
 ##   斧头那几格原来直接写「50% 攻击力的物理伤害」, 没按「对局内就是按结果的写法」(用户 10-15)。
-static func live_formula_bb(t: String, vars: Dictionary, font_px: int = 0) -> Dictionary:
+## carrier_ctx = vars 是携带者(装备卡): 「自身 N%…」指召唤物自己(096 斧头), 携带者的属性算不了它 ⇒ 照留公式。
+##   召唤物面板(斧头 _axe_entries)传的是召唤物自己的 vars ⇒ 照算。
+static func live_formula_bb(t: String, vars: Dictionary, font_px: int = 0, carrier_ctx: bool = false) -> Dictionary:
 	var ipx := ICON_PX if font_px <= 0 else maxi(12, roundi(float(font_px) * 1.15))
 	var rows: Array = []
+	t = _live_formula_more(t, vars, rows, ipx, false, carrier_ctx)   # 11-28: 先换掉原换算不认的几种句式(见函数头), 剩下的照原来那条走
 	var out := ""
 	var last := 0
 	for m in equip_formula_re().search_all(t):
@@ -991,6 +1005,121 @@ static func live_formula_bb(t: String, vars: Dictionary, font_px: int = 0) -> Di
 		last = m.get_end()
 	out += t.substr(last)
 	return {"body": plain_to_bb(out, font_px), "rows": rows}
+
+
+## ★11-28 对局装备小卡「上面写结果、下一行写公式」扩到原换算不认的句式(用户「对局内部不是上面写多少层，然后下面写公式…吗」;
+##   探针 tests/probes/_probe_eq_live 量过: 156 件里 75 件对局小卡还留着公式, 真要算的 40 件)。
+##   认三种上下文, 公式 E = 若干项相加, 项 = 数 / 数% 属性 / 数×暴击率(属性 = 攻击力 / 最大生命值 / 护甲 / 魔抗 / 护甲与魔抗之和, 全是携带者自己的):
+##   ① 「（E）名词」名词 = 层灼烧 / 层流血 / 层中毒 / 生命值 / 护盾(伤害名词仍走原换算; E 里有暴击率 / 之和时这里接手)
+##   ② 「[相当于] E 的名词」名词 = X伤害 / 伤害 / X层数 / 护盾 / 生命值
+##   ③ 「回复[携带者] N% 最大生命值」(后面不接「的」)
+##   E 里至少一项带属性才算(纯数字不用算); 有「目标 / 敌人 / 其」的属性(别人的)整段不动。
+##   rows 追加「名词: 结果 = 公式」, 正文换成结果。
+const _LIVE_STAT := {"攻击力": ["ATK", "atk"], "最大生命值": ["HP", "hp"], "护甲与魔抗之和": ["DEFMR", ""], "护甲": ["DEF", "def"], "魔抗": ["MR", "mr"]}
+const _LIVE_DMG := ["物理伤害", "魔法伤害", "真实伤害"]
+static var _live_more_re: RegEx = null
+static var _live_term_re: RegEx = null
+
+
+## formula_only = 图鉴用: 不算结果, 只把公式整理成「数 + 数% [图标]」(图鉴规矩 10-15), 不出拆解行。
+static func _live_formula_more(t: String, vars: Dictionary, rows: Array, ipx: int, formula_only: bool = false, carrier_ctx: bool = false) -> String:
+	if _live_more_re == null:
+		var num := "%s?\\d+(?:\\.\\d+)?%s?" % [char(0xE000), char(0xE001)]
+		var stat := "(?:攻击力|最大生命值|护甲与魔抗之和|护甲|魔抗)"
+		## 别人的属性项(目标 / 该敌人最大生命值)也认进公式, 但不算: 能算的先算掉, 它照写在结果后面(「66 + 3% 目标最大生命值」, LoL 同写法)
+		var term := "%s(?:\\s*%%\\s*%s|\\s*×\\s*暴击率|\\s*%%\\s*(?:目标|该敌人)最大生命值)?" % [num, stat]
+		var e := "(?:携带者\\s*)?%s(?:\\s*\\+\\s*%s)*" % [term, term]
+		_live_more_re = RegEx.create_from_string(
+			"[（(]\\s*(?<p>%s)\\s*[）)]\\s*(?<pn>物理伤害|魔法伤害|真实伤害|层灼烧|层流血|层中毒|生命值|护盾)" % e
+			+ "|(?<eq>相当于\\s*)?(?<d>%s)\\s*的?\\s*(?<dn>物理伤害|魔法伤害|真实伤害|伤害|流血层数|灼烧层数|中毒层数|魔法护盾|物理护盾|护盾|生命值)" % e   # 「的」可省: 051「150% 攻击力物理伤害」
+			+ "|回复\\s*(?<h>(?:携带者\\s*|自身\\s*)?%s\\s*%%\\s*最大生命值)(?![的\\d])" % num)
+		_live_term_re = RegEx.create_from_string("^(%s)(?:\\s*(%%)\\s*(%s)|\\s*(×)\\s*暴击率|\\s*%%\\s*((?:目标|该敌人)最大生命值))?$" % [num, stat])
+	var out := ""
+	var last := 0
+	for m in _live_more_re.search_all(t):
+		var kind := "p" if m.get_string("p") != "" else ("d" if m.get_string("d") != "" else "h")
+		var expr := m.get_string(kind)
+		var noun := m.get_string("pn") if kind == "p" else (m.get_string("dn") if kind == "d" else "生命值")
+		## 原换算认得的那种(括号 + 伤害名词, 项里没有暴击率 / 之和)留给它, 这里不碰 ⇒ 拆解行格式与原来逐字一样
+		if kind == "p" and _LIVE_DMG.has(noun) and not expr.contains("暴击率") and not expr.contains("之和") and not expr.contains("最大生命值"):
+			continue
+		## 「自身 N% 最大生命值」= 召唤物自己的属性(全装备只有 096 小木斧「【斧头】…回复自身 5%」), 不是携带者的 ⇒ 装备卡上不按携带者算, 照留公式
+		##   (11-28 逐件审 #24: 原来把斧头的护盾按携带者 8020 生命算成 401; 斧头的真数在点斧头的召唤物面板里, 那边 vars 就是斧头 ⇒ 照算)
+		var lead: String = t.substr(0, m.get_start()).strip_edges()
+		var selfy: bool = expr.begins_with("自身") or lead.ends_with("自身")
+		## 图鉴(formula_only)只认原来那几种: 新加的「回复自身 N%」不动图鉴(图鉴照原样写「回复自身 5% 最大生命值」)
+		if (carrier_ctx and selfy) or (formula_only and expr.begins_with("自身")):
+			continue
+		## 「目标 / 敌人 5% 最大生命值的…」是别人的属性(096 铁斧「额外造成目标 5% 最大生命值的真实伤害」原来按携带者生命算成 401)。
+		##   「其」不算在内: 082「回复其最大生命值的 5%…附带其 100% 魔抗」的「其」是携带者自己
+		if not formula_only and (lead.ends_with("目标") or lead.ends_with("敌人")):
+			continue
+		var calc := _live_eval(expr.trim_prefix("携带者").trim_prefix("自身").strip_edges(), vars, formula_only)
+		if calc.is_empty():
+			continue
+		var before := t.substr(last, m.get_start() - last)
+		var n := str(roundi(float(calc[0]))) + ((" + " + str(calc[2])) if str(calc[2]) != "" else "")   # 别人的属性项照写在后面
+		if formula_only:
+			n = str(calc[1])
+		var shown := ""
+		var label := noun
+		if noun.begins_with("层"):            # 「（E）层灼烧」→「26 层灼烧」
+			shown = "%s %s" % [n, noun]
+			label = noun.substr(1) + "层数"
+		elif noun.ends_with("层数"):          # 「相当于 E 的流血层数」→「4 层流血」
+			shown = "%s 层%s" % [n, noun.trim_suffix("层数")]
+		elif _LIVE_DMG.has(noun):
+			## 伤害整段上伤害色: 段内的当前档高亮记号让位(同 CodexDetail.equip_formula_shape)
+			shown = "<span class=\"%s\">%s %s</span>" % [str(EQ_DMG_CLASS[noun]), n.replace(char(0xE000), "").replace(char(0xE001), ""), noun]
+		else:
+			shown = "%s %s" % [n, noun]
+		var sp := " " if kind != "h" and before != "" and not " \n（(".contains(before.right(1)) else ""   # 「每秒回复…」: 「回复」原本紧贴前文
+		out += before + sp + (("回复 " + shown) if kind == "h" else shown)
+		if not formula_only:
+			rows.append([html_to_bbcode("%s: %s = %s" % [label, n, str(calc[1])], ipx), ""])
+		last = m.get_end()
+	return out + t.substr(last)
+
+
+## 公式 E → [结果, 公式字(自身属性只留图标), 别人的属性项原文(没有 = "")]; 有一项认不出 / 一项自身属性都没有 ⇒ []。
+## keep_marks: 公式字里的数保留当前档高亮记号(图鉴用)。
+static func _live_eval(expr: String, vars: Dictionary, keep_marks: bool = false) -> Array:
+	var x := 0.0
+	var parts: PackedStringArray = []
+	var other: PackedStringArray = []
+	var has_stat := false
+	for raw in expr.split("+"):
+		var tm := _live_term_re.search(raw.strip_edges())
+		if tm == null:
+			return []
+		var v := float(tm.get_string(1).replace(char(0xE000), "").replace(char(0xE001), ""))
+		var vs := tm.get_string(1) if keep_marks else tm.get_string(1).replace(char(0xE000), "").replace(char(0xE001), "")
+		if tm.get_string(5) != "":                  # 目标 / 该敌人最大生命值: 对局里还不知道打谁, 不算, 照写
+			other.append("%s%% %s" % [vs, tm.get_string(5)])
+			parts.append("%s%% %s" % [vs, tm.get_string(5)])
+		elif tm.get_string(4) == "×":                 # 数×暴击率(暴击率按小数: 10% = 0.1)
+			has_stat = true
+			x += v * float(vars.get("CRIT", 0.0))
+			parts.append("%s × <img src=\"res://assets/sprites/stats/crit-icon.png\"/>" % vs)
+		elif tm.get_string(2) == "%":
+			has_stat = true
+			var st := tm.get_string(3)
+			if st == "护甲与魔抗之和":
+				x += v / 100.0 * (float(vars.get("DEF", 0)) + float(vars.get("MR", 0)))
+				parts.append("%s%% (<img src=\"res://assets/sprites/stats/def-icon.png\"/> + <img src=\"res://assets/sprites/stats/mr-icon.png\"/>)" % vs)
+			else:
+				x += v / 100.0 * float(vars.get(str(_LIVE_STAT[st][0]), 0))
+				parts.append("%s%% <img src=\"res://assets/sprites/stats/%s-icon.png\"/>" % [vs, str(_LIVE_STAT[st][1])])
+		else:
+			x += v
+			parts.append(vs)
+	if not has_stat:
+		return []
+	return [x, " + ".join(parts), " + ".join(other)]
+
+## 图鉴正文用: 共用句式识别, 只整理公式不算结果(11-28; CodexDetail.equip_formula_shape 先调它)。
+static func formula_shape_more(t: String) -> String:
+	return _live_formula_more(t, {}, [], ICON_PX, true)
 
 
 ## 已展开占位符的纯文本 → 上色 + 内联图标的 BBCode。

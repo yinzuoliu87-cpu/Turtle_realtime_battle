@@ -395,6 +395,7 @@ func _tick_eq_intervals(u: Dictionary, delta: float) -> void:
 			battle._cur_eq_item = ""; tally.pop(_tp)   # ④ 装备统计 · 用完立刻清: 不清会让紧随其后的护盾/治疗被误判成这件装备给的
 		u["eq_state"][ck] = stt
 	ck_restore(_ckp)
+	EqCountdown.mirror(battle, u)
 
 # 涟漪回血特效(AI生成动画): 青绿涟漪水波躺平贴地, 帧播一次扩散淡出. 用于活力药水042每个受益友军
 func _eq_gatling_burst(u: Dictionary, si: int) -> void:   # 加特林050: 每8秒连打20/30/60发随机分布+永久减甲(单目标累计上限)
@@ -926,7 +927,7 @@ func _eq_broadsword(u: Dictionary, si: int) -> void:   # 锈蚀阔剑007: 高举
 				hit.append(o)
 				var dd: int = battle._resolve_dmg(u, u["atk"] * sc + float(flat), o, false)
 				battle._damage._apply_damage_from(u, o, dd, Color("#dfe8ff"), 0.0, false, true)
-				battle._damage._grant_shield(u, dd * shp)             # 命中一个即给盾(用户)
+				battle._damage._grant_shield(u, dd * shp, BattleDamage.COMMON_SHIELD_SEC)   # 命中一个即给盾(用户); 11-28 通用护盾 4 秒(用户「应该是通用护盾吧」, 原永久「直到被打破」)
 				battle._vfx._hit_spark(o)
 	if is_instance_valid(qi):
 		var ft: Tween = battle._reg_tween()

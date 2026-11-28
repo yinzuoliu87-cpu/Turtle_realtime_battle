@@ -258,7 +258,7 @@ func _test_pct_not_rounded_to_zero() -> void:
 	u["shield_amp"] = 0.002
 	u["crit"] = 0.004
 	u["crit_dmg"] = 1.5
-	u["echarge_perm"] = 0.003
+	u["echarge_perm"] = 1.003   # ★11-28: echarge_perm 是倍率(sim 直接乘它, 默认 1.0), 原来这里写 0.003 是照面板旧的「1 + 它」错读法
 	var cases := [
 		["生命偷取 ", "生命偷取 0.4%"],
 		["闪避 ", "闪避 0.3%"],

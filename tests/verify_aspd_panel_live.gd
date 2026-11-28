@@ -171,6 +171,19 @@ func _ready() -> void:
 			"%s → %s" % [b4, af])
 	_ok("★★【所有 %d 行属性】都是实时的(卡住不动的: %d 行)" % [probe.size(), stuck.size()],
 		stuck.is_empty(), "卡住: %s" % str(stuck))
+	## ⑤b 读数对不对(11-28 装备逐件审 #7 燃烧瓶: 带 +10% 龟能充能速率的件, 面板写「210%」)。
+	##   echarge_perm 本身就是倍率(1.1 = 110%, sim 直接乘它), 面板原来写「1 + 它」; 治疗强度 1.05 不许写成「105.0%」
+	u["echarge_perm"] = 1.1
+	u["heal_amp"] = 0.05
+	var ec := ""
+	var ha := ""
+	for rc in ip._info_stat_rows(u):
+		if str((rc as Array)[1]).begins_with("龟能充能 "):
+			ec = str((rc as Array)[1])
+		if str((rc as Array)[1]).begins_with("治疗强度 "):
+			ha = str((rc as Array)[1])
+	_ok("★★⑤b 龟能充能倍率 1.1 显示「110%」(原「210%」)", ec == "龟能充能 110%", ec)
+	_ok("★⑤b 治疗强度 +5% 显示「105%」(不带「.0」)", ha == "治疗强度 105%", ha)
 
 	# ── ⑥ 局内资源要在面板上看得见(用户 2026-08-14:「这个金币哪里有显示吗」)────
 	##   ★查证: 局内金币 `u["gold"]` 原本在 info_panel / battle_hud / hp_bar **一处都没有**,

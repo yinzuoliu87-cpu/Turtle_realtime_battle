@@ -717,11 +717,10 @@ func _type_line_checks(all: Array) -> void:
 	var name_shown: String = (tail.substr(i_end + 6) if i_end >= 0 else tail).strip_edges()
 	_chk("⑫ ★只写羁绊名本身「%s」, 不用「弓箭·神射手」这种花名" % name_shown,
 		name_shown != "" and name_shown.find("·") < 0)
-	## ★★这一条是核心: 行上画的图必须属于行上写的那个类型。
-	_chk("⑫ ★★行内图标 == Phase2Types.icon_of(「%s」)  实测 %s" % [name_shown, icon],
-		icon != "" and icon == str(P2T.icon_of(name_shown)))
-	_chk("⑫ ★★那张图真的在盘上(路径写错也只是悄悄不画)",
-		icon != "" and ResourceLoader.exists(icon))
+	## ★11-28 羁绊名前不再带小图标(用户「这个盾的图标…到底适合放这吗」; 图鉴副标 / 背包卡同一种写法) ⇒ 判据反过来:
+	##   行上只写羁绊名, 而且写的是一个真羁绊(不是空串 / 花名)。原「图标 == icon_of(名)」两条随之退役。
+	_chk("⑫ ★★价格行的羁绊名前不带图标(11-28)  实测图标「%s」" % icon, icon == "" and not tail.contains("[img"))
+	_chk("⑫ ★★写的是一个真羁绊「%s」" % name_shown, (P2T.TYPES as Dictionary).has(name_shown))
 	## ★分母: 这张表不是"所有类型都回落成同一张图" —— 否则上面那条恒真。
 	var uniq: Dictionary = {}
 	for t in (P2T.TYPES as Dictionary).keys():

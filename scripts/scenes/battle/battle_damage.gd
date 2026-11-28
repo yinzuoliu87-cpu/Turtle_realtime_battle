@@ -469,6 +469,9 @@ func _apply_damage_from(src: Dictionary, u: Dictionary, dmg: int, _col: Color, e
 		return
 	# 闪避 (目标 dodge_bonus); 瞄准镜054: 攻击者伤害无视闪避 (必中)
 	# no_dodge: 吸取类必中(用户2026-07-22「吸取不可以被闪避或暴击」)
+	## 054 本局「无视闪避 N 次」(11-28 逐件审: 原来永远「暂无记录」): 目标有闪避、这一下被瞄准镜跳过判定 ⇒ 记一次。纯记账, 不掷骰(不碰随机流)
+	if not no_dodge and float(u.get("dodge_bonus", 0.0)) > 0.0 and bool(src.get("eq_cannot_be_dodged", false)):
+		battle._equip_sys.tally.credit(src, battle._equip_sys.key_of(src, "p2eq_054"), "dodge_ign", 1.0)
 	if not no_dodge and u.get("dodge_bonus", 0.0) > 0.0 and not src.get("eq_cannot_be_dodged", false) and battle._battle_rng.randf() < u["dodge_bonus"]:
 		battle._vfx._float_text(u["pos"] + Vector2(0, -40), "闪避", battle._VC.color_of("dodge-num"))   # 走飘字色表, 不再手抄 #a0e8ff
 		AttackRhythm.play_passive(battle, u, "dodge")   # 有闪避动作的龟(猎人)闪一下

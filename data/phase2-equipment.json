@@ -66,10 +66,10 @@
     "baseStats1": "+攻18/40/90·护穿6/12/20",
     "shopAvailable": 1,
     "emoji": "🌪️",
-    "effectDesc1": "每 {C:EquipTickSystem.SWORD_STORM_IV} 秒召出一排剑穿过全体敌人，对每名敌人造成（70/100/400+80/130/400% 攻击力）物理伤害。",
+    "effectDesc1": "每 {C:EquipTickSystem.SWORD_STORM_IV} 秒召出一排剑穿过全体敌人，对每名敌人造成（70/100/400 + 80/130/400% 攻击力）物理伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_006.png",
-    "effectBrief": "每 {C:EquipTickSystem.SWORD_STORM_IV} 秒召出一排剑穿过全体敌人，各造成（70/100/400+80/130/400% 攻击力）物理伤害。"
+    "effectBrief": "每 {C:EquipTickSystem.SWORD_STORM_IV} 秒召出一排剑穿过全体敌人，各造成（70/100/400 + 80/130/400% 攻击力）物理伤害。"
   },
   {
     "id": "p2eq_007",
@@ -78,7 +78,7 @@
     "baseStats1": "+攻5/10/20·生命20/45/100",
     "shopAvailable": 1,
     "emoji": "⚔️",
-    "effectDesc1": "每 {C:EquipTickSystem.BROADSWORD_IV} 秒朝最近的敌人方向挥出一道剑气墙，贯穿直线上的所有敌人，对每名敌人造成（20/35/60+50/80/110% 攻击力）物理伤害。\n携带者获得相当于本次总伤害 50/75/100% 的护盾，直到被打破。",
+    "effectDesc1": "每 {C:EquipTickSystem.BROADSWORD_IV} 秒朝最近的敌人方向挥出一道剑气墙，贯穿直线上的所有敌人，对每名敌人造成（20/35/60 + 50/80/110% 攻击力）物理伤害。\n携带者获得相当于本次总伤害 50/75/100% 的护盾。",
     "effectDesc3": "",
     "img": "equip/p2eq_007.png",
     "effectBrief": "每 {C:EquipTickSystem.BROADSWORD_IV} 秒挥出一道贯穿直线的剑气墙，并获得总伤害 50/75/100% 的护盾。"
@@ -114,7 +114,7 @@
     "baseStats1": "+攻30/75/200·护穿10/18/30·生命50/120/1300",
     "shopAvailable": 1,
     "emoji": "☄️",
-    "effectDesc1": "每隔一个攻击间隔朝最近的敌人斩出一道 {C:EquipSystem.LASER_ARC_DEG}° 扇形激光，半径等于携带者攻击射程，3 星时翻倍。若携带者为近战单位，半径额外+{C:EquipSystem.LASER_MELEE_BONUS} 码。\n对扇形内每名敌人造成（15/32/100+55/100/300% 攻击力）物理伤害。\n若仅命中 1 名敌人，则朝该敌人追加一道直线斩击，对沿途每名敌人各造成一次全额伤害。\n携带者回复相当于本次总伤害 25/40/60% 的生命值。",
+    "effectDesc1": "每隔一个攻击间隔朝最近的敌人斩出一道 {C:EquipSystem.LASER_ARC_DEG}° 扇形激光，半径等于携带者攻击射程，3 星时翻倍。若携带者为近战单位，半径额外+{C:EquipSystem.LASER_MELEE_BONUS} 码。\n对扇形内每名敌人造成（15/32/100 + 55/100/300% 攻击力）物理伤害。\n若仅命中 1 名敌人，则朝该敌人追加一道直线斩击，对沿途每名敌人各造成一次全额伤害。\n携带者回复相当于本次总伤害 25/40/60% 的生命值。",
     "effectDesc3": "",
     "img": "equip/eq010-icon.png",
     "effectBrief": "每隔一个攻击间隔朝最近的敌人斩出扇形激光。仅命中 1 名敌人时追加一道直线斩击。"
@@ -138,10 +138,10 @@
     "baseStats1": "+生命90/180/300·魔抗7/16/23",
     "shopAvailable": 1,
     "emoji": "🌱",
-    "effectDesc1": "登场时获得携带者最大生命值 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 的魔法护盾，该护盾只吸收魔法伤害。\n每 {C:EquipTickSystem.JELLY_IV} 秒获得护盾，护盾值为 {C:EquipTickSystem.JELLY_SHIELD}+携带者最大生命值的 {C:EquipTickSystem.JELLY_MAXHP_PCT%}%，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。",
+    "effectDesc1": "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾，该护盾只吸收魔法伤害。\n每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。",
     "effectDesc3": "",
     "img": "equip/eq012-icon.png",
-    "effectBrief": "登场时获得携带者最大生命值 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 的魔法护盾。每 {C:EquipTickSystem.JELLY_IV} 秒获得 {C:EquipTickSystem.JELLY_SHIELD}+携带者最大生命值 {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 的护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
+    "effectBrief": "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾。每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
   },
   {
     "id": "p2eq_013",
@@ -210,10 +210,10 @@
     "baseStats1": "+生命70/140/300·魔抗8/13/18·治疗&盾增5/13/20%",
     "shopAvailable": 1,
     "emoji": "🐚",
-    "effectDesc1": "每 {C:EquipTickSystem.SHELL_IV} 秒回复 30/45/60+携带者最大生命值 5/9/15% 的生命值，受治疗增幅影响。",
+    "effectDesc1": "每 {C:EquipTickSystem.SHELL_IV} 秒回复（30/45/60 + 5/9/15% 最大生命值）生命值，受治疗增幅影响。",
     "effectDesc3": "",
     "img": "equip/eq018-icon.png",
-    "effectBrief": "每 {C:EquipTickSystem.SHELL_IV} 秒回复 30/45/60+携带者最大生命值 5/9/15% 的生命值。"
+    "effectBrief": "每 {C:EquipTickSystem.SHELL_IV} 秒回复（30/45/60 + 5/9/15% 最大生命值）生命值。"
   },
   {
     "id": "p2eq_019",
@@ -282,10 +282,10 @@
     "baseStats1": "+攻20/45/70·魔穿8/15/27·+20初始龟能",
     "shopAvailable": 1,
     "emoji": "🐲",
-    "effectDesc1": "装备时即拥有 3 层吐息，之后每 {C:RealtimeBattle3DScene.EQ_TICK} 秒获得 1 层。\n达到 3 层时重置层数，召唤喷火龙从携带者位置飞向最靠近敌群中心的敌人，直至飞过最远的敌人。龙经过的直线上，敌人受到（45/80/120+100% 攻击力）魔法伤害并被施加 20/35/50 层灼烧，友军与携带者回复（45/80/120+100% 攻击力）生命值。",
+    "effectDesc1": "装备时即拥有 3 层吐息，之后每 {C:RealtimeBattle3DScene.EQ_TICK} 秒获得 1 层。\n达到 3 层时重置层数，召唤喷火龙从携带者位置飞向最靠近敌群中心的敌人，直至飞过最远的敌人。龙经过的直线上，敌人受到（45/80/120 + 100% 攻击力）魔法伤害并被施加 20/35/50 层灼烧，友军与携带者回复（45/80/120 + 100% 攻击力）生命值。",
     "effectDesc3": "",
     "img": "equip/dungeon-dragon-egg.png",
-    "effectBrief": "每 {C:RealtimeBattle3DScene.EQ_TICK} 秒积累 1 层吐息，达到 3 层时召唤喷火龙贯穿全场，对沿途敌人造成（45/80/120+100% 攻击力）魔法伤害并施加灼烧，为沿途友军与携带者回复（45/80/120+100% 攻击力）生命值。"
+    "effectBrief": "每 {C:RealtimeBattle3DScene.EQ_TICK} 秒积累 1 层吐息，达到 3 层时召唤喷火龙贯穿全场，对沿途敌人造成（45/80/120 + 100% 攻击力）魔法伤害并施加灼烧，为沿途友军与携带者回复（45/80/120 + 100% 攻击力）生命值。"
   },
   {
     "id": "p2eq_025",
@@ -330,10 +330,10 @@
     "baseStats1": "+生命30/40/60·魔穿5/9/14",
     "shopAvailable": 1,
     "emoji": "🔮",
-    "effectDesc1": "每 {C:IceSystem.VIAL_IV} 秒向最近的敌人抛出一个冰瓶，命中时造成（{C:IceSystem.VIAL_DMG_BASE}+{C:IceSystem.VIAL_DMG_ATK%}% 攻击力 + {C:IceSystem.VIAL_DMG_MAXHP%}% 目标最大生命值）魔法伤害并将其击退，同时施加冰寒，使其移动速度降低 {C:IceSystem.VIAL_MOVE_DOWN%}%、攻击速度降低 {C:IceSystem.VIAL_ASPD_DOWN%}%，持续 {C:IceSystem.VIAL_CHILL_SEC} 秒。",
+    "effectDesc1": "每 {C:IceSystem.VIAL_IV} 秒向最近的敌人抛出一个冰瓶，命中时造成（{C:IceSystem.VIAL_DMG_BASE} + {C:IceSystem.VIAL_DMG_ATK%}% 攻击力 + {C:IceSystem.VIAL_DMG_MAXHP%}% 目标最大生命值）魔法伤害并将其击退，同时施加冰寒，使其移动速度降低 {C:IceSystem.VIAL_MOVE_DOWN%}%、攻击速度降低 {C:IceSystem.VIAL_ASPD_DOWN%}%，持续 {C:IceSystem.VIAL_CHILL_SEC} 秒。",
     "effectDesc3": "",
     "img": "equip/frost-flask.png",
-    "effectBrief": "每 {C:IceSystem.VIAL_IV} 秒抛出冰瓶，造成（{C:IceSystem.VIAL_DMG_BASE}+{C:IceSystem.VIAL_DMG_ATK%}% 攻击力 + {C:IceSystem.VIAL_DMG_MAXHP%}% 目标最大生命值）魔法伤害并施加冰寒 {C:IceSystem.VIAL_CHILL_SEC} 秒。"
+    "effectBrief": "每 {C:IceSystem.VIAL_IV} 秒抛出冰瓶，造成（{C:IceSystem.VIAL_DMG_BASE} + {C:IceSystem.VIAL_DMG_ATK%}% 攻击力 + {C:IceSystem.VIAL_DMG_MAXHP%}% 目标最大生命值）魔法伤害并施加冰寒 {C:IceSystem.VIAL_CHILL_SEC} 秒。"
   },
   {
     "id": "p2eq_029",
@@ -437,7 +437,7 @@
     "baseStats1": "+攻10/25/40·生命80/130/180",
     "shopAvailable": 1,
     "emoji": "🕯️",
-    "effectDesc1": "蜡烛在 {C:EquipSystem.CANDLE_PHASES} 个阶段间循环，每 {C:EquipSystem.CANDLE_IV} 秒切换并触发对应效果。熄灭阶段无效果。\n微弱阶段：携带者在 {C:EquipSystem.CANDLE_IV} 秒内持续回复共（20/30/44+50/70/100% 攻击力）生命值，附近的友军各持续回复其一半。\n燃烧阶段：蜡烛爆燃，对携带者附近的所有敌人造成（20/30/44+50/70/100% 攻击力）魔法伤害并施加 20/30/40 层灼烧。",
+    "effectDesc1": "蜡烛在 {C:EquipSystem.CANDLE_PHASES} 个阶段间循环，每 {C:EquipSystem.CANDLE_IV} 秒切换并触发对应效果。熄灭阶段无效果。\n微弱阶段：携带者在 {C:EquipSystem.CANDLE_IV} 秒内持续回复共（20/30/44 + 50/70/100% 攻击力）生命值，附近的友军各持续回复其一半。\n燃烧阶段：蜡烛爆燃，对携带者附近的所有敌人造成（20/30/44 + 50/70/100% 攻击力）魔法伤害并施加 20/30/40 层灼烧。",
     "effectDesc3": "",
     "img": "equip/p2eq_037.png",
     "effectBrief": "蜡烛每 {C:EquipSystem.CANDLE_IV} 秒切换阶段：微弱阶段持续治疗，燃烧阶段爆燃并施加灼烧。"
@@ -461,7 +461,7 @@
     "baseStats1": "+生命80/140/200",
     "shopAvailable": 1,
     "emoji": "🎋",
-    "effectDesc1": "获得 6/10/15 次生长充能，在本局对局中保留到下路与终极战场，开始新对局时重置。\n每 3 次攻击消耗 1 次充能，向最近的敌人射出一支强化竹箭，造成 25/30/35+{C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% 携带者最大生命值的魔法伤害。命中后回复携带者 {C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% 最大生命值，并使其最大生命值永久提升 50/70/90，此效果持续到本局对局结束。",
+    "effectDesc1": "获得 6/10/15 次生长充能，在本局对局中保留到下路与终极战场，开始新对局时重置。\n每 3 次攻击消耗 1 次充能，向最近的敌人射出一支强化竹箭，造成 25/30/35 + {C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% 携带者最大生命值的魔法伤害。命中后回复携带者 {C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% 最大生命值，并使其最大生命值永久提升 50/70/90，此效果持续到本局对局结束。",
     "effectDesc3": "",
     "img": "equip/p2eq_039.png",
     "effectBrief": "每 3 次攻击射出竹箭，命中后永久提升最大生命值 50/70/90。"
@@ -521,10 +521,10 @@
     "baseStats1": "+生命40/60/90·护甲5/12/20",
     "shopAvailable": 1,
     "emoji": "🧿",
-    "effectDesc1": "生命值首次降至 {C:EquipSystem.LOWHP_GATE%}% 以下时，在 {C:EquipSystem.NECKLACE_HOT_SEC} 秒内逐渐回复携带者最大生命值 40/85/130%，每个战场一次。",
+    "effectDesc1": "生命值首次降至 {C:EquipSystem.LOWHP_GATE%}% 以下时，在 {C:EquipSystem.NECKLACE_HOT_SEC} 秒内逐渐回复 40/85/130% 最大生命值，每个战场一次。",
     "effectDesc3": "",
     "img": "equip/deepsea-necklace.png",
-    "effectBrief": "生命值首次低于 {C:EquipSystem.LOWHP_GATE%}% 时，{C:EquipSystem.NECKLACE_HOT_SEC} 秒内回复携带者最大生命值 40/85/130%。"
+    "effectBrief": "生命值首次低于 {C:EquipSystem.LOWHP_GATE%}% 时，{C:EquipSystem.NECKLACE_HOT_SEC} 秒内回复 40/85/130% 最大生命值。"
   },
   {
     "id": "p2eq_045",
@@ -617,7 +617,7 @@
     "baseStats1": "+攻40/90/500·护穿15/24/50",
     "shopAvailable": 1,
     "emoji": "🔫",
-    "effectDesc1": "装备时拥有 {C:EquipSystem.REVOLVER_AMMO} 发子弹。任何敌人阵亡时获得 1 发子弹，上限 {C:EquipSystem.REVOLVER_AMMO} 发，每个战场重置。\n每 {C:EquipSystem.REVOLVER_IV} 秒向 1 名随机敌人射出 1 发子弹，造成（150/310/1200+300/500/900% 攻击力）物理伤害。\n子弹为 0 时停止射击，装备不会消失。",
+    "effectDesc1": "装备时拥有 {C:EquipSystem.REVOLVER_AMMO} 发子弹。任何敌人阵亡时获得 1 发子弹，上限 {C:EquipSystem.REVOLVER_AMMO} 发，每个战场重置。\n每 {C:EquipSystem.REVOLVER_IV} 秒向 1 名随机敌人射出 1 发子弹，造成（150/310/1200 + 300/500/900% 攻击力）物理伤害。\n子弹为 0 时停止射击，装备不会消失。",
     "effectDesc3": "",
     "img": "equip/p2eq_052.png",
     "effectBrief": "每 {C:EquipSystem.REVOLVER_IV} 秒射出 1 发子弹，造成 150/310/1200 点物理伤害。"
@@ -653,7 +653,7 @@
     "baseStats1": "+攻9/15/21·+20龟能",
     "shopAvailable": 1,
     "emoji": "🎯",
-    "effectDesc1": "本战场累计造成 {C:HookBombSystem.TRIGGER_DMG} 点伤害后，向最近的 1/1/2 名敌人发射钩索炸弹：炸弹附着在敌人身上，每 {C:HookBombSystem.BOMB_TICK} 秒对其造成其最大生命值 3/6/6% 的物理伤害，直到该敌人死亡。\n若携带炸弹的敌人死亡，则朝所有敌方单位发射钩索，眩晕 {C:HookBombSystem.PULL_STUN} 秒后将其拉向该敌人倒下处，聚拢后产生一次爆炸，造成 120/250/400+{C:HookBombSystem.BLAST_MAXHP_PCT%}% 目标最大生命值的物理伤害。训龟大师、龟蛋与免控单位不受钩索影响。",
+    "effectDesc1": "本战场累计造成 {C:HookBombSystem.TRIGGER_DMG} 点伤害后，向最近的 1/1/2 名敌人发射钩索炸弹：炸弹附着在敌人身上，每 {C:HookBombSystem.BOMB_TICK} 秒对其造成其最大生命值 3/6/6% 的物理伤害，直到该敌人死亡。\n若携带炸弹的敌人死亡，则朝所有敌方单位发射钩索，眩晕 {C:HookBombSystem.PULL_STUN} 秒后将其拉向该敌人倒下处，聚拢后产生一次爆炸，造成 120/250/400 + {C:HookBombSystem.BLAST_MAXHP_PCT%}% 目标最大生命值的物理伤害。训龟大师、龟蛋与免控单位不受钩索影响。",
     "effectDesc3": "",
     "img": "equip/virus-arrow.png",
     "effectBrief": "累计造成 {C:HookBombSystem.TRIGGER_DMG} 点伤害后投出钩索炸弹，持续造成伤害，直到目标死亡。"
@@ -665,7 +665,7 @@
     "baseStats1": "+攻45/90/400",
     "shopAvailable": 1,
     "emoji": "🎯",
-    "effectDesc1": "任何敌人被己方击飞时，为其施加【靶子】标记，该标记不会自行消失。\n携带者每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出 1 枚飞镖，造成（130/190/600+150/300/900% 攻击力）物理伤害并施加 {C:EquipSystem.DART_BLEED_COEF%}% 攻击力的流血层数，命中后移除该敌人的靶子。\n此外提供 40/80/150% 攻击速度，且携带者每第 {C:EquipSystem.DART_EVERY} 次攻击命中时将目标击飞 {C:EquipSystem.DART_KNOCKUP_SEC} 秒。",
+    "effectDesc1": "任何敌人被己方击飞时，为其施加【靶子】标记，该标记不会自行消失。\n携带者每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出 1 枚飞镖，造成（130/190/600 + 150/300/900% 攻击力）物理伤害并施加 {C:EquipSystem.DART_BLEED_COEF%}% 攻击力的流血层数，命中后移除该敌人的靶子。\n此外提供 40/80/150% 攻击速度，且携带者每第 {C:EquipSystem.DART_EVERY} 次攻击命中时将目标击飞 {C:EquipSystem.DART_KNOCKUP_SEC} 秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_056.png",
     "effectBrief": "被击飞的敌人获得靶子标记。每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出一枚飞镖。"
@@ -749,7 +749,7 @@
     "baseStats1": "+攻速8/15/25%·+暴击10/18/30%",
     "shopAvailable": 1,
     "emoji": "🌀",
-    "effectDesc1": "释放技能后获得 30/60/100% 攻击速度，持续时间为本次技能消耗的龟能×{C:EqSpiritBatch.RING_SEC_PER_ENERGY} 秒。\n携带者的攻击会对敌人施加一层【灵火】，在 3 层时引爆，对该敌人造成（15/30/50+{C:EqSpiritBatch.RING_ATK_COEF%}% 攻击力+2.5/4/6% 该敌人最大生命值）真实伤害。",
+    "effectDesc1": "释放技能后获得 30/60/100% 攻击速度，持续时间为本次技能消耗的龟能×{C:EqSpiritBatch.RING_SEC_PER_ENERGY} 秒。\n携带者的攻击会对敌人施加一层【灵火】，在 3 层时引爆，对该敌人造成（15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% 攻击力+2.5/4/6% 该敌人最大生命值）真实伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_063.png",
     "effectBrief": "释放技能后获得攻击速度。攻击对敌人施加一层【灵火】，可叠加 3 层，满层时引爆，造成基于该敌人最大生命值的真实伤害。"
@@ -881,7 +881,7 @@
     "baseStats1": "+生命50/120/260·+攻速6/11/18%",
     "shopAvailable": 1,
     "emoji": "🦴",
-    "effectDesc1": "每次攻击使携带者获得 9/16/25 外加 2.5/3.5/4.5% 携带者最大生命值的护盾，可无限叠加。每次攻击还附带 15/30/50 魔法伤害。",
+    "effectDesc1": "每次攻击获得（9/16/25 + 2.5/3.5/4.5% 最大生命值）护盾，可无限叠加。每次攻击还附带 15/30/50 魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_074.png",
     "effectBrief": "每次攻击获得可无限叠加的护盾，并附带魔法伤害。"
@@ -917,10 +917,10 @@
     "baseStats1": "+暴击10/18/30%·+破甲4/9/18",
     "shopAvailable": 1,
     "emoji": "🔫",
-    "effectDesc1": "生成一把【小手枪】协同攻击，其受到的所有伤害降为 {C:EqGunBatch.PISTOL_DMG_CAP} 点。\n小手枪的攻击会触发枪羁绊【金弹】。",
+    "effectDesc1": "生成一把【小手枪】协同攻击，它每次受到的伤害至多 {C:EqGunBatch.PISTOL_DMG_CAP} 点。\n小手枪的攻击会触发枪羁绊【金弹】。",
     "effectDesc3": "",
     "img": "equip/p2eq_077.png",
-    "effectBrief": "生成一把【小手枪】协同攻击，其受到的所有伤害降为 {C:EqGunBatch.PISTOL_DMG_CAP} 点。"
+    "effectBrief": "生成一把【小手枪】协同攻击，它每次受到的伤害至多 {C:EqGunBatch.PISTOL_DMG_CAP} 点。"
   },
   {
     "id": "p2eq_078",
@@ -965,7 +965,7 @@
     "baseStats1": "+生命50/120/260·+护甲6/13/22",
     "shopAvailable": 1,
     "emoji": "🛡️",
-    "effectDesc1": "充能条：每累计受到携带者 40/35/30% 最大生命值的伤害后举盾 2.5/3/3.5 秒，期间获得 60/100/160 护盾值与 50/80/140 双抗，举盾期间受到的伤害不计入充能条。\n举盾结束后重新开始计数。",
+    "effectDesc1": "充能条：每累计受到携带者 40/35/30% 最大生命值的伤害后举盾 2.5/3/3.5 秒，期间获得 60/100/160 护盾与 50/80/140 双抗，举盾期间受到的伤害不计入充能条。\n举盾结束后重新开始计数。",
     "effectDesc3": "",
     "img": "equip/p2eq_081.png",
     "effectBrief": "每受到携带者最大生命值 40/35/30% 的伤害，举盾 2.5/3/3.5 秒，期间获得护盾与双抗。"
@@ -1001,7 +1001,7 @@
     "baseStats1": "+攻速10/18/30%·+移速7/13/22%",
     "shopAvailable": 1,
     "emoji": "🗡️",
-    "effectDesc1": "效果随携带者为近战或远程而改变。\n近战携带：射程变为 {C:EqBladeBatch.HH_MELEE_RANGE} 码，并获得 {C:EqBladeBatch.HH_MELEE_AMP%}% 增伤。技能替换为消耗 {C:EqBladeBatch.HH_ENERGY} 龟能的【十字斩】：横斩扫过，造成 40/70/130+60/90/140% 攻击力的物理伤害，横波再造成 25/45/85+40/60/90% 攻击力的物理伤害。随后竖斩造成 50/85/160+70/110/170% 攻击力的物理伤害，竖波再造成 30/55/100+50/70/110% 攻击力的物理伤害。\n远程携带：射程固定为 {C:EqBladeBatch.HH_RANGED_RANGE} 码，获得 {C:EqBladeBatch.HH_RANGED_DR%}% 减伤。另获得 {C:EqBladeBatch.HH_RANGED_HP} 最大生命值、登场时攻击力的 10/15/20% 作为额外攻击力与 10/12.5/15% 生命偷取，每转化 {C:EqBladeBatch.HH_CONV_PER} 码射程，这三项属性提升 {C:EqBladeBatch.HH_CONV_BONUS%}%。主动技能不替换。",
+    "effectDesc1": "效果随携带者为近战或远程而改变。\n近战携带：射程变为 {C:EqBladeBatch.HH_MELEE_RANGE} 码，并获得 {C:EqBladeBatch.HH_MELEE_AMP%}% 增伤。技能替换为消耗 {C:EqBladeBatch.HH_ENERGY} 龟能的【十字斩】：横斩扫过，造成 40/70/130 + 60/90/140% 攻击力的物理伤害，横波再造成 25/45/85 + 40/60/90% 攻击力的物理伤害。随后竖斩造成 50/85/160 + 70/110/170% 攻击力的物理伤害，竖波再造成 30/55/100 + 50/70/110% 攻击力的物理伤害。\n远程携带：射程固定为 {C:EqBladeBatch.HH_RANGED_RANGE} 码，获得 {C:EqBladeBatch.HH_RANGED_DR%}% 减伤。另获得 {C:EqBladeBatch.HH_RANGED_HP} 最大生命值、登场时攻击力的 10/15/20% 作为额外攻击力与 10/12.5/15% 生命偷取，每转化 {C:EqBladeBatch.HH_CONV_PER} 码射程，这三项属性提升 {C:EqBladeBatch.HH_CONV_BONUS%}%。主动技能不替换。",
     "effectDesc3": "",
     "img": "equip/p2eq_084.png",
     "effectBrief": "近战携带：技能替换为十字斩，射程变为 {C:EqBladeBatch.HH_MELEE_RANGE}，并获得增伤。远程携带：射程转化为生命值、攻击力与生命偷取，并获得减伤。"
@@ -1085,10 +1085,10 @@
     "baseStats1": "+攻5/12/20·+射程50·+护甲6/13/22",
     "shopAvailable": 1,
     "emoji": "🏺",
-    "effectDesc1": "每 {C:EqRelicBatch.SCUTE_IV} 秒回复 1/2/3 点+携带者最大生命值 0.1/0.15/0.2% 的生命值。生命值低于 {C:EqRelicBatch.SCUTE_LOW_GATE%}% 时，该回复效果提升至 {C:EqRelicBatch.SCUTE_LOW_MULT} 倍。",
+    "effectDesc1": "每 {C:EqRelicBatch.SCUTE_IV} 秒回复（1/2/3 + 0.1/0.15/0.2% 最大生命值）生命值。生命值低于 {C:EqRelicBatch.SCUTE_LOW_GATE%}% 时，该回复效果提升至 {C:EqRelicBatch.SCUTE_LOW_MULT} 倍。",
     "effectDesc3": "",
     "img": "equip/p2eq_091.png",
-    "effectBrief": "每 {C:EqRelicBatch.SCUTE_IV} 秒回复 1/2/3 点+携带者最大生命值 0.1/0.15/0.2% 的生命值，生命值低于 {C:EqRelicBatch.SCUTE_LOW_GATE%}% 时回复效果提升至 {C:EqRelicBatch.SCUTE_LOW_MULT} 倍。"
+    "effectBrief": "每 {C:EqRelicBatch.SCUTE_IV} 秒回复（1/2/3 + 0.1/0.15/0.2% 最大生命值）生命值，生命值低于 {C:EqRelicBatch.SCUTE_LOW_GATE%}% 时回复效果提升至 {C:EqRelicBatch.SCUTE_LOW_MULT} 倍。"
   },
   {
     "id": "p2eq_092",
@@ -1133,10 +1133,10 @@
     "baseStats1": "+生命250",
     "shopAvailable": 0,
     "emoji": "✨",
-    "effectDesc1": "每 {C:ShieldSynergySystem.HOLY_PERIOD} 秒为携带者提供 {C:ShieldSynergySystem.HOLY_AMOUNT} 点圣光护盾值。圣光护盾存在时，携带者每次被攻击或技能命中，对攻击者反击造成 {C:ShieldSynergySystem.RIPOSTE_FLAT} 点真实伤害。",
+    "effectDesc1": "每 {C:ShieldSynergySystem.HOLY_PERIOD} 秒为携带者提供 {C:ShieldSynergySystem.HOLY_AMOUNT} 点圣光护盾值。圣光护盾存在时，携带者每次被攻击或技能命中，对攻击者造成 {C:ShieldSynergySystem.RIPOSTE_FLAT} 点真实伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_095.png",
-    "effectBrief": "每 {C:ShieldSynergySystem.HOLY_PERIOD} 秒获得 {C:ShieldSynergySystem.HOLY_AMOUNT} 点圣光护盾。护盾存在时，每次被攻击或技能命中时反击 {C:ShieldSynergySystem.RIPOSTE_FLAT} 点真实伤害。"
+    "effectBrief": "每 {C:ShieldSynergySystem.HOLY_PERIOD} 秒获得 {C:ShieldSynergySystem.HOLY_AMOUNT} 点圣光护盾。圣光护盾存在时，携带者每次被攻击或技能命中，对攻击者造成 {C:ShieldSynergySystem.RIPOSTE_FLAT} 点真实伤害。"
   },
   {
     "id": "p2eq_096",
@@ -1170,7 +1170,7 @@
     "baseStats1": "+生命40/80/150·护甲5/9/15",
     "shopAvailable": 1,
     "emoji": "💣",
-    "effectDesc1": "每 {C:EqBombBatch.TUBE_IV} 秒在携带者周围引爆一圈爆竹：击退附近的敌人，造成（{C:EqBombBatch.TUBE_FLAT}+{C:EqBombBatch.TUBE_ATK%}% 攻击力）物理伤害，并获得 {C:EqBombBatch.TUBE_SHIELD} 点护盾，持续 {C:EqBombBatch.TUBE_SHIELD_SEC} 秒。",
+    "effectDesc1": "每 {C:EqBombBatch.TUBE_IV} 秒在携带者周围引爆一圈爆竹：击退附近的敌人，造成（{C:EqBombBatch.TUBE_FLAT} + {C:EqBombBatch.TUBE_ATK%}% 攻击力）物理伤害，并获得 {C:EqBombBatch.TUBE_SHIELD} 点护盾，持续 {C:EqBombBatch.TUBE_SHIELD_SEC} 秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_098.png",
     "effectBrief": "定时在自己周围炸一圈，击退身边的敌人并获得护盾。"
@@ -1182,7 +1182,7 @@
     "baseStats1": "+攻12/25/45",
     "shopAvailable": 1,
     "emoji": "💣",
-    "effectDesc1": "每 {C:EqBombBatch.GRENADE_IV} 秒朝敌人最密集处投掷一颗手雷，对落点附近的敌人造成（{C:EqBombBatch.GRENADE_FLAT}+{C:EqBombBatch.GRENADE_ATK%}% 攻击力）物理伤害，并使其护甲降低 {C:EqBombBatch.GRENADE_SHRED}，持续 {C:EqBombBatch.GRENADE_SHRED_SEC} 秒。",
+    "effectDesc1": "每 {C:EqBombBatch.GRENADE_IV} 秒朝敌人最密集处投掷一颗手雷，对落点附近的敌人造成（{C:EqBombBatch.GRENADE_FLAT} + {C:EqBombBatch.GRENADE_ATK%}% 攻击力）物理伤害，并使其护甲降低 {C:EqBombBatch.GRENADE_SHRED}，持续 {C:EqBombBatch.GRENADE_SHRED_SEC} 秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_099.png",
     "effectBrief": "定时朝敌人最密集处扔手雷，造成范围物理伤害并破甲。"
@@ -1194,7 +1194,7 @@
     "baseStats1": "+生命80/160/300·护甲8/15/25",
     "shopAvailable": 1,
     "emoji": "💣",
-    "effectDesc1": "每 {C:EqBombBatch.SMOKE_IV} 秒在身边放一团烟雾，持续 {C:EqBombBatch.SMOKE_SEC} 秒。烟雾内的友军每 {C:EqBombBatch.SMOKE_PULSE} 秒获得一次潜行：无法被选中，攻击时现形。潜行状态下的下一次攻击额外造成（{C:EqBombBatch.SMOKE_TRUE_FLAT}+{C:EqBombBatch.SMOKE_TRUE_ATK%}% 攻击力）真实伤害。",
+    "effectDesc1": "每 {C:EqBombBatch.SMOKE_IV} 秒在身边放一团烟雾，持续 {C:EqBombBatch.SMOKE_SEC} 秒。烟雾内的友军每 {C:EqBombBatch.SMOKE_PULSE} 秒获得一次潜行：无法被选中，攻击时现形。潜行状态下的下一次攻击额外造成（{C:EqBombBatch.SMOKE_TRUE_FLAT} + {C:EqBombBatch.SMOKE_TRUE_ATK%}% 攻击力）真实伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_100.png",
     "effectBrief": "定时放烟雾，烟里的友军获得潜行，潜行中的攻击额外造成真实伤害。"
@@ -1206,7 +1206,7 @@
     "baseStats1": "+攻15/28/48·护穿8/14/24",
     "shopAvailable": 1,
     "emoji": "💣",
-    "effectDesc1": "每 {C:EqBombBatch.STICKY_IV} 秒朝一个敌人丢一枚粘弹，使其移动速度降低 {C:EqBombBatch.STICKY_SLOW%}%，持续 {C:EqBombBatch.STICKY_FUSE} 秒。随后粘弹爆炸，造成（{C:EqBombBatch.STICKY_FLAT}+{C:EqBombBatch.STICKY_ATK%}% 攻击力）物理伤害，并在地上铺粘液 {C:EqBombBatch.GOO_SEC} 秒：粘液里的敌人移动速度降低 {C:EqBombBatch.GOO_SLOW%}%，每 {C:EqBombBatch.GOO_TICK} 秒叠加 {C:EqBombBatch.GOO_POISON} 层中毒。",
+    "effectDesc1": "每 {C:EqBombBatch.STICKY_IV} 秒朝一个敌人丢一枚粘弹，使其移动速度降低 {C:EqBombBatch.STICKY_SLOW%}%，持续 {C:EqBombBatch.STICKY_FUSE} 秒。随后粘弹爆炸，造成（{C:EqBombBatch.STICKY_FLAT} + {C:EqBombBatch.STICKY_ATK%}% 攻击力）物理伤害，并在地上铺粘液 {C:EqBombBatch.GOO_SEC} 秒：粘液里的敌人移动速度降低 {C:EqBombBatch.GOO_SLOW%}%，每 {C:EqBombBatch.GOO_TICK} 秒叠加 {C:EqBombBatch.GOO_POISON} 层中毒。",
     "effectDesc3": "",
     "img": "equip/p2eq_101.png",
     "effectBrief": "定时丢粘弹减速敌人，爆炸后铺粘液，叠加中毒。"
@@ -1242,7 +1242,7 @@
     "baseStats1": "+攻20/38/90·护穿12/20/36",
     "shopAvailable": 1,
     "emoji": "💣",
-    "effectDesc1": "每 {C:EqBombBatch.TIMER_IV} 秒给最近的敌人绑一颗定时炸弹，{C:EqBombBatch.TIMER_FUSE} 秒后爆炸，对附近的敌人造成（{C:EqBombBatch.TIMER_FLAT}+{C:EqBombBatch.TIMER_ATK%}% 攻击力）物理伤害。每绑一颗，之后的定时炸弹伤害提高 {C:EqBombBatch.TIMER_STACK%}%，跨战场保留，一局结束重置。",
+    "effectDesc1": "每 {C:EqBombBatch.TIMER_IV} 秒给最近的敌人绑一颗定时炸弹，{C:EqBombBatch.TIMER_FUSE} 秒后爆炸，对附近的敌人造成（{C:EqBombBatch.TIMER_FLAT} + {C:EqBombBatch.TIMER_ATK%}% 攻击力）物理伤害。每绑一颗，之后的定时炸弹伤害提高 {C:EqBombBatch.TIMER_STACK%}%，跨战场保留，一局结束重置。",
     "effectDesc3": "",
     "img": "equip/p2eq_104.png",
     "effectBrief": "定时给敌人绑炸弹，每绑一颗之后的伤害都更高。"
@@ -1302,7 +1302,7 @@
     "baseStats1": "+攻6/12/20·暴击4/6/10%",
     "shopAvailable": 1,
     "emoji": "🗡️",
-    "effectDesc1": "每 {C:EqDaggerBatch.KNIFE_IV} 秒朝最远的敌人射出一把柳叶飞刀，命中途经的第一个敌人，造成（{C:EqDaggerBatch.KNIFE_FLAT}+{C:EqDaggerBatch.KNIFE_ATK%}% 攻击力）魔法伤害，可以暴击。",
+    "effectDesc1": "每 {C:EqDaggerBatch.KNIFE_IV} 秒朝最远的敌人射出一把柳叶飞刀，命中途经的第一个敌人，造成（{C:EqDaggerBatch.KNIFE_FLAT} + {C:EqDaggerBatch.KNIFE_ATK%}% 攻击力）魔法伤害，可以暴击。",
     "effectDesc3": "",
     "img": "equip/p2eq_109.png",
     "effectBrief": "定时朝最远的敌人射出飞刀，造成可以暴击的魔法伤害。"
@@ -1314,7 +1314,7 @@
     "baseStats1": "+生命80/160/300·护甲8/15/25",
     "shopAvailable": 1,
     "emoji": "🗡️",
-    "effectDesc1": "每 {C:EqDaggerBatch.KUNAI_IV} 秒朝随机敌人掷出 {C:EqDaggerBatch.KUNAI_N} 枚苦无，每枚造成（{C:EqDaggerBatch.KUNAI_FLAT}+{C:EqDaggerBatch.KUNAI_ATK%}% 攻击力）魔法伤害，并为携带者回复 {C:EqDaggerBatch.KUNAI_HEAL} 点生命值。",
+    "effectDesc1": "每 {C:EqDaggerBatch.KUNAI_IV} 秒朝随机敌人掷出 {C:EqDaggerBatch.KUNAI_N} 枚苦无，每枚造成（{C:EqDaggerBatch.KUNAI_FLAT} + {C:EqDaggerBatch.KUNAI_ATK%}% 攻击力）魔法伤害，并为携带者回复 {C:EqDaggerBatch.KUNAI_HEAL} 点生命值。",
     "effectDesc3": "",
     "img": "equip/p2eq_110.png",
     "effectBrief": "定时朝随机敌人掷出苦无，每命中一枚为携带者回复生命值。"
@@ -1386,7 +1386,7 @@
     "baseStats1": "+攻40/90/400·暴击15/25/50%",
     "shopAvailable": 1,
     "emoji": "🗡️",
-    "effectDesc1": "造成暴击时，在目标身上插入一把黑曜石匕首，匕首不会自行拔出。目标身上全部匕首一起拔出的伤害足以击杀目标时，立即全部拔出：每把造成（{C:EqDaggerBatch.OBS_FLAT}+{C:EqDaggerBatch.OBS_ATK%}% 攻击力+目标 {C:EqDaggerBatch.OBS_MAXHP%}% 最大生命值）物理伤害，并为携带者回复 {C:EqDaggerBatch.OBS_HEAL} 点生命值。",
+    "effectDesc1": "造成暴击时，在目标身上插入一把黑曜石匕首，匕首不会自行拔出。目标身上全部匕首一起拔出的伤害足以击杀目标时，立即全部拔出：每把造成（{C:EqDaggerBatch.OBS_FLAT} + {C:EqDaggerBatch.OBS_ATK%}% 攻击力+目标 {C:EqDaggerBatch.OBS_MAXHP%}% 最大生命值）物理伤害，并为携带者回复 {C:EqDaggerBatch.OBS_HEAL} 点生命值。",
     "effectDesc3": "",
     "img": "equip/p2eq_116.png",
     "effectBrief": "暴击时把黑曜石匕首插进敌人身上，足以致命时一起拔出并回复生命值。"
@@ -1398,7 +1398,7 @@
     "baseStats1": "+攻6/12/20·增伤3/5/8%",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "每第 {C:EqMagicBatch.NOTE_EVERY} 次攻击额外射出一枚追踪魔法飞弹，造成（{C:EqMagicBatch.NOTE_FLAT}+{C:EqMagicBatch.NOTE_ATK%}% 攻击力）魔法伤害。",
+    "effectDesc1": "每第 {C:EqMagicBatch.NOTE_EVERY} 次攻击额外射出一枚追踪魔法飞弹，造成（{C:EqMagicBatch.NOTE_FLAT} + {C:EqMagicBatch.NOTE_ATK%}% 攻击力）魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_117.png",
     "effectBrief": "每第三次攻击额外射出一枚追踪魔法飞弹。"
@@ -1422,7 +1422,7 @@
     "baseStats1": "+攻14/30/50·增伤4/7/10%",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "释放技能时朝最近的敌人掷出一颗火球，造成（{C:EqMagicBatch.FIRE_FLAT}+{C:EqMagicBatch.FIRE_ATK%}% 攻击力）魔法伤害并施加灼烧，层数等于这次技能消耗龟能的 {C:EqMagicBatch.FIRE_BURN_PER_EN%}%。",
+    "effectDesc1": "释放技能时朝最近的敌人掷出一颗火球，造成（{C:EqMagicBatch.FIRE_FLAT} + {C:EqMagicBatch.FIRE_ATK%}% 攻击力）魔法伤害并施加灼烧，层数等于这次技能消耗龟能的 {C:EqMagicBatch.FIRE_BURN_PER_EN%}%。",
     "effectDesc3": "",
     "img": "equip/p2eq_119.png",
     "effectBrief": "释放技能时朝最近的敌人掷出火球，按消耗的龟能施加灼烧。"
@@ -1434,7 +1434,7 @@
     "baseStats1": "+生命100/200/380·护甲8/15/25",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "释放技能时对周围的敌人释放冰霜新星，造成（{C:EqMagicBatch.FROST_FLAT}+{C:EqMagicBatch.FROST_ATK%}% 攻击力）魔法伤害并施加冰寒，使其移动速度降低 {C:EqMagicBatch.FROST_MOVE_DOWN%}%、攻击速度降低 {C:EqMagicBatch.FROST_ASPD_DOWN%}%，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.FROST_SEC_PER_EN} 秒。",
+    "effectDesc1": "释放技能时对周围的敌人释放冰霜新星，造成（{C:EqMagicBatch.FROST_FLAT} + {C:EqMagicBatch.FROST_ATK%}% 攻击力）魔法伤害并施加冰寒，使其移动速度降低 {C:EqMagicBatch.FROST_MOVE_DOWN%}%、攻击速度降低 {C:EqMagicBatch.FROST_ASPD_DOWN%}%，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.FROST_SEC_PER_EN} 秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_120.png",
     "effectBrief": "释放技能时冻住周围的敌人，冰寒持续时间基于消耗的龟能。"
@@ -1446,7 +1446,7 @@
     "baseStats1": "+攻15/28/48·增伤5/8/12%",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "每 {C:EqMagicBatch.STORM_IV} 秒对 {C:EqMagicBatch.STORM_N} 名随机敌人各降下一道闪电，造成（{C:EqMagicBatch.STORM_FLAT}+{C:EqMagicBatch.STORM_ATK%}% 攻击力）魔法伤害。",
+    "effectDesc1": "每 {C:EqMagicBatch.STORM_IV} 秒对 {C:EqMagicBatch.STORM_N} 名随机敌人各降下一道闪电，造成（{C:EqMagicBatch.STORM_FLAT} + {C:EqMagicBatch.STORM_ATK%}% 攻击力）魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_121.png",
     "effectBrief": "定时对随机敌人降下闪电。"
@@ -1458,7 +1458,7 @@
     "baseStats1": "+生命120/240/450·治疗增幅6/10/15%",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "释放技能时为生命值比例最低的友军施加持续回复，每秒回复（{C:EqMagicBatch.HOLY_FLAT}+{C:EqMagicBatch.HOLY_ATK%}% 攻击力）生命值，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.HOLY_SEC_PER_EN} 秒。",
+    "effectDesc1": "释放技能时为生命值比例最低的友军施加持续回复，每秒回复（{C:EqMagicBatch.HOLY_FLAT} + {C:EqMagicBatch.HOLY_ATK%}% 攻击力）生命值，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.HOLY_SEC_PER_EN} 秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_122.png",
     "effectBrief": "释放技能时为生命值比例最低的友军持续回复生命值。"
@@ -1494,7 +1494,7 @@
     "baseStats1": "+攻40/90/400·增伤10/15/25%",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "技能的龟能消耗减少 {C:EqMagicBatch.FORB_CUT} 点。释放技能后，下一次攻击变为禁咒弹，造成（{C:EqMagicBatch.FORB_FLAT}+{C:EqMagicBatch.FORB_ATK%}% 攻击力+目标 {C:EqMagicBatch.FORB_MAXHP%}% 最大生命值）魔法伤害，并对目标周围的敌人造成其 {C:EqMagicBatch.FORB_SPLASH%}% 的伤害。",
+    "effectDesc1": "技能的龟能消耗减少 {C:EqMagicBatch.FORB_CUT} 点。释放技能后，下一次攻击变为禁咒弹，造成（{C:EqMagicBatch.FORB_FLAT} + {C:EqMagicBatch.FORB_ATK%}% 攻击力+目标 {C:EqMagicBatch.FORB_MAXHP%}% 最大生命值）魔法伤害，并对目标周围的敌人造成其 {C:EqMagicBatch.FORB_SPLASH%}% 的伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_125.png",
     "effectBrief": "技能更快就绪，释放技能后的下一次攻击变为禁咒弹。"
@@ -1506,7 +1506,7 @@
     "baseStats1": "+生命300/700/2000·攻30/70/300",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "释放技能后获得 {C:EqMagicBatch.TOME_HP} 点最大生命值并回复等量生命值，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.TOME_SEC_PER_EN} 秒。近战单位携带时，{C:EqMagicBatch.PAGE_N} 张书页环绕携带者，每张书页碰到敌人时对其造成（{C:EqMagicBatch.PAGE_FLAT}+{C:EqMagicBatch.PAGE_ATK%}% 攻击力）魔法伤害，每次碰到获得 {C:EqMagicBatch.PAGE_SHIELD} 点护盾，持续 {C:EqMagicBatch.PAGE_SHIELD_SEC} 秒，至多 {C:EqMagicBatch.PAGE_SHIELD_CAP} 点。远程单位携带时，身后悬浮至多 {C:EqMagicBatch.PAGE_N} 张书页，每 {C:EqMagicBatch.PAGE_REGEN} 秒补充一张。受到不低于携带者 {C:EqMagicBatch.PAGE_BLOCK_PCT%}% 最大生命值的单次攻击或技能伤害时，消耗一张书页抵挡至多 {C:EqMagicBatch.PAGE_BLOCK_MAX} 点伤害，持续伤害不会触发。",
+    "effectDesc1": "释放技能后获得 {C:EqMagicBatch.TOME_HP} 点最大生命值并回复等量生命值，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.TOME_SEC_PER_EN} 秒。近战单位携带时，{C:EqMagicBatch.PAGE_N} 张书页环绕携带者，每张书页碰到敌人时对其造成（{C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% 攻击力）魔法伤害，每次碰到获得 {C:EqMagicBatch.PAGE_SHIELD} 点护盾，持续 {C:EqMagicBatch.PAGE_SHIELD_SEC} 秒，至多 {C:EqMagicBatch.PAGE_SHIELD_CAP} 点。远程单位携带时，身后悬浮至多 {C:EqMagicBatch.PAGE_N} 张书页，每 {C:EqMagicBatch.PAGE_REGEN} 秒补充一张。受到不低于携带者 {C:EqMagicBatch.PAGE_BLOCK_PCT%}% 最大生命值的单次攻击或技能伤害时，消耗一张书页抵挡至多 {C:EqMagicBatch.PAGE_BLOCK_MAX} 点伤害，持续伤害不会触发。",
     "effectDesc3": "",
     "img": "equip/p2eq_126.png",
     "effectBrief": "释放技能后提高最大生命值。近战时书页环绕伤敌并给护盾，远程时书页替携带者挡下大额伤害。"

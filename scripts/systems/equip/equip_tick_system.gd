@@ -1374,5 +1374,6 @@ func hot_bar_mirror(u: Dictionary) -> void:
 		var pct: float = clampf(left / maxf(0.01, float(h.get("span", 1.0))) * 100.0, 0.0, 100.0)
 		var stt: Dictionary = u["eq_state"].get(owner, {})
 		stt["hot_pct"] = pct
+		stt["hot_span"] = float(h.get("span", 0.0))   # 面板「回复中：还剩 N 秒」用(只供显示)
 		u["eq_state"][owner] = stt
 		u["eq_hot_until_" + str(owner)] = float(h.get("until", 0.0))

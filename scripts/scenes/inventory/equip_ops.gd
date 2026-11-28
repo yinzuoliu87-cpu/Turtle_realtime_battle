@@ -92,7 +92,7 @@ func _sell_selected() -> void:
 	var r: Dictionary = GameState.econ({"op": "sell", "bench": host._sel_bench})
 	host._sel_bench = -1
 	if str(r.get("reason", "")) == "grant":
-		host._toast("羁绊赠送装备不可出售")
+		host._toast("羁绊获得的装备不可出售")
 		host._rebuild()
 		return
 	if bool(r.get("ok", false)):

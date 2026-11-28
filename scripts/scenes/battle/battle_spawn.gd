@@ -1000,6 +1000,8 @@ func _spawn_summon(owner: Dictionary, kind: String, hp: float, atk: float, behav
 		"dmg_dealt": 0.0, "reborn_used": false, "untargetable_until": 0.0, "summons": [],
 		# 召唤 AI 行为字段 ----
 		"summon_kind": kind, "summon_owner": owner, "hp_w": hp_w,
+		## 召唤它的那件装备(份号): 面板按它的星级取图鉴那一列(11-28 summon_panel_entries); 装备统计上下文里才有
+		"_src_ck": str(battle._equip_sys.tally._iid) if is_same(battle._equip_sys.tally._owner, owner) else "",
 		"no_basic": bool(behavior.get("no_basic", false)),
 		"no_move": bool(behavior.get("no_move", false)),
 		"summon_special": str(behavior.get("special", "")),

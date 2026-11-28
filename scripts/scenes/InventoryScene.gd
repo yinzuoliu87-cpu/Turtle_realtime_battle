@@ -739,7 +739,7 @@ func _dl_unit_box(lane: String, idx: int, unit: Dictionary, lead_n: int, pos: Ve
 	if (str(_sel_worn.get("lane", "")) == lane and int(_sel_worn.get("idx", -1)) == idx) or sel:
 		_insp_anchor = box
 	_unit_boxes.append({"box": box, "lane": lane, "idx": idx, "unit": unit})
-	_drag.wire_unit(box, lane, idx, unit, _worn)
+	_drag.wire_unit(box, lane, idx, unit, _worn.filter(func(w) -> bool: return not bool((w as Dictionary).get("gift", false))))   # 羁绊获得的那件不能拖
 	return box
 
 
@@ -902,11 +902,12 @@ func _build_equip_cells(box: Control, y: float, eqs: Array, slots: int, x_start:
 		corner.size = Vector2(5, 5)
 		corner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		gcell.add_child(corner)
-		## 原文"羁绊赠送(不占装备位) · 盾羁绊掉档时自动收回": 括号注解 + "掉档"这种表述。
-		gcell.tooltip_text = Lang.t("%s\n盾羁绊赠送，不占装备位，羁绊失效时移除") % str(gdef.get("name", ""))
-		## ★2026-10-21: 徽章同装备格, 不单独当靶子(30px = 16pt) —— 点它 = 点这张单位卡。
+		## ★2026-10-21: 徽章同装备格, 不单独当靶子(30px = 16pt) —— 由单位卡按 _worn 矩形命中。
+		## ★11-28 进 _worn 命中表(装备逐件审 #1): 原来不进 ⇒ 点它 = 点龟卡, 悬停提示又挂在 IGNORE 节点上永远出不来,
+		##   背包里没有任何办法看圣光护盾是什么。现在点它弹同一张装备说明卡(不给卸下)。gift = 不当拖动源。
 		gcell.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_child(gcell)
+		worn.append({"rect": Rect2(gcell.position, gcell.size), "cell": int(g["i"]), "it": g["it"], "gift": true})
 	return worn
 
 
@@ -1095,11 +1096,16 @@ func _open_item_card() -> void:
 		stats.append(["", "无属性加成", Color("#a89c86")])
 	var img := str(edef.get("img", ""))
 	var tp := str(Phase2Types.type_of(eid))
-	var tag_bb := Lang.t("[color=#ffd93d]%s[/color]  %d费") % ["★".repeat(clampi(star, 1, 3)), int(edef.get("cost", 1))]
+	var tag_bb := Lang.t("[color=#ffd93d]%s[/color]  %d 费") % ["★".repeat(clampi(star, 1, 3)), int(edef.get("cost", 1))]
 	if tp != "":
-		tag_bb += "  ·  " + Phase2Types.icon_bb(tp, 16) + " " + tp
-	var body := SkillText.highlight_star(SkillText.equip_brief_bb(edef, MIN_FONT_PX), star) \
-		if str(edef.get("effectBrief", "")) != "" else "（无主动效果）"
+		tag_bb += "  ·  " + tp   # 11-28 羁绊名不带小图标(同图鉴副标; 用户「这个盾的图标…到底适合放这吗」)
+	var _gift: bool = GameState.is_synergy_grant(it)
+	if _gift:   # 圣光护盾: 不占装备位、没有费用 ⇒ 副标写它从哪来(同图鉴「盾 (3) 获得」)
+		tag_bb = Lang.t("盾 (%d) 获得") % int((Phase2Types.TYPES["盾"] as Dictionary)["tiers"][0])
+	## ★11-28 读全文(装备逐件审 #2): 原来读简述, 而商店卡 / 对局小卡 / 图鉴都是全文 ⇒ 同一件装备只有背包说法不同。
+	##   与商店卡同一个 InspectCard(正文超高自带滚动)。
+	var _full := SkillText.equip_full_bb(edef, MIN_FONT_PX)
+	var body := SkillText.highlight_star(_full, star) if _full != "" else "（无主动效果）"
 	if eid == IncenseStoneSystem.EID:   # 093 香火石: 局外也看得到养到哪了(刻痕 / 充能是整个大轮的, 不是这一件的)
 		body += "\n[color=#ffd27a]%s[/color]" % IncenseStoneSystem.progress_text(int(GameState.incense_marks), int(GameState.incense_charge))
 	elif eid == "p2eq_114":   # 114 仪式匕首: 血契是整个大轮的(同香火刻痕), 局外也看得到
@@ -1121,7 +1127,9 @@ func _open_item_card() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	(lv["vbox"] as VBoxContainer).add_child(row)
-	if worn:
+	if worn and _gift:
+		pass   # 羁绊获得的那件: 不占装备位, 卸了会立刻补发 ⇒ 不给卸下, 只留「详情」
+	elif worn:
 		var un := Button.new(); un.name = "UnequipBtn"; un.text = "卸下"
 		_card_btn(un)
 		var w0: Dictionary = _sel_worn.duplicate()

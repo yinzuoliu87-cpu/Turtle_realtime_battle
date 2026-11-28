@@ -228,6 +228,12 @@ func _ready() -> void:
 	_ok("⑥ ★分母: 点了装备 ⇒ 说明小卡弹出来了、而且画了效果正文", icard != null and body != null and is_instance_valid(body))
 	if icard != null and body != null and is_instance_valid(body):
 		var br: Rect2 = body.get_global_rect()
+		## 11-28 背包卡改读全文(装备逐件审 #2): 长正文装进滚动框(与商店卡同一个 InspectCard) ⇒ 量看得见的那一框(滚动框), 不是被裁掉的正文全长
+		var _scr: Node = body.get_parent()
+		while _scr != null and not (_scr is ScrollContainer) and not is_same(_scr, icard):
+			_scr = _scr.get_parent()
+		if _scr is ScrollContainer:
+			br = (_scr as ScrollContainer).get_global_rect()
 		var barr: Rect2 = icard.get_global_rect()
 		_ok("⑦ 正文框完整落在小卡内(不许冲出去)", br.end.y <= barr.end.y + 1.0 and br.position.y >= barr.position.y - 1.0,
 			"正文 %s / 小卡 %s" % [str(br), str(barr)])
@@ -236,12 +242,16 @@ func _ready() -> void:
 		var bx: float = float(InvScene.BENCH_X) + (sc.call("_frame_off") as Vector2).x
 		_ok("⑨ ★小卡只在右边背包那一栏(左沿 ≥ 背包左沿), 不压左边的龟卡", barr.position.x >= bx - 1.0,
 			"小卡左沿 %.0f < 背包左沿 %.0f" % [barr.position.x, bx])
-		var eb: String = SkillText.equip_brief_bb(DataRegistry.phase2_equipment_by_id.get(long_id, {}), int(InvScene.MIN_FONT_PX))
-		_ok("⑩ ★分母: 简述确实拿到了(空串 = 下面是空检查)", eb.strip_edges() != "",
+		## 11-28 背包卡改读全文(与商店卡 / 对局小卡 / 图鉴同一份): 长的装进滚动框 ⇒ 「一字不截」= 放得下, 或滚动范围盖得住全文
+		var eb: String = SkillText.equip_full_bb(DataRegistry.phase2_equipment_by_id.get(long_id, {}), int(InvScene.MIN_FONT_PX))
+		_ok("⑩ ★分母: 全文确实拿到了(空串 = 下面是空检查)", eb.strip_edges() != "",
 			"%d 字" % eb.length())
 		var ch: float = float(body.get_content_height())
-		_ok("⑪ ★★最长那件的简述在小卡里一字不截(内容高 %.0f ≤ 框高 %.0f)" % [ch, br.size.y],
-			ch > 0.0 and ch <= br.size.y + 1.0, "内容 %.0f > 框 %.0f" % [ch, br.size.y])
+		var reach: float = br.size.y
+		if _scr is ScrollContainer:
+			reach += float((_scr as ScrollContainer).get_v_scroll_bar().max_value) - float((_scr as ScrollContainer).get_v_scroll_bar().page)
+		_ok("⑪ ★★最长那件的全文在小卡里一字不截(内容高 %.0f ≤ 框高 %.0f + 可滚 %.0f)" % [ch, br.size.y, reach - br.size.y],
+			ch > 0.0 and ch <= reach + 1.0, "内容 %.0f > 能看到 %.0f" % [ch, reach])
 	## ══ ⑬ 全文的去处 —— 判据落在【按下去真的开出全文】, 不落在键上写着哪两个字 ══
 	## ★★2026-09-28 重写。原判据是 `Button.text == "详情"`, 而这一刻那颗键的文案
 	##   正从「详情」统一成「细看」(战斗信息框 `battle_hud.gd` 一直写「点开细看」)

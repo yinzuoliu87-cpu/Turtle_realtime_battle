@@ -217,7 +217,7 @@ func _add_equip_rows() -> void:
 			## ★★2026-09-27 去掉折叠箭头与括号计数 —— `▸` 是网页折叠组的箭头,
 			##   `(12)` 那种括号计数是列表页的写法; 游戏里分组只写组名。
 			##   ★字面跟详情页对齐(detail_views 副标写的就是「羁绊赠送」)。
-			_add_header("羁绊赠送", "#ffd93d")
+			_add_header("羁绊获得", "#ffd93d")   # 11-28 「赠送」是商城用语, 盾羁绊文案写的是「获得」
 		else:
 			_add_header(Lang.t("%d 费") % cost, ccol)
 		for eq in items:

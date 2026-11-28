@@ -172,24 +172,30 @@ func _ready() -> void:
 	await _open("p2eq_096")
 	_ok("★★② 096 小木斧(不升星)没有选档签牌", _star_node("EqStarHit1") == null and _rtl_with("codex_eq_effect") != null)
 
-	# ── ③ 羁绊写出名字 + 逐档效果 ─────────────────────────────────────────
+	# ── ③ 羁绊: 顶上副标一行写名字, 点了跳羁绊页; 页里不写逐档效果(用户 11-28) ──────
 	await _open(EID)
 	var tp: String = Phase2Types.type_of(EID)
 	var head := _rtl_with("codex_eq_synergy")
 	_ok("★分母: 052 有羁绊类型", tp != "", tp)
-	_ok("★★★③ 羁绊那一块写出羁绊名「%s」" % tp, head != null and str(head.get_meta("codex_eq_synergy")) == tp
+	_ok("★★★③ 顶上副标一行写出羁绊名「%s」" % tp, head != null and str(head.get_meta("codex_eq_synergy")) == tp
 		and _plain(head.text).find(tp) >= 0)
+	_ok("★★③ 羁绊名在属性 / 效果之上(放顶上)", head != null and head.position.y < 120.0,
+		"y=%s" % (str(head.position.y) if head != null else "-"))
+	_ok("★★③ 羁绊名可点(带 syn: 链接)", head != null and head.text.find("[url=syn:%s]" % tp) >= 0)
 	var tiers: Array = (Phase2Types.TYPES.get(tp, {}) as Dictionary).get("tiers", [])
 	var page := _all_text()
-	var miss: Array = []
+	var hit: Array = []
 	var tb3: Dictionary = Phase2Types.TIER_TABLE.get(tp, {})
 	for i in range(tiers.size()):
 		var whole: String = "(%d)  %s" % [int(tiers[i]), CodexSynergyView.table_cell(tp, CodexSynergyView.row_tpl(tb3, i), i)]
-		if page.find(whole) < 0:
-			miss.append(int(tiers[i]))
-	_ok("★★③ 每一档(%s 件)都写了给什么" % str(tiers), tiers.size() >= 2 and miss.is_empty(), "缺 %s" % str(miss))
-	_ok("★③ 旧的笼统句「依次激活各档位效果」不在了", page.find("依次激活各档位效果") < 0)
-	_ok("★③ 不再用旧写法「N 件」小标题(与图鉴羁绊页、背包弹框同一种写法)", page.find("%d 件  " % int(tiers[0])) < 0)
+		if page.find(whole) >= 0:
+			hit.append(int(tiers[i]))
+	_ok("★分母: %s 有 %d 档" % [tp, tiers.size()], tiers.size() >= 2)
+	_ok("★★③ 装备页不再写羁绊逐档效果(在羁绊页)", hit.is_empty(), "还写着 %s 档" % str(hit))
+	## 点名字 → 跳到羁绊页
+	head.meta_clicked.emit("syn:" + tp)
+	await _settle(8)
+	_ok("★★★③ 点羁绊名跳到「%s」羁绊页" % tp, str(_c.current_tab) == "synergies", "tab=%s" % str(_c.current_tab))
 	_finish()
 
 

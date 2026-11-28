@@ -164,10 +164,11 @@ func _ready() -> void:
 	var eq_body: String = src.substr(i_eq, maxi(0, i_end - i_eq))
 	_ok("★分母: 切得出 _show_p2eq 这一段源码", i_eq > 0 and i_end > i_eq,
 		"%d 字符" % eq_body.length())
-	_ok("★★⑤ 图鉴装备页也说羁绊阈值(与商店同一份 Phase2Types)",
-		eq_body.find('"羁绊"') >= 0
-		and eq_body.find("host.Phase2Types.TYPES.get(") >= 0
-		and eq_body.find('.get("tiers", [])') >= 0)
+	## ★11-28 用户「没有必要去在每个装备里面都强调羁绊效果，你只要知道它是什么羁绊就好了」⇒ 取代 08-15「装备页也说羁绊阈值」:
+	##   装备页顶上副标写羁绊名(数据取 Phase2Types.types_of), 名字是跳羁绊页的链接; 阈值 / 逐档效果只在羁绊页。
+	_ok("★★⑤ 图鉴装备页写出是哪个羁绊(Phase2Types.types_of)且能点过去(syn: 链接)",
+		eq_body.find("host.Phase2Types.types_of(") >= 0 and eq_body.find("[url=syn:") >= 0)
+	_ok("★⑤ 装备页不再写羁绊逐档效果(TIER_TABLE 只在羁绊页)", eq_body.find("TIER_TABLE") < 0)
 
 	print("")
 	print("  (共 %d 条断言)" % _n)

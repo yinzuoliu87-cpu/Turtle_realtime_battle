@@ -1389,6 +1389,14 @@ const SHELL_H := 0.92          # 挂在单位身上的高度(米·跟着 height 
 func shield_shell(u: Dictionary, col: Color) -> void:
 	if battle._world == null or u == null or not u.get("alive", false):
 		return
+	## ★11-28 同一单位身上已有一层罩在播 ⇒ 不再叠一层, 让那层从头再播(装备逐件审 #4 锈蚀阔剑):
+	##   剑气墙一下打中 3 人 = 同一帧给 3 次盾 ⇒ 3 层叠加混合的罩摞在一起曝成一个大白圆(实拍 6.80~7.10 秒)。
+	##   任何「每命中一人给一次盾」的范围效果都一样。
+	for fv in battle._follow_vfx:
+		if bool((fv as Dictionary).get("shell", false)) and is_same((fv as Dictionary).get("unit"), u) \
+				and is_instance_valid((fv as Dictionary).get("spr")):
+			(fv as Dictionary)["anim_t0"] = battle._t
+			return
 	var tex: Texture2D = load(SHELL_TEX)
 	if tex == null:
 		return                                  # 素材没 import 就静默跳过, 不崩战斗
@@ -1425,7 +1433,7 @@ func shield_shell(u: Dictionary, col: Color) -> void:
 	s.position = battle._world_pos(u["pos"] as Vector2, SHELL_H)
 	battle._world.add_child(s)
 	battle._follow_vfx.append({
-		"spr": s, "unit": u, "h": SHELL_H,
+		"spr": s, "unit": u, "h": SHELL_H, "shell": true,
 		"anim_fps": SHELL_FPS, "anim_n": SHELL_FRAMES, "anim_t0": battle._t,
 	})
 

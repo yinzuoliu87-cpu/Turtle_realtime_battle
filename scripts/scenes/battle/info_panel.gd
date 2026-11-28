@@ -573,7 +573,8 @@ func _info_stat_rows_minor(u: Dictionary) -> Array:
 		[sic + "dodge-icon.png",     "闪避 " + _pct(float(u.get("dodge_bonus", 0.0))),             Color("#a0e8ff")],
 		[sic + "healamp-icon.png",   "治疗强度 " + _pct_mult(BattleDamage.heal_strength(u, battle._t)), Color("#7fe39a")],
 		[sic + "shieldamp-icon.png", "护盾强度 " + _pct_mult(BattleDamage.shield_strength(u, battle._t)), Color("#ffd93d")],
-		[sic + "echarge-icon.png",   "龟能充能 " + _pct_mult(1.0 + float(u.get("echarge_perm", 0.0))), Color("#ffce4d")],
+		## 11-28: echarge_perm 本身就是倍率(默认 1.0, 带 +10% 是 1.1; sim 直接乘它), 原写「1 + 它」⇒ 带一件就显示 210%
+		[sic + "echarge-icon.png",   "龟能充能 " + _pct_mult(float(u.get("echarge_perm", 1.0))), Color("#ffce4d")],
 		[sic + "armorpen-icon.png",  Lang.t("护甲穿透 %d") % int(u.get("armor_pen", 0.0)),                 Color("#ffc48a")],
 		[sic + "magicpen-icon.png",  Lang.t("魔法穿透 %d") % int(u.get("magic_pen", 0.0)),                 Color("#c9a0ff")],
 		[sic + "reflect-icon.png",   "反伤 " + _pct(StoneSystem.reflect_of(u)),                 Color("#ff9d8a")],
@@ -623,7 +624,7 @@ static func _ti(x) -> int:
 func _pct(v: float) -> String:
 	var p: float = _sn(v * 100.0)
 	if absf(p) < 10.0 and absf(p) > 0.0:
-		return "%.1f%%" % p
+		return _one_dec(p) + "%"
 	return "%d%%" % int(round(p))
 
 
@@ -634,8 +635,14 @@ func _pct(v: float) -> String:
 func _pct_mult(v: float) -> String:
 	var d: float = _sn(absf(v - 1.0) * 100.0)
 	if d < 10.0 and d > 0.0:
-		return "%.1f%%" % _sn(v * 100.0)
+		return _one_dec(_sn(v * 100.0)) + "%"
 	return "%d%%" % int(round(_sn(v * 100.0)))
+
+
+## 一位小数, 但整数不带「.0」(11-28 装备逐件审 #6: 守护贝壳治疗增幅显示「105.0%」, 同排其它格都是「100%」)。
+static func _one_dec(x: float) -> String:
+	var s := "%.1f" % x
+	return s.trim_suffix(".0")
 
 
 # ============================================================================
@@ -1063,9 +1070,10 @@ func eq_stats_text_live(u: Dictionary, eid: String) -> String:
 					merged[k] = float(merged.get(k, 0.0)) + float(prev[k])
 	var tx: String = eq_stats_text({"_st_eq": {eid: merged}}, eid)
 	var live: Array = eq_live_lines(u, eid)
-	if live.is_empty():
-		return tx
-	return "\n".join(live) if tx == "" else tx + "\n" + "\n".join(live)
+	## 周期件「N 秒后<动作>」是此刻的状态 ⇒ 放「本局」第一行, 累计数在它下面(11-28 用户「下个东西还有多少秒释放…给玩家展示」; 数由 EqCountdown 每帧镜像)
+	var cdl: String = EqCountdown.line(u, eid)
+	var parts: Array = ([cdl] if cdl != "" else []) + ([tx] if tx != "" else []) + live
+	return "\n".join(parts)
 
 
 ## 属性型装备此刻提供了多少(用户 11-15「047 战锤，你想想看，lol里有个装备叫血手，人家怎么描述的」:
@@ -1118,6 +1126,20 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 				out.append(Lang.t("获得 %d%% 移动速度") % int(st.get("move", 0)))
 		"venice":
 			out.append(Lang.t("复活：待命") if bool(st.get("ready", false)) else Lang.t("复活：已用"))
+		"vine":
+			## 073 藤弓: 藤蔓箭暴击给的攻速加成(持续 VINE_ASPD_SEC 秒, 再暴击刷新)
+			var vg: int = int(round(float(st.get("vine_aspd_given", 0.0)) * 100.0))
+			if vg > 0:
+				out.append(Lang.t("获得 %d%% 攻击速度，还剩 %d 秒") % [vg, int(ceil(float(st.get("vine_buff_pct", 0.0)) / 100.0 * EqBowBatch.VINE_ASPD_SEC))])
+		"low_hot":
+			## 044 / 045: 生命值首次低于一半触发持续回复(每个战场一次; hp50_fired 是这只龟这一战场的标记)
+			var hp_: float = float(st.get("hot_pct", 0.0))
+			if hp_ > 0.0:
+				out.append(Lang.t("回复中：还剩 %d 秒") % int(ceil(hp_ / 100.0 * float(st.get("hot_span", 0.0)))))
+			elif bool(u.get("hp50_fired", false)):
+				out.append(Lang.t("回复：已用"))
+			else:
+				out.append(Lang.t("回复：待命"))
 		"gold_mask":
 			var gs: int = int(st.get("stk", 0))
 			if gs > 0:
@@ -1213,7 +1235,7 @@ static func eq_stats_text(u: Dictionary, eid: String) -> String:
 ## 「本局」里伤害 / 治疗 / 护盾 / 减免 / 闪避之后的各行(键见 EquipTally.KEYS): [键, 文字]
 const EQ_STAT_LINES := [["energy", "获得龟能 %d"], ["coins", "获得深海币 %d 枚"],
 	["dot_bleed", "施加流血 %d 层"], ["dot_burn", "施加灼烧 %d 层"], ["dot_poison", "施加中毒 %d 层"],
-	["stun", "眩晕 %d 次"], ["knock", "击飞 %d 次"], ["cc_block", "免疫控制 %d 次"], ["ts_sec", "时停 %d 秒"], ["surge", "涨潮 %d 次"]]
+	["stun", "眩晕 %d 次"], ["knock", "击飞 %d 次"], ["cc_block", "免疫控制 %d 次"], ["ts_sec", "时停 %d 秒"], ["surge", "涨潮 %d 次"], ["dodge_ign", "无视闪避 %d 次"]]
 
 
 ## 描述框开着且是装备时, 每帧把统计改成最新(只改文字不重建); 由显隐变化时重算框高。
@@ -1236,12 +1258,18 @@ func _equip_readout_text(u: Dictionary, eid: String, ck: String = "") -> String:
 		var c: Array = EquipReadouts.CHARGE[eid]
 		var cap: float = float(c[1])
 		var cur: float = clampf(float(stt.get(str(c[0]), 0.0)), 0.0, cap)
-		if absf(cap - 100.0) < 0.001:
+		if EquipReadouts.CHARGE_FMT.has(eid):
+			if cur > 0.0 and str(EquipReadouts.CHARGE_FMT[eid]) != "":
+				parts.append(Lang.t(str(EquipReadouts.CHARGE_FMT[eid])) % int(ceil(cur)))
+		elif str(c[0]) == "mana_pct":
+			## 法器的条是【法力】(文案「【法力】充满时…」), 不叫充能(11-28 逐件审 #19 潮汐图腾)
+			parts.append(Lang.t("法力 %d%%") % int(round(cur)))
+		elif absf(cap - 100.0) < 0.001:
 			parts.append(Lang.t("充能 %d%%") % int(round(cur)))
 		else:
 			parts.append(Lang.t("充能 %s / %s") % [battle._fmt_num(cur), battle._fmt_num(cap)])
 	if EquipReadouts.COUNT.has(eid):
-		parts.append(Lang.t("层数 %d") % int(stt.get(str(EquipReadouts.COUNT[eid]), 0)))
+		parts.append(Lang.t(str(EquipReadouts.COUNT_FMT.get(eid, "层数 %d"))) % int(stt.get(str(EquipReadouts.COUNT[eid]), 0)))
 	if parts.is_empty():
 		return ""
 	## ★★两种读数【都有】的那 5 件要走紧凑式(2026-08-17 实拍抓到)。
@@ -1477,6 +1505,11 @@ func _axe_entries(u: Dictionary) -> Array:
 func _skill_bar_entries(u: Dictionary) -> Array:
 	if u.get("_eq_axe", false):
 		return _axe_entries(u)
+	## 11-28 其余召唤物: 读图鉴召唤物页那一份(被动 / 攻击 / 技能), 按这只的真属性算(原来一栏都不出, 装备逐件审 #9 骨哨)
+	if u.get("is_summon", false):
+		var _se: Array = _SummonEntries.entries(battle, u)
+		if not _se.is_empty():
+			return _se
 	if u.has("minion_role") and not u.get("is_summon", false):
 		return _minion_entries(u)
 	var out: Array = []
@@ -1964,6 +1997,8 @@ func _panel_skill_entries(u: Dictionary) -> Array:
 
 const InspectCardScript = preload("res://scripts/scenes/battle/inspect_card.gd")
 const _EquipStatsT = preload("res://scripts/gamedata/equip_stats.gd")
+const _P2TypesT = preload("res://scripts/gamedata/phase2_types.gd")
+const _SummonEntries = preload("res://scripts/scenes/battle/summon_panel_entries.gd")   # 召唤物面板三栏(11-28)   # 装备小卡标签「★  1 费  ·  羁绊」(11-28)
 const STAT_COLS := 6                  # 用户 2026-10-06「改为每行显示6个属性吧」(19 项 = 6/6/6/1)
 const SLOT := 88.0                    # 技能/装备槽边长(用户 10-06「稍微小一点」104→88; 触控下限 44pt = 81 视口像素)
 const SLOT_GAP := 18.0                # 3×88 + 2×18 = 300 = 面板内容宽
@@ -2014,7 +2049,7 @@ func _info_stat_tiles(u: Dictionary) -> Array:
 		[sic + "magicpen-icon.png", "魔法穿透", "%d" % _ti(u.get("magic_pen", 0.0)), W if int(u.get("magic_pen", 0.0)) > 0 else dim, "造成魔法伤害时无视目标的魔抗值。"],
 		[sic + "healamp-icon.png", "治疗强度", _pct_mult(BattleDamage.heal_strength(u, battle._t)), W, "治疗效果的倍率。"],
 		[sic + "shieldamp-icon.png", "护盾强度", _pct_mult(BattleDamage.shield_strength(u, battle._t)), W, "护盾效果的倍率。"],
-		[sic + "echarge-icon.png", "龟能充能", _pct_mult(1.0 + float(u.get("echarge_perm", 0.0))), W, "龟能积攒速度倍率。龟能满时释放技能。"],
+		[sic + "echarge-icon.png", "龟能充能", _pct_mult(float(u.get("echarge_perm", 1.0))), W, "龟能积攒速度倍率。龟能满时释放技能。"],
 		[sic + "reflect-icon.png", "反伤", _pct(StoneSystem.reflect_of(u)), W if StoneSystem.reflect_of(u) > 0.0005 else dim, "受到伤害时，按比例反弹给攻击者。"],
 		## ★「韧性」这一格拿掉了(用户 2026-10-22「拿掉」): 全游戏没有任何装备 / 龟 / 羁绊给韧性, 这一格永远是 0%。
 		##   控制时长公式(battle._cc_dur)照旧保留, 韧性恒为 0 ⇒ 结果不变。
@@ -2353,7 +2388,9 @@ func _open_equip_card(u: Dictionary, eid: String, star: int, anchor: Control, ck
 		"icon_border": battle._equip_cost_color(int(edef.get("cost", 1))),
 		"frame_col": battle._equip_cost_color(int(edef.get("cost", 1))),
 		"title_col": battle._equip_cost_color(int(edef.get("cost", 1))),
-		"tag": "★".repeat(clampi(star, 1, 3)), "tag_col": Color("#ffd93d"),
+		## 11-28 标签与背包 / 商店卡同一种写法「★  1 费  ·  羁绊」(原来只写星)
+		"tag_bb": "[color=#ffd93d]%s[/color]  %s%s" % ["★".repeat(clampi(star, 1, 3)), Lang.t("%d 费") % int(edef.get("cost", 1)),
+			("  ·  " + str(_P2TypesT.type_of(eid))) if str(_P2TypesT.type_of(eid)) != "" else ""], "tag_col": Color("#e8dcc4"),
 		"stats": stats,
 		"body": str(live["body"]),
 		"table": live["rows"],

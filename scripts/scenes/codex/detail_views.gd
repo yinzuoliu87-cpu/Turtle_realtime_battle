@@ -1169,8 +1169,24 @@ func _show_p2eq(eq: Dictionary) -> void:
 	##   (那里同时写每档给什么), 副标只留费用 —— 同一个类型标签一屏只出现一次(verify_codex_layout ⑥)。
 	## ★费用 0 = 盾羁绊赠送的圣光护盾, 它不上商店所以没有费用; 写"费用 0"读起来像"免费"。
 	##   左栏分组标题早就写的是"羁绊赠送"(list_builder.gd:178), 详情跟着对齐。
-	var sub: String = ("羁绊赠送" if cost <= 0 else Lang.t("费用 %d") % cost)
+	## ★11-28 「羁绊赠送」→ 不写这四个字: 095 的副标就是「[盾] 盾 (3) 获得」(下面羁绊那一段拼), 与盾羁绊文案「获得圣光护盾装备」同一个说法
+	var sub: String = ("" if cost <= 0 else Lang.t("%d 费") % cost)   # 11-28 与左栏分组 / 背包卡同一种写法(原「费用 %d」)
 	var sub_bb: String = sub
+	## ★2026-11-28 羁绊挪到这一行(用户「肯定要放顶上…没有必要去在每个装备里面都强调羁绊效果, 你只要知道它是什么羁绊就好了」):
+	##   取代 10-10「类型挪到页底羁绊块 + 逐档效果」。这里只写「[图标] 羁绊名」, 点了跳图鉴羁绊页(逐档效果在那一页)。
+	var _sub_tps: Array = host.Phase2Types.types_of(str(eq.get("id", "")))
+	## 095 圣光护盾不属于任何羁绊, 是盾羁绊 (3) 起获得的 ⇒ 副标「[盾] 盾 (3) 获得」, 点「盾」同样跳盾羁绊页(11-28)
+	var _gift_of: String = ""
+	if _sub_tps.is_empty() and str(eq.get("id", "")) == ShieldSynergySystem.HOLY_ITEM:
+		_gift_of = "盾"
+		_sub_tps = [_gift_of]
+	for tp0 in _sub_tps:
+		var tn0: String = str(tp0)
+		## 11-28 不带羁绊小图标(用户「这个盾的图标…到底适合放这吗」): 16 像素图标压在副标字底下又小又偏, 只写带色的名字
+		sub_bb += ("" if sub_bb == "" else "    ") + "[url=syn:%s][color=%s]%s[/color][/url]" % [tn0, host._type_color(tn0), tn0]
+	if _gift_of != "":
+		var _gt: Array = (host.Phase2Types.TYPES.get(_gift_of, {}) as Dictionary).get("tiers", [3])
+		sub_bb += " " + Lang.t("(%d) 获得") % int(_gt[0])
 	var subrt := RichTextLabel.new()
 	subrt.bbcode_enabled = true
 	subrt.fit_content = true
@@ -1182,6 +1198,14 @@ func _show_p2eq(eq: Dictionary) -> void:
 	subrt.add_theme_font_size_override("normal_font_size", 17)
 	subrt.add_theme_color_override("default_color", Color(ccol))
 	subrt.text = sub_bb
+	if not _sub_tps.is_empty():
+		subrt.set_meta("codex_eq_synergy", str(_sub_tps[0]))
+		subrt.mouse_filter = Control.MOUSE_FILTER_PASS
+		subrt.meta_underlined = false
+		subrt.meta_clicked.connect(func(meta) -> void:
+			var m := str(meta)
+			if m.begins_with("syn:"):
+				open_entry({"k": "syn", "id": m.substr(4)}))
 	host.detail.add_child(subrt)
 
 	## ── 以下各块【按实测高度顺排】(2026-08-15) ────────────────────────────
@@ -1265,55 +1289,8 @@ func _show_p2eq(eq: Dictionary) -> void:
 			host.detail.add_child(brt)
 			y += maxf(24.0, brt.get_combined_minimum_size().y) + BLOCK_GAP
 
-	## ── 羁绊: 写出是哪个羁绊(图标 + 名字) + 每档给什么(与羁绊页同一份 Phase2Types.TIER_DESCS) ──
-	## ★类型标签(图标 + 名字)全屏只出现在这里一次 —— 头顶副标只写费用(2026-08-15 用户「有没有说两遍的信息」)。
-	var _tps: Array = host.Phase2Types.types_of(_eid)
-	if not _tps.is_empty():
-		host._add_text(20, y, "羁绊", HEAD_SIZE, "#58d3ff", 0.0, 0.0, true)
-		y += 28.0
-		for tp1 in _tps:
-			var tname: String = str(tp1)
-			var tiers: Array = (host.Phase2Types.TYPES.get(tname, {}) as Dictionary).get("tiers", [])
-			if tiers.is_empty():
-				continue
-			y = _synergy_block(tname, tiers, y) + 12.0
-
-
-## 羁绊一块: 「[图标] 名字」一行 + 机制一条一行 + 逐档「(N) 一句」。返回块底 y。
-## ★2026-11-27 统一成图鉴羁绊页的写法(同一张 TIER_TABLE, 句子调 CodexSynergyView.table_cell; 用户 11-27「统一成图鉴的新写法」):
-##   原来读 TIER_DESCS 写「N 件  旧文案」, 与羁绊页说法不一样。规则细节留在羁绊页, 这里不放。
-func _synergy_block(tname: String, tiers: Array, y: float) -> float:
-	var tcol: String = host._type_color(tname)
-	var tic: String = host._type_icon(tname)
-	var head := RichTextLabel.new()
-	head.bbcode_enabled = true; head.fit_content = true; head.scroll_active = false
-	head.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	head.position = Vector2(20, y)
-	head.custom_minimum_size = Vector2(host.DETAIL_W - 40, 0)
-	head.add_theme_font_size_override("normal_font_size", 18)
-	head.add_theme_color_override("default_color", Color(tcol))
-	## 图标 16: 源图 32×32 硬边像素画, 只有 32 与 16 保得住像素网格。
-	head.text = ("[img=16x16]%s[/img] " % tic if tic != "" else "") + "[b]%s[/b]" % tname
-	head.set_meta("codex_eq_synergy", tname)
-	host.detail.add_child(head)
-	y += maxf(24.0, head.get_combined_minimum_size().y) + 4.0
-	var tb: Dictionary = host.Phase2Types.TIER_TABLE.get(tname, {"lines": host.Phase2Types.intro_lines(tname)})
-	var parts: PackedStringArray = []
-	for il in tb.get("lines", []):
-		parts.append(CodexSynergyView.line_bb(SkillText.render_consts(str(il))))
-	for i in range(tiers.size()):
-		var txt: String = CodexSynergyView.table_cell(tname, CodexSynergyView.row_tpl(tb, i), i).replace("[", "[lb]")
-		parts.append("[color=%s][b](%d)[/b][/color]  %s" % [tcol, int(tiers[i]), txt])
-	var body := RichTextLabel.new()
-	body.bbcode_enabled = true; body.fit_content = true; body.scroll_active = false
-	body.position = Vector2(20, y)
-	body.custom_minimum_size = Vector2(host.DETAIL_W - 40, 0)
-	body.add_theme_font_size_override("normal_font_size", 16)
-	body.add_theme_color_override("default_color", Color("#c8d4e0"))
-	body.add_theme_constant_override("line_separation", 5)
-	body.text = "\n".join(parts)
-	host.detail.add_child(body)
-	return y + maxf(24.0, body.get_combined_minimum_size().y)
+	## ★页底羁绊块(名字 + 逐档效果)11-28 删了: 羁绊只在头顶副标那一行写名字, 点了跳羁绊页(见上)。
+	## 类型标签(图标 + 名字)全屏仍只出现一次(verify_codex_layout ⑥)。
 
 
 ## 整幅宽的细线(分档表上方), 与两栏竖分隔线同色同透明度。
@@ -1405,6 +1382,8 @@ static func star_text_bb(plain: String, star: int, font_px: int) -> String:
 ##   别人的属性(目标最大生命值)照写字。后面跟着伤害词 ⇒ 从第一个数到伤害词整段上伤害色(LoL 整段上色),
 ##   段内的当前档高亮让位给伤害色。每一项都得是「数」或「数% 属性」才动, 认不出的括号原样留着。
 static func equip_formula_shape(t: String) -> String:
+	## 11-28: 先过与对局小卡共用的句式识别(「×暴击率」「相当于…的流血层数」「（…）层灼烧」等原来不认的), 剩下的走下面原来那条
+	t = SkillText.formula_shape_more(t)
 	var out := ""
 	var last := 0
 	for m in SkillText.equip_formula_re().search_all(t):
@@ -1453,7 +1432,8 @@ const STAT_ICON_KEY := {"攻击力": "atk", "最大生命值": "hp", "护甲": "
 	"暴击伤害": "crit-dmg", "护甲穿透": "armorpen", "魔法穿透": "magicpen", "生命偷取": "lifesteal",
 	"闪避": "dodge", "反伤": "reflect", "治疗增幅": "healamp", "护盾增幅": "shieldamp",
 	"治疗与护盾增幅": "shieldheal", "初始龟能": "maxenergy", "龟能充能速率": "echarge", "射程": "range",
-	"攻击速度": "aspd", "移动速度": "move", "攻击射程": "range"}
+	"攻击速度": "aspd", "移动速度": "move", "攻击射程": "range",
+	"增伤": "dmg-amp", "减伤": "dmg-red"}   # 11-28 逐件审 #30 学徒笔记: 这两项原来没登记 ⇒ 只有它们写字不带图标
 
 static func stat_row_bb(eid: String, star: int, font_px: int) -> String:
 	var kvs: Array = _EquipStatsRef.stat_lines(eid, star)

@@ -141,6 +141,20 @@ func _g1_not_on_the_ground() -> void:
 		"罩子水平位移 %.3f 米(应 ≈ %.3f)" % [moved, 180.0 * _s.WS])
 	_ok("① ★罩子挂在龟身上的高度(不是贴地)", spr.position.y > 0.40,
 		"y = %.2f 米" % spr.position.y)
+	## ①b 同一帧连给 3 次盾(11-28 装备逐件审 #4: 锈蚀阔剑剑气墙打中 3 人 = 3 次给盾) ⇒ 身上仍只有 1 层罩,
+	##   原来叠 3 层叠加混合的罩, 曝成一个大白圆
+	var n0 := 0
+	for f in _s._follow_vfx:
+		if bool(f.get("shell", false)) and is_same(f.get("unit", null), u) and is_instance_valid(f.get("spr")):
+			n0 += 1
+	for _k in range(3):
+		_s._damage._grant_shield(u, 20.0, 4.0)
+	var n1 := 0
+	for f in _s._follow_vfx:
+		if bool(f.get("shell", false)) and is_same(f.get("unit", null), u) and is_instance_valid(f.get("spr")):
+			n1 += 1
+	_ok("①b ★分母: 给第一次盾时身上已有 1 层罩", n0 == 1, "实得 %d" % n0)
+	_ok("①b ★★再连给 3 次盾, 身上仍只有 1 层罩(不叠成白圆)", n1 == 1, "实得 %d 层" % n1)
 
 
 # ── ② 素材本身必须是真像素画 ───────────────────────────────────────────

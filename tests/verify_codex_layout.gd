@@ -52,18 +52,19 @@ func _detail_texts() -> Array:
 ##   · 羁绊详情头图是独立 TextureRect(比 `texture.resource_path`)
 ##   · 装备详情副标是 RichTextLabel 的行内 [img](比 bbcode 源文本里的路径)
 ## ★判据的**意思一个字没改**, 只是换了载体 —— 同本文件 ⑤ 框色那次的规矩。
+## ★11-28 装备页羁绊标签改成「带色可点的名字」(不带图标, 用户「这个盾的图标…到底适合放这吗」) ⇒
+##   一个标签 = 图标贴图 / 文中图标路径 / 羁绊链接「[url=syn:名]」三种写法任一种, 都算一次。
 func _type_label_count(tp: String) -> int:
 	var path: String = str(_inst._type_icon(tp))
-	if path == "":
-		return 0
 	var n := 0
 	for c in _inst.detail.get_children():
 		if c is TextureRect:
 			var t: Texture2D = (c as TextureRect).texture
-			if t != null and str(t.resource_path) == path:
+			if path != "" and t != null and str(t.resource_path) == path:
 				n += 1
 		elif c is RichTextLabel:
-			n += str((c as RichTextLabel).text).count(path)
+			var tx: String = str((c as RichTextLabel).text)
+			n += (tx.count(path) if path != "" else 0) + tx.count("[url=syn:%s]" % tp)
 	return n
 
 

@@ -34,7 +34,8 @@ const EQ_STAT_ICON := {"攻击力": "atk", "最大生命值": "hp", "护甲": "d
 	"暴击伤害": "crit-dmg", "护甲穿透": "armorpen", "魔法穿透": "magicpen", "生命偷取": "lifesteal",
 	"闪避": "dodge", "反伤": "reflect", "治疗增幅": "healamp", "护盾增幅": "shieldamp",
 	"治疗与护盾增幅": "shieldheal", "初始龟能": "maxenergy", "龟能充能速率": "echarge", "射程": "range",
-	"攻击速度": "aspd", "移动速度": "move", "攻击射程": "range"}
+	"攻击速度": "aspd", "移动速度": "move", "攻击射程": "range",
+	"增伤": "dmg-amp", "减伤": "dmg-red"}   # 11-28 逐件审 #30 学徒笔记: 这两项原来没登记 ⇒ 只有它们写字不带图标
 
 
 ## 装备属性一行 [名, 值] → 小卡 `stats` 的一项 [图标路径, 文字, 颜色]。

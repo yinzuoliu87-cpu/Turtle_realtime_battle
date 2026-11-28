@@ -312,6 +312,8 @@ func _eq_apply_flags(u: Dictionary, item_id: String, star: int, ck: String = "")
 			var atk41: float = [16.0, 31.0, 60.0][si]
 			var dur41: float = [12.0, 16.0, 22.0][si]
 			battle._pending_shots.append({"delay": EquipSystem.TIDE_DELAY, "fn": func(): battle._equip_sys._eq_ebb_surge(u, hp41, atk41, dur41, ck), "src": u})   # ck: 每件各涨各的(11-13)
+			## 面板「N 秒后进入涨潮」读这个时刻(EqCountdown; 只供显示, 结算走上面那条 _pending_shots)
+			stt["tide_due"] = float(battle._t) + EquipSystem.TIDE_DELAY
 		"p2eq_035":   # 黄铜齿轮: 本局累计产币数(显示用)
 			stt["coins_made"] = 0
 		"p2eq_034":   # 玩偶小熊: 已派小熊只数 + 已销毁标记 + 每4s派小熊计时 + 蓄力标记
@@ -439,6 +441,7 @@ func ebb_surge(u: Dictionary, hp_add: float, atk_add: float, dur: float, ck: Str
 	## 面板「本局」: 涨潮中这一件给了多少(读 eq_state, 随直播下发) + 涨潮次数(装备账)。纯显示, 不进结算。
 	var es41: Dictionary = (u["eq_state"] as Dictionary).get(ck, {})
 	es41["tide_on"] = true; es41["tide_hp"] = hp_add; es41["tide_atk"] = atk_add
+	es41["tide_end"] = float(battle._t) + dur   # 面板「N 秒后退潮」(EqCountdown; 只供显示)
 	u["eq_state"][ck] = es41
 	battle._equip_sys.tally.credit(u, ck, "surge", 1.0)
 	u["atk_range"] = float(u.get("atk_range", 70.0)) + EquipSystem.TIDE_RANGE_UP

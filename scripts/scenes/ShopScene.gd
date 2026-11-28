@@ -1001,7 +1001,7 @@ func _open_detail_card() -> void:
 	## 标签 = 「N 深海币  ·  [类型图标] 类型」(与旧详情面板的价格行同一格式, 门禁 ⑫ 解析它)
 	var tag_bb := ("[color=#ffd93d]%s[/color]" % "★".repeat(clampi(star, 1, 3))) if own else ("%d 深海币" % _price(edef))
 	if tp != "":
-		tag_bb += "  ·  " + Phase2Types.icon_bb(tp, 16) + " " + tp
+		tag_bb += "  ·  " + tp   # 11-28 羁绊名不带小图标(同图鉴副标; 用户「这个盾的图标…到底适合放这吗」)
 	## 「购买」在卡头右上角(用户 2026-10-22「你不要把购买按钮放地下，去放右上角」):
 	##   原来压在卡底占一整行 81 高 —— 说明卡封顶高度里, 那一行正好是正文最缺的地方。
 	var buy: Button = null

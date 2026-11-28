@@ -29,7 +29,7 @@ const TUBE_R := 120.0
 const TUBE_FLAT := [20.0, 40.0, 70.0]
 const TUBE_ATK := 0.2
 const TUBE_SHIELD := [60.0, 120.0, 250.0]
-const TUBE_SHIELD_SEC := 4.0
+const TUBE_SHIELD_SEC := BattleDamage.COMMON_SHIELD_SEC   # 通用护盾时长(11-28 逐件审: 引用同一个常量, 值仍 4 秒)
 # ── 099 手雷 ──
 const GRENADE_IV := 6.0
 const GRENADE_R := 160.0
