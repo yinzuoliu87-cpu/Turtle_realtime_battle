@@ -1061,7 +1061,7 @@
     "baseStats1": "+充能6/11/18%·+护甲6/13/22",
     "shopAvailable": 1,
     "emoji": "🌙",
-    "effectDesc1": "【法力】充满时，对最近的敌人贴上【符纸】，在 {C:EqArcaneBatch.TALISMAN_SEC} 秒内共造成 400/700/1000 魔法伤害，并每秒降低其 {C:EqArcaneBatch.TALISMAN_MR_PER_TICK} 点魔抗，本战场内不恢复。\n<span style=\"color:#8a93a0\">【符纸】可叠加。目标死亡时，符纸以剩余持续时间转移给最近的敌人。</span>",
+    "effectDesc1": "【法力】充满时，对最近的敌人贴上【符纸】，在 {C:EqArcaneBatch.TALISMAN_SEC} 秒内共造成 400/700/1000 魔法伤害，并每秒降低其 {C:EqArcaneBatch.TALISMAN_MR_PER_TICK} 点魔抗，持续到本战场结束。\n<span style=\"color:#8a93a0\">【符纸】可叠加。目标死亡时，符纸以剩余持续时间转移给最近的敌人。</span>",
     "effectDesc3": "",
     "img": "equip/p2eq_089.png",
     "effectBrief": "【法力】充满时对最近的敌人贴上【符纸】：{C:EqArcaneBatch.TALISMAN_SEC} 秒内造成 400/700/1000 魔法伤害并降低魔抗。"
