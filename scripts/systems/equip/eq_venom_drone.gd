@@ -69,7 +69,7 @@ const VFX := preload("res://scripts/scenes/battle/venom_drone_vfx.gd")
 ##   能在该装备 id 字面量附近(±2500 字符)找到同样的三元数组。
 const IID := "p2eq_092"
 ## 毒雾每次结算施加的中毒层数(逐星)
-const POISON_STACKS := [3, 5, 8]   # 用户 2026-08-13 加强(原 2/3/5)
+const POISON_STACKS := [2, 4, 6]   # 用户 2026-08-13 加强(原 2/3/5) → 11-28 逐件审削(原 3/5/8):「实战里角色一直在动, 没这么好叠层」
 
 ## 一切节拍都是 0.25 秒(规格): 留毒雾 / 毒雾结算 / 剧毒缓速掉层
 const BEAT := 0.25

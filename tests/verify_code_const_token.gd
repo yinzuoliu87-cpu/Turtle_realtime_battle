@@ -30,10 +30,10 @@ func _ready() -> void:
 
 	# ② 数组按三档惯例渲染
 	var st := ST.const_of("VenomDroneSystem.POISON_STACKS")
-	_ok("② 数组渲染成三档 a/b/c", st == "3/5/8", "POISON_STACKS → %s" % st)
+	_ok("② 数组渲染成三档 a/b/c", st == "2/4/6", "POISON_STACKS → %s" % st)
 
 	# ②b 下标取数组第 i 项(羁绊逐档文案每档一行, 2026-10-19)
-	_ok("②b {C:类.常量[i]} 取第 i 项", ST.const_of("VenomDroneSystem.POISON_STACKS[1]") == "5",
+	_ok("②b {C:类.常量[i]} 取第 i 项", ST.const_of("VenomDroneSystem.POISON_STACKS[1]") == "4",
 		ST.const_of("VenomDroneSystem.POISON_STACKS[1]"))
 	_ok("②b ★分母: 下标取到的值与代码数组本体一致",
 		float(ST.const_of("VenomDroneSystem.POISON_STACKS[2]")) == float(VenomDroneSystem.POISON_STACKS[2]),
@@ -60,7 +60,7 @@ func _ready() -> void:
 	var out := ST.render_plain("毒雾持续 {C:VenomDroneSystem.FOG_LIFE} 秒", {}, {})
 	_ok("⑤ 真渲染管线里展开", out == "毒雾持续 6 秒", out)
 	var out2 := ST.render_plain("每 0.25 秒叠 {C:VenomDroneSystem.POISON_STACKS} 层", {}, {})
-	_ok("⑤ 三档在真管线里", out2 == "每 0.25 秒叠 3/5/8 层", out2)
+	_ok("⑤ 三档在真管线里", out2 == "每 0.25 秒叠 2/4/6 层", out2)
 
 	# ⑥ ★反面: 改了代码常量, 渲染结果必须跟着变 —— 这是本机制存在的全部理由
 	#    (不能改真常量, 所以拿另一个已知常量做对照: 两个不同常量必须渲染出不同的值)
