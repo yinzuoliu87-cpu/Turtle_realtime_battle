@@ -68,7 +68,7 @@ static func _skeleton(si: int) -> Dictionary:
 		SC.stats(E.SKEL_HP[si], E.SKEL_ATK[si], 0, 0, E.SKEL_MOVE, E.SKEL_ASPD, E.SKEL_RANGE),
 		{"name": "骨击", "icon": "skills/summon-skel-strike.png", "desc": SC.basic_line("亡灵骷髅")}, {},
 		[{"name": "不朽之骨", "icon": "passive/summon-skel-bone-icon.png",
-			"desc": "亡灵骷髅每次受到的伤害都只有 {C:EqSummons.SKEL_DMG_CAP} 点，真实伤害也一样。"},
+			"desc": "亡灵骷髅每次受到的伤害（包括真实伤害）都只有 {C:EqSummons.SKEL_DMG_CAP} 点。"},
 		 {"name": "尸爆", "icon": "passive/summon-skel-boom-icon.png",
 			"desc": Lang.t("亡灵骷髅阵亡或存活 {C:EqSummons.SKEL_LIFE[%d]} 秒后爆炸，对附近的敌人造成相当于目标最大生命值 {C:EqSummons.SKEL_BOOM_PCT[%d]%%}%% 的真实伤害。") % [si, si]}])
 
@@ -134,7 +134,7 @@ static func _pistol(si: int) -> Dictionary:
 		{"name": "连射", "icon": "skills/summon-pistol-shot.png",
 			"desc": "小手枪的攻击造成（{C:EqGunBatch.PISTOL_COEF%}%×攻击力({ATK}) = {N:EqGunBatch.PISTOL_COEF*ATK}）物理伤害，拥有 {C:EqGunBatch.PISTOL_CRIT%}% 暴击率。每次攻击使小手枪获得 {C:EqGunBatch.PISTOL_PEN_PER_SHOT} 点护甲穿透，持续到本战场结束。攻击速度不受加成影响。小手枪的攻击会触发枪羁绊的金弹，并单独计算金弹。"}, {},
 		[{"name": "小不点", "icon": "passive/summon-pistol-tiny-icon.png",
-			"desc": "伤害先由小手枪的护盾吸收，每次落到生命值上的伤害至多 {C:EqGunBatch.PISTOL_DMG_CAP} 点，真实伤害也一样。携带者阵亡后，这个上限提高到 {C:EqGunBatch.PISTOL_DMG_CAP_DEAD} 点。每次受到的治疗至多 {C:EqGunBatch.PISTOL_HEAL_CAP} 点。"}])
+			"desc": "伤害先由小手枪的护盾吸收，每次落到生命值上的伤害（包括真实伤害）至多 {C:EqGunBatch.PISTOL_DMG_CAP} 点。携带者阵亡后，上限提高至 {C:EqGunBatch.PISTOL_DMG_CAP_DEAD} 点。每次受到的治疗至多 {C:EqGunBatch.PISTOL_HEAL_CAP} 点。"}])
 
 
 # ─── 079 医疗塔 · 急救塔 ───

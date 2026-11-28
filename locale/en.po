@@ -5201,7 +5201,7 @@ msgstr "Each attack and ability hit splashes physical damage equal to 15/28/50% 
 msgid "【法力】充满时，以携带者为中心进行 {C:CrystalSystem.SWEEP_ARC_DEG}° 水晶射线扫射，对扫中的敌人造成 60/130/250 魔法伤害，施加 1 层【迷你水晶】，并偷取其 {C:CrystalSystem.MINI_MR_STEAL%}% 魔抗，持续到本战场结束。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。\n<span style=\"color:#8a93a0\">扫射持续 {C:CrystalSystem.SWEEP_SEC} 秒，跟随携带者移动。</span>"
 msgstr "[Mana] When full, sweeps a crystal ray across {C:CrystalSystem.SWEEP_ARC_DEG}° around itself, dealing 60/130/250 magic damage to enemies hit, applying 1 [Mini Crystal] stack, and stealing {C:CrystalSystem.MINI_MR_STEAL%}% of their Magic Resist until the battle ends.\n[Mini Crystal] detonates at {C:CrystalSystem.MINI_STACK_MAX} stacks, dealing magic damage equal to 14/17/20% of the target's max health.\n<span style=\"color:#8a93a0\">The sweep lasts {C:CrystalSystem.SWEEP_SEC} seconds and follows the holder.</span>"
 
-msgid "登场时召唤一只【亡灵骷髅】。亡灵骷髅受到的任何伤害都只有 1 点，真实伤害也一样，阵亡或存在一段时间后爆炸，对周围的敌人造成真实伤害。"
+msgid "登场时召唤一只【亡灵骷髅】。亡灵骷髅受到的任何伤害（包括真实伤害）都只有 1 点，阵亡或存在一段时间后爆炸，对周围的敌人造成真实伤害。"
 msgstr "On spawn, summons an [Undead Skeleton]. It takes only 1 damage from anything, true damage included, and explodes when it dies or after a while, dealing true damage to nearby enemies."
 
 msgid "所有复活机会用尽、彻底阵亡时，在原位变形为一只【海螺虫】。海螺虫诞生时随机携带 3 件 1/2/3 星的 {C:EquipSystem.CONCH_COST_MIN} 费或 {C:EquipSystem.CONCH_COST_MAX} 费装备。"
@@ -9179,7 +9179,7 @@ msgstr "The Little Pistol's attacks deal ({C:EqGunBatch.PISTOL_COEF%}% × Attack
 msgid "小不点"
 msgstr "Tiny Target"
 
-msgid "伤害先由小手枪的护盾吸收，每次落到生命值上的伤害至多 {C:EqGunBatch.PISTOL_DMG_CAP} 点，真实伤害也一样。携带者阵亡后，这个上限提高到 {C:EqGunBatch.PISTOL_DMG_CAP_DEAD} 点。每次受到的治疗至多 {C:EqGunBatch.PISTOL_HEAL_CAP} 点。"
+msgid "伤害先由小手枪的护盾吸收，每次落到生命值上的伤害（包括真实伤害）至多 {C:EqGunBatch.PISTOL_DMG_CAP} 点。携带者阵亡后，上限提高至 {C:EqGunBatch.PISTOL_DMG_CAP_DEAD} 点。每次受到的治疗至多 {C:EqGunBatch.PISTOL_HEAL_CAP} 点。"
 msgstr "Damage hits the Little Pistol's shields first, and each hit takes at most {C:EqGunBatch.PISTOL_DMG_CAP} of its health, true damage included. After the holder dies, the cap becomes {C:EqGunBatch.PISTOL_DMG_CAP_DEAD}. Each heal restores at most {C:EqGunBatch.PISTOL_HEAL_CAP} health."
 
 msgid "急救弹"
@@ -9338,7 +9338,7 @@ msgstr "Bone Strike"
 msgid "不朽之骨"
 msgstr "Undying Bones"
 
-msgid "亡灵骷髅每次受到的伤害都只有 {C:EqSummons.SKEL_DMG_CAP} 点，真实伤害也一样。"
+msgid "亡灵骷髅每次受到的伤害（包括真实伤害）都只有 {C:EqSummons.SKEL_DMG_CAP} 点。"
 msgstr "The Undead Skeleton takes only {C:EqSummons.SKEL_DMG_CAP} damage from each hit, true damage included."
 
 msgid "尸爆"
