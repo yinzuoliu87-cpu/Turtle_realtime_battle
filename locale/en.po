@@ -9800,3 +9800,6 @@ msgstr "%d%% × attacks (%d) = %d%%"
 
 msgid "已吃 %d / %d 块"
 msgstr "Eaten %d / %d slices"
+
+msgid "+生命150/280/450·护甲10/18/30"
+msgstr "+150/280/450 Health · +10/18/30 Armor"

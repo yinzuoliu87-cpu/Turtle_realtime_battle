@@ -8,7 +8,7 @@ extends Node
 ##   098 第 6 秒炸：120 码内挨（70+20% 攻击力）、被击飞；自己得 250 盾；5.9 秒还没炸
 ##   099 第 6 秒扔、0.6 秒后落：挨（280+60% 攻击）、护甲 −30，4 秒后护甲还原
 ##   100 烟里的友军被设成不可选中（最近敌人选不到它）；它一普攻就现形并追加（160+50% 攻击）真伤
-##   101 目标先减速 40%；2 秒后炸（120+30% 攻击）；粘液 1.5 秒内叠 3 次 18 层中毒
+##   101 目标先减速 40%；2 秒后炸（120+30% 攻击）；粘液 2 秒内叠 4 次 18 层中毒
 ##   102 登场埋 5 颗；敌人踩上去 ⇒ 320 物理 + 眩晕 0.8 秒；空中单位不踩
 ##   103 阵亡 ⇒ 250 码内挨 80% 自身最大生命；300 码外不挨
 ##   104 第 1 颗（900+100% 攻击）；第 2 颗 ×1.1；跨路（单位重建、同一身份键）继续叠；一局结束清零
@@ -172,8 +172,8 @@ func _ready() -> void:
 	_ok("101 2 秒后爆：挨 %.0f" % w101, _near(_lost(t1), w101), "%.0f" % _lost(t1))
 	_adv(B.GOO_SEC + 0.05, [])
 	var p1: int = int(t1["dot_stacks"].get("poison", 0)) if t1.get("dot_stacks") is Dictionary else -1
-	_ok("101 粘液 1.5 秒：叠 3 次 × %d 层中毒（目标与 130 码内的敌人）" % int(B.GOO_POISON[2]),
-		_bs.stat["goo_tick"] == 3 and p1 >= 3 * int(B.GOO_POISON[2]) - 0 and int(t2["dot_stacks"].get("poison", 0)) > 0,
+	_ok("101 粘液 2 秒：叠 4 次 × %d 层中毒（目标与 130 码内的敌人）" % int(B.GOO_POISON[2]),
+		_bs.stat["goo_tick"] == 4 and p1 >= 3 * int(B.GOO_POISON[2]) - 0 and int(t2["dot_stacks"].get("poison", 0)) > 0,
 		"goo %d · 层 %d / %d" % [_bs.stat["goo_tick"], p1, int(t2["dot_stacks"].get("poison", 0))])
 
 	## ── 102 地雷 ──
