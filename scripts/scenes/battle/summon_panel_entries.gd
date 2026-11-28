@@ -38,14 +38,19 @@ static func entries(battle, u: Dictionary) -> Array:
 	if ps.is_empty():
 		out.append(_none("被动"))
 	elif ps.size() == 1:
-		out.append(_row(battle, u, "被动 · " + str(ps[0].get("name", "")), -1.0, ps[0]))
+		## 名字不拼「被动」前缀(两件事拼一行, 文案规矩 verify_ui_copy ③), 用 role 写明是被动格(同 InfoPanel 小将「无」那格)
+		var r1: Dictionary = _row(battle, u, str(ps[0].get("name", "")), -1.0, ps[0])
+		r1["role"] = "被动"
+		out.append(r1)
 	else:
 		var names: PackedStringArray = []
 		var tpls: PackedStringArray = []
 		for p in ps:
 			names.append(str(p.get("name", "")))
 			tpls.append("【%s】%s" % [str(p.get("name", "")), str(p.get("desc", ""))])
-		out.append(_row(battle, u, "被动 · " + "、".join(names), -1.0, {"icon": ps[0].get("icon", ""), "desc": "\n".join(tpls)}))
+		var r2: Dictionary = _row(battle, u, "、".join(names), -1.0, {"icon": ps[0].get("icon", ""), "desc": "\n".join(tpls)})
+		r2["role"] = "被动"
+		out.append(r2)
 	var b: Dictionary = si.get("basic", {})
 	out.append(_none("攻击") if b.is_empty() else _row(battle, u, str(b.get("name", "攻击")) + " (普攻)", -1.0, b))
 	var s: Dictionary = si.get("skill", {})

@@ -1171,12 +1171,12 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 			## 073 藤弓: 藤蔓箭暴击给的攻速加成(持续 VINE_ASPD_SEC 秒, 再暴击刷新)
 			var vg: int = int(round(float(st.get("vine_aspd_given", 0.0)) * 100.0))
 			if vg > 0:
-				out.append(Lang.t("获得 %d%% 攻击速度，还剩 %d 秒") % [vg, int(ceil(float(st.get("vine_buff_pct", 0.0)) / 100.0 * EqBowBatch.VINE_ASPD_SEC))])
+				out.append(Lang.t("获得 %d%% 攻击速度，剩余 %d 秒") % [vg, int(ceil(float(st.get("vine_buff_pct", 0.0)) / 100.0 * EqBowBatch.VINE_ASPD_SEC))])
 		"low_hot":
 			## 044 / 045: 生命值首次低于一半触发持续回复(每个战场一次; hp50_fired 是这只龟这一战场的标记)
 			var hp_: float = float(st.get("hot_pct", 0.0))
 			if hp_ > 0.0:
-				out.append(Lang.t("回复中：还剩 %d 秒") % int(ceil(hp_ / 100.0 * float(st.get("hot_span", 0.0)))))
+				out.append(Lang.t("回复中：剩余 %d 秒") % int(ceil(hp_ / 100.0 * float(st.get("hot_span", 0.0)))))
 			elif bool(u.get("hp50_fired", false)):
 				out.append(Lang.t("回复：已用"))
 			else:

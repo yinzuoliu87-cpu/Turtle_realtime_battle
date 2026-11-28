@@ -116,13 +116,13 @@ func _live_lines() -> void:
 	var a: Array = InfoPanel.eq_live_lines(_unit("p2eq_044", {}), "p2eq_044")
 	_ok("044 没触发 ⇒「回复：待命」", a == ["回复：待命"], str(a))
 	var b: Array = InfoPanel.eq_live_lines(_unit("p2eq_044", {"hot_pct": 50.0, "hot_span": 16.0}), "p2eq_044")
-	_ok("044 回复中 ⇒「回复中：还剩 8 秒」", b == ["回复中：还剩 8 秒"], str(b))
+	_ok("044 回复中 ⇒「回复中：剩余 8 秒」", b == ["回复中：剩余 8 秒"], str(b))
 	var u3 := _unit("p2eq_044", {"hot_pct": 0.0, "hot_span": 16.0})
 	u3["hp50_fired"] = true
 	var c: Array = InfoPanel.eq_live_lines(u3, "p2eq_044")
 	_ok("044 回完 ⇒「回复：已用」", c == ["回复：已用"], str(c))
 	var d: Array = InfoPanel.eq_live_lines(_unit("p2eq_073", {"vine_aspd_given": 0.35, "vine_buff_pct": 50.0}), "p2eq_073")
-	_ok("073 ⇒「获得 35% 攻击速度，还剩 2 秒」", d == ["获得 35% 攻击速度，还剩 2 秒"], str(d))
+	_ok("073 ⇒「获得 35% 攻击速度，剩余 2 秒」", d == ["获得 35% 攻击速度，剩余 2 秒"], str(d))
 	_ok("hp50_fired 随直播下发(观战也看得到「已用」)", StreamRecorder.UKEYS_INFO.has("hp50_fired"))
 
 

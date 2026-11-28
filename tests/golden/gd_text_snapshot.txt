@@ -142,7 +142,7 @@ scripts/gamedata/equip_tier_labels.gd|lit|友军护盾 #
 scripts/gamedata/equip_tier_labels.gd|lit|友方回复 #
 scripts/gamedata/equip_tier_labels.gd|lit|双抗 +#
 scripts/gamedata/equip_tier_labels.gd|lit|双穿 +#
-scripts/gamedata/equip_tier_labels.gd|lit|反伤阈值 # 点
+scripts/gamedata/equip_tier_labels.gd|lit|反伤阈值 #
 scripts/gamedata/equip_tier_labels.gd|lit|反击伤害 # 点
 scripts/gamedata/equip_tier_labels.gd|lit|召唤所需小熊 # 只
 scripts/gamedata/equip_tier_labels.gd|lit|命中伤害 #% 攻击力
@@ -172,7 +172,7 @@ scripts/gamedata/equip_tier_labels.gd|lit|增伤 +#%
 scripts/gamedata/equip_tier_labels.gd|lit|增伤至多 #%
 scripts/gamedata/equip_tier_labels.gd|lit|奶油护盾 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|子弹数 # 发
-scripts/gamedata/equip_tier_labels.gd|lit|孵化护盾 # 点
+scripts/gamedata/equip_tier_labels.gd|lit|孵化护盾 #
 scripts/gamedata/equip_tier_labels.gd|lit|射线伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|射线基础伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|射线所需攻击 # 次
@@ -185,7 +185,7 @@ scripts/gamedata/equip_tier_labels.gd|lit|扫击灼烧 # 层
 scripts/gamedata/equip_tier_labels.gd|lit|护甲与魔抗 +#
 scripts/gamedata/equip_tier_labels.gd|lit|护甲和魔抗 +#
 scripts/gamedata/equip_tier_labels.gd|lit|护盾 #
-scripts/gamedata/equip_tier_labels.gd|lit|护盾 # 点
+scripts/gamedata/equip_tier_labels.gd|lit|护盾 # 倍消耗龟能
 scripts/gamedata/equip_tier_labels.gd|lit|护盾 #% 存下伤害
 scripts/gamedata/equip_tier_labels.gd|lit|护盾 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|护盾上限 #
@@ -244,7 +244,6 @@ scripts/gamedata/equip_tier_labels.gd|lit|每次中毒 # 层
 scripts/gamedata/equip_tier_labels.gd|lit|每次回复 #
 scripts/gamedata/equip_tier_labels.gd|lit|每次护盾 #
 scripts/gamedata/equip_tier_labels.gd|lit|每次破甲 #
-scripts/gamedata/equip_tier_labels.gd|lit|每段充能 # 点
 scripts/gamedata/equip_tier_labels.gd|lit|每段减伤 #
 scripts/gamedata/equip_tier_labels.gd|lit|每秒上限 # 龟能
 scripts/gamedata/equip_tier_labels.gd|lit|每秒伤害 #
@@ -259,7 +258,6 @@ scripts/gamedata/equip_tier_labels.gd|lit|每秒龟能 #
 scripts/gamedata/equip_tier_labels.gd|lit|每跳衰减 #%
 scripts/gamedata/equip_tier_labels.gd|lit|每道血契护甲穿透 #
 scripts/gamedata/equip_tier_labels.gd|lit|每道血契攻击力 #
-scripts/gamedata/equip_tier_labels.gd|lit|永久护盾 # 点
 scripts/gamedata/equip_tier_labels.gd|lit|治疗 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|治疗加成 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|法力护盾 #% 充能值
@@ -313,7 +311,6 @@ scripts/gamedata/equip_tier_labels.gd|lit|竖斩伤害加成 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|竖斩基础伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|竖波伤害加成 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|竖波基础伤害 #
-scripts/gamedata/equip_tier_labels.gd|lit|竹刺浪伤害 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|第一块 最大生命值 +#
 scripts/gamedata/equip_tier_labels.gd|lit|第一块 每秒回复 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|第三块 护盾 #
@@ -2032,6 +2029,7 @@ scripts/scenes/battle/info_panel.gd|lit|储能 %d / %d
 scripts/scenes/battle/info_panel.gd|lit|充能 %d%%
 scripts/scenes/battle/info_panel.gd|lit|充能 %s / %s
 scripts/scenes/battle/info_panel.gd|lit|免疫控制 %d 次
+scripts/scenes/battle/info_panel.gd|lit|再释放 %d 次
 scripts/scenes/battle/info_panel.gd|lit|冰寒
 scripts/scenes/battle/info_panel.gd|lit|冲势 %d%%
 scripts/scenes/battle/info_panel.gd|lit|冲势已满，下一次攻击冲阵
@@ -2046,12 +2044,13 @@ scripts/scenes/battle/info_panel.gd|lit|受到伤害时，按比例反弹给攻�
 scripts/scenes/battle/info_panel.gd|lit|受到的所有伤害按比例降低。
 scripts/scenes/battle/info_panel.gd|lit|嘲讽
 scripts/scenes/battle/info_panel.gd|lit|回复
-scripts/scenes/battle/info_panel.gd|lit|回复中：还剩 %d 秒
+scripts/scenes/battle/info_panel.gd|lit|回复中：剩余 %d 秒
 scripts/scenes/battle/info_panel.gd|lit|回复：已用
 scripts/scenes/battle/info_panel.gd|lit|回复：待命
 scripts/scenes/battle/info_panel.gd|lit|圣枪护盾 %d
 scripts/scenes/battle/info_panel.gd|lit|增伤
 scripts/scenes/battle/info_panel.gd|lit|增伤 
+scripts/scenes/battle/info_panel.gd|lit|增伤生效 %d 次，多造成 %d 伤害
 scripts/scenes/battle/info_panel.gd|lit|复活：已用
 scripts/scenes/battle/info_panel.gd|lit|复活：待命
 scripts/scenes/battle/info_panel.gd|lit|射程
@@ -2142,10 +2141,12 @@ scripts/scenes/battle/info_panel.gd|lit|移速
 scripts/scenes/battle/info_panel.gd|lit|移速 %d
 scripts/scenes/battle/info_panel.gd|lit|窃取护盾
 scripts/scenes/battle/info_panel.gd|lit|红脸
+scripts/scenes/battle/info_panel.gd|lit|药水：已饮用
+scripts/scenes/battle/info_panel.gd|lit|药水：待命
 scripts/scenes/battle/info_panel.gd|lit|获得 %d 额外攻击力
 scripts/scenes/battle/info_panel.gd|lit|获得 %d%% 增伤
 scripts/scenes/battle/info_panel.gd|lit|获得 %d%% 攻击速度
-scripts/scenes/battle/info_panel.gd|lit|获得 %d%% 攻击速度，还剩 %d 秒
+scripts/scenes/battle/info_panel.gd|lit|获得 %d%% 攻击速度，剩余 %d 秒
 scripts/scenes/battle/info_panel.gd|lit|获得 %d%% 移动速度
 scripts/scenes/battle/info_panel.gd|lit|获得深海币 %d 枚
 scripts/scenes/battle/info_panel.gd|lit|获得龟能 %d
@@ -2283,7 +2284,6 @@ scripts/scenes/battle/summon_panel_entries.gd|lit|无
 scripts/scenes/battle/summon_panel_entries.gd|lit|最大生命值
 scripts/scenes/battle/summon_panel_entries.gd|lit|未知
 scripts/scenes/battle/summon_panel_entries.gd|lit|被动
-scripts/scenes/battle/summon_panel_entries.gd|lit|被动 · 
 scripts/scenes/battle/topbar_status.gd|lit|加时
 scripts/scenes/battle/topbar_status.gd|lit|加时：每 %d 秒全场伤害 +%d%%
 scripts/scenes/battle/topbar_status.gd|lit|加时：治疗效果 -%d%%
@@ -2983,18 +2983,15 @@ scripts/systems/equip/eq_bomb_batch.gd|lit|炮筒
 scripts/systems/equip/eq_bomb_batch.gd|lit|眩晕
 scripts/systems/equip/eq_bomb_batch.gd|lit|遥控炸弹
 scripts/systems/equip/eq_bow_batch.gd|lit|弓箭
-scripts/systems/equip/eq_countdown.gd|lit|「每 3 秒充能就绪」是攻击触发件的冷却, 待逐件审到时接
-scripts/systems/equip/eq_countdown.gd|lit|书页只在没满时补, 待逐件审到时接
-scripts/systems/equip/eq_countdown.gd|lit|偷技能计时按星级且偷完即停, 待逐件审到时接
 scripts/systems/equip/eq_countdown.gd|lit|已有自己的「N 秒后举盾」
 scripts/systems/equip/eq_countdown.gd|lit|已有自己的「N 秒后引导」
 scripts/systems/equip/eq_countdown.gd|lit|已有自己的「N 秒后换脸」
 scripts/systems/equip/eq_countdown.gd|lit|技能后 0.15 秒一支的连射, 不是周期件
-scripts/systems/equip/eq_countdown.gd|lit|按 battle._t 排程(can_t0), 待逐件审到时接
-scripts/systems/equip/eq_countdown.gd|lit|生成计时只在不满 6 门时走, 待逐件审到时接
 scripts/systems/equip/eq_countdown.gd|lit|节拍 0.25 秒(持续回血), 倒计时没有意义
 scripts/systems/equip/eq_countdown.gd|lit|节拍 0.25 秒(毒雾), 倒计时没有意义
-scripts/systems/equip/eq_countdown.gd|lit|节拍 2 秒且满格后等敌人进射程, 待逐件审到时接
+scripts/systems/equip/eq_countdown.gd|lit|装备格已有自己的充能条(ballast_pct: 压载舱), 不再叠一条周期条
+scripts/systems/equip/eq_countdown.gd|lit|装备格已有自己的充能条(can_pct: 受伤存进的充能), 不再叠一条周期条
+scripts/systems/equip/eq_countdown.gd|lit|装备格已有自己的充能条(shots_pct: 离终极射线还差几发), 不再叠一条周期条
 scripts/systems/equip/eq_countdown.gd|lit|计时在旋翼机召唤物身上(看召唤物面板)
 scripts/systems/equip/eq_countdown.gd|lit|计时挂在被钩住的敌人身上, 不是携带者的周期
 scripts/systems/equip/eq_countdown.gd|lit|跟全局 2.5 秒装备节拍(EQ_TICK)叠层, 是持续成长不是一次释放
@@ -3353,6 +3350,7 @@ scripts/util/lang.gd|lit|语言：简体中文
 scripts/util/scene_fader.gd|text|加载中
 scripts/util/skill_text.gd|lit|%s 层%s
 scripts/util/skill_text.gd|lit|%s(?:\\s*%%\\s*%s|\\s*×\\s*暴击率|\\s*%%\\s*(?:目标|该敌人)最大生命值)?
+scripts/util/skill_text.gd|lit|%s: %s×龟能消耗(%d) = %d
 scripts/util/skill_text.gd|lit|(?:\\s*外加[^，。；\\n]{0,50}?)?)[^，。；\\n（]{0,4}?生命值)
 scripts/util/skill_text.gd|lit|(?:携带者\\s*)?%s(?:\\s*\\+\\s*%s)*
 scripts/util/skill_text.gd|lit|(?:攻击力|最大生命值|护甲与魔抗之和|护甲|魔抗)
@@ -3392,6 +3390,7 @@ scripts/util/skill_text.gd|lit|(?<!\">)治疗削减(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)流血(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)灼烧(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)物理(?!伤害|<)
+scripts/util/skill_text.gd|lit|(?<!\">)物理护盾(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)生命偷取(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)真实(?!伤害|<)
 scripts/util/skill_text.gd|lit|(?<!\">)眩晕(?!<)
@@ -3402,6 +3401,7 @@ scripts/util/skill_text.gd|lit|(?<!\">)闪避(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)额外伤害(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)魔抗(?!穿透|<)
 scripts/util/skill_text.gd|lit|(?<!\">)魔法(?!伤害|穿透|波|光线|飞弹|<)
+scripts/util/skill_text.gd|lit|(?<!\">)魔法护盾(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)龟能(?!充能)(?!<)
 scripts/util/skill_text.gd|lit|(?<=回复)(\\s*)((?:相当于[^，。；\\n]{0,60}?的|
 scripts/util/skill_text.gd|lit|(?<=获得)(\\s*)((?:相当于[^，。；\\n]{0,60}?的|
@@ -3433,6 +3433,7 @@ scripts/util/skill_text.gd|lit|每次攻击窃取目标 {C:AxeEvolution.SHIELD_S
 scripts/util/skill_text.gd|lit|物理伤害
 scripts/util/skill_text.gd|lit|生命值
 scripts/util/skill_text.gd|lit|目标
+scripts/util/skill_text.gd|lit|相当于这次消耗的?龟能\\s*(?<x>%s?\\d+(?:\\.\\d+)?%s?)\\s*倍的(?<n>护盾)
 scripts/util/skill_text.gd|lit|真实伤害
 scripts/util/skill_text.gd|lit|自身
 scripts/util/skill_text.gd|lit|防御力加成
