@@ -422,25 +422,88 @@ func paper_shield(u: Dictionary) -> void:
 	_ring(Vector2(u["pos"]), 55.0, Color(0.95, 0.93, 0.85, 0.9), 0.4)
 
 
-func paper_shot(u: Dictionary, _s: Dictionary):
-	var n := _strip(MV + "mask-paper-blade.png", 4, battle._world_pos(Vector2(u["pos"]), 1.0), 0.8, 16.0, true, 0.0, false, null, 0.0)
-	if n != null:
-		n.offset = Vector2.ZERO
-	return n
+## 纸刃(11-28 逐件审重做, 分段表 docs/studies/20261128-纸面具纸刃-分段表.md):
+##   用户「主要是指认…谁从谁飘上了谁的…可能在空中转个圈…符合这种物理的这种飘」。
+##   结算仍是 EqMaskBatch 里 launch_flight 按速度推进、碰到对手身体才回调; 这里只在那条推进上叠画面偏移:
+##   往上拱(从面具高度起, 终点落在对手胸口) + 往一侧偏的弧 + 一点左右晃, 三样在两端都是 0 ⇒ 画面碰到对手那一帧 = 结算那一帧。
+##   纸刃本身 16 帧(平面内转一圈 + 翻面两次, Aseprite 逐像素画: tools/assetgen/ase/mask_paper_blade.lua); 身后 4 个渐隐残影标出路径。
+const PAPER_TEX := "res://assets/sprites/vfx/mask-paper-blade-spin.png"
+const PAPER_SCRAPS := "res://assets/sprites/vfx/mask-paper-scraps.png"
+const PAPER_H0 := 1.5          # 出手高度(面具)
+const PAPER_H1 := 0.9          # 落点高度(对手胸口)
+const PAPER_ARC := 0.9         # 往上拱多高
+const PAPER_SIDE_MIN := 25.0   # 侧偏(码): 弦长的 35%, 夹在这两个数之间
+const PAPER_SIDE_MAX := 70.0
+const PAPER_TRAIL := 3         # 残影几个(第一版 4 个挨太近、侧立帧叠成一排白梳子)
+const PAPER_SIZE := 1.3         # 一帧 32 像素对应的世界高度(纸刃身长约 0.95; 第一版 0.85 在录像里只有二十来像素)
+var _paper_side := 1.0         # 每片轮流往左 / 往右偏(只管画面, 不碰对局随机流)
 
 
-func paper_step(node, p2: Vector2) -> void:
-	if node != null and is_instance_valid(node):
-		(node as Sprite3D).position = battle._world_pos(p2, 1.0)
+func paper_shot(u: Dictionary, s: Dictionary):
+	var from: Vector2 = Vector2(u["pos"])
+	var n := _strip(PAPER_TEX, 16, battle._world_pos(from, PAPER_H0), PAPER_SIZE, 24.0, true, 0.0, false, null, 0.0)
+	if n == null:
+		return null
+	n.offset = Vector2.ZERO
+	_paper_side = -_paper_side
+	var trail: Array = []
+	for i in range(PAPER_TRAIL):
+		var tr := _strip(PAPER_TEX, 16, n.position, PAPER_SIZE, 24.0, true, 0.0, false, null, 0.0)
+		if tr != null:
+			tr.offset = Vector2.ZERO
+			tr.modulate = Color(1, 1, 1, 0.30 - 0.09 * float(i))
+			trail.append(tr)
+	## 出手: 面具处迸一小撮纸屑(看得出是从这个人身上飞出去的)
+	var puff := _strip(PAPER_SCRAPS, 6, battle._world_pos(from, PAPER_H0), 0.7, 24.0, false, 0.25, false, null, 0.0)
+	if puff != null:
+		puff.offset = Vector2.ZERO
+	return {"node": n, "from": from, "side": _paper_side, "trail": trail, "hist": [], "to": Vector2(s["pos"])}
 
 
-func paper_shot_end(node, hit: bool) -> void:
-	## 近身反击飞行往往只有 0.1 秒(两三帧): 命中处再留 0.2 秒让纸刃转着淡出, 看得见「掷回去了」
-	if hit and node != null and is_instance_valid(node):
-		var s2 := _strip(MV + "mask-paper-blade.png", 4, (node as Sprite3D).position, 0.8, 16.0, true, 0.22, false, null, 0.0)
-		if s2 != null:
-			s2.offset = Vector2.ZERO
-	_free(node)
+func paper_step(shot, p2: Vector2, k: float = 0.0, to2: Vector2 = Vector2.INF) -> void:
+	if not (shot is Dictionary):
+		return
+	var n = shot["node"]
+	if n == null or not is_instance_valid(n):
+		return
+	if to2 != Vector2.INF:
+		shot["to"] = to2
+	var from: Vector2 = shot["from"]
+	var chord: Vector2 = Vector2(shot["to"]) - from
+	var len: float = chord.length()
+	var perp: Vector2 = Vector2(-chord.y, chord.x) / maxf(1.0, len)
+	var env: float = sin(clampf(k, 0.0, 1.0) * PI)                    # 两端为 0
+	var side: float = clampf(len * 0.35, PAPER_SIDE_MIN, PAPER_SIDE_MAX) * float(shot["side"]) * env
+	var flutter: float = 8.0 * sin(k * PI * 5.0) * env                  # 纸片受气流左右晃
+	var p: Vector2 = p2 + perp * (side + flutter)
+	var h: float = lerpf(PAPER_H0, PAPER_H1, k) + PAPER_ARC * env
+	var pos3: Vector3 = battle._world_pos(p, h)
+	(n as Sprite3D).position = pos3
+	## 残影: 跟在身后几步, 帧号跟本体一致(一起翻转)
+	var hist: Array = shot["hist"]
+	hist.push_front(pos3)
+	if hist.size() > PAPER_TRAIL * 3 + 1:
+		hist.resize(PAPER_TRAIL * 3 + 1)
+	var trail: Array = shot["trail"]
+	for i in range(trail.size()):
+		var tr = trail[i]
+		if tr != null and is_instance_valid(tr):
+			var j: int = mini((i + 1) * 3, hist.size() - 1)
+			(tr as Sprite3D).position = hist[j]
+
+
+func paper_shot_end(shot, hit: bool) -> void:
+	if not (shot is Dictionary):
+		return
+	var n = shot["node"]
+	if hit and n != null and is_instance_valid(n):
+		## 命中: 纸刃在对手身上碎成纸屑散开(伤害数字由结算那边照常飘)
+		var sc := _strip(PAPER_SCRAPS, 6, (n as Sprite3D).position, 1.2, 20.0, false, 0.32, false, null, 0.0)
+		if sc != null:
+			sc.offset = Vector2.ZERO
+	_free(n)
+	for tr in shot["trail"]:
+		_free(tr)
 
 
 ## 129 京剧脸谱

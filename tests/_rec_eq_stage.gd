@@ -169,6 +169,14 @@ static func cases() -> Dictionary:
 			_u("__minion__", "right", Vector2(60, 120), {"minion": true, "role": "front", "level": 1, "plain": true, "hp": 30000.0, "killable": false})], 8.0],
 		## 纸面具: 三只会打的靶子围着打 ⇒ 每一下都朝打它的那只掷一片纸刃
 		"mk_paper": [[_me(Vector2(-60, 0), _eq([127], 1), {"hold": true})] + _dummies(60, 3, true, 30000.0, 60.0), 12.0],
+		## 纸刃(11-28 用户「搞个远程射手过来打他一下」): 只有一只远程射手(猎人龟, 射程 400)在 400 码外只用普攻打它 ⇒ 看整段长距离飘飞
+		"mk_paper_far": [[_me(Vector2(-200, 0), _eq([127], 1), {"hold": true}),
+			_u("hunter", "right", Vector2(200, 0), {"plain": true, "hp": 30000.0, "killable": true, "ai": true, "hold": true})], 9.0],
+		## 纸刃重做(11-28 逐件审): 两只近战贴身打 + 一只远程在后排打 ⇒ 短的、长的两种飘法都看得到
+		"mk_paper2": [[_me(Vector2(-160, 0), _eq([127], 1), {"hold": true}),
+			_u("__minion__", "right", Vector2(-80, -60), {"minion": true, "role": "front", "level": 1, "plain": true, "hp": 30000.0, "killable": true, "ai": true, "atk": 60.0, "hold": true}),
+			_u("__minion__", "right", Vector2(-80, 60), {"minion": true, "role": "front", "level": 1, "plain": true, "hp": 30000.0, "killable": true, "ai": true, "atk": 60.0, "hold": true}),
+			_u("__minion__", "right", Vector2(140, 0), {"minion": true, "role": "back", "level": 1, "plain": true, "hp": 30000.0, "killable": true, "ai": true, "atk": 60.0, "hold": true})], 12.0],
 		## 京剧脸谱: 18 秒 ⇒ 第 8 秒红→黑、第 16 秒黑→白; 红脸普攻冒红火花、白脸普攻偷龟能
 		"mk_face": [[_me(Vector2(-60, 0), _eq([129], 1))] + _dummies(60, 3, false, 30000.0), 18.0],
 		## 小丑面具(11-27 携带者换小龟: 天使龟 / 泡泡龟放技能自己给盾、通用护盾罩一团白盖住小丑效果; 闪电龟被动在敌人头顶挂闪电层数, 和嘲讽小丑脸挤在一处): 满龟能开局放技能 ⇒ 附近敌人头上挂嘲笑小丑脸

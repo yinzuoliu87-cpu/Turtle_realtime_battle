@@ -27,7 +27,7 @@ const SEC_PER_ENERGY := 0.075
 # ── 127 纸面具 ──
 const PAPER_SHIELD_PCT := [0.25, 0.40, 0.60]   # 登场物理护盾 = 自身最大生命值 ×
 const PAPER_COUNTER := [0.30, 0.50, 0.80]      # 反击 = 自身护甲 ×(物理伤害, 固定值)
-const PAPER_SPD := 900.0                       # 纸片飞行速度
+const PAPER_SPD := 300.0                       # 纸片飞行速度(11-28 逐件审: 900 时近战两帧就到, 看不出谁掷给谁 ⇒ 300, 近战约 0.2 秒、远程约 1.5 秒「飘过去」)
 # ── 128 狐狸面具 ──
 const FOX_MAX := [0.15, 0.25, 0.40]            # 最大增伤
 const FOX_FULL_DIFF := 2000.0                  # 最大生命值差到这个数时增伤到顶
@@ -346,9 +346,9 @@ func on_damaged(u: Dictionary, src, _dmg: float, eid: String, si: int) -> void:
 			var d: int = battle._phys_after_armor(me, amt, s)
 			battle._damage.set_dtype("physical", s, false, true)   # _phys_after_armor 只算护甲不声明类型(同上)
 			battle._damage._apply_damage_from(me, s, d, COL_PHYS, 0.0, false, true),
-		func(_k: float, p2: Vector2, _to2: Vector2) -> void:
+		func(k: float, p2: Vector2, to2: Vector2) -> void:
 			if vfx != null and vfx.has_method("paper_step"):
-				vfx.paper_step(shot, p2))
+				vfx.paper_step(shot, p2, k, to2))
 	battle._equip_sys.tally.pop(tp)
 
 
