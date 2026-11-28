@@ -881,10 +881,10 @@
     "baseStats1": "+生命50/120/260·+攻速6/11/18%",
     "shopAvailable": 1,
     "emoji": "🦴",
-    "effectDesc1": "每次攻击获得（9/16/25 + 2.5/3.5/4.5% 最大生命值）护盾，可无限叠加。每次攻击还附带 15/30/50 魔法伤害。",
+    "effectDesc1": "每次攻击获得（9/16/25 + 2.5/3.5/4.5% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。每次攻击还附带 15/30/50 魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_074.png",
-    "effectBrief": "每次攻击获得可无限叠加的护盾，并附带魔法伤害。"
+    "effectBrief": "每次攻击获得护盾，并附带魔法伤害。"
   },
   {
     "id": "p2eq_075",

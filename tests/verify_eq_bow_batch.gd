@@ -517,9 +517,11 @@ func _t074_bone_cuirass() -> void:
 	_ok("② 074 ★分母: 15000 确实超过了最大生命的 150%(7500) —— 这条断言不是恒真",
 		float(g["shield"]) > float(g["maxHp"]) * 1.5,
 		"shield=%.0f  1.5×maxHp=%.0f" % [float(g["shield"]), float(g["maxHp"]) * 1.5])
-	_ok("② 074 ★分母: eq_state 记了 60 层(演出的甲片数就读它)",
-		int((g["eq_state"].get("p2eq_074", {}) as Dictionary).get("bone_layers", 0)) == 60,
-		"layers=%d" % int((g["eq_state"].get("p2eq_074", {}) as Dictionary).get("bone_layers", 0)))
+	## ★通用护盾(11-28 用户「持续四秒」): 每份都是限时盾, 4 秒后到期
+	_ok("② 074 ★★护盾是通用限时盾: 到期时刻 = 现在 + %.0f 秒, 整份算限时" % BattleDamage.COMMON_SHIELD_SEC,
+		absf(float(g.get("shield_until", 0.0)) - (float(_s._t) + BattleDamage.COMMON_SHIELD_SEC)) < 0.01
+			and absf(float(g.get("shield_timed", 0.0)) - float(g["shield"])) < 0.51,
+		"until=%.2f t=%.2f timed=%.0f shield=%.0f" % [float(g.get("shield_until", 0.0)), float(_s._t), float(g.get("shield_timed", 0.0)), float(g["shield"])])
 	## ★附带魔伤【不触发 on-hit】—— 同上, 探针换成 `_eq_on_hit` 的入口标记 `_onhit_fr`
 	##   (原来靠 083 叠层, 083 已被重做)。分母在 ①c 那段已经证明过探针有效。
 	_s._units.clear()

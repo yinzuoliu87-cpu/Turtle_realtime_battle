@@ -178,12 +178,11 @@ func _vine_expire(u: Dictionary) -> void:
 #  「每次普攻使自己获得 2/3/4% 最大生命值护盾; 每次普攻还附带 10/20/30 魔法伤害。」
 # ══════════════════════════════════════════════════════════════════
 
-## 每次普攻: 给自己叠护盾 + 给目标补一段魔法伤害。
+## 每次普攻: 给自己一份护盾 + 给目标补一段魔法伤害。
 ##
-## ★护盾**不设时限**(dur=0 = 永久), 且 2026-08-05 起**没有全局上限**了 ——
-##   `_grant_shield` 里那条"封顶 1.5×最大生命"的 `SHIELD_CAP_MULT` 是 2026-06-27
-##   搭雏形时随手写下、零注释零测试的遗留值, 用户看到后原话「哪来的上限啊, 不应该有啊」, 已删。
-##   ⇒ 本件是真的可以一直叠上去的, 门禁里那条"灌 60 下普攻"验的就是它没有天花板。
+## ★护盾是**通用护盾**: 持续 BattleDamage.COMMON_SHIELD_SEC(4 秒)(用户 11-28 装备逐件审 #17「这个护盾应该是以通用护盾的形式啊,
+##   也就持续四秒…没有层数这个概念」, 取代原来的永久盾 + 「可无限叠加」+ 装备格「层数 N」)。
+##   多份护盾照常相加(全局护盾上限 2026-08-05 已删), 只是每份 4 秒后到期。
 ## ★附带魔伤**不掷暴击**: 用户写的是固定值 10/20/30, 没说它能暴。这里直接算魔抗减免
 ##   (同 `battle._phys_after_armor` 对物理的做法), 顺带**不消耗一次 RNG** —— 少一次掷骰
 ##   就少一处影响确定性指纹的地方。
@@ -195,9 +194,7 @@ func on_basic_074(u: Dictionary, tgt, si: int) -> void:
 	##   两部分相加成一个护盾量, 不是两层盾 —— 文案写的是"获得 A+B% 的护盾"。
 	var amt: float = [9.0, 16.0, 25.0][si] + float(u.get("maxHp", 0.0)) * [0.025, 0.035, 0.045][si]
 	if amt > 0.0:
-		battle._damage._grant_shield(u, amt)
-		stt["bone_layers"] = int(stt.get("bone_layers", 0)) + 1
-		stt["bone_total"] = float(stt.get("bone_total", 0.0)) + amt
+		battle._damage._grant_shield(u, amt, BattleDamage.COMMON_SHIELD_SEC)
 	if tgt is Dictionary and (tgt as Dictionary).get("alive", false):
 		var flat: float = [15.0, 30.0, 50.0][si]   # ★用户 2026-09-30: 10/20/30 → 15/30/50
 		battle._damage._apply_damage_from(u, tgt, _magic_after_mr(u, flat, tgt),
