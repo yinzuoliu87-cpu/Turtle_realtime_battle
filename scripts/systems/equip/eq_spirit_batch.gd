@@ -303,7 +303,7 @@ func _eq_mantis_ready(u: Dictionary, _si: int) -> void:
 	stt["emp_ready"] = true
 	stt["emp_energy"] = float(battle._skill_cost(u, stype)) if stype != "" else 0.0
 	u["eq_state"][battle._equip_sys.key_of(u, "p2eq_062")] = stt
-	_vfx.mantis_ready(u)   # 待发指示: 身前钳形光弧(玩家能看出下一击有强化)
+	_vfx.mantis_ready(u)   # 待命: 两侧举起锤状掌节 + 脚边虹彩光晕(玩家看得出下一击有强化)
 
 
 ## 普攻出手 → 取出这一发(口径④: 被闪避也算用掉 —— 这里就把 ready 清了, 没蓄的出手顺手清掉上一次没打中的)。
@@ -337,8 +337,8 @@ func _eq_mantis_strike(src: Dictionary, tgt: Dictionary, _dmg: int, si: int, bas
 	## 口径①: 只回这段额外伤害的 40%
 	battle._damage._heal(src, float(extra) * MANTIS_LEECH)
 	src["_mantis_n"] = int(src.get("_mantis_n", 0)) + 1
-	_vfx.mantis_hit(tgt["pos"])   # 钳斩→气泡簇聚缩→星形溃灭闪
-	_vfx.green_heal(src)          # 40% 吸血: 060 同支绿的恢复光点涌
+	_vfx.mantis_hit(tgt["pos"], src["pos"])   # 掌节冲入 → 星芒 → 冲击环 + 空化气泡 → 溃灭二次闪 → 壳屑
+	_vfx.mantis_heal(src, tgt["pos"])         # 40% 吸血: 携带者身上升起绿色光柱(11-28 逐件审, 原借 060 的通用绿点)
 
 
 # ══════════════════════════════════════════════════════════════════════════

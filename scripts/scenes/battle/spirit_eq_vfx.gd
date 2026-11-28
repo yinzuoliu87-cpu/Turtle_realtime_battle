@@ -939,49 +939,262 @@ func breach_marks(pos2d: Vector2, col: Color, n: int) -> Dictionary:
 	return h
 
 
-## 062: 【蓄好待发】指示 —— 携带者身前一对钳形光弧微微开合, 命中消费即收。
+## 062 螳螂虾钳(11-28 逐件审重做, 分段表 docs/studies/20261128-螳螂虾钳特效-分段表.md):
+##   用户「身上有强化普攻的时候…专门设计的一个特效…对方有个比较明显的命中特效…身上需要冒这个绿光」,
+##   第一版每段一张序列帧被否:「你作为特效师，你会多个层次去设计这个特效」⇒ 每段分层:
+##   ① 待命: 地面虹彩法阵(转 + 粉青变色) · 体辉(呼吸) · 掌节(招牌, Aseprite 逐像素) · 掌节尖电弧(跳闪) · 绕身光点
+##   ② 命中: 冲击拖尾(谁砸的) · 掌节 + 星芒 + 空化气泡(招牌) · 核心白闪 · 竖直冲击环 · 地面冲击环 · 水花(带重力)
+##   ③ 回血: 汲取光点(目标 → 携带者) · 地面绿环 · 光柱(招牌) · 绿色体辉
+##   招牌层是 tools/assetgen/ase/mantis_claw_fx.lua 逐像素画的; 底层小元素(光晕 / 环 / 法阵 / 拖尾 / 水滴 / 电弧)
+##   是 tools/assetgen/mantis_fx_tex.py 生成的灰度图, 这里调色 + 叠加发光。全部按本文件的 tick 钟推进, 不用 tween。
+const MANTIS_CHARGE_TEX := "res://assets/sprites/vfx/mantis-charge.png"
+const MANTIS_IMPACT_TEX := "res://assets/sprites/vfx/mantis-impact.png"
+const MANTIS_HEAL_TEX := "res://assets/sprites/vfx/mantis-heal.png"
+const MT_GLOW := "res://assets/sprites/vfx/mantis/glow.png"
+const MT_RING := "res://assets/sprites/vfx/mantis/soft-ring.png"
+const MT_SIGIL := "res://assets/sprites/vfx/mantis/ground-sigil.png"
+const MT_STREAK := "res://assets/sprites/vfx/mantis/streak.png"
+const MT_DROP := "res://assets/sprites/vfx/mantis/drop.png"
+const MT_ARC := "res://assets/sprites/vfx/mantis/arc-spark.png"
+const MT_PINK := Color(1.0, 0.38, 0.72)
+const MT_CYAN := Color(0.32, 0.95, 1.0)
+const MT_GREEN := Color(0.42, 1.0, 0.5)
+## 掌节尖在 48 像素帧里的位置(离中线 ±18 像素, 离底边 33 像素) ⇒ 换成米(帧高 2.6 米, 底边下沉 6 像素)
+const MT_READY_H := 2.6
+const MT_TIP_X := 18.0 * 2.6 / 48.0
+const MT_TIP_Y := (33.0 - 6.0) * 2.6 / 48.0
+## 水花 8 颗的出射方向(固定表, 不碰任何随机流): [水平角(弧度), 水平速度, 竖直速度]
+const MT_SPLASH := [[0.2, 2.6, 3.0], [1.0, 2.1, 3.6], [1.7, 2.8, 2.6], [2.5, 2.3, 3.3], [3.3, 2.7, 2.9], [4.0, 2.0, 3.7], [4.8, 2.5, 2.7], [5.6, 2.4, 3.4]]
+var _sfx: Array = []   # 层 {node, nf, fps, t, life(0 = 常驻), loop, follow, h, anim?, ...}
+
+
+func _seq(path: String, nf: int, pos3: Vector3, h_m: float, fps: float, loop: bool, life: float, follow = null, h_off: float = 0.0, center: bool = false) -> Sprite3D:
+	if not _has_world() or not ResourceLoader.exists(path):
+		return null
+	var t: Texture2D = load(path)
+	var s := Sprite3D.new()
+	s.texture = t
+	s.hframes = nf
+	s.shaded = false
+	s.transparent = true
+	s.no_depth_test = true
+	s.render_priority = 9
+	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	s.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	s.offset = Vector2.ZERO if center else Vector2(0.0, float(t.get_height()) * 0.5)   # 默认原点 = 底边
+	s.pixel_size = h_m / float(t.get_height())
+	s.position = pos3
+	s.set_meta(META_KEY, "mantis_seq")
+	battle._world.add_child(s)
+	_sfx.append({"node": s, "nf": nf, "fps": fps, "t": 0.0, "life": life, "loop": loop, "follow": follow, "h": h_off})
+	return s
+
+
+## 叠加发光层: 灰度图 × 颜色。尺寸用 scale 控(pixel_size 归一成「帧高 = 1 米」)。
+##   ground = 贴地平放(不朝镜头); 否则绕竖轴朝镜头(与掌节同一种公告板, 叠在一起不错位)。
+func _lay(path: String, nf: int, pos3: Vector3, col: Color, ground: bool, prio: int, anim: String, life: float, follow = null, h_off: float = 0.0, extra: Dictionary = {}) -> Sprite3D:
+	if not _has_world() or not ResourceLoader.exists(path):
+		return null
+	var t: Texture2D = load(path)
+	var s := Sprite3D.new()
+	s.texture = t
+	s.hframes = nf
+	s.pixel_size = 1.0 / float(t.get_height())
+	s.position = pos3
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = t
+	m.albedo_color = Color(col.r, col.g, col.b, 0.0)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	m.render_priority = prio
+	if ground:
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_DISABLED
+		s.rotation = Vector3(-PI * 0.5, 0.0, 0.0)
+	else:
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+		## ⚠ 公告板默认丢掉节点缩放(Godot 公告板矩阵只取位置) ⇒ 不开这条, 每层都是 1 米
+		m.billboard_keep_scale = true
+		m.no_depth_test = true
+	s.material_override = m
+	s.scale = Vector3.ZERO
+	s.set_meta(META_KEY, "mantis_" + anim)
+	battle._world.add_child(s)
+	var f := {"node": s, "nf": nf, "fps": 15.0, "t": 0.0, "life": life, "loop": true, "follow": follow, "h": h_off, "anim": anim, "col": col}
+	f.merge(extra)
+	_sfx.append(f)
+	return s
+
+
+func _tick_seq(delta: float) -> void:
+	var keep: Array = []
+	for f in _sfx:
+		var n = f["node"]
+		if n == null or not is_instance_valid(n):
+			continue
+		f["t"] = float(f["t"]) + maxf(delta, 0.0)
+		var t: float = float(f["t"])
+		var k: int = int(t * float(f["fps"]))
+		(n as Sprite3D).frame = (k % int(f["nf"])) if bool(f["loop"]) else mini(k, int(f["nf"]) - 1)
+		var fo = f["follow"]
+		if fo is Dictionary:
+			if not (fo as Dictionary).get("alive", false):
+				(n as Node).queue_free()
+				continue
+			(n as Sprite3D).position = battle._world_pos(Vector2((fo as Dictionary)["pos"]), float(f["h"]))
+		var life: float = float(f["life"])
+		if life > 0.0 and t >= life:
+			(n as Node).queue_free()
+			continue
+		if f.has("anim"):
+			_mt_anim(f, n as Sprite3D, t)
+		keep.append(f)
+	_sfx = keep
+
+
+static func _ease_out(x: float) -> float:
+	var c := clampf(x, 0.0, 1.0)
+	return 1.0 - (1.0 - c) * (1.0 - c) * (1.0 - c)
+
+
+func _mt_set(s: Sprite3D, col: Color, a: float, sz: float) -> void:
+	(s.material_override as StandardMaterial3D).albedo_color = Color(col.r, col.g, col.b, clampf(a, 0.0, 1.0))
+	s.scale = Vector3.ONE * maxf(sz, 0.001)
+
+
+## 每层每帧怎么变(分段表「怎么变」一栏)。t = 本层出生后的秒数。
+func _mt_anim(f: Dictionary, s: Sprite3D, t: float) -> void:
+	var col: Color = f["col"]
+	var life: float = maxf(float(f["life"]), 0.001)
+	var u := t / life
+	var fade_in := clampf(t / 0.25, 0.0, 1.0)
+	match String(f["anim"]):
+		"r_sigil":   # 地面法阵: 0.25 秒从 0.6 倍长到满, 慢转, 粉 ↔ 青来回, 明暗呼吸
+			var c := MT_PINK.lerp(MT_CYAN, 0.5 + 0.5 * sin(t * 2.4))
+			_mt_set(s, c, fade_in * (0.6 + 0.25 * sin(t * 4.0)), 2.3 * lerpf(0.6, 1.0, _ease_out(fade_in)))
+			s.rotation = Vector3(-PI * 0.5, t * 0.9, 0.0)
+		"r_glow":    # 体辉: 呼吸 0.35 ↔ 0.6
+			_mt_set(s, col, fade_in * (0.45 + 0.15 * sin(t * 4.0)), 2.6)
+		"r_arc":     # 掌节尖电弧: 帧乱跳 + 三拍里暗一拍
+			var k := int(t * 18.0) + int(f["seed"])
+			s.frame = (k * 3 + int(f["seed"])) % 4
+			_mt_set(s, col, fade_in * (0.3 if k % 3 == 0 else 1.0), 0.42)
+		"r_mote":    # 绕身光点: 椭圆绕圈 + 上下浮
+			var fo: Dictionary = f["follow"]
+			var ph := float(f["ph"])
+			var c3: Vector3 = battle._world_pos(Vector2(fo["pos"]), 1.0 + 0.2 * sin(t * 3.0 + ph))
+			s.position = c3 + Vector3(cos(t * 2.6 + ph) * 0.85, 0.0, sin(t * 2.6 + ph) * 0.5)
+			_mt_set(s, col, fade_in, 0.6)
+		"h_core":    # 核心白闪: 0.5 → 2.4 米放大, 先满亮再淡
+			_mt_set(s, col, 0.9 * (1.0 - pow(u, 1.5)), lerpf(0.4, 1.5, _ease_out(u)))
+		"h_vring":   # 竖直冲击环: 朝镜头扩开
+			_mt_set(s, col, pow(1.0 - u, 1.2), lerpf(0.4, 3.0, _ease_out(u)))
+		"h_gring":   # 地面冲击环: 贴地往外推
+			_mt_set(s, col, 0.95 * (1.0 - u), lerpf(0.6, 3.4, _ease_out(u)))
+		"h_streak":  # 冲击拖尾: 一出现就满, 往目标那头收
+			(s.material_override as StandardMaterial3D).albedo_color = Color(col.r, col.g, col.b, pow(1.0 - u, 1.5))
+			s.scale = Vector3(float(f["len"]) * lerpf(1.0, 0.4, u), 0.45, 1.0)
+		"h_drop":    # 水花: 抛体 + 重力, 后 40% 淡出
+			var v: Vector3 = f["v"]
+			s.position = Vector3(f["p0"]) + v * t + Vector3(0.0, -9.0 * t * t, 0.0)
+			_mt_set(s, col, 0.8 if u < 0.6 else 0.8 * (1.0 - u) / 0.4, 0.13)
+		"l_orb":     # 汲取光点: 目标 → 携带者, 弧线飞回
+			var tt := t - float(f["d"])
+			if tt < 0.0:
+				_mt_set(s, col, 0.0, 0.001)
+				return
+			var q := clampf(tt / 0.24, 0.0, 1.0)
+			var fo2: Dictionary = f["follow"]
+			var p1: Vector3 = battle._world_pos(Vector2(fo2["pos"]), 1.0)
+			var p0: Vector3 = f["p0"]
+			var w := q * q * (3.0 - 2.0 * q)
+			s.position = p0.lerp(p1, w) + Vector3(0.0, sin(PI * q) * 0.9, 0.0) + Vector3(f["side"]) * sin(PI * q)
+			_mt_set(s, col, 0.0 if q >= 1.0 else 1.0, 0.5 * (1.0 - 0.4 * q))
+		"l_gring":   # 地面绿环
+			_mt_set(s, col, 0.9 * (1.0 - u), lerpf(0.4, 2.8, _ease_out(u)))
+		"l_glow":    # 绿色体辉: 0 → 0.75 → 0
+			_mt_set(s, col, sin(PI * u) * 0.75, 2.4)
+
+
 func mantis_ready(u: Dictionary) -> void:
-	if not _has_world():
+	var cur = u.get("_mready_h", null)
+	if cur is Array and not (cur as Array).is_empty() and is_instance_valid((cur as Array)[0]):
 		return
-	_ensure_meshes()
-	var h = u.get("_mready_h", null)
-	if h is Dictionary and is_instance_valid((h as Dictionary).get("claw", null)):
-		return
-	_ensure_room()
-	var nd := _spawn_node(_m_claw, _mat(false, 13), battle._world_pos(u.get("pos", Vector2.ZERO), 1.5), "claw")
-	if nd == null:
-		return
-	var hh := {"kind": "mready", "claw": nd, "u": u, "r": 30.0 * float(battle.WS), "dur": 1.0e9, "t": 0.0}
-	u["_mready_h"] = hh
-	_live.append(hh)
-	apply_at(hh, 0.0)
+	var pos: Vector2 = u.get("pos", Vector2.ZERO)
+	var nodes: Array = []
+	## a 地面法阵(贴地, 在龟脚下)
+	nodes.append(_lay(MT_SIGIL, 1, battle._world_pos(pos, 0.04), MT_PINK, true, 0, "r_sigil", 0.0, u, 0.04))
+	## b 体辉(在掌节下面一层)
+	nodes.append(_lay(MT_GLOW, 1, battle._world_pos(pos, 0.8), Color(1.0, 0.5, 0.45), false, 8, "r_glow", 0.0, u, 0.8))
+	## c 掌节(招牌): 48 像素帧里脚边光晕在第 42 行 ⇒ 底边往下沉 6/48 的高度
+	var sink := -MT_READY_H * 6.0 / 48.0
+	nodes.append(_seq(MANTIS_CHARGE_TEX, 8, battle._world_pos(pos, sink), MT_READY_H, 10.0, true, 0.0, u, sink))
+	## d 掌节尖电弧(左右各一, 公告板横向偏移 = 掌节尖)
+	for i in 2:
+		var arc := _lay(MT_ARC, 4, battle._world_pos(pos, MT_TIP_Y), MT_CYAN, false, 10, "r_arc", 0.0, u, MT_TIP_Y, {"seed": i * 5 + 1})
+		if arc != null:
+			## offset 按贴图像素算, 世界偏移 = offset × pixel_size(1/32 米) × scale(0.42) ⇒ 反算
+			arc.offset = Vector2((-1.0 if i == 0 else 1.0) * MT_TIP_X / 0.42 * 32.0, 0.0)
+		nodes.append(arc)
+	## e 绕身光点(两颗, 相位差半圈)
+	for i in 2:
+		nodes.append(_lay(MT_GLOW, 1, battle._world_pos(pos, 1.0), MT_CYAN if i == 0 else MT_PINK, false, 10, "r_mote", 0.0, u, 1.0, {"ph": PI * float(i)}))
+	u["_mready_h"] = nodes.filter(func(x): return x != null)
 
 
 func mantis_consume(u: Dictionary) -> void:
-	var h = u.get("_mready_h", null)
-	if h is Dictionary:
-		_free_handle(h)
-		drop(h)
+	var cur = u.get("_mready_h", null)
+	if cur is Array:
+		for s in cur:
+			if s is Node and is_instance_valid(s):
+				(s as Node).queue_free()
+	elif cur is Node and is_instance_valid(cur):
+		(cur as Node).queue_free()
 	u["_mready_h"] = null
 
 
-## 062: 强化命中三拍(照真实空化时序, 全有机形态): ①钳形 V 双弧快斩 ②小气泡簇向心聚缩
-## ③星形溃灭闪 + 壳屑(Rayleigh「第二段必然更亮」保住, 亮的是尖锐星芒不是白球)。
-func mantis_hit(pos2d: Vector2) -> void:
-	if not _has_world():
-		return
-	_ensure_meshes()
-	_ensure_room()
-	var claw := _spawn_node(_m_claw, _mat(false, 14), battle._world_pos(pos2d, 1.4), "claw")
-	var bub := _spawn_node(_m_upf_big, _mat(false, 13), battle._world_pos(pos2d, 1.2), "bub")
-	var fl := _spawn_node(_m_cracks[1], _mat(false, 14), battle._world_pos(pos2d, 1.3), "flash")
-	var ch := _spawn_node(_m_chips, _mat(false, 14), battle._world_pos(pos2d, 1.0), "chips")
-	if claw == null or bub == null or fl == null or ch == null:
-		return
-	var h := {"kind": "mhit", "claw": claw, "bub": bub, "flash": fl, "chips": ch,
-		"r": 44.0 * float(battle.WS), "dur": 0.50, "t": 0.0}
-	_live.append(h)
-	apply_at(h, 0.0)
+## from2d = 携带者位置(拖尾从这里拉到目标); 不给就不画拖尾
+func mantis_hit(pos2d: Vector2, from2d = null) -> void:
+	var c3: Vector3 = battle._world_pos(pos2d, 1.0)
+	## a 冲击拖尾: 携带者 → 目标, 离地 1 米平放, 亮端在目标
+	if from2d is Vector2 and (from2d as Vector2).distance_to(pos2d) > 1.0:
+		var a3: Vector3 = battle._world_pos(from2d, 1.0)
+		var d := c3 - a3
+		var st := _lay(MT_STREAK, 1, (a3 + c3) * 0.5, MT_PINK, true, 9, "h_streak", 0.18, null, 0.0, {"len": Vector2(d.x, d.z).length() / 4.0})
+		if st != null:
+			st.rotation = Vector3(-PI * 0.5, atan2(-d.z, d.x), 0.0)
+	## b 掌节 + 星芒 + 空化气泡(招牌): 从第 3 帧(接触 + 星芒)开始播 ⇒ 闪光与结算同一帧
+	var s := _seq(MANTIS_IMPACT_TEX, 10, c3, 2.4, 20.0, false, 0.5, null, 0.0, true)
+	if s != null:
+		_sfx[_sfx.size() - 1]["t"] = 2.0 / 20.0
+		s.frame = 2
+	## c 核心白闪 · d 竖直冲击环 · e 地面冲击环
+	_lay(MT_GLOW, 1, c3, Color(1.0, 0.8, 0.92), false, 11, "h_core", 0.16)
+	_lay(MT_RING, 1, c3, MT_PINK, false, 10, "h_vring", 0.3)
+	_lay(MT_RING, 1, battle._world_pos(pos2d, 0.05), MT_CYAN, true, 1, "h_gring", 0.4)
+	## f 水花 8 颗
+	for sp in MT_SPLASH:
+		var ang: float = sp[0]
+		_lay(MT_DROP, 1, c3, Color(0.55, 0.9, 1.0), false, 10, "h_drop", 0.45, null, 0.0,
+			{"p0": c3, "v": Vector3(cos(ang) * float(sp[1]), float(sp[2]), sin(ang) * float(sp[1]) * 0.6)})
+
+
+## from2d = 被打的目标位置(汲取光点从这里飞回); 不给就不画光点
+func mantis_heal(u: Dictionary, from2d = null) -> void:
+	var pos: Vector2 = u.get("pos", Vector2.ZERO)
+	## a 汲取光点 5 颗, 依次出发、左右错开
+	if from2d is Vector2 and (from2d as Vector2).distance_to(pos) > 1.0:
+		var p0: Vector3 = battle._world_pos(from2d, 1.0)
+		for i in 5:
+			var side := Vector3(0.0, 0.0, (float(i) - 2.0) * 0.28)
+			_lay(MT_GLOW, 1, p0, MT_GREEN, false, 10, "l_orb", 0.4, u, 1.0, {"p0": p0, "d": float(i) * 0.03, "side": side})
+	## b 地面绿环 · c 光柱(招牌) · d 绿色体辉
+	_lay(MT_RING, 1, battle._world_pos(pos, 0.05), MT_GREEN, true, 1, "l_gring", 0.5, u, 0.05)
+	_seq(MANTIS_HEAL_TEX, 8, battle._world_pos(pos, -0.1), 2.6, 14.0, false, 0.58, u, -0.1)
+	_lay(MT_GLOW, 1, battle._world_pos(pos, 0.8), MT_GREEN, false, 8, "l_glow", 0.6, u, 0.8)
 
 
 ## (旧)两段式圆盘+白球 —— 已被 mantis_hit 取代, 留给门禁形态用例(strike_shape 闭式解仍被钉)。
@@ -1733,6 +1946,7 @@ func tick(delta: float) -> void:
 	if not _has_world():
 		clear_all()
 		return
+	_tick_seq(delta)
 	var i := 0
 	while i < _live.size():
 		var h: Dictionary = _live[i]
@@ -1775,6 +1989,10 @@ func clear_all() -> void:
 	for h in _live:
 		_free_handle(h)
 	_live.clear()
+	for f in _sfx:
+		if f["node"] != null and is_instance_valid(f["node"]):
+			(f["node"] as Node).queue_free()
+	_sfx.clear()
 	_m_bell = null
 	_m_ring = null
 	_m_disc = null

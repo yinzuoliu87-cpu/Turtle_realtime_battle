@@ -168,6 +168,8 @@ static func cases() -> Dictionary:
 			_u("__minion__", "right", Vector2(60, 0), {"minion": true, "role": "front", "level": 1, "plain": true, "hp": 2000.0, "killable": false}),
 			_u("__minion__", "right", Vector2(60, 120), {"minion": true, "role": "front", "level": 1, "plain": true, "hp": 30000.0, "killable": false})], 8.0],
 		## 纸面具: 三只会打的靶子围着打 ⇒ 每一下都朝打它的那只掷一片纸刃
+		## 螳螂虾钳(11-28 逐件审重做): 小龟带它、开局满龟能 ⇒ 先放技能(身上起待命掌节) → 下一下攻击打出命中特效 + 自己冒绿光; 一只靶子贴身
+		"sp_mantis": [[_u("basic", "left", Vector2(-60, 0), {"fe": true, "equips": _eq([62], 1), "hp": 8000.0, "hp_pct": 0.6, "killable": false})] + _dummies(30, 1, false, 30000.0, 0.0), 12.0],
 		"mk_paper": [[_me(Vector2(-60, 0), _eq([127], 1), {"hold": true})] + _dummies(60, 3, true, 30000.0, 60.0), 12.0],
 		## 纸刃(11-28 用户「搞个远程射手过来打他一下」): 只有一只远程射手(猎人龟, 射程 400)在 400 码外只用普攻打它 ⇒ 看整段长距离飘飞
 		"mk_paper_far": [[_me(Vector2(-200, 0), _eq([127], 1), {"hold": true}),
