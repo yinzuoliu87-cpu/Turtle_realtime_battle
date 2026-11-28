@@ -1203,7 +1203,7 @@
     "id": "p2eq_101",
     "name": "粘弹",
     "cost": 3,
-    "baseStats1": "+生命150/280/450·护甲10/18/30",
+    "baseStats1": "+攻15/28/48·生命150/280/450",
     "shopAvailable": 1,
     "emoji": "💣",
     "effectDesc1": "每 {C:EqBombBatch.STICKY_IV} 秒朝一个敌人丢一枚粘弹，使其移动速度降低 {C:EqBombBatch.STICKY_SLOW%}%，持续 {C:EqBombBatch.STICKY_FUSE} 秒。随后粘弹爆炸，造成（{C:EqBombBatch.STICKY_FLAT} + {C:EqBombBatch.STICKY_ATK%}% 攻击力）物理伤害，并在地上铺粘液 {C:EqBombBatch.GOO_SEC} 秒：粘液里的敌人移动速度降低 {C:EqBombBatch.GOO_SLOW%}%，每 {C:EqBombBatch.GOO_TICK} 秒叠加 {C:EqBombBatch.GOO_POISON} 层中毒。",
