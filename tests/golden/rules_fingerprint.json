@@ -1,46 +1,46 @@
 {
  "_note": "verify_rules_fingerprint 的金标；只用 python tools/rules_fingerprint.py --update 写（它核对 RULES_VER）",
  "cases": 10,
- "fingerprint": "0155cc6b91eb9cc296a799451616574b35b2ae5eb8e440b27fb7d98e0a41aca9",
+ "fingerprint": "1e17077845681e1740e5467a9f872ec32ae271647c6410f653ed1ab5801a7d86",
  "per_case": [
   {
    "def": "31683cf9fcd99331",
-   "hash": "5ab964e3b07ab6903d089476331c76b89bfb3efd41eb232f4a22e59de60f5ba2",
+   "hash": "7005631a6242528aa6dcff3378011c59456d2f32d9966a4e6764c9a6d07a3214",
    "tag": "① 双方顶档盾(冲击波互打) · 剑 / 食物"
   },
   {
    "def": "302cbfd03fa4ff31",
-   "hash": "382e62de421ee01f8c797de1bc0caea2e08fe7131853238387d36b40224e4753",
+   "hash": "afedb7271bfde9208e320335ebd27128b5f5110c12bf61c2366046f6fa2b0a7d",
    "tag": "② 药水/枪 vs 弓箭/剑 · 3 统领同路 + 精英小将"
   },
   {
    "def": "4cbcdb79e333b6da",
-   "hash": "0a4d5827f1f1f654b3f1a57ccbb97937a29065e930954e90faa041dbdb37a769",
+   "hash": "e45fffb6fdb67bcff3c6669d18a7daa27171ae5363adc4c1cd94c4f2ee91ada4",
    "tag": "③ 灵物触手 + 小木斧 vs 法器/食物"
   },
   {
    "def": "d934661682f7db9a",
-   "hash": "3b6a29cf283709a52c8ff34183257e871d6f639183a803f8713653c7e6dd2a49",
+   "hash": "d01125cb2052cb070c8170f5b5fe86618dd93353509cf8f80a9e86bc0482dd6f",
    "tag": "④ 奇械/药水 vs 遗物(香火石)/枪 · 宝箱"
   },
   {
    "def": "99521fedd8b3b2c9",
-   "hash": "2c4e69cc4f840d58279a645182c1b7db4b30955654182e8fa486977a60ec8079",
+   "hash": "11f8a2deadb113330da49f2af1094874bb49b6f9841d9226f93b3fefefa12840",
    "tag": "⑤ 双方灵物触手 · 弓箭 vs 剑 · 复制/命运之轮/雷暴"
   },
   {
    "def": "28d5c2b94dc9943c",
-   "hash": "a645712412281634bbe7101869f5fa2f44ad55d0a5f1e1a8232d4c72e2284d90",
+   "hash": "443ffb513fb3c56c0517d2289db72040cb392da06211e0237ab0a402e9d12dc8",
    "tag": "⑥ 炸弹顶档(导弹) + 武士刀小将 vs 盾/剑"
   },
   {
    "def": "1edc1a4ca1200c12",
-   "hash": "0fbc79fe88a4e0d45e619bf5de7e22da06c1d41002b8b3c56badad9494ae191c",
+   "hash": "3cbbb107f1e35b4e983d29a187d0ab6409111324807db686d963e0615eff2b7d",
    "tag": "⑦ 匕首顶档(刺杀) + 暗影忍者 + 血契 vs 剑顶档/枪"
   },
   {
    "def": "85302955d91ce28e",
-   "hash": "31c2ba460dabebf8119fd86f194ac0e2679dd59f355299f09c8eb0b99f22d22c",
+   "hash": "5d7912b6a4bdfdef96d2392d6d96722b95fa62f934134128d6414fd83e2ac9b4",
    "tag": "⑧ 魔法书顶档(飞弹) + 骷髅 + 镜像再放 + 书页两套 vs 匕首/剑"
   },
   {
@@ -50,9 +50,9 @@
   },
   {
    "def": "static-tables",
-   "hash": "a2b3b2981b2aad00915be331d8545299618f0e5120d2be6d3aaf3866e7f7aa6b",
+   "hash": "3876c79726233afc1c7ee030dfba5911d81a05282d83a3b47f256d16b4a24ce9",
    "tag": "数值表 EquipStats / TurtleStats / 小将 / 技能常量"
   }
  ],
- "rules_ver": 9
+ "rules_ver": 10
 }
