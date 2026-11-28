@@ -1097,10 +1097,10 @@
     "baseStats1": "+生命50/70/100·+魔抗10/22/40",
     "shopAvailable": 1,
     "emoji": "🦋",
-    "effectDesc1": "召唤一只无法被选中的毒蛾，在敌人之间缓慢来回穿行，携带者阵亡时随之消失。\n毒蛾每 {C:VenomDroneSystem.BEAT} 秒在身后留下一团毒雾，持续 {C:VenomDroneSystem.FOG_LIFE} 秒。毒雾每 {C:VenomDroneSystem.BEAT} 秒对其中的敌人施加 {C:VenomDroneSystem.POISON_STACKS} 层中毒与 1 层剧毒缓速。\n剧毒缓速最多叠加 {C:VenomDroneSystem.VSLOW_CAP} 层，每层降低 {C:VenomDroneSystem.VSLOW_MOVE_PER%}% 移动速度与 {C:VenomDroneSystem.VSLOW_MR_PER%}% 魔抗，{C:VenomDroneSystem.VSLOW_GRACE} 秒内没有再被施加时，每 {C:VenomDroneSystem.BEAT} 秒失去 1 层。",
+    "effectDesc1": "召唤一只无法被选中的毒蛾，在敌人之间缓慢来回穿行，携带者阵亡时随之消失。\n毒蛾沿途留下持续 {C:VenomDroneSystem.FOG_LIFE} 秒的毒雾，每 {C:VenomDroneSystem.BEAT} 秒对其中的敌人施加 {C:VenomDroneSystem.POISON_STACKS} 层中毒与 1 层【剧毒缓速】。\n【剧毒缓速】每层降低 {C:VenomDroneSystem.VSLOW_MOVE_PER%}% 移动速度与 {C:VenomDroneSystem.VSLOW_MR_PER%}% 魔抗，最多 {C:VenomDroneSystem.VSLOW_CAP} 层。{C:VenomDroneSystem.VSLOW_GRACE} 秒内未被施加时，每 {C:VenomDroneSystem.BEAT} 秒失去 1 层。",
     "effectDesc3": "",
     "img": "equip/p2eq_092.png",
-    "effectBrief": "召唤一只毒蛾，沿途留下毒雾，对敌人叠加中毒与剧毒缓速。"
+    "effectBrief": "召唤一只毒蛾，沿途留下毒雾，对敌人叠加中毒与【剧毒缓速】。"
   },
   {
     "id": "p2eq_093",
