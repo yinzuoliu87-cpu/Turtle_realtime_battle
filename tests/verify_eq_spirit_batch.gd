@@ -38,7 +38,7 @@ const WANT_FLASH_RATIO := 4.058893689053568
 ## 涡环: R₀=0.42, R(t)² = R₀² + (1−R₀²)·t/LIFE ⇒ R² 对 t 严格线性
 const WANT_RING_R0 := 0.62
 ## 063 覆盖率 = 0.03 / 0.075
-const WANT_COVERAGE := 0.40
+const WANT_COVERAGE := 0.05 / 0.075   # 11-28 逐件审: 0.03 → 0.05
 
 var _n := 0
 var _fail := 0
@@ -580,9 +580,9 @@ func _t063_whale() -> void:
 		_ok("063 si=%d 放技能后攻速倍率 = %.2f(需求 +30/60/100%%)" % [si, want_mult],
 			absf(float(u["haste_mult"]) - want_mult) < 0.0005,
 			"实测 %.3f" % float(u["haste_mult"]))
-		_ok("063 si=%d 持续 = 消耗龟能 100 × 0.03 = 3.00 秒" % si,
-			absf(float(u["haste_until"]) - (_s._t + 3.0)) < 0.02,
-			"until-_t=%.3f 期望 3.00" % (float(u["haste_until"]) - _s._t))
+		_ok("063 si=%d 持续 = 消耗龟能 100 × 0.05 = 5.00 秒" % si,
+			absf(float(u["haste_until"]) - (_s._t + 5.0)) < 0.02,
+			"until-_t=%.3f 期望 5.00" % (float(u["haste_until"]) - _s._t))
 	# ★覆盖率恒定 40%: 加成持续(cost×0.03) ÷ 充满龟能(cost×0.075) ≡ 0.40, 与消耗无关
 	_s._units.clear()
 	var w: Dictionary = _equip(_mk("fortune", "left", Vector2(-300.0, 140.0), 3000.0), "p2eq_063", 3)
@@ -595,9 +595,9 @@ func _t063_whale() -> void:
 		_s._equip_sys._eq_on_cast(w, w)
 		var dur: float = float(w["haste_until"]) - _s._t
 		var cd: float = float(_s._skill_cd(w, "whaleTest"))
-		if absf(dur / maxf(cd, 1e-6) - 0.40) > 0.002:
+		if absf(dur / maxf(cd, 1e-6) - WANT_COVERAGE) > 0.002:
 			cov_bad.append("cost=%.0f 覆盖率 %.3f" % [cost, dur / maxf(cd, 1e-6)])
-	_ok("063 ★覆盖率对 5 种龟能消耗恒为 40%(0.03 ÷ 0.075, 与龟无关)", cov_bad.is_empty(), str(cov_bad))
+	_ok("063 ★覆盖率对 5 种龟能消耗恒为 67%(0.05 ÷ 0.075, 与龟无关)", cov_bad.is_empty(), str(cov_bad))
 	# ★环: 前两次不炸, 第三次炸【定额 + %目标最大生命】真伤且清零
 	for si in range(3):
 		_s._units.clear()
