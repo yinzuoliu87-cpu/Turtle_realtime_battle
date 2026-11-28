@@ -93,6 +93,11 @@ func _process(d: float) -> void:
 		_el = 0.0
 		## 左右两栏头像框(装备格 + 充能条): 调试场不建, 这里补建一次, 3.5 秒时拍 teamcol.png(11-28 用户「左右两边信息栏上充能条呢」)
 		_b._hud._build_team_panels()
+		## ENEMY_DODGE=0.5: 敌方带闪避(看 054 瞄准镜「无视闪避 N 次」这类要对手有闪避才记得上的统计)
+		if OS.has_environment("ENEMY_DODGE"):
+			for ue in _b._units:
+				if ue is Dictionary and str(ue.get("side", "")) == "right":
+					ue["dodge_bonus"] = float(OS.get_environment("ENEMY_DODGE"))
 		return
 	if not _started:
 		return

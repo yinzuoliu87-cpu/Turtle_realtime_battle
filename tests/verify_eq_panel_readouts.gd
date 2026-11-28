@@ -142,9 +142,16 @@ func _scope(s) -> void:
 	s._equip_sys._stats._eq_apply_all_stats()
 	u["energy_lock_until"] = 1.0e9
 	e["dodge_bonus"] = 0.6
+	var hits := 0
+	var hp0: float = float(e["hp"])
 	for k in range(int(6.0 / DT)):
+		var hb: float = float(e["hp"])
 		s._sim_step(DT, false, false)
-	var n: int = int(round(float(((u.get("_st_eq", {}) as Dictionary).get("p2eq_054", {}) as Dictionary).get("dodge_ign", 0.0))))
-	_ok("★★打有闪避的敌人 6 秒, 统计记上了无视闪避", n >= 3, "dodge_ign=%d" % n)
+		if float(e["hp"]) < hb:
+			hits += 1
+	var raw: float = float(((u.get("_st_eq", {}) as Dictionary).get("p2eq_054", {}) as Dictionary).get("dodge_ign", 0.0))
+	var n: int = int(round(raw))
+	## 记的是「本该被闪掉的」期望 = 命中数 × 闪避率(0.6), 不是命中数
+	_ok("★★打 60%% 闪避的敌人 6 秒: 无视闪避 = 命中 %d 下 × 60%%(记 %.2f)" % [hits, raw], hits >= 4 and absf(raw - float(hits) * 0.6) < 0.01, "hp0=%.0f" % hp0)
 	var tx: String = s._info_sys.eq_stats_text_live(u, "p2eq_054")
 	_ok("★面板「本局」写「无视闪避 %d 次」" % n, tx.contains("无视闪避 %d 次" % n), tx)
