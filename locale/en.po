@@ -5168,7 +5168,7 @@ msgstr "Every {C:EquipTickSystem.SHELL_IV} seconds, heals 30/45/60 + 5/9/15% of 
 msgid "每 {C:EquipTickSystem.ANEMONE_IV} 秒为携带者和生命值百分比最低的友军回复（30/45/60 + 12/14/18% 目标已损失生命值）生命值。\n每累计提供 200/180/150 点实际治疗获得 1 层海葵，每层提供 8/9/10% 治疗与护盾强度。"
 msgstr "Every {C:EquipTickSystem.ANEMONE_IV} seconds, heals itself and the ally with the lowest health percentage for (30/45/60 + 12/14/18% of the target's missing health).\nGains 1 Anemone stack for every 200/180/150 actual healing provided; each stack grants 8/9/10% Heal Power and Shield Power."
 
-msgid "每 {C:EquipTickSystem.DUMBBELL_IV} 秒获得 1 层锻炼，每层提供 40/75/110 最大生命值并回复等量生命值。锻炼层数在本局对局中保留到下路与终极战场，开始新对局时重置。获得锻炼时立即投掷哑铃砸向最近的敌人，造成相当于携带者最大生命值 5/7/10% 的物理伤害，并将其击飞。"
+msgid "每 {C:EquipTickSystem.DUMBBELL_IV} 秒获得 1 层锻炼，每层提供 40/75/110 最大生命值并回复等量生命值。锻炼层数在本局对局中保留到下路与终极战场，开始新对局时重置。获得锻炼时立即投掷哑铃砸向最近的敌人，造成相当于携带者 5/7/10% 最大生命值的物理伤害，并将其击飞。"
 msgstr "Every {C:EquipTickSystem.DUMBBELL_IV} seconds, gains 1 Workout stack granting 40/75/110 Max Health and healing the same amount. Workout stacks carry into the Bottom Lane and Final Battle of the same match and reset in a new match. Each time it gains a stack, it throws a dumbbell at the nearest enemy, dealing physical damage equal to 5/7/10% of own max health and knocking it up."
 
 msgid "攻击命中后，对目标施加相当于 7.5/10/15% 攻击力的流血层数。"
