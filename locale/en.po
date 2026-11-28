@@ -9794,3 +9794,6 @@ msgstr "Charge per attack #"
 
 msgid "每 100 码增伤 #%"
 msgstr "Damage Amp per 100 range #%"
+
+msgid "%d%%×攻击次数(%d) = %d%%"
+msgstr "%d%% × attacks (%d) = %d%%"

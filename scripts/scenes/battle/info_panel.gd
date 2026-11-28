@@ -1185,6 +1185,11 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 			var gs: int = int(st.get("stk", 0))
 			if gs > 0:
 				out.append(Lang.t("%d 层：获得 %d 最大生命值、%d 攻击力") % [gs, gs * int(EqMaskBatch.GOLD_STK_HP), gs * int(EqMaskBatch.GOLD_STK_ATK)])
+		"oil":
+			var oa: int = int(round(float(st.get("oil_aspd", 0.0)) * 100.0))
+			if oa > 0:
+				out.append(Lang.t("获得 %d%% 攻击速度") % oa)
+				out.append(Lang.t("%d%%×攻击次数(%d) = %d%%") % [int(round(float(st.get("oil_per", 0.0)) * 100.0)), int(st.get("oil_stacks", 0)), oa])
 		"lance":
 			var ln: int = int(st.get("lance", 0))
 			var nd: int = maxi(1, int(st.get("need", 1)))

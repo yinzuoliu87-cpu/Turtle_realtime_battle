@@ -116,6 +116,8 @@ func _eq_shark_oil(u: Dictionary, si: int) -> void:
 	battle._equip_sys._eq_grant_energy(u, LIVER_ENERGY * battle._copy_fx_mult)
 	u["aspd_perm"] = float(u.get("aspd_perm", 1.0)) + OIL_ASPD_PER_HIT[si] * battle._copy_fx_mult
 	stt["oil_stacks"] = int(stt.get("oil_stacks", 0)) + 1
+	stt["oil_aspd"] = float(stt.get("oil_aspd", 0.0)) + OIL_ASPD_PER_HIT[si] * battle._copy_fx_mult   # 本路叠出的攻速(面板「本局」读, 11-28 逐件审)
+	stt["oil_per"] = OIL_ASPD_PER_HIT[si]
 	u["eq_state"][battle._equip_sys.key_of(u, "p2eq_065")] = stt
 	# ★读数只走装备格右下角层数徽章(PANEL_COUNT 的 oil_stacks) —— 用户 2026-08-11:
 	#   「这个不要特效, 但图标那里要显示层数」。油膜光晕/飘字整条撤除。
