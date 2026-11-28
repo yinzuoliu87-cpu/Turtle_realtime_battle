@@ -195,6 +195,10 @@ static func cases() -> Dictionary:
 		"sp_cav": [[_me(Vector2(-500, 0), [], {"idle": true})] + _ring_dummies(Vector2(250, 0), [Vector2(0, -200), Vector2(80, -60), Vector2(0, 80), Vector2(80, 220)]), 6.0],
 		## 10 件长矛(11-26 夜): 每件单独一段, 靶子按触发条件摆
 		## 竹矛: 三只靶子站成一条线 ⇒ 第 3 下穿到身后那只
+		## 鱼叉(11-28 逐件审): 一只远程射手(猎人龟)在 300 码外打它 = 伤害最多 ⇒ 第 10 秒叉住拉过来; 旁边一只近战小将对照
+		"sp_harpoon": [[_me(Vector2(-200, 0), _eq([138], 1), {"hold": true}),
+			_u("hunter", "right", Vector2(100, -40), {"plain": true, "hp": 30000.0, "killable": true, "ai": true, "hold": true}),
+			_u("__minion__", "right", Vector2(-130, 90), {"minion": true, "role": "front", "level": 1, "plain": true, "hp": 30000.0, "killable": true, "ai": true, "atk": 20.0, "hold": true})], 14.0],
 		"sp_bamboo": [[_me(Vector2(-60, 0), _eq([137], 1))] + _ring_dummies(Vector2(-60, 0), [Vector2(70, 0), Vector2(150, 0), Vector2(230, 0)]), 10.0],
 		## 鱼叉(11-26 夜改): 远处站着不动的靶子(会走的靶子第 10 秒已经贴脸, 叉飞不出去看不清); 第 10 秒叉过去、眩晕里一下下往回拽
 		"sp_barb": [[_me(Vector2(-300, 0), _eq([138], 1), {"hold": true})] + _dummies(250, 3, false, 30000.0), 14.0],

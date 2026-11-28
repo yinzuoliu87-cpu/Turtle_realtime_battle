@@ -1647,7 +1647,7 @@
     "id": "p2eq_138",
     "name": "鱼叉",
     "cost": 1,
-    "baseStats1": "+生命80/160/300·魔法穿透3/5/8",
+    "baseStats1": "+生命110/220/380·魔抗6/12/20",
     "shopAvailable": 1,
     "emoji": "🔱",
     "effectDesc1": "每 {C:EqSpearBatch.HARPOON_IV} 秒朝造成伤害最多的敌人射出鱼叉，造成 {C:EqSpearBatch.HARPOON_DMG} 魔法伤害并眩晕 {C:EqSpearBatch.HARPOON_STUN} 秒，眩晕期间每 {C:EqSpearBatch.HARPOON_PULL_IV} 秒把它朝自己拉近一段距离。",
