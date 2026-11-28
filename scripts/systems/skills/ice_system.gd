@@ -4,17 +4,19 @@ extends RefCounted
 ## 类内名不变;外部名加 battle.
 
 var battle
+var fissure_fx: FrostFissureVfx   # 029 寒冰法杖冰道演出(第三版分层, 11-28)
 
 func _init(b) -> void:
 	battle = b
+	fissure_fx = FrostFissureVfx.new(b)
 
 func _ice_fissure_go(u: Dictionary, si: int, start: Vector2, dir: Vector2) -> void:
 	battle._shake(0.14)
-	_ice_burst(start)                              # 砸地冰爆
+	## 砸地的白闪 / 冲击环 / 压暗都在 FrostFissureVfx 里(11-28 第三版分层, 原 _ice_burst 去掉以免两层叠一处)
 	var reach: float = FISSURE_REACH
 	var width: float = FISSURE_HALF_W
 	var fdur: float = FISSURE_SWEEP_SEC
-	_ice_fissure_vfx(start, dir, reach, fdur)      # 冰道: 一排冰刺racing forward
+	_ice_fissure_vfx(start, dir, reach, fdur)      # 冰道十层演出
 	## ★「冰道推进到谁才结算谁」: 2026-09-13 从 tween 挪到游戏钟; ★11-15 再改成**每步碰各人当前位置**
 	##   (EquipTickSystem._tick_sweeps): 原来出手那一刻按位置排好谁、几秒后被冻 ⇒ 之后走进冰道的冻不到、走出去的照样被冻
 	##   (用户 11-15「修」, 同 11-14 石头龟岩脊)。冰道长 / 半宽 / 推进时长、只算前方到冰道末端都不变。
@@ -33,41 +35,11 @@ func _ice_fissure_hit(u: Dictionary, o: Dictionary, si: int) -> void:
 	battle._frozen_encase(o, fz)                         # 冰封特效持续fzs
 	_ice_burst(o["pos"])
 
+## 029 寒冰法杖冰道演出: 第三版分层(11-28 逐件审), 十层全在 FrostFissureVfx(scripts/scenes/battle/frost_fissure_vfx.gd)
+## 分层设计表 docs/studies/20261128-寒冰法杖冰道-分段表.md
 func _ice_fissure_vfx(start: Vector2, dir: Vector2, reach: float, fdur: float) -> void:
-	# 布隆式: 地面裂开→冰脊/冰墙密排erupt(中脊高两侧矮)+平铺冰原+寒雾; 留存~2.8s后按生成序从头到尾消退
-	var perp: Vector2 = dir.orthogonal()
-	var field_life: float = 2.8
-	var field = load("res://assets/sprites/vfx/ice-field.png")
-	## ★冰刺数跟着判定带宽走: 原来 26 根铺 ±46 码, 拉到 ±90 码后同样的根数密度腰斩,
-	##   冰墙会读成"稀疏一排"。26 × (90/46) ≈ 51。
-	var n: int = 51                                          # 密排冰刺=连成冰墙(非稀疏一排)
-	for i in range(1, n + 1):
-		var f: float = float(i) / float(n)
-		## ★★横向散布必须**读判定自己那个常量** —— 原来写死 ±46, 而文案与判定都是 ±90 码,
-		##   演出只盖住判定的 51%: 站在 ±46~±90 之间的敌人照样挨打, 画面上却什么都没有。
-		##   (2026-09-14 扫"文案写明判定半宽"那一类时抓到, 029/030/051 三件同病)
-		## ★★横向**确定性铺满**整条判定带, 只叠一点抖动 —— 不用纯随机。
-		##   纯 `randf_range(-90, 90)` 有两个毛病: ①边缘靠运气, 51 根全落在 ±81 内的
-		##   概率约 0.5% ⇒ 门禁会偶发红(memory [[fb-make-assertions-rng-insensitive]]);
-		##   ②画面上冰墙的边界每次都不一样宽。11 个档位循环铺过去, 每 11 根必定
-		##   踩满 ±FISSURE_HALF_W 两端, 而沿线位置在推进 ⇒ 看上去仍是散的。
-		var slot: float = float(i % 11) / 10.0
-		var lat: float = clampf(DetMath.flerp(-FISSURE_HALF_W, FISSURE_HALF_W, slot)
-								+ randf_range(-6.0, 6.0), -FISSURE_HALF_W, FISSURE_HALF_W)
-		var hs: float = DetMath.flerp(1.4, 0.68, absf(lat) / FISSURE_HALF_W) * randf_range(0.82, 1.15)   # 中脊高两侧矮
-		var pos: Vector2 = start + dir * (reach * f) + perp * lat
-		## ★★错峰窜起改走**游戏钟**(`_equip_tick_sys.schedule`), 不再挂 tween。
-		##   同一个函数里的**伤害**早在 2026-09-13 就搬过来了(tween 走未钳制 delta,
-		##   无头下推不动), 演出这半边当时漏了 ⇒ 无头下**一根冰刺都不会生成**,
-		##   于是"演出有没有盖住判定带"这条根本无法被门禁量到。
-		##   (CLAUDE.md §3.5 / memory [[fb-second-clock-drops-events]])
-		battle._equip_tick_sys.schedule(f * fdur, battle._spawn_ice_spike.bind(pos, hs, field_life))
-	var m: int = 13
-	for i in range(1, m + 1):
-		var f: float = float(i) / float(m)
-		var pos: Vector2 = start + dir * (reach * f)
-		battle._equip_tick_sys.schedule(f * fdur, _ice_field_patch.bind(field, pos, dir, field_life))
-		battle._equip_tick_sys.schedule(f * fdur, _frost_mist.bind(pos + perp * randf_range(-42.0, 42.0)))
+	fissure_fx.play(start, dir, reach, fdur, FISSURE_HALF_W)
+
 
 func _ice_field_patch(tex: Texture2D, pos2d: Vector2, dir: Vector2, life: float) -> void:
 	if tex == null:

@@ -125,6 +125,15 @@ func _spread(before: Dictionary, org: Vector2, dir: Vector2) -> Array:
 			if ch.position == Vector3.ZERO:
 				continue
 			pts.append(ch.position)
+			## ★11-28(029 冰道改成中线一道冰脊 + 冰面铺满判定带): **躺平贴地**的贴图(axis=Y、不朝镜头)
+			##   按它四个角算地面覆盖 —— 只取中心会把一块 180 码宽的冰面量成 0 宽。朝镜头的贴图仍只取中心(同上面网格那条)。
+			var sp3 := ch as Sprite3D
+			if sp3.axis == Vector3.AXIS_Y and sp3.billboard == BaseMaterial3D.BILLBOARD_DISABLED and sp3.texture != null:
+				var hw: float = float(sp3.texture.get_width()) * sp3.pixel_size * 0.5
+				var hh: float = float(sp3.texture.get_height()) * sp3.pixel_size * 0.5
+				for cx in [-1.0, 1.0]:
+					for cz in [-1.0, 1.0]:
+						pts.append(ch.position + Vector3(cx * hw, 0.0, cz * hh).rotated(Vector3.UP, sp3.rotation.y))
 		if pts.is_empty():
 			continue
 		cnt += 1
@@ -219,10 +228,11 @@ func _ready() -> void:
 	var mid29: Array = _spread(i2, c29["pos"], dir)
 	_advance(3.0)
 	var r29: Array = _spread(i2, c29["pos"], dir)
-	_ok("③ ★分母: 029 推 3 秒游戏钟后新增 %d 个可量的节点(推之前只有 %d 个)"
-		% [int(r29[0]), int(mid29[0])],
-		int(r29[0]) > int(mid29[0]),
-		"数量没涨 = 错峰那批根本没生成(以前挂 tween 时就是这样, 无头永远量不到)")
+	## ★11-28 第三版分层(FrostFissureVfx): 十层节点在出手那一刻全部建好(冰柱先藏着, 由渲染步 tick 按游戏钟顶出),
+	##   不再是「推游戏钟才错峰生成」⇒ 分母改成「出手即建好了可量的节点」, 覆盖宽度那条照量(冰面网格本身就是 ±90 码)。
+	_ok("③ ★分母: 029 出手即建好 %d 个可量的节点(推 3 秒后 %d 个)" % [int(mid29[0]), int(r29[0])],
+		int(mid29[0]) > 0 and int(r29[0]) >= int(mid29[0]),
+		"0 个 = 演出根本没建出来")
 	_ok("③ ★★★029 演出地面横向覆盖 %.1f 码, 判定半宽 %.0f 码(应 ≥ %.1f)"
 		% [float(r29[1]), EXP_ICE_HALF, EXP_ICE_HALF * COVER_MIN],
 		float(r29[1]) >= EXP_ICE_HALF * COVER_MIN,

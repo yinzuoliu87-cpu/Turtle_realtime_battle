@@ -111,8 +111,8 @@ func _ready() -> void:
 	_ok("③ ★★★半程时: 近的已结算(%.0f) 而远的还没(%.0f)" % [dn_half, df_half],
 		dn_half > 0.0 and df_half <= 0.0,
 		"文案明写「冰道推进到谁才结算谁」—— 两个同时掉血就不是一条在推进的冰道")
-	## 再推完剩下的半程 + 余量
-	for _k in range(120):
+	## 再推完剩下的半程 + 余量(11-28 冰道演出重做: 冰带留存 FR_BAND_HOLD 秒后融掉, 收尾项也挂在同一条游戏钟队列 ⇒ 推到 4 秒)
+	for _k in range(240):
 		_s._sim_step(_s.SIM_DT, false, false)
 	var df_end: float = hf0 - float(far["hp"])
 	_ok("③ ★★★推完全程之后远的也结算了(%.0f)" % df_end, df_end > 0.0,
