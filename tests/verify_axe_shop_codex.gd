@@ -576,8 +576,10 @@ func _t_desc_complete(gs) -> void:
 	_ok("★★装备文案不再列各形态 / 造物的效果(「【石斧】：…」这种行一条都没有)", listed.is_empty() and not sf.contains("以下效果"), str(listed))
 	_ok("★装备文案写每次进化的属性, 生命值写成「最大生命值」", sf.contains("每次进化") and sf.contains("%d 最大生命值" % int(AE.PASSIVE_HP)), sf.substr(maxi(0, sf.find("每次进化")), 50))
 	_ok("★装备文案还讲得清最终造物在商店里选", sf.contains("最终造物"))
-	_ok("★灰字规则排在最末尾", sf.find("参与击杀：") > sf.find("每次进化") and sf.find("每次进化") > 0,
-		"规则 @%d 进化 @%d" % [sf.find("参与击杀："), sf.find("每次进化")])
+	_ok("★灰字规则排在最末尾", sf.find("只能持有") > sf.find("每次进化") and sf.find("每次进化") > 0,
+		"规则 @%d 进化 @%d" % [sf.find("只能持有"), sf.find("每次进化")])
+	## 参与击杀的定义并进白字(11-28 用户「融入到上面的白字描述中」), 灰字里不再单独解释
+	_ok("★参与击杀写在白字砍伐经验那一句里, 灰字没有「参与击杀：」", sf.contains("秒内被【斧头】命中过") and not sf.contains("参与击杀："))
 	## ★分母: 别的装备没被这段文案污染
 	var other: Dictionary = DataRegistry.phase2_equipment_by_id.get("p2eq_058", {})
 	_ok("★分母: 别的装备(058)的描述里没有斧头的字",
