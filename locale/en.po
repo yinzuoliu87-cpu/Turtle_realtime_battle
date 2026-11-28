@@ -9779,3 +9779,6 @@ msgstr "Golden Barrier: triggered"
 
 msgid "护盾 # 倍消耗龟能"
 msgstr "Shield #× Energy spent"
+
+msgid "每次充能 # 点"
+msgstr "Charge per attack #"

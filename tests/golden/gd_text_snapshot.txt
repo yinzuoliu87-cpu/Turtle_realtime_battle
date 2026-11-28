@@ -241,6 +241,7 @@ scripts/gamedata/equip_tier_labels.gd|lit|每枚回复 # 生命值
 scripts/gamedata/equip_tier_labels.gd|lit|每枚基础伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|每根伤害 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|每次中毒 # 层
+scripts/gamedata/equip_tier_labels.gd|lit|每次充能 # 点
 scripts/gamedata/equip_tier_labels.gd|lit|每次回复 #
 scripts/gamedata/equip_tier_labels.gd|lit|每次护盾 #
 scripts/gamedata/equip_tier_labels.gd|lit|每次破甲 #

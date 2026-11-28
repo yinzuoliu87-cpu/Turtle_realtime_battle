@@ -649,7 +649,7 @@ const PISTOL_LASER_FALLOFF := 0.5 # 首个之后的敌人受到的比例
 const REVOLVER_AMMO := 6      # 初始弹数 = 上限(同一个数)
 const REVOLVER_IV := 4.0      # 每几秒射一发(主场景 _EQ_CUSTOM_IV 引用本常量)
 const BLADE_FULL := 100.0        # 刃能满值
-const BLADE_PER_ATK := 20.0      # 每次攻击充能(11-28 逐件审用户: 不再随星级, 原 20/20/25)
+const BLADE_PER_ATK := [20.0, 25.0, 30.0]   # 每次攻击充能(11-28 逐件审用户: 只由攻击充能后改 20/25/30, 原 20/20/25)
 const BLADE_R_IN := 500.0        # 扇形带内半径(码)
 const BLADE_R_OUT := 800.0       # 扇形带外半径(码)
 const BLADE_ARC_DEG := 60.0      # 扇面全角(度)·判定用半角 = 它的一半
@@ -1632,7 +1632,7 @@ func _eq_on_hit(src: Dictionary, tgt: Dictionary, dmg: int, basic: bool = false,
 				##   技能命中不充能; 原来「同一时刻命中多名敌人第二名起减半」(BLADE_AOE_FACTOR)一起去掉
 				if not basic:
 					continue
-				_eq_charge(stt, "blade_energy", BLADE_PER_ATK, BLADE_FULL, func(): _eq_wide_blade(src, tgt, si))
+				_eq_charge(stt, "blade_energy", float(BLADE_PER_ATK[si]), BLADE_FULL, func(): _eq_wide_blade(src, tgt, si))
 			"p2eq_026":   # 雷电法杖(被动): 每段伤害为【法器法力条】充能 15(用户 2026-08-12 削弱: 原 25)
 				## ★★2026-08-31 用户:「雷电法杖也是改为普攻获得法力」—— 同 023 一道闸。
 				##   充能量原样不动(用户「不要补」)。技能伤害仍会经"造成伤害×0.1"那一路涨法力,
