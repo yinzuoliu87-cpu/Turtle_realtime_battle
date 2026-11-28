@@ -125,6 +125,10 @@ func _ts_advance_unit_timers(u: Dictionary, delta: float) -> void:
 	for b in u.get("buffs", []):
 		if b is Dictionary and float(b.get("until", 0.0)) > battle._t:
 			b["until"] = maxf(battle._t, float(b["until"]) - delta)
+	## 限时护盾每份的到期时刻(ShieldMath.shield_parts, 11-28)
+	for sp in u.get("shield_parts", []):
+		if sp is Array and float(sp[1]) > battle._t:
+			sp[1] = maxf(battle._t, float(sp[1]) - delta)
 	for d in u.get("dots", []):
 		if d is Dictionary and float(d.get("until", 0.0)) > battle._t:
 			d["until"] = maxf(battle._t, float(d["until"]) - delta)

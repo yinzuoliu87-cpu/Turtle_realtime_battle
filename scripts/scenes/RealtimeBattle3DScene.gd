@@ -6535,15 +6535,8 @@ func _on_basic_hit(u: Dictionary, tgt: Dictionary) -> void:
 
 func _tick_periodic_passive(u: Dictionary, delta: float) -> void:
 	u["_ptimer"] = u.get("_ptimer", 0.0) + delta
-	# --- 限时护盾原语: 到期清盾 (dur>0的盾; shield_until=0=永久不过期) ---
-	var _shu: float = float(u.get("shield_until", 0.0))
-	if _shu > 0.0 and _t >= _shu:
-		## ★只清【限时的那一份】。原写法是 `u["shield"] = 0.0` —— 一份 4 秒盾到期
-		##   会把身上所有护盾(含石龟嘲讽的永久盾)一起清掉。minf 兑齐防扣超。
-		var _std: float = minf(float(u.get("shield_timed", 0.0)), float(u.get("shield", 0.0)))
-		if _std > 0.0: u["shield"] = maxf(0.0, float(u["shield"]) - _std)
-		u["shield_timed"] = 0.0
-		u["shield_until"] = 0.0
+	# --- 限时护盾原语: 每份各自到期(ShieldMath.expire; 11-28 起一份一份记), 只清限时的、不碰永久盾 ---
+	ShieldMath.expire(u, _t)
 	# --- 泡泡盾: 到期 或 被打破(盾清零) → 爆裂对施法者全体敌2.0A魔法 (封板L435·防静默过期丢爆裂) ---
 	var _bbu: float = float(u.get("bubble_shield_until", 0.0))
 	if _bbu > 0.0 and (_t >= _bbu or float(u.get("shield", 0.0)) <= 0.0):

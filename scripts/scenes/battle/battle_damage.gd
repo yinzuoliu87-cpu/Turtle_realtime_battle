@@ -644,7 +644,7 @@ func _apply_damage_from(src: Dictionary, u: Dictionary, dmg: int, _col: Color, e
 			battle._lightning_sys._lightning_electric(u, src)   # ★走 _lightning_electric(满层即引爆)·10-16: 原来直接 _add_stack 只截断不引爆, 叠满 8 层后多出的层作废
 	# §AUDIO: 命中音 (暴击→hit-crit / 否则→hit-physical, 节流防多段刷屏); 护盾刚被打没→shield-break (真伤现在也能打盾→去掉 not raw).
 	if shield_before > 0.0 and u["shield"] <= 0.0:
-		u["shield_until"] = 0.0   # 盾被打空→清限时标记(防陈旧到期误清后续永久盾)
+		ShieldMath.clear_timed(u)   # 盾被打空→清限时记录(防陈旧到期误清后续永久盾)
 		battle._audio_sys._sfx_shield_break()
 	else:
 		battle._audio_sys._sfx_hit(was_crit, src, basic, str(_tl_re[1]))   # 普攻按来源出声 / 技能按技能 / 装备按装备(_tl_re[1] = 记账前的装备上下文; audio_system._sfx_hit 头注)
@@ -952,7 +952,8 @@ func _grant_shield(u: Dictionary, amt: float, dur: float = 0.0) -> void:
 		## ⚠ 已知近似: 破盾%(双头龟)/偷盾(斧头)/海胆衰减 这类**直接改 shield** 的路径
 		##   不走 ShieldMath.absorb, 不会同步减 timed ⇒ 那几条下的损失会记在永久那份头上。
 		##   到期处用 minf(timed, shield) 兑齐, 不会扣超; 没把每个写点都钩上是故意的(改动面不值)。
-		u["shield_timed"] = minf(float(u.get("shield_timed", 0.0)) + amt, float(u["shield"]))
+		## ★11-28: 每份限时盾各自到期(ShieldMath.add_timed), 不再共用一个到期时刻
+		ShieldMath.add_timed(u, amt, battle._t + dur)
 	var got = int(u["shield"] - sb)
 	u["_st_shield"] = float(u.get("_st_shield", 0)) + got   # §STATS: 实际获盾(同 _st_heal: 累计用 float, 否则每次调用丢掉小数)
 	EqSpearBatch.holy_store(u, float(got))   # 146 圣枪: 获得的任何护盾存进储能条

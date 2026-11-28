@@ -96,6 +96,7 @@ func _ready() -> void:
 
 	_g1_primitive()
 	_g2_perm_not_killed()
+	_g2e_each_part_expires()
 	_g3_jelly_012()
 	_g4_ironwall_016()
 	_g5_barnacle_021()
@@ -183,6 +184,42 @@ func _g2_perm_not_killed() -> void:
 	_expire(w)
 	_ok("②d 打穿限时那份后继续吃永久: 挨 80 ⇒ 到期后剩 70",
 		absf(float(w["shield"]) - 70.0) < 1.5, "盾 %.1f(应 70)" % float(w["shield"]))
+
+
+# ── ②e 每份限时盾各自到期(11-28 用户「通用护盾…持续四秒」) ─────────────────
+## 原来所有限时盾共用一个到期时刻、新盾把它往后推 ⇒ 4 秒内不断拿盾(074 每次攻击给盾)整池永远不过期。
+func _g2e_each_part_expires() -> void:
+	print("--- ②e 每份限时盾各自到期 ---")
+	var u: Dictionary = _mk("left", Vector2(-160, 80))
+	_s._units.clear()
+	_s._units.append(u)
+	var t0: float = float(_s._t)
+	_s._damage._grant_shield(u, 50.0, SPEC_SEC)
+	_s._t = t0 + 2.0
+	_s._tick_periodic_passive(u, 0.016)
+	_s._damage._grant_shield(u, 30.0, SPEC_SEC)
+	_ok("②e ★分母: 两份限时盾都进账(80)", absf(float(u["shield"]) - 80.0) < 0.5, "盾 %.1f" % float(u["shield"]))
+	_s._t = t0 + SPEC_SEC + 0.1
+	_s._tick_periodic_passive(u, 0.016)
+	_ok("②e ★★第一份到点只掉第一份: 剩 30(原来共用到期时刻 ⇒ 还是 80)", absf(float(u["shield"]) - 30.0) < 0.5,
+		"盾 %.1f(应 30)" % float(u["shield"]))
+	_s._t = t0 + 2.0 + SPEC_SEC + 0.1
+	_s._tick_periodic_passive(u, 0.016)
+	_ok("②e 第二份到点也没了", float(u["shield"]) < 0.01, "盾 %.1f" % float(u["shield"]))
+	## 挨打先吃先到期的那份: 50(早) + 30(晚), 挨 40 ⇒ 早那份剩 10, 它到期后剩 30
+	var v: Dictionary = _mk("left", Vector2(-200, 80))
+	var foe: Dictionary = _mk("right", Vector2(200, 80))
+	_s._units.clear()
+	_s._units.append_array([v, foe])
+	var t1: float = float(_s._t)
+	_s._damage._grant_shield(v, 50.0, SPEC_SEC)
+	_s._t = t1 + 2.0
+	_s._damage._grant_shield(v, 30.0, SPEC_SEC)
+	_s._damage._apply_damage_from(foe, v, 40, Color.WHITE, 0.0, true, true)
+	_s._t = t1 + SPEC_SEC + 0.1
+	_s._tick_periodic_passive(v, 0.016)
+	_ok("②e 挨打先吃先到期那份: 50 + 30 挨 40, 早那份到期后剩 30", absf(float(v["shield"]) - 30.0) < 1.5,
+		"盾 %.1f(应 30)" % float(v["shield"]))
 
 
 # ── ③ 012(海藻): 每 4 秒自盾, 该盾 4 秒 ────────────────────────────────
