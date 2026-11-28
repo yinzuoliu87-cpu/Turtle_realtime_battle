@@ -1436,7 +1436,7 @@ msgstr "Stacks applied to enemies by attacks. At max stacks it detonates, dealin
 msgid "破损"
 msgstr "Fracture"
 
-msgid "叠加在同一名敌人身上的层数，不会随时间衰减。达到最大层数后，此装备造成的伤害转为真实伤害。"
+msgid "叠加在同一名敌人身上的层数，不会随时间衰减。达到最大层数后，此装备造成的伤害转化为真实伤害。"
 msgstr "Stacks on a single enemy that don't decay. At max stacks, this item's damage becomes true damage."
 
 msgid "弓箭系叠加在敌人身上的层数，与弓箭羁绊共用同一份层数。"
@@ -1550,7 +1550,7 @@ msgstr "Urchin Shield"
 msgid "海胆每次受到伤害时叠加一层硬化，层数达到上限时为自身提供的护盾，随后在数秒内逐渐衰减。"
 msgstr "The urchin gains a Harden stack each time it takes damage. At max stacks it shields itself, and the shield decays over a few seconds."
 
-msgid "余烬施加的状态：期间该敌人受到的灼烧伤害全部转为真实伤害（不受魔抗减免）。对龟蛋的灼烧伤害会降低，数值见燃烧瓶。"
+msgid "余烬施加的状态：期间该敌人受到的灼烧伤害全部转化为真实伤害（不受魔抗减免）。对龟蛋的灼烧伤害会降低，数值见燃烧瓶。"
 msgstr "A status from Ember: Burn damage this enemy takes becomes true damage (not reduced by magic resist). Reduced against Turtle Eggs; see Molotov for values."
 
 msgid "靶子"
@@ -4682,7 +4682,7 @@ msgstr "The umbrella opens for {C:EqSpiritBatch.PARASOL_OPEN} seconds after bein
 msgid "每 {C:EquipTickSystem.SWORD_STORM_IV} 秒召出一排剑穿过全体敌人，各造成（70/100/400 + 80/130/400% 攻击力）物理伤害。"
 msgstr "Every {C:EquipTickSystem.SWORD_STORM_IV} seconds, summons a row of swords that pass through all enemies, each dealing (70/100/400 + 80/130/400% Attack) physical damage."
 
-msgid "攻击额外造成目标 2/2.5/3% 最大生命值的魔法伤害并施加破损，在 {C:EqSpiritBatch.BREACH_CAP} 层时转为真实伤害。"
+msgid "攻击额外造成目标 2/2.5/3% 最大生命值的魔法伤害并施加破损，在 {C:EqSpiritBatch.BREACH_CAP} 层时转化为真实伤害。"
 msgstr "Attacks deal bonus magic damage equal to 2/2.5/3% of the target's max health and apply Fracture. At {C:EqSpiritBatch.BREACH_CAP} stacks, this becomes true damage."
 
 msgid "释放技能后，下次攻击额外造成物理伤害并回复其中 {C:EqSpiritBatch.MANTIS_LEECH%}% 的生命值，伤害随技能消耗的龟能提高。"
@@ -4721,7 +4721,7 @@ msgstr "At the start of each battle, gives each ally a Cream Shield equal to 10/
 msgid "获得携带者最大生命值 50/80/120% 的终极护盾，护盾存在期间化身蛋糕礼盒并嘲讽敌人。"
 msgstr "Gains an Ultimate Shield equal to 50/80/120% of max health. While it holds, becomes a Cake Box and taunts enemies."
 
-msgid "每次攻击时，藤蔓小球射出一支藤蔓箭。藤蔓箭暴击时转为真实伤害并提升攻击速度。"
+msgid "每次攻击时，藤蔓小球射出一支藤蔓箭。藤蔓箭暴击时转化为真实伤害并提升攻击速度。"
 msgstr "Each attack, a vine orb fires a vine arrow. Critical vine arrows deal true damage and grant attack speed."
 
 msgid "每次攻击获得可无限叠加的护盾，并附带魔法伤害。"
@@ -4832,13 +4832,13 @@ msgstr "Healing received is reduced. See sources below for amounts. Multiple sou
 msgid "龟能不增长，解除后继续充能。"
 msgstr "Energy doesn't increase. Charging resumes when it ends."
 
-msgid "持续 {C:EquipSystem.EMBER_TRUEFIRE_SEC} 秒：受到的灼烧伤害转为真实伤害。"
+msgid "持续 {C:EquipSystem.EMBER_TRUEFIRE_SEC} 秒：受到的灼烧伤害转化为真实伤害。"
 msgstr "For {C:EquipSystem.EMBER_TRUEFIRE_SEC} seconds: Burn damage taken becomes true damage."
 
 msgid "每秒受到魔法伤害：每层 1 点。每秒造成伤害后层数变为 {C:CombatMath.STACK_DECAY%}%（向下取整），降到 0 层时消失。"
 msgstr "Takes magic damage each second: 1 per stack. After each tick, stacks drop to {C:CombatMath.STACK_DECAY%}% (rounded down) and the effect ends at 0."
 
-msgid "每层使受到的伤害 +{C:BowSynergySystem.CORRODE_PER_STACK%}%（随弓箭羁绊件数），上限 {C:BowSynergySystem.CORRODE_MAX} 层。满层时受到的伤害中 {C:BowSynergySystem.CORRODE_TRUE_PCT%}% 转为真实伤害。"
+msgid "每层使受到的伤害 +{C:BowSynergySystem.CORRODE_PER_STACK%}%（随弓箭羁绊件数），上限 {C:BowSynergySystem.CORRODE_MAX} 层。满层时受到的伤害中 {C:BowSynergySystem.CORRODE_TRUE_PCT%}% 转化为真实伤害。"
 msgstr "Each stack increases damage taken by {C:BowSynergySystem.CORRODE_PER_STACK%}% (scales with Bow count), up to {C:BowSynergySystem.CORRODE_MAX} stacks. At max stacks, {C:BowSynergySystem.CORRODE_TRUE_PCT%}% of damage taken becomes true damage."
 
 msgid "每层使每次受到的伤害额外附带 {C:LineSystem.INK_TRUE_PER_STACK%}% 的真实伤害，这部分无视减伤与护盾。上限 {C:LineSystem.INK_CAP} 层（墨水炸弹：{C:LineSystem.INK_CAP_BOMB} 层）。"
@@ -5168,7 +5168,7 @@ msgstr "On hit, applies Bleed stacks equal to 7.5/10/15% of Attack to the target
 msgid "每 {C:EquipTickSystem.BARNACLE_IV} 秒连接全队攻击力最高的友军，为该友军提供 60/110/180 点护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。该友军受到攻击或技能伤害时，实际伤害的 25/40/60% 转由携带者承受，不受其护甲与魔抗影响，可被其护盾吸收。\n同时为携带者和该友军提供 {C:EquipTickSystem.BARNACLE_ENERGY} 龟能与 {C:EquipTickSystem.BARNACLE_ASPD%}% 攻击速度，此效果可叠加，持续到本战场结束。"
 msgstr "Every {C:EquipTickSystem.BARNACLE_IV} seconds, tethers to the ally with the highest Attack and gives it a 60/110/180 shield for {C:BattleDamage.COMMON_SHIELD_SEC} seconds. When that ally takes attack or ability damage, the holder takes 25/40/60% of the actual damage instead, unaffected by the holder's Armor and Magic Resist but absorbable by its shields.\nAlso gives itself and that ally {C:EquipTickSystem.BARNACLE_ENERGY} Energy and {C:EquipTickSystem.BARNACLE_ASPD%}% attack speed, stacking until the battle ends."
 
-msgid "每 {C:EquipSystem.EMBER_IV} 秒向最近的敌人抛出一个火瓶，命中时造成 40/60/100 真实伤害，施加（20/35/60 + 10/15/20% 攻击力）层灼烧，并施加【真火】，持续 {C:EquipSystem.EMBER_TRUEFIRE_SEC} 秒。【真火】使目标受到的灼烧伤害转为真实伤害，对龟蛋的灼烧伤害降低 {C:EquipSystem.EMBER_TRUEFIRE_EGG_REDUCE}%。"
+msgid "每 {C:EquipSystem.EMBER_IV} 秒向最近的敌人抛出一个火瓶，命中时造成 40/60/100 真实伤害，施加（20/35/60 + 10/15/20% 攻击力）层灼烧，并施加【真火】，持续 {C:EquipSystem.EMBER_TRUEFIRE_SEC} 秒。【真火】使目标受到的灼烧伤害转化为真实伤害，对龟蛋的灼烧伤害降低 {C:EquipSystem.EMBER_TRUEFIRE_EGG_REDUCE}%。"
 msgstr "Every {C:EquipSystem.EMBER_IV} seconds, throws a fire flask at the nearest enemy. On hit, deals 40/60/100 true damage, applies (20/35/60 + 10/15/20% Attack) Burn, and applies [True Flame] for {C:EquipSystem.EMBER_TRUEFIRE_SEC} seconds. [True Flame] makes Burn damage the target takes true damage; Burn damage to Turtle Eggs is reduced by {C:EquipSystem.EMBER_TRUEFIRE_EGG_REDUCE}%."
 
 msgid "被动：攻击命中时额外施加（2/5/8 + 7/11/15% 攻击力）层灼烧。\n【法力】充满时，蓄力后朝敌方挥出一道火焰波，在 {C:EquipSystem.CORAL_ARC_DEG} 度扇形内推进，对扫过的敌人施加 40/60/90 层灼烧。\n<span style=\"color:#8a93a0\">攻击命中时回复 {C:EquipSystem.CORAL_MANA_PER_HIT} 点法力，火焰波施加的灼烧不回复法力。</span>"
@@ -5288,7 +5288,7 @@ msgstr "The umbrella opens after being closed for {C:EqSpiritBatch.PARASOL_IDLE}
 msgid "每 {C:EquipTickSystem.SWORD_STORM_IV} 秒召出一排剑穿过全体敌人，对每名敌人造成（70/100/400 + 80/130/400% 攻击力）物理伤害。"
 msgstr "Every {C:EquipTickSystem.SWORD_STORM_IV} seconds, summons a row of swords that pass through all enemies, dealing (70/100/400 + 80/130/400% Attack) physical damage to each."
 
-msgid "每次攻击命中时额外造成目标最大生命值 2/2.5/3% 的魔法伤害，并施加 1/1/2 层【破损】，单个目标最多叠加 {C:EqSpiritBatch.BREACH_CAP} 层，破损永久保留。\n目标已有 {C:EqSpiritBatch.BREACH_CAP} 层破损时，此伤害转为真实伤害。"
+msgid "每次攻击命中时额外造成目标最大生命值 2/2.5/3% 的魔法伤害，并施加 1/1/2 层【破损】，单个目标最多叠加 {C:EqSpiritBatch.BREACH_CAP} 层，破损永久保留。\n目标已有 {C:EqSpiritBatch.BREACH_CAP} 层破损时，此伤害转化为真实伤害。"
 msgstr "Each attack hit deals bonus magic damage equal to 2/2.5/3% of the target's max health and applies 1/1/2 [Fracture] stacks, up to {C:EqSpiritBatch.BREACH_CAP} per target. Fracture is permanent.\nOnce the target has {C:EqSpiritBatch.BREACH_CAP} Fracture stacks, this damage becomes true damage."
 
 msgid "释放技能后，下次攻击额外造成 60/90/140% 攻击力 + 3/5/9% 目标最大生命值的物理伤害，并回复此伤害 {C:EqSpiritBatch.MANTIS_LEECH%}% 的生命值。\n本次技能每消耗 1 点龟能，此伤害提高 {C:EqSpiritBatch.MANTIS_PER_ENERGY%}%。"
@@ -5327,7 +5327,7 @@ msgstr "At the start of each battle, gives every ally, including the holder, a [
 msgid "获得最大生命值 50/80/120% 的永久【终极护盾】。\n护盾存在时，携带者化为蛋糕礼盒：属性不变，射程变为近战，攻击与技能替换为礼盒效果。\n礼盒嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 双抗。攻击造成 {C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力物理伤害。技能召唤蛋糕法阵，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。\n终极护盾破碎时，携带者脱离礼盒。\n携带者阵亡时分裂出两个【蛋糕礼盒】。"
 msgstr "Gains a permanent [Ultimate Shield] equal to 50/80/120% of max health.\nWhile it holds, the holder becomes a Cake Box: stats unchanged, range becomes melee, and attacks and abilities are replaced by Cake Box effects.\nThe Cake Box taunts all nearby enemies and gains {C:EqFoodBatch.BOX_RES_PER_LOCKER} Armor and Magic Resist for each enemy targeting it. Attacks deal {C:EqFoodBatch.BOX_HIT_COEF%}% Attack as physical damage. Its ability summons a cake circle for {C:EqFoodBatch.BOX_FIELD_SEC} seconds that heals allies inside for {C:EqFoodBatch.BOX_FIELD_HEAL} and gives {C:EqFoodBatch.BOX_FIELD_ENERGY} Energy per second.\nWhen the Ultimate Shield breaks, the holder leaves the Cake Box.\nWhen the holder dies, it splits into two [Cake Box] summons."
 
-msgid "身上悬浮一颗藤蔓小球。\n每次攻击时，小球向随机敌人射出一支藤蔓箭，造成（15/23/30 + 30/40/60% 攻击力）物理伤害。\n藤蔓箭暴击时转为真实伤害，并使携带者获得 35/45/60% 攻击速度，持续 {C:EqBowBatch.VINE_ASPD_SEC} 秒。"
+msgid "身上悬浮一颗藤蔓小球。\n每次攻击时，小球向随机敌人射出一支藤蔓箭，造成（15/23/30 + 30/40/60% 攻击力）物理伤害。\n藤蔓箭暴击时转化为真实伤害，并使携带者获得 35/45/60% 攻击速度，持续 {C:EqBowBatch.VINE_ASPD_SEC} 秒。"
 msgstr "A vine orb floats beside the holder.\nEach attack, the orb fires a vine arrow at a random enemy, dealing (15/23/30 + 30/40/60% Attack) physical damage.\nA critical vine arrow deals true damage and grants the holder 35/45/60% attack speed for {C:EqBowBatch.VINE_ASPD_SEC} seconds."
 
 msgid "每次攻击获得（9/16/25 + 2.5/3.5/4.5% 最大生命值）护盾，可无限叠加。每次攻击还附带 15/30/50 魔法伤害。"
@@ -5756,7 +5756,7 @@ msgstr "Ice Turtle gives all allies, including itself, a ({C:IceSystem.TEAM_SHIE
 msgid "忍者龟斩击目标，造成（{C:NinjaSystem.SLASH_ATK_COEF%}%×攻击力({ATK}) = {N:NinjaSystem.SLASH_ATK_COEF*ATK}）物理伤害并施加（{C:NinjaSystem.SLASH_BLEED_ATK%}%×攻击力({ATK}) = {E:NinjaSystem.SLASH_BLEED_ATK*ATK}）层流血，暴击时转而施加（{C:NinjaSystem.SLASH_BLEED_ATK_CRIT%}%×攻击力({ATK}) = {E:NinjaSystem.SLASH_BLEED_ATK_CRIT*ATK}）层。"
 msgstr "Ninja Turtle slashes the target, dealing ({C:NinjaSystem.SLASH_ATK_COEF%}% × Attack ({ATK}) = {N:NinjaSystem.SLASH_ATK_COEF*ATK}) physical damage and applying ({C:NinjaSystem.SLASH_BLEED_ATK%}% × Attack ({ATK}) = {E:NinjaSystem.SLASH_BLEED_ATK*ATK}) Bleed, or ({C:NinjaSystem.SLASH_BLEED_ATK_CRIT%}% × Attack ({ATK}) = {E:NinjaSystem.SLASH_BLEED_ATK_CRIT*ATK}) on a crit."
 
-msgid "被动：忍者龟获得 {C:NinjaSystem.FOOT_DODGE%}% 闪避和 {C:NinjaSystem.FOOT_CRIT%}% 暴击率。\n\n主动：忍者龟向目标投掷手里剑，造成（{C:NinjaSystem.SHURIKEN_COEF%}%×攻击力({ATK}) = {N:NinjaSystem.SHURIKEN_COEF*ATK}）物理伤害。暴击时其中 {E:NinjaSystem.SHURIKEN_TRUE_BASE+NinjaSystem.SHURIKEN_TRUE_PER_LV*LV}% =（{C:NinjaSystem.SHURIKEN_TRUE_LV1}% - {C:NinjaSystem.SHURIKEN_TRUE_LVMAX}%，随等级提升）转为真实伤害。"
+msgid "被动：忍者龟获得 {C:NinjaSystem.FOOT_DODGE%}% 闪避和 {C:NinjaSystem.FOOT_CRIT%}% 暴击率。\n\n主动：忍者龟向目标投掷手里剑，造成（{C:NinjaSystem.SHURIKEN_COEF%}%×攻击力({ATK}) = {N:NinjaSystem.SHURIKEN_COEF*ATK}）物理伤害。暴击时其中 {E:NinjaSystem.SHURIKEN_TRUE_BASE+NinjaSystem.SHURIKEN_TRUE_PER_LV*LV}% =（{C:NinjaSystem.SHURIKEN_TRUE_LV1}% - {C:NinjaSystem.SHURIKEN_TRUE_LVMAX}%，随等级提升）转化为真实伤害。"
 msgstr "Passive: Ninja Turtle gains {C:NinjaSystem.FOOT_DODGE%}% Dodge and {C:NinjaSystem.FOOT_CRIT%}% Crit Chance.\n\nActive: Ninja Turtle throws a shuriken at the target, dealing ({C:NinjaSystem.SHURIKEN_COEF%}% × Attack ({ATK}) = {N:NinjaSystem.SHURIKEN_COEF*ATK}) physical damage. On a crit, {E:NinjaSystem.SHURIKEN_TRUE_BASE+NinjaSystem.SHURIKEN_TRUE_PER_LV*LV}% of it (= {C:NinjaSystem.SHURIKEN_TRUE_LV1}% – {C:NinjaSystem.SHURIKEN_TRUE_LVMAX}%, rising with level) becomes true damage."
 
 msgid "忍者龟扔出炸弹，对落点附近的敌人造成（{C:NinjaSystem.BOMB_ATK_COEF%}%×攻击力({ATK}) = {N:NinjaSystem.BOMB_ATK_COEF*ATK}）物理伤害并使其护甲降低 {C:NinjaSystem.BOMB_DEF_DOWN%}%，持续 {C:RealtimeBattle3DScene.BUFF_SEC} 秒。"
@@ -5945,7 +5945,7 @@ msgstr "Ninja Turtle gains {C:NinjaSystem.INSTINCT_CRIT%}% Crit Chance, {C:Ninja
 msgid "忍者龟斩击目标，造成 {N:NinjaSystem.SLASH_ATK_COEF*ATK} 物理伤害并施加 {E:NinjaSystem.SLASH_BLEED_ATK*ATK} 层流血，暴击时转而施加 {E:NinjaSystem.SLASH_BLEED_ATK_CRIT*ATK} 层。"
 msgstr "Ninja Turtle slashes the target, dealing {N:NinjaSystem.SLASH_ATK_COEF*ATK} physical damage and applying {E:NinjaSystem.SLASH_BLEED_ATK*ATK} Bleed, or {E:NinjaSystem.SLASH_BLEED_ATK_CRIT*ATK} on a crit."
 
-msgid "被动：忍者龟获得 {C:NinjaSystem.FOOT_DODGE%}% 闪避和 {C:NinjaSystem.FOOT_CRIT%}% 暴击率。\n\n主动：忍者龟向目标投掷手里剑，造成 {N:NinjaSystem.SHURIKEN_COEF*ATK} 物理伤害。暴击时其中 {E:NinjaSystem.SHURIKEN_TRUE_BASE+NinjaSystem.SHURIKEN_TRUE_PER_LV*LV}% 转为真实伤害。"
+msgid "被动：忍者龟获得 {C:NinjaSystem.FOOT_DODGE%}% 闪避和 {C:NinjaSystem.FOOT_CRIT%}% 暴击率。\n\n主动：忍者龟向目标投掷手里剑，造成 {N:NinjaSystem.SHURIKEN_COEF*ATK} 物理伤害。暴击时其中 {E:NinjaSystem.SHURIKEN_TRUE_BASE+NinjaSystem.SHURIKEN_TRUE_PER_LV*LV}% 转化为真实伤害。"
 msgstr "Passive: Ninja Turtle gains {C:NinjaSystem.FOOT_DODGE%}% Dodge and {C:NinjaSystem.FOOT_CRIT%}% Crit Chance.\n\nActive: Ninja Turtle throws a shuriken at the target, dealing {N:NinjaSystem.SHURIKEN_COEF*ATK} physical damage. On a crit, {E:NinjaSystem.SHURIKEN_TRUE_BASE+NinjaSystem.SHURIKEN_TRUE_PER_LV*LV}% of it becomes true damage."
 
 msgid "忍者龟扔出炸弹，对落点附近的敌人造成 {N:NinjaSystem.BOMB_ATK_COEF*ATK} 物理伤害并使其护甲降低 {C:NinjaSystem.BOMB_DEF_DOWN%}%，持续 {C:RealtimeBattle3DScene.BUFF_SEC} 秒。"

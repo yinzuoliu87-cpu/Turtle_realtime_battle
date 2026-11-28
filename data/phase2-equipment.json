@@ -258,7 +258,7 @@
     "baseStats1": "+攻8/15/25·+10%龟能充能速率",
     "shopAvailable": 1,
     "emoji": "🔮",
-    "effectDesc1": "每 {C:EquipSystem.EMBER_IV} 秒向最近的敌人抛出一个火瓶，命中时造成 40/60/100 真实伤害，施加（20/35/60 + 10/15/20% 攻击力）层灼烧，并施加【真火】，持续 {C:EquipSystem.EMBER_TRUEFIRE_SEC} 秒。【真火】使目标受到的灼烧伤害转为真实伤害，对龟蛋的灼烧伤害降低 {C:EquipSystem.EMBER_TRUEFIRE_EGG_REDUCE}%。",
+    "effectDesc1": "每 {C:EquipSystem.EMBER_IV} 秒向最近的敌人抛出一个火瓶，命中时造成 40/60/100 真实伤害，施加（20/35/60 + 10/15/20% 攻击力）层灼烧，并施加【真火】，持续 {C:EquipSystem.EMBER_TRUEFIRE_SEC} 秒。【真火】使目标受到的灼烧伤害转化为真实伤害，对龟蛋的灼烧伤害降低 {C:EquipSystem.EMBER_TRUEFIRE_EGG_REDUCE}%。",
     "effectDesc3": "",
     "img": "equip/ember-flask.png",
     "effectBrief": "每 {C:EquipSystem.EMBER_IV} 秒抛出火瓶，造成 40/60/100 真实伤害并施加真火，持续 {C:EquipSystem.EMBER_TRUEFIRE_SEC} 秒。"
@@ -725,10 +725,10 @@
     "baseStats1": "+射程50·+攻速15/30/50%",
     "shopAvailable": 1,
     "emoji": "🐌",
-    "effectDesc1": "每次攻击命中时额外造成目标最大生命值 2/2.5/3% 的魔法伤害，并施加 1/1/2 层【破损】，单个目标最多叠加 {C:EqSpiritBatch.BREACH_CAP} 层，破损永久保留。\n目标已有 {C:EqSpiritBatch.BREACH_CAP} 层破损时，此伤害转为真实伤害。",
+    "effectDesc1": "每次攻击命中时额外造成目标最大生命值 2/2.5/3% 的魔法伤害，并施加 1/1/2 层【破损】，单个目标最多叠加 {C:EqSpiritBatch.BREACH_CAP} 层，破损永久保留。\n目标已有 {C:EqSpiritBatch.BREACH_CAP} 层破损时，此伤害转化为真实伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_061.png",
-    "effectBrief": "攻击额外造成目标 2/2.5/3% 最大生命值的魔法伤害并施加破损，在 {C:EqSpiritBatch.BREACH_CAP} 层时转为真实伤害。"
+    "effectBrief": "攻击额外造成目标 2/2.5/3% 最大生命值的魔法伤害并施加破损，在 {C:EqSpiritBatch.BREACH_CAP} 层时转化为真实伤害。"
   },
   {
     "id": "p2eq_062",
@@ -869,10 +869,10 @@
     "baseStats1": "+暴击10/18/30%·+射程50/70/100",
     "shopAvailable": 1,
     "emoji": "🏹",
-    "effectDesc1": "身上悬浮一颗藤蔓小球。\n每次攻击时，小球向随机敌人射出一支藤蔓箭，造成（15/23/30 + 30/40/60% 攻击力）物理伤害。\n藤蔓箭暴击时转为真实伤害，并使携带者获得 35/45/60% 攻击速度，持续 {C:EqBowBatch.VINE_ASPD_SEC} 秒。",
+    "effectDesc1": "身上悬浮一颗藤蔓小球。\n每次攻击时，小球向随机敌人射出一支藤蔓箭，造成（15/23/30 + 30/40/60% 攻击力）物理伤害。\n藤蔓箭暴击时转化为真实伤害，并使携带者获得 35/45/60% 攻击速度，持续 {C:EqBowBatch.VINE_ASPD_SEC} 秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_073.png",
-    "effectBrief": "每次攻击时，藤蔓小球射出一支藤蔓箭。藤蔓箭暴击时转为真实伤害并提升攻击速度。"
+    "effectBrief": "每次攻击时，藤蔓小球射出一支藤蔓箭。藤蔓箭暴击时转化为真实伤害并提升攻击速度。"
   },
   {
     "id": "p2eq_074",

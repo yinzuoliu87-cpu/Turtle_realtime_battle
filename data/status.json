@@ -137,14 +137,14 @@
     "name": "真火",
     "iconKey": "status-true-fire",
     "category": "debuff",
-    "desc": "持续 {C:EquipSystem.EMBER_TRUEFIRE_SEC} 秒：受到的灼烧伤害转为真实伤害。"
+    "desc": "持续 {C:EquipSystem.EMBER_TRUEFIRE_SEC} 秒：受到的灼烧伤害转化为真实伤害。"
   },
   {
     "id": "corrode",
     "name": "腐蚀",
     "iconKey": "status-corrode",
     "category": "debuff",
-    "desc": "每层使受到的伤害 +{C:BowSynergySystem.CORRODE_PER_STACK%}%（随弓箭羁绊件数），上限 {C:BowSynergySystem.CORRODE_MAX} 层。满层时受到的伤害中 {C:BowSynergySystem.CORRODE_TRUE_PCT%}% 转为真实伤害。"
+    "desc": "每层使受到的伤害 +{C:BowSynergySystem.CORRODE_PER_STACK%}%（随弓箭羁绊件数），上限 {C:BowSynergySystem.CORRODE_MAX} 层。满层时受到的伤害中 {C:BowSynergySystem.CORRODE_TRUE_PCT%}% 转化为真实伤害。"
   },
   {
     "id": "ink",
