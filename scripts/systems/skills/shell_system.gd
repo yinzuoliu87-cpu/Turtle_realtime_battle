@@ -59,6 +59,8 @@ const BURN_ATK_MULT := 0.1          # 暗影火道: 每次灼烧层数 = ×ATK
 ##   存 0.8 的话 {C:...%} 渲染出来是 80, 文案就得手写 20 ⇒ 又是一个没人验的字面量。
 const BURN_SLOW_PCT := 0.2          # 暗影火道: 减速比例
 const BURN_SLOW_MULT := 1.0 - BURN_SLOW_PCT   # 移速乘数(由上面推导, 不另存一份)
+const BURN_CHILL_ASPD := 0.25       # 暗影火道冰寒(全游戏统一一套): 攻击速度降低(11-28 冰寒统一: 原来只减移速)
+const BURN_CHILL_ASPD_MULT := 1.0 - BURN_CHILL_ASPD
 ## 火道每一处的持续时长 = 次数 × 每次间隔。**推导出来**, 不手写第二份。
 const BURN_LIFE := BURN_TICKS * BURN_TICK_SEC
 
@@ -278,7 +280,7 @@ func _sk_shell_shadow_dive(u: Dictionary, tgt) -> void:
 				if s > s_hi or s <= s_lo: continue
 				if DetMath.dist(o["pos"], start + dir * s) > half_w: continue
 				battle._damage._apply_dot_stacks(o, "burn", maxi(1, int(round(u["atk"] * BURN_ATK_MULT))), u)
-				battle._damage.apply_chill(o, BURN_SLOW_MULT, 1.0, BURN_TICK_SEC)
+				battle._damage.apply_chill(o, BURN_SLOW_MULT, BURN_CHILL_ASPD_MULT, BURN_TICK_SEC)
 		battle._pending_shots.append({"delay": T, "fn": fn, "src": u})
 
 

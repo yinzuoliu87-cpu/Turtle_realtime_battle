@@ -29,8 +29,10 @@ const REGEN_SHIELD_SEC := 4.0    # 盾持续(秒)
 const SMACK_ATK_COEF := 1.0      # ×ATK 物理
 const SMACK_STUN := 0.5          # 眩晕(秒)
 const SMACK_CHILL_SEC := 4.0     # 冰寒持续(秒)
-const SMACK_CHILL_DOWN := 0.20   # 冰寒: 攻击力与移速 各降低
+const SMACK_CHILL_DOWN := 0.20   # 冰寒(全游戏统一一套): 移动速度降低(11-28 冰寒统一: 原「攻击力与移速各降 20%」)
 const SMACK_CHILL_MULT := 1.0 - SMACK_CHILL_DOWN   # 推导: 移速倍率
+const SMACK_CHILL_ASPD := 0.25   # 冰寒(全游戏统一一套): 攻击速度降低
+const SMACK_CHILL_ASPD_MULT := 1.0 - SMACK_CHILL_ASPD
 const SPIKE_RADIUS := 300.0     # 预警圈半径(码)·同时是伤害判定半径, 现在只存一份
 const SPIKE_WINDUP := 0.6       # 蓄力(秒)
 const SPIKE_ATK_COEF := 0.9     # ×ATK 物理
@@ -186,8 +188,7 @@ func _sk_bamboo_smack(u: Dictionary, tgt) -> void:              # 竹叶龟·竹
 	battle._damage._apply_damage_from(u, far, battle._atk_dmg(u, SMACK_ATK_COEF, far), Color("#39d353"))
 	if not far.get("_eggImmune", false):                        # 蛋/免控只吃伤
 		battle._damage._stun(far, SMACK_STUN, "_sk_bamboo_smack")
-		battle._damage._buff(far, "atk", -SMACK_CHILL_DOWN, true, SMACK_CHILL_SEC)                     # 冰寒-20%攻4秒
-		battle._damage.apply_chill(far, SMACK_CHILL_MULT, 1.0, SMACK_CHILL_SEC)   # 冰寒-20%移速4秒
+		battle._damage.apply_chill(far, SMACK_CHILL_MULT, SMACK_CHILL_ASPD_MULT, SMACK_CHILL_SEC)   # 冰寒 -20%移速 -25%攻速 4秒(统一一套, 不再降攻击力)
 		battle._hitstop_force(0.05)                                            # 抓住瞬间小顿(用户2026-07-11: 拽住得顿一下) —— 11-04 战斗顿帧全删, 唯独这处是用户点名要的
 		var ff = far
 		var uu = u

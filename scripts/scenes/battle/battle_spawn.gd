@@ -677,9 +677,9 @@ func _apply_spawn_passive_one(u: Dictionary) -> void:
 			battle._ice_sys._ice_chill_vfx(u["pos"], true, str(u.get("side", "")))     # 寒冰自身登场寒爆(大)
 			battle._vfx._flash(u, Color(0.6, 0.86, 1.0))   # 自身蓝闪
 			for o in battle._targeting._enemies_of(u):
-				o["spd_aspd_mult"] = IceSystem.AURA_MULT   # -30% 攻速
+				o["spd_aspd_mult"] = IceSystem.AURA_CHILL_ASPD_MULT   # 冰寒 -25% 攻速(11-28 冰寒统一)
 				o["spd_echarge_mult"] = IceSystem.AURA_MULT   # -30% 龟能充能速度
-				o["spd_move_mult"] = IceSystem.AURA_MULT   # -30% 移速
+				o["spd_move_mult"] = IceSystem.AURA_CHILL_MOVE_MULT   # 冰寒 -20% 移速(11-28 冰寒统一)
 				o["spd_dbf_until"] = battle._t + IceSystem.AURA_SEC   # 登场全场敌减速【12秒】(用户2026-07-11: 原永久改12秒)
 				battle._ice_sys._ice_chill_vfx(o["pos"], false, str(u.get("side", "")))        # 敌人寒气蓝环(描边 = 施放的寒冰那一方)
 				battle._vfx._flash(o, Color(0.6, 0.86, 1.0))   # 敌蓝闪

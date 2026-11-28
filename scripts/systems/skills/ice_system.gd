@@ -228,8 +228,12 @@ const FREEZE_STUN_SEC := 2.5        # 冰封: 满 ICICLE_MAX 层冰柱时额外�
 ## 【寒域(登场被动)】全场敌方三项减速 + 对火系增伤 + 自身免疫灼烧。
 ## ★三个 0.7 原来是三行裸字面量(减速后的【倍率】), 文案说的却是"降低 30%" ——
 ##   存语义值(降幅), 倍率现推, 免得两边各说各的。
-const AURA_SLOW := 0.30         # 攻速 / 龟能充能 / 移速 各降低
+const AURA_SLOW := 0.30         # 龟能充能速度降低(11-28 冰寒统一: 攻速 / 移速改走统一冰寒, 原来三项都 30%)
 const AURA_MULT := 1.0 - AURA_SLOW   # 推导: 代码要的倍率
+const AURA_CHILL_MOVE := 0.20    # 冰寒(全游戏统一一套): 移动速度降低
+const AURA_CHILL_ASPD := 0.25    # 冰寒(全游戏统一一套): 攻击速度降低
+const AURA_CHILL_MOVE_MULT := 1.0 - AURA_CHILL_MOVE
+const AURA_CHILL_ASPD_MULT := 1.0 - AURA_CHILL_ASPD
 const AURA_SEC := 12.0          # 减速持续(秒)·用户 2026-07-11 从永久改成 12 秒
 const AURA_VS_FIRE := 0.20      # 对熔岩/凤凰的额外增伤
 ## 【028 冰冻药剂】(原名冰霜冻露瓶, 用户 2026-10-08 改名) 抛冰瓶砸最近敌: 魔法伤 + 击退 + 冰寒减速减攻速。

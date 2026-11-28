@@ -109,7 +109,7 @@
     "name": "冰寒",
     "iconKey": "status-chilled",
     "category": "debuff",
-    "desc": "降低移动速度、攻击速度、龟能充能速度中的一项或多项，降幅见下方来源。"
+    "desc": "降低移动速度与攻击速度，降幅见下方来源。"
   },
   {
     "id": "slow",

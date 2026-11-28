@@ -12,8 +12,10 @@ const PRISM_PROC_SEC := 5.0
 const PRISM_LIFESTEAL := 0.10    # 橙: 全队 + 生命偷取
 const PRISM_BUFF_SEC := 5.0      # 橙/青/紫 的持续(秒)
 const PRISM_BURN_COEF := 0.67    # 黄: 随机敌灼烧层数 = ×ATK
-const PRISM_CHILL_DOWN := 0.30   # 青: 冰寒降低攻速(语义值)
+const PRISM_CHILL_DOWN := 0.25   # 青: 冰寒(全游戏统一一套)降低攻速(11-28 冰寒统一: 原 30%, 不减移速)
 const PRISM_CHILL_ASPD := 1.0 - PRISM_CHILL_DOWN   # 推导: 代码要的剩余倍率
+const PRISM_CHILL_MOVE := 0.20   # 青: 冰寒(全游戏统一一套)降低移速
+const PRISM_CHILL_MOVE_MULT := 1.0 - PRISM_CHILL_MOVE
 const PRISM_SHIELD_SCALE := 1.0     # 棱镜护盾: 每人 ×ATK 护盾 (0.65→1.0)
 ## 【全色风暴】自身周围的持续区域, 每跳打伤害 + 削双抗 + 治友军。
 const STORM_SEC := 4.0              # 风暴持续(秒)·期间锁龟能不被打断
@@ -77,7 +79,7 @@ func _rainbow_enh_prism_proc(u: Dictionary) -> void:          # 强化棱镜4色
 		2:
 			if not es.is_empty():
 				var t2 = es[battle._battle_rng.randi() % es.size()]
-				battle._damage.apply_chill(t2, 1.0, PRISM_CHILL_ASPD, PRISM_BUFF_SEC)   # 冰寒-30%攻速5秒(走统一入口: 原来直接覆盖, 会把别人给的移速冰寒续上 5 秒)
+				battle._damage.apply_chill(t2, PRISM_CHILL_MOVE_MULT, PRISM_CHILL_ASPD, PRISM_BUFF_SEC)   # 冰寒-30%攻速5秒(走统一入口: 原来直接覆盖, 会把别人给的移速冰寒续上 5 秒)
 		3:
 			if not es.is_empty():
 				var t3 = es[battle._battle_rng.randi() % es.size()]

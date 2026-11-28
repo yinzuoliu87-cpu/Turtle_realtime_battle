@@ -235,8 +235,8 @@
         "power": 0,
         "pierce": 0,
         "cd": 0,
-        "brief": "竹叶龟伸出竹藤钩住全场最远的敌人，造成 {N:BambooSystem.SMACK_ATK_COEF*ATK} 物理伤害并眩晕 {C:BambooSystem.SMACK_STUN} 秒，同时将其拉拽到自己身前。\n被钩中的敌人陷入冰寒，攻击力和移动速度各降低 {C:BambooSystem.SMACK_CHILL_DOWN%}%，持续 {C:BambooSystem.SMACK_CHILL_SEC} 秒。",
-        "detail": "竹叶龟伸出一条竹藤，钩住全场最远的敌人，造成 {N:BambooSystem.SMACK_ATK_COEF*ATK} 物理伤害、眩晕 {C:BambooSystem.SMACK_STUN} 秒，并将其拉至竹叶龟身前。\n同时施加冰寒，使其攻击力和移动速度各降低 {C:BambooSystem.SMACK_CHILL_DOWN%}%，持续 {C:BambooSystem.SMACK_CHILL_SEC} 秒。\n<span style=\"color:#8a93a0\">龟蛋免疫控制，仅受到伤害。</span>",
+        "brief": "竹叶龟伸出竹藤钩住全场最远的敌人，造成 {N:BambooSystem.SMACK_ATK_COEF*ATK} 物理伤害并眩晕 {C:BambooSystem.SMACK_STUN} 秒，同时将其拉拽到自己身前。\n被钩中的敌人陷入冰寒，移动速度降低 {C:BambooSystem.SMACK_CHILL_DOWN%}%、攻击速度降低 {C:BambooSystem.SMACK_CHILL_ASPD%}%，持续 {C:BambooSystem.SMACK_CHILL_SEC} 秒。",
+        "detail": "竹叶龟伸出一条竹藤，钩住全场最远的敌人，造成 {N:BambooSystem.SMACK_ATK_COEF*ATK} 物理伤害、眩晕 {C:BambooSystem.SMACK_STUN} 秒，并将其拉至竹叶龟身前。\n同时施加冰寒，使其移动速度降低 {C:BambooSystem.SMACK_CHILL_DOWN%}%、攻击速度降低 {C:BambooSystem.SMACK_CHILL_ASPD%}%，持续 {C:BambooSystem.SMACK_CHILL_SEC} 秒。\n<span style=\"color:#8a93a0\">龟蛋免疫控制，仅受到伤害。</span>",
         "energyCost": 120
       },
       {
@@ -356,8 +356,8 @@
       "name": "寒域",
       "atkDownPct": 20,
       "atkDownTurns": 6,
-      "brief": "寒冰龟登场时使全场敌人的攻击速度、龟能充能速度和移动速度降低 {C:IceSystem.AURA_SLOW%}%，持续 {C:IceSystem.AURA_SEC} 秒。\n寒冰龟的攻击和技能对熔岩龟和凤凰龟造成的伤害提升 {C:IceSystem.AURA_VS_FIRE%}%，并免疫灼烧。",
-      "desc": "寒冰龟登场时使全场敌人的攻击速度、龟能充能速度和移动速度降低 {C:IceSystem.AURA_SLOW%}%，持续 {C:IceSystem.AURA_SEC} 秒。\n寒冰龟的攻击和技能对熔岩龟和凤凰龟造成的伤害提升 {C:IceSystem.AURA_VS_FIRE%}%，并免疫灼烧。"
+      "brief": "寒冰龟登场时使全场敌人陷入冰寒，移动速度降低 {C:IceSystem.AURA_CHILL_MOVE%}%、攻击速度降低 {C:IceSystem.AURA_CHILL_ASPD%}%，并使其龟能充能速度降低 {C:IceSystem.AURA_SLOW%}%，持续 {C:IceSystem.AURA_SEC} 秒。\n寒冰龟的攻击和技能对熔岩龟和凤凰龟造成的伤害提升 {C:IceSystem.AURA_VS_FIRE%}%，并免疫灼烧。",
+      "desc": "寒冰龟登场时使全场敌人陷入冰寒，移动速度降低 {C:IceSystem.AURA_CHILL_MOVE%}%、攻击速度降低 {C:IceSystem.AURA_CHILL_ASPD%}%，并使其龟能充能速度降低 {C:IceSystem.AURA_SLOW%}%，持续 {C:IceSystem.AURA_SEC} 秒。\n寒冰龟的攻击和技能对熔岩龟和凤凰龟造成的伤害提升 {C:IceSystem.AURA_VS_FIRE%}%，并免疫灼烧。"
     },
     "skillPool": [
       {
@@ -986,8 +986,8 @@
         "pierce": 0,
         "cd": 0,
         "aoe": true,
-        "brief": "被动：彩虹龟每 {C:RainbowSystem.PRISM_PROC_SEC} 秒随机触发以下一种效果：\n橙色：全体友军获得 {C:RainbowSystem.PRISM_LIFESTEAL%}% 生命偷取，持续 {C:RainbowSystem.PRISM_BUFF_SEC} 秒。\n黄色：对一名随机敌人施加 {E:RainbowSystem.PRISM_BURN_COEF*ATK} 层灼烧。\n青色：使一名随机敌人的攻击速度降低 {C:RainbowSystem.PRISM_CHILL_DOWN%}%，持续 {C:RainbowSystem.PRISM_BUFF_SEC} 秒。\n紫色：对一名随机敌人施加诅咒，持续 {C:RainbowSystem.PRISM_BUFF_SEC} 秒，每秒造成目标 {C:BattleDamage.CURSE_HP_PCT%}% 最大生命值的真实伤害。\n\n主动：彩虹龟射出一道彩虹光，从自身开始在友军与敌人之间交替弹射 {C:RainbowSystem.REFLECT_BOUNCES} 次，命中友军时回复 {E:RainbowSystem.REFLECT_COEF*ATK} 生命值，命中敌人时造成 {M:RainbowSystem.REFLECT_COEF*ATK} 魔法伤害。",
-        "detail": "被动：彩虹龟每 {C:RainbowSystem.PRISM_PROC_SEC} 秒随机触发以下一种效果：\n橙色：全体友军获得 {C:RainbowSystem.PRISM_LIFESTEAL%}% 生命偷取，持续 {C:RainbowSystem.PRISM_BUFF_SEC} 秒。\n黄色：对一名随机敌人施加 {E:RainbowSystem.PRISM_BURN_COEF*ATK} 层灼烧。\n青色：使一名随机敌人的攻击速度降低 {C:RainbowSystem.PRISM_CHILL_DOWN%}%，持续 {C:RainbowSystem.PRISM_BUFF_SEC} 秒。\n紫色：对一名随机敌人施加诅咒，持续 {C:RainbowSystem.PRISM_BUFF_SEC} 秒，每秒造成目标 {C:BattleDamage.CURSE_HP_PCT%}% 最大生命值的真实伤害。\n\n主动：彩虹龟射出一道彩虹光，从自身开始在友军与敌人之间交替弹射 {C:RainbowSystem.REFLECT_BOUNCES} 次，命中友军时回复（{C:RainbowSystem.REFLECT_COEF%}%×攻击力({ATK}) = {E:RainbowSystem.REFLECT_COEF*ATK}）生命值，命中敌人时造成（{C:RainbowSystem.REFLECT_COEF%}%×攻击力({ATK}) = {M:RainbowSystem.REFLECT_COEF*ATK}）魔法伤害。\n<span style=\"color:#8a93a0\">弹射途中彩虹龟被控制则剩余弹射取消。</span>",
+        "brief": "被动：彩虹龟每 {C:RainbowSystem.PRISM_PROC_SEC} 秒随机触发以下一种效果：\n橙色：全体友军获得 {C:RainbowSystem.PRISM_LIFESTEAL%}% 生命偷取，持续 {C:RainbowSystem.PRISM_BUFF_SEC} 秒。\n黄色：对一名随机敌人施加 {E:RainbowSystem.PRISM_BURN_COEF*ATK} 层灼烧。\n青色：使一名随机敌人陷入冰寒，移动速度降低 {C:RainbowSystem.PRISM_CHILL_MOVE%}%、攻击速度降低 {C:RainbowSystem.PRISM_CHILL_DOWN%}%，持续 {C:RainbowSystem.PRISM_BUFF_SEC} 秒。\n紫色：对一名随机敌人施加诅咒，持续 {C:RainbowSystem.PRISM_BUFF_SEC} 秒，每秒造成目标 {C:BattleDamage.CURSE_HP_PCT%}% 最大生命值的真实伤害。\n\n主动：彩虹龟射出一道彩虹光，从自身开始在友军与敌人之间交替弹射 {C:RainbowSystem.REFLECT_BOUNCES} 次，命中友军时回复 {E:RainbowSystem.REFLECT_COEF*ATK} 生命值，命中敌人时造成 {M:RainbowSystem.REFLECT_COEF*ATK} 魔法伤害。",
+        "detail": "被动：彩虹龟每 {C:RainbowSystem.PRISM_PROC_SEC} 秒随机触发以下一种效果：\n橙色：全体友军获得 {C:RainbowSystem.PRISM_LIFESTEAL%}% 生命偷取，持续 {C:RainbowSystem.PRISM_BUFF_SEC} 秒。\n黄色：对一名随机敌人施加 {E:RainbowSystem.PRISM_BURN_COEF*ATK} 层灼烧。\n青色：使一名随机敌人陷入冰寒，移动速度降低 {C:RainbowSystem.PRISM_CHILL_MOVE%}%、攻击速度降低 {C:RainbowSystem.PRISM_CHILL_DOWN%}%，持续 {C:RainbowSystem.PRISM_BUFF_SEC} 秒。\n紫色：对一名随机敌人施加诅咒，持续 {C:RainbowSystem.PRISM_BUFF_SEC} 秒，每秒造成目标 {C:BattleDamage.CURSE_HP_PCT%}% 最大生命值的真实伤害。\n\n主动：彩虹龟射出一道彩虹光，从自身开始在友军与敌人之间交替弹射 {C:RainbowSystem.REFLECT_BOUNCES} 次，命中友军时回复（{C:RainbowSystem.REFLECT_COEF%}%×攻击力({ATK}) = {E:RainbowSystem.REFLECT_COEF*ATK}）生命值，命中敌人时造成（{C:RainbowSystem.REFLECT_COEF%}%×攻击力({ATK}) = {M:RainbowSystem.REFLECT_COEF*ATK}）魔法伤害。\n<span style=\"color:#8a93a0\">弹射途中彩虹龟被控制则剩余弹射取消。</span>",
         "energyCost": 110
       }
     ],
@@ -1842,8 +1842,8 @@
         "power": 0,
         "pierce": 0,
         "cd": 0,
-        "brief": "水晶龟竖起水晶壁垒，获得 {E:CrystalSystem.BULWARK_ATK*ATK} 外加自身 {C:CrystalSystem.BULWARK_HP_PCT%}% 最大生命值的护盾，持续 {C:CrystalSystem.BULWARK_SEC} 秒，并使全体友方的护甲与魔抗提升 {C:CrystalSystem.BULWARK_TEAM_RESIST%}%，持续 {C:CrystalSystem.BULWARK_SEC} 秒。\n护盾结束或被打破时，水晶龟朝目标射出一条直线水晶刺，命中的敌人受到 {T:CrystalSystem.SPIKE_TRUE_COEF*ATK} 真实伤害，叠加 {C:CrystalSystem.SPIKE_STACKS} 层结晶印记，被击飞 {C:CrystalSystem.SPIKE_KNOCK_SEC} 秒并被减速 {C:CrystalSystem.SPIKE_SLOW_PCT%}%，持续 {C:CrystalSystem.SPIKE_SLOW_SEC} 秒。",
-        "detail": "水晶龟竖起水晶壁垒，获得（{C:CrystalSystem.BULWARK_ATK%}%×攻击力({ATK}) = {E:CrystalSystem.BULWARK_ATK*ATK}）+ 自身 {C:CrystalSystem.BULWARK_HP_PCT%}% 最大生命值的护盾，持续 {C:CrystalSystem.BULWARK_SEC} 秒。\n全体友方的护甲与魔抗提升 +{C:CrystalSystem.BULWARK_TEAM_RESIST%}%，持续 {C:CrystalSystem.BULWARK_SEC} 秒。\n护盾结束或被打破时，朝当前目标方向释放一条直线水晶刺，水晶逐段从地底刺出。\n命中的敌人受到（{C:CrystalSystem.SPIKE_TRUE_COEF%}%×攻击力({ATK}) = {T:CrystalSystem.SPIKE_TRUE_COEF*ATK}）真实伤害，叠加 {C:CrystalSystem.SPIKE_STACKS} 层结晶印记，被击飞 {C:CrystalSystem.SPIKE_KNOCK_SEC} 秒，并被减速 {C:CrystalSystem.SPIKE_SLOW_PCT%}%，持续 {C:CrystalSystem.SPIKE_SLOW_SEC} 秒。",
+        "brief": "水晶龟竖起水晶壁垒，获得 {E:CrystalSystem.BULWARK_ATK*ATK} 外加自身 {C:CrystalSystem.BULWARK_HP_PCT%}% 最大生命值的护盾，持续 {C:CrystalSystem.BULWARK_SEC} 秒，并使全体友方的护甲与魔抗提升 {C:CrystalSystem.BULWARK_TEAM_RESIST%}%，持续 {C:CrystalSystem.BULWARK_SEC} 秒。\n护盾结束或被打破时，水晶龟朝目标射出一条直线水晶刺，命中的敌人受到 {T:CrystalSystem.SPIKE_TRUE_COEF*ATK} 真实伤害，叠加 {C:CrystalSystem.SPIKE_STACKS} 层结晶印记，被击飞 {C:CrystalSystem.SPIKE_KNOCK_SEC} 秒并陷入冰寒，移动速度降低 {C:CrystalSystem.SPIKE_SLOW_PCT%}%、攻击速度降低 {C:CrystalSystem.SPIKE_CHILL_ASPD%}%，持续 {C:CrystalSystem.SPIKE_SLOW_SEC} 秒。",
+        "detail": "水晶龟竖起水晶壁垒，获得（{C:CrystalSystem.BULWARK_ATK%}%×攻击力({ATK}) = {E:CrystalSystem.BULWARK_ATK*ATK}）+ 自身 {C:CrystalSystem.BULWARK_HP_PCT%}% 最大生命值的护盾，持续 {C:CrystalSystem.BULWARK_SEC} 秒。\n全体友方的护甲与魔抗提升 +{C:CrystalSystem.BULWARK_TEAM_RESIST%}%，持续 {C:CrystalSystem.BULWARK_SEC} 秒。\n护盾结束或被打破时，朝当前目标方向释放一条直线水晶刺，水晶逐段从地底刺出。\n命中的敌人受到（{C:CrystalSystem.SPIKE_TRUE_COEF%}%×攻击力({ATK}) = {T:CrystalSystem.SPIKE_TRUE_COEF*ATK}）真实伤害，叠加 {C:CrystalSystem.SPIKE_STACKS} 层结晶印记，被击飞 {C:CrystalSystem.SPIKE_KNOCK_SEC} 秒，并陷入冰寒，移动速度降低 {C:CrystalSystem.SPIKE_SLOW_PCT%}%、攻击速度降低 {C:CrystalSystem.SPIKE_CHILL_ASPD%}%，持续 {C:CrystalSystem.SPIKE_SLOW_SEC} 秒。",
         "shieldHpPct": 5
       },
       {
@@ -2238,8 +2238,8 @@
         "power": 0,
         "pierce": 0,
         "cd": 0,
-        "brief": "被动：龟壳 {C:ShellSystem.STEALTH_IDLE_SEC} 秒内未受到伤害时进入潜影，变为不可选中。龟壳攻击或释放技能时解除潜影，范围伤害不会解除潜影。\n解除潜影后的首次攻击额外造成 {M:ShellSystem.STEALTH_BREAK_MAGIC*ATK} 魔法伤害，施加 {E:ShellSystem.STEALTH_POISON_MULT*ATK} 层中毒与 {C:ShellSystem.STEALTH_HEALCUT_PCT%}% 治疗削减，持续 {C:ShellSystem.STEALTH_HEALCUT_SEC} 秒。\n\n主动：龟壳朝目标方向飞行，对途经的敌人造成 {M:ShellSystem.DIVE_MAGIC*ATK} 魔法伤害并将其击退。龟壳沿途留下一条暗影火道，持续 {C:ShellSystem.BURN_LIFE} 秒，每 {C:ShellSystem.BURN_TICK_SEC} 秒对火道内的敌人施加 {E:ShellSystem.BURN_ATK_MULT*ATK} 层灼烧并减速 {C:ShellSystem.BURN_SLOW_PCT%}%。龟壳落地后进入潜影。",
-        "detail": "被动：龟壳 {C:ShellSystem.STEALTH_IDLE_SEC} 秒内未受到伤害时进入潜影，变为不可选中。龟壳攻击或释放技能时解除潜影，范围伤害不会解除潜影。\n解除潜影后的首次攻击额外造成（{C:ShellSystem.STEALTH_BREAK_MAGIC%}%×攻击力({ATK}) = {M:ShellSystem.STEALTH_BREAK_MAGIC*ATK}）魔法伤害，施加（{C:ShellSystem.STEALTH_POISON_MULT%}%×攻击力({ATK}) = {E:ShellSystem.STEALTH_POISON_MULT*ATK}）层中毒与 {C:ShellSystem.STEALTH_HEALCUT_PCT%}% 治疗削减，持续 {C:ShellSystem.STEALTH_HEALCUT_SEC} 秒。\n\n主动：龟壳朝目标方向飞行，对途经的敌人造成（{C:ShellSystem.DIVE_MAGIC%}%×攻击力({ATK}) = {M:ShellSystem.DIVE_MAGIC*ATK}）魔法伤害并将其击退。龟壳沿途留下一条暗影火道，持续 {C:ShellSystem.BURN_LIFE} 秒，每 {C:ShellSystem.BURN_TICK_SEC} 秒对火道内的敌人施加（{C:ShellSystem.BURN_ATK_MULT%}%×攻击力({ATK}) = {E:ShellSystem.BURN_ATK_MULT*ATK}）层灼烧并减速 {C:ShellSystem.BURN_SLOW_PCT%}%。龟壳落地后进入潜影。",
+        "brief": "被动：龟壳 {C:ShellSystem.STEALTH_IDLE_SEC} 秒内未受到伤害时进入潜影，变为不可选中。龟壳攻击或释放技能时解除潜影，范围伤害不会解除潜影。\n解除潜影后的首次攻击额外造成 {M:ShellSystem.STEALTH_BREAK_MAGIC*ATK} 魔法伤害，施加 {E:ShellSystem.STEALTH_POISON_MULT*ATK} 层中毒与 {C:ShellSystem.STEALTH_HEALCUT_PCT%}% 治疗削减，持续 {C:ShellSystem.STEALTH_HEALCUT_SEC} 秒。\n\n主动：龟壳朝目标方向飞行，对途经的敌人造成 {M:ShellSystem.DIVE_MAGIC*ATK} 魔法伤害并将其击退。龟壳沿途留下一条暗影火道，持续 {C:ShellSystem.BURN_LIFE} 秒，每 {C:ShellSystem.BURN_TICK_SEC} 秒对火道内的敌人施加 {E:ShellSystem.BURN_ATK_MULT*ATK} 层灼烧并施加冰寒，移动速度降低 {C:ShellSystem.BURN_SLOW_PCT%}%、攻击速度降低 {C:ShellSystem.BURN_CHILL_ASPD%}%。龟壳落地后进入潜影。",
+        "detail": "被动：龟壳 {C:ShellSystem.STEALTH_IDLE_SEC} 秒内未受到伤害时进入潜影，变为不可选中。龟壳攻击或释放技能时解除潜影，范围伤害不会解除潜影。\n解除潜影后的首次攻击额外造成（{C:ShellSystem.STEALTH_BREAK_MAGIC%}%×攻击力({ATK}) = {M:ShellSystem.STEALTH_BREAK_MAGIC*ATK}）魔法伤害，施加（{C:ShellSystem.STEALTH_POISON_MULT%}%×攻击力({ATK}) = {E:ShellSystem.STEALTH_POISON_MULT*ATK}）层中毒与 {C:ShellSystem.STEALTH_HEALCUT_PCT%}% 治疗削减，持续 {C:ShellSystem.STEALTH_HEALCUT_SEC} 秒。\n\n主动：龟壳朝目标方向飞行，对途经的敌人造成（{C:ShellSystem.DIVE_MAGIC%}%×攻击力({ATK}) = {M:ShellSystem.DIVE_MAGIC*ATK}）魔法伤害并将其击退。龟壳沿途留下一条暗影火道，持续 {C:ShellSystem.BURN_LIFE} 秒，每 {C:ShellSystem.BURN_TICK_SEC} 秒对火道内的敌人施加（{C:ShellSystem.BURN_ATK_MULT%}%×攻击力({ATK}) = {E:ShellSystem.BURN_ATK_MULT*ATK}）层灼烧并施加冰寒，移动速度降低 {C:ShellSystem.BURN_SLOW_PCT%}%、攻击速度降低 {C:ShellSystem.BURN_CHILL_ASPD%}%。龟壳落地后进入潜影。",
         "energyCost": 130
       }
     ],

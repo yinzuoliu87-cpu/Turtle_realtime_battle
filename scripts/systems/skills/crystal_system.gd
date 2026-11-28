@@ -21,8 +21,10 @@ const BULWARK_TEAM_RESIST := 0.15   # 全体友方 护甲与魔抗 +
 const SPIKE_TRUE_COEF := 1.5    # 水晶刺: ×ATK 真实伤害
 const SPIKE_STACKS := 2         # 水晶刺: 叠几层结晶印记
 const SPIKE_KNOCK_SEC := 0.8    # 水晶刺: 击飞滞空(秒)
-const SPIKE_SLOW_PCT := 0.50    # 水晶刺: 减速比例(语义值)
+const SPIKE_SLOW_PCT := 0.20    # 水晶刺冰寒(全游戏统一一套): 移动速度降低(11-28 冰寒统一: 原减速 50%)
 const SPIKE_SLOW_MULT := 1.0 - SPIKE_SLOW_PCT
+const SPIKE_CHILL_ASPD := 0.25  # 水晶刺冰寒(全游戏统一一套): 攻击速度降低
+const SPIKE_CHILL_ASPD_MULT := 1.0 - SPIKE_CHILL_ASPD
 const SPIKE_SLOW_SEC := 3.0     # 水晶刺: 减速持续(秒)
 ## 【结晶共鸣(被动)】水晶龟受魔法伤害额外减免。
 ## ★存**语义值**(降幅), 代码要的剩余倍率由它推 —— 主场景原来写死 `base *= 0.8`,
@@ -481,7 +483,7 @@ func _crystal_spike_line(u: Dictionary) -> void:   # 照小菊R第三击(2026-07
 				battle._damage._apply_damage_from(uu, o, int(maxf(1.0, uu["atk"] * SPIKE_TRUE_COEF)), Color("#ffffff"), 0.0, true)
 				_crystal_stack(uu, o, SPIKE_STACKS)                              # +2层结晶
 				battle._knock_up(o, pref, 8.8)                               # 击飞0.8s(滞空=2×8.8/22)
-				battle._damage.apply_chill(o, SPIKE_SLOW_MULT, 1.0, SPIKE_SLOW_SEC)
+				battle._damage.apply_chill(o, SPIKE_SLOW_MULT, SPIKE_CHILL_ASPD_MULT, SPIKE_SLOW_SEC)
 		, "src": u})
 	battle._shell_sys.ctx_exit_opt(_ct, _cp)   # 刺的延后段(上面排进 _pending_shots 的)在这里带上 tag
 
