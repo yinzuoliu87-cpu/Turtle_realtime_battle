@@ -57,7 +57,9 @@ func _ready() -> void:
 	var carrier := OS.get_environment("EQ_CARRIER") if OS.has_environment("EQ_CARRIER") else "__minion__"
 	## HOLD=1: 携带者站在原地(远程类装备看弹道飞行); 默认走过去近战
 	## CARRIER_HP / CARRIER_RES: 携带者血量与双抗(默认 8000 血是看特效用的; 量肉装强度用实战体量 1200 血 / 双抗 15, 用户 11-28)
-	var me := _u(carrier, "left", Vector2(-160, 0), {"equips": eqs, "hp": float(OS.get_environment("CARRIER_HP")) if OS.has_environment("CARRIER_HP") else 8000.0, "level": 3, "hold": OS.get_environment("HOLD") == "1", "killable": true})
+	## CARRIER_DX: 携带者往左挪多少码(11-28 102 地雷: 默认埋在「队形中心往前 220 码」= 场地中心 -200, 携带者站 -160 时雷在他身后, 敌人踩不到)
+	var cdx := float(OS.get_environment("CARRIER_DX")) if OS.has_environment("CARRIER_DX") else 0.0
+	var me := _u(carrier, "left", Vector2(-160 + cdx, 0), {"equips": eqs, "hp": float(OS.get_environment("CARRIER_HP")) if OS.has_environment("CARRIER_HP") else 8000.0, "level": 3, "hold": OS.get_environment("HOLD") == "1", "killable": true})
 	if OS.has_environment("CARRIER_RES"):
 		me["res"] = float(OS.get_environment("CARRIER_RES"))   # killable: 调试场「打不死」是锁满血 ⇒ 回血类装备记不到治疗(11-28 守护贝壳)
 	if carrier == "__minion__":
