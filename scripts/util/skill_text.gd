@@ -815,24 +815,16 @@ static func _axe_full_src(edef: Dictionary, base: String) -> String:
 	return "\n".join(parts)
 
 
-## 局内点斧头那张面板的三格文字(2026-10-22 用户「可以」): 一律从上面同一份定稿全文里按行取, 不另写。
-##   active = 「主动：」那一句 + 钻石斧那一行(蓄力猛砸是主动触发的)
-##   passive = 「被动：」那一句(窃取护盾)
+## 局内点斧头那张面板的三格文字(2026-10-22 用户「可以」)。
+##   active = 回复 + 护盾那一句 + 钻石斧那一行(蓄力猛砸是主动触发的)
+##   passive = 窃取护盾那一句
+##   ★11-28 装备逐件审 #24: 装备文案不再写斧头的主动 / 被动(召唤物细节只放召唤物自己的面板, 同 077) ⇒
+##     这两句改取图鉴斧头召唤物页同一份(summon_codex_equip 里同样的 Lang.t 原文), 不再从装备全文按「主动：」「被动：」拆。
 ##   form = 已解锁的石斧 / 铁斧 / 金斧那几行 + 选中的最终造物那一行(没有就是空串)
 ## ★pv / fin 由调用方给(斧头身上钉的那一份), 这里不读存档 —— 对手的斧头要显示对手自己的形态。
 static func axe_panel_lines(edef: Dictionary, pv: int, fin: String) -> Dictionary:
-	var d1 := render_consts(str(edef.get("effectDesc1", "")))
-	var cut := d1.find(AXE_GREY_OPEN)
-	if cut >= 0:
-		d1 = d1.substr(0, cut)
-	var active := ""
-	var passive := ""
-	for ln in d1.split("\n", false):
-		var s := str(ln)
-		if s.begins_with("主动："):
-			active = s.substr(3)
-		elif s.begins_with("被动："):
-			passive = s.substr(3)
+	var active := render_consts(Lang.t("回复自身 {C:AxeEvolution.ACTIVE_HEAL_PCT%}% 最大生命值，并获得自身 {C:AxeEvolution.ACTIVE_SHIELD_PCT%}% 最大生命值的护盾。"))
+	var passive := render_consts(Lang.t("每次攻击窃取目标 {C:AxeEvolution.SHIELD_STEAL_PCT%}% 的护盾，转为自身的护盾。"))
 	var stages := render_consts(str(edef.get("effectDesc2", ""))).split("\n", false)
 	var form: PackedStringArray = []
 	var last := mini(pv, stages.size() - 1)
