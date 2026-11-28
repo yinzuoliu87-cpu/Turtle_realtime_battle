@@ -100,8 +100,8 @@ func _ready() -> void:
 			code += str(ln) + "\n"
 	_ok("★分母: 剔注释后代码仍占大头", float(code.length()) > float(src.length()) * 0.4,
 		"%d / %d" % [code.length(), src.length()])
-	_ok("数值没被补 · 023 灼烧公式仍是 [1.0, 3.0, 5.0] + [0.07, 0.11, 0.15]×ATK(11-28 逐件审)",
-		code.contains("[1.0, 3.0, 5.0][si] + [0.07, 0.11, 0.15][si] * src[\"atk\"]"))
+	_ok("数值没被补 · 023 灼烧公式仍是 [1.0, 3.0, 5.0] + [0.05, 0.08, 0.11]×ATK(11-28 逐件审)",
+		code.contains("[1.0, 3.0, 5.0][si] + [0.05, 0.08, 0.11][si] * src[\"atk\"]"))
 	_ok("数值没被补 · 两件的每击定额仍走原常量",
 		code.contains("add_mana(src, CORAL_MANA_PER_HIT)")
 		and code.contains("add_mana(src, THUNDER_MANA_PER_HIT)"))

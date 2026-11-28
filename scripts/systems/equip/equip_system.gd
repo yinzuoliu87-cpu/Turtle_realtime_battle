@@ -1620,7 +1620,7 @@ func _eq_on_hit(src: Dictionary, tgt: Dictionary, dmg: int, basic: bool = false,
 				##   本次收掉的只是 023 这份【定额】。
 				if not basic:
 					continue   # ★2026-10-11: 原来是 return ⇒ 技能命中时排在后面的装备整批不触发(verify_onhit_order_independent)
-				var burn: int = maxi(1, roundi([1.0, 3.0, 5.0][si] + [0.07, 0.11, 0.15][si] * src["atk"]))
+				var burn: int = maxi(1, roundi([1.0, 3.0, 5.0][si] + [0.05, 0.08, 0.11][si] * src["atk"]))
 				battle._damage._apply_dot_stacks(tgt, "burn", battle._cyeq_n(burn), src)
 				## 被动的第二半: 每段命中 +10 **法器法力**(文案逐字:「并获得10点法力」)。
 				## ★2026-08-12 从它自己的 `fire_mana` 条改过来 —— 法器只有一条法力条,
