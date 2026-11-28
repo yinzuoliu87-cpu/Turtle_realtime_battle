@@ -6587,9 +6587,6 @@ msgstr "Bleed #% Attack"
 msgid "伤害 #% 护甲与魔抗之和"
 msgstr "Damage #% Armor + MR"
 
-msgid "护盾 # 点"
-msgstr "Shield #"
-
 msgid "流血层数 # 层"
 msgstr "Bleed # stacks"
 
@@ -6770,7 +6767,7 @@ msgstr "Armor & MR per stack +#"
 msgid "回复 # 生命值"
 msgstr "Healing #"
 
-msgid "反伤阈值 # 点"
+msgid "反伤阈值 #"
 msgstr "Thorns Threshold #"
 
 msgid "减伤 # 点"
@@ -6875,7 +6872,7 @@ msgstr "Up to #"
 msgid "临时等级上限 # 级"
 msgstr "Temporary Level Cap #"
 
-msgid "孵化护盾 # 点"
+msgid "孵化护盾 #"
 msgstr "Hatch Shield #"
 
 msgid "治疗加成 #% 攻击力"
@@ -6917,8 +6914,6 @@ msgstr "Fireball Targets #"
 msgid "火球伤害 #% 目标最大生命值"
 msgstr "Fireball Damage #% target Max Health"
 
-msgid "永久护盾 # 点"
-msgstr "Permanent Shield #"
 
 msgid "攻击力 #% 最大生命值"
 msgstr "Attack #% Max Health"
