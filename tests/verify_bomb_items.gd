@@ -102,7 +102,7 @@ func _ready() -> void:
 	var t3 := _mk("right", c + Vector2(100, 150))
 	_place([me, t1, t2, t3])
 	_bs.on_basic(me, t1, "p2eq_097", 2)
-	var w97: float = float(B.CRACKER_ATK[2]) * 100.0
+	var w97: float = float(B.CRACKER_FLAT[2]) + float(B.CRACKER_ATK[2]) * 100.0
 	_ok("097 3★ 必触发：目标与 100 码内挨 %.0f；150 码外不挨" % w97,
 		_near(_lost(t1), w97) and _near(_lost(t2), w97) and _lost(t3) == 0.0, "%.0f / %.0f / %.0f" % [_lost(t1), _lost(t2), _lost(t3)])
 	var cnt := 0

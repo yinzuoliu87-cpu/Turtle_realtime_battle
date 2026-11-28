@@ -27,9 +27,9 @@ static func specs() -> Dictionary:
 	_specs = {
 		## 燧发枪: 每 8 秒朝最近的敌人方向依次射 4 / 5 / 6 发, 每发命中直线上第一个敌人(原 equip_system._eq_pistol_volley)
 		## 11-19 用户「燧发枪的伤害需要加强」: 每发 50/54/60% → 50/90/150% 攻击力
-		## 11-28 装备逐件审 #28 用户「一星、二星的燧发枪需要加强一点」: 50/90% → 70/115%(★3 不动)
+		## 11-28 装备逐件审 #28 用户「一星、二星的燧发枪需要加强一点」: 50/90% → 70/115%; 实测后「三星燧发枪会过强了一点」: ★3 150% → 120%
 		"p2eq_048": {"trigger": "interval", "iv": EquipSystem.HANDGUN_IV, "action": "volley", "aim": "nearest", "band": 36.0,
-			"shots": [4, 5, 6], "gap": 0.08, "dmg": {"coef": [0.7, 1.15, 1.5]},
+			"shots": [4, 5, 6], "gap": 0.08, "dmg": {"coef": [0.7, 1.15, 1.2]},
 			"fx": {"flash": "#ffe08a", "tex": "res://assets/sprites/vfx/bullet.png", "col": "#fff0b0", "psize": 0.026}},
 		## 手弩: 每 8 秒朝最远的敌人方向依次射 1 / 2 / 3 发, 按目标已损生命加伤(原 equip_system._eq_crossbow_volley)
 		"p2eq_049": {"trigger": "interval", "iv": EquipSystem.XBOW_IV, "action": "volley", "aim": "farthest", "band": 42.0,

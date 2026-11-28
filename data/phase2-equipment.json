@@ -569,10 +569,10 @@
     "baseStats1": "+攻12/25/41",
     "shopAvailable": 1,
     "emoji": "🔫",
-    "effectDesc1": "每 {C:EquipSystem.HANDGUN_IV} 秒依次射出 4/5/6 发子弹，每发命中沿途第一个敌人，各造成 70/115/150% 攻击力的物理伤害。",
+    "effectDesc1": "每 {C:EquipSystem.HANDGUN_IV} 秒依次射出 4/5/6 发子弹，每发命中沿途第一个敌人，各造成 70/115/120% 攻击力的物理伤害。",
     "effectDesc3": "",
     "img": "equip/brass-pistol.png",
-    "effectBrief": "每 {C:EquipSystem.HANDGUN_IV} 秒射出 4/5/6 发子弹，每发造成 70/115/150% 攻击力物理伤害。"
+    "effectBrief": "每 {C:EquipSystem.HANDGUN_IV} 秒射出 4/5/6 发子弹，每发造成 70/115/120% 攻击力物理伤害。"
   },
   {
     "id": "p2eq_049",
@@ -1158,7 +1158,7 @@
     "baseStats1": "+攻8/15/25·护穿4/7/12",
     "shopAvailable": 1,
     "emoji": "💣",
-    "effectDesc1": "攻击有 {C:EqBombBatch.CRACKER_CHANCE%}% 几率在目标周围引爆一串鞭炮，对附近的敌人造成 {C:EqBombBatch.CRACKER_ATK%}% 攻击力的物理伤害。",
+    "effectDesc1": "攻击有 {C:EqBombBatch.CRACKER_CHANCE%}% 几率在目标周围引爆一串鞭炮，对附近的敌人造成（{C:EqBombBatch.CRACKER_FLAT} + {C:EqBombBatch.CRACKER_ATK%}% 攻击力）物理伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_097.png",
     "effectBrief": "攻击有几率在目标周围引爆一串鞭炮，造成范围物理伤害。"

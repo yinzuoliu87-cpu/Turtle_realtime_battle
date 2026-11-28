@@ -23,6 +23,8 @@ var vfx = null
 const CRACKER_CHANCE := [0.4, 0.7, 1.0]
 const CRACKER_R := 100.0
 const CRACKER_ATK := [0.35, 0.5, 0.7]
+## 11-28 #28 实测(★1 20 秒只打 72)后用户「鞭炮可能要给它加一段固定伤害」
+const CRACKER_FLAT := [30.0, 50.0, 70.0]
 # ── 098 爆竹筒 ──
 const TUBE_IV := 6.0
 const TUBE_R := 120.0
@@ -275,7 +277,7 @@ func on_basic(u: Dictionary, tgt, eid: String, si: int) -> void:
 	var hits: Array = _in_radius(_enemies_of(u), c, CRACKER_R)
 	_fx("cracker_burst", [c, tgt, hits])
 	for o in hits:
-		_phys(u, o, float(CRACKER_ATK[si]) * float(u["atk"]))
+		_phys(u, o, float(CRACKER_FLAT[si]) + float(CRACKER_ATK[si]) * float(u["atk"]))
 
 
 func on_hit(_src: Dictionary, _tgt: Dictionary, _dmg: float, _eid: String, _si: int) -> void:
