@@ -460,7 +460,7 @@ func _t078_left() -> void:
 	var h1b: float = float(inn["hp"])
 	_gun._eel_left(u, 2, Vector2.RIGHT)
 	_pump()
-	_ok("② 3★ 锥内: 40 + 0.8×100 = 120", _near(h1b - float(inn["hp"]), 120.0, 0.5),
+	_ok("② 3★ 锥内: 40 + 0.55×100 = 95", _near(h1b - float(inn["hp"]), 95.0, 0.5),
 		"实打 %.1f" % (h1b - float(inn["hp"])))
 
 
