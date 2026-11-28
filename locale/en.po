@@ -5141,7 +5141,7 @@ msgstr "[Mana] When full, slashes random enemies 5/6/8 times, each dealing (40/5
 msgid "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾，该护盾只吸收魔法伤害。\n每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
 msgstr "On spawn, gains a Magic Shield equal to {C:MagicShield.SEAWEED_MAXHP_PCT%}% of max health that absorbs only magic damage.\nEvery {C:EquipTickSystem.JELLY_IV} seconds, gains a shield of {C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% of max health for {C:BattleDamage.COMMON_SHIELD_SEC} seconds."
 
-msgid "每次被攻击或技能命中时获得 1 层硬化，每层提供 2/3/4 护甲和魔抗（上限 {C:EquipSystem.URCHIN_CAP} 层）。\n层数达到上限时获得（200/350/500 + 10/15/25% 最大生命值）【海胆护盾】，该护盾在 {C:EquipSystem.URCHIN_DECAY} 秒内逐渐衰减。"
+msgid "每次被攻击或技能命中时获得 1 层硬化，每层提供 2/3/4 护甲和魔抗（上限 {C:EquipSystem.URCHIN_CAP} 层）。\n层数达到上限时获得【海胆护盾】：（200/350/500 + 10/15/25% 最大生命值）护盾，在 {C:EquipSystem.URCHIN_DECAY} 秒内逐渐衰减。"
 msgstr "Gains 1 Harden stack whenever hit by an attack or ability. Each stack grants 2/3/4 Armor and Magic Resist (max {C:EquipSystem.URCHIN_CAP} stacks).\nAt max stacks, gains an [Urchin Shield] of (200/350/500 + 10/15/25% max health) that decays over {C:EquipSystem.URCHIN_DECAY} seconds."
 
 msgid "每次被攻击或技能命中时获得 1 层硬化，每层提供 {C:EquipTickSystem.FORTRESS_HARDEN_INC} 护甲和魔抗（上限 {C:EquipTickSystem.FORTRESS_CAP} 层）。\n硬化层数达到上限时立即汲取一次，此后每 {C:EquipTickSystem.FORTRESS_IV} 秒对全体敌人汲取生命，每名敌人受到相当于 80/100/250% 护甲与魔抗之和的魔法伤害。每汲取 1 名敌人，回复 50/100/250 生命值，外加相当于携带者已损失生命值 {C:EquipTickSystem.FORTRESS_HEAL_LOST%}% 的生命值。"
@@ -5150,7 +5150,7 @@ msgstr "Gains 1 Harden stack whenever hit by an attack or ability, each granting
 msgid "每累计反伤 300/270/230 伤害，便获得 50/70/200 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并使下次攻击命中时对目标施加 30/50/90 层流血。\n反伤命中时，对目标施加 {C:ThornCut.AMP_CUT%}% 治疗削减和护盾削减，持续 {C:ThornCut.CUT_SEC} 秒。"
 msgstr "For every 300/270/230 damage reflected, gains a 50/70/200 shield for {C:BattleDamage.COMMON_SHIELD_SEC} seconds, and the next attack hit applies 30/50/90 Bleed.\nReflected hits apply {C:ThornCut.AMP_CUT%}% Grievous Wounds and shield reduction for {C:ThornCut.CUT_SEC} seconds."
 
-msgid "每段受到的非真实伤害减少 3/6/10 点。\n每 {C:EquipTickSystem.IRONWALL_IV} 秒生成总量为（100/250/400 + {C:EquipTickSystem.IRONWALL_MAXHP_PCT%}% 最大生命值）的护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，由包括携带者在内的全队平均分摊。"
+msgid "每段受到的非真实伤害减少 3/6/10 点。\n每 {C:EquipTickSystem.IRONWALL_IV} 秒生成总量为（100/250/400 + {C:EquipTickSystem.IRONWALL_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，由包括携带者在内的全队平均分摊。"
 msgstr "Reduces each instance of non-true damage taken by 3/6/10.\nEvery {C:EquipTickSystem.IRONWALL_IV} seconds, creates a shield totaling 100/250/400 + {C:EquipTickSystem.IRONWALL_MAXHP_PCT%}% of max health for {C:BattleDamage.COMMON_SHIELD_SEC} seconds, split evenly across the whole team including the holder."
 
 msgid "免疫击飞与斩杀。\n每 {C:EquipTickSystem.ANCHOR_IV} 秒为生命百分比最低的友军回复相当于携带者最大生命值 0.1/0.2/3% 的生命值，累计治疗达到 {C:EquipTickSystem.ANCHOR_ACC_PER_CHARGE} 点时获得 1 点沉锚充能。\n持有沉锚充能时，攻击速度提升 {C:EquipTickSystem.ANCHOR_ASPD%}%。\n攻击时消耗 1 点充能，击飞最近的敌人，造成（40/60/300% 护甲与魔抗之和 + 6/15/70% 目标最大生命值）物理伤害，并使其眩晕 {C:RealtimeBattle3DScene.CTRL_SEC} 秒。"

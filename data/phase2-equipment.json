@@ -150,7 +150,7 @@
     "baseStats1": "+生命60/110/200·反伤8/11/15%",
     "shopAvailable": 1,
     "emoji": "🦪",
-    "effectDesc1": "每次被攻击或技能命中时获得 1 层硬化，每层提供 2/3/4 护甲和魔抗（上限 {C:EquipSystem.URCHIN_CAP} 层）。\n层数达到上限时获得（200/350/500 + 10/15/25% 最大生命值）【海胆护盾】，该护盾在 {C:EquipSystem.URCHIN_DECAY} 秒内逐渐衰减。",
+    "effectDesc1": "每次被攻击或技能命中时获得 1 层硬化，每层提供 2/3/4 护甲和魔抗（上限 {C:EquipSystem.URCHIN_CAP} 层）。\n层数达到上限时获得【海胆护盾】：（200/350/500 + 10/15/25% 最大生命值）护盾，在 {C:EquipSystem.URCHIN_DECAY} 秒内逐渐衰减。",
     "effectDesc3": "",
     "img": "equip/eq013-icon.png",
     "effectBrief": "每次被攻击或技能命中时叠加 1 层硬化，每层提供 2/3/4 护甲和魔抗（上限 {C:EquipSystem.URCHIN_CAP} 层），层数达到上限时获得护盾。"
@@ -186,7 +186,7 @@
     "baseStats1": "+护甲6/13/21·魔抗6/13/21",
     "shopAvailable": 1,
     "emoji": "🛡️",
-    "effectDesc1": "每段受到的非真实伤害减少 3/6/10 点。\n每 {C:EquipTickSystem.IRONWALL_IV} 秒生成总量为（100/250/400 + {C:EquipTickSystem.IRONWALL_MAXHP_PCT%}% 最大生命值）的护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，由包括携带者在内的全队平均分摊。",
+    "effectDesc1": "每段受到的非真实伤害减少 3/6/10 点。\n每 {C:EquipTickSystem.IRONWALL_IV} 秒生成总量为（100/250/400 + {C:EquipTickSystem.IRONWALL_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，由包括携带者在内的全队平均分摊。",
     "effectDesc3": "",
     "img": "equip/eq016-icon.png",
     "effectBrief": "受到的非真实伤害每段减少 3/6/10 点。每 {C:EquipTickSystem.IRONWALL_IV} 秒生成一份护盾，由全队分摊。"
