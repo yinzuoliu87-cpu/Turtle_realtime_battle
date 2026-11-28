@@ -3698,6 +3698,9 @@ msgstr "Time Stop %d s"
 msgid "涨潮 %d 次"
 msgstr "High Tide %d times"
 
+msgid "举盾 %d 次"
+msgstr "Shield raised %d times"
+
 msgid "充能 %d%%"
 msgstr "Charge %d%%"
 
@@ -4748,7 +4751,7 @@ msgstr "On spawn, summons a gyrocopter that strafes enemies. At full Energy, it 
 msgid "每 {C:EquipTickSystem.CORAL_IV} 秒向最远的敌人射出珊瑚刺，造成 100/120/150% 攻击力物理伤害，外加 8/12/18% 目标最大生命值的魔法伤害。"
 msgstr "Every {C:EquipTickSystem.CORAL_IV} seconds, fires a coral spike at the farthest enemy, dealing 100/120/150% Attack as physical damage plus 8/12/18% of the target's max health as magic damage."
 
-msgid "每受到携带者最大生命值 40/35/30% 的伤害，举盾 2.5/3/3.5 秒，期间获得护盾与双抗。"
+msgid "每累计受到 40/35/30% 最大生命值的伤害，举盾 2.5/3/3.5 秒，期间获得护盾与双抗。"
 msgstr "For every 40/35/30% of max health taken as damage, raises its shield for 2.5/3/3.5 seconds, gaining a shield, Armor and Magic Resist."
 
 msgid "每受到一段攻击反伤 3/5/8 点。每反伤 {C:EqBladeBatch.CLAM_PER_CHARGE} 次获得一层充能，攻击消耗充能并回复生命值。"
@@ -5351,8 +5354,8 @@ msgstr "On spawn, summons an untargetable, fully immune gyrocopter that circles 
 msgid "每 {C:EquipTickSystem.CORAL_IV} 秒向距离携带者最远的敌人发射一根珊瑚尖刺，命中时造成（100/120/150% 攻击力）物理伤害，外加相当于目标最大生命值 8/12/18% 的魔法伤害。"
 msgstr "Every {C:EquipTickSystem.CORAL_IV} seconds, fires a coral spike at the farthest enemy. On hit, deals (100/120/150% Attack) physical damage plus magic damage equal to 8/12/18% of the target's max health."
 
-msgid "充能条：每累计受到携带者 40/35/30% 最大生命值的伤害后举盾 2.5/3/3.5 秒，期间获得 60/100/160 护盾与 50/80/140 双抗，举盾期间受到的伤害不计入充能条。\n举盾结束后重新开始计数。"
-msgstr "Charge bar: after taking damage equal to 40/35/30% of max health, raises the shield for 2.5/3/3.5 seconds, gaining a 60/100/160 shield and 50/80/140 Armor and Magic Resist. Damage taken while the shield is raised doesn't fill the bar.\nThe count restarts when the shield lowers."
+msgid "每累计受到 40/35/30% 最大生命值的伤害，举盾 2.5/3/3.5 秒，期间获得 60/100/160 护盾与 50/80/140 双抗。"
+msgstr "For every 40/35/30% of max health taken as damage, raises the shield for 2.5/3/3.5 seconds, gaining a 60/100/160 shield and 50/80/140 Armor and Magic Resist."
 
 msgid "【护心反伤】携带者每受到一段攻击，对攻击者造成 3/5/8 点魔法伤害。持续伤害不触发此效果，多段攻击每段独立计数，此反伤不会触发攻击者的反伤效果。\n每反伤 {C:EqBladeBatch.CLAM_PER_CHARGE} 次获得一层充能。携带者的攻击消耗一层充能，回复其最大生命值的 5/7/10%，并附带其 100% 魔抗的魔法伤害。"
 msgstr "[Heartguard Thorns] Each attack hit taken deals 3/5/8 magic damage to the attacker. Damage over time doesn't trigger it; each hit of a multi-hit attack counts separately; this doesn't trigger the attacker's Thorns.\nEvery {C:EqBladeBatch.CLAM_PER_CHARGE} reflects grants a charge. The holder's attacks spend a charge to heal 5/7/10% of max health and deal bonus magic damage equal to 100% of the holder's Magic Resist."

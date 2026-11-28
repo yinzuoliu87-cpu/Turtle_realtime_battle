@@ -370,6 +370,7 @@ func _b81_raise(u: Dictionary, sx: int) -> void:
 	var up_sec: float = [2.5, 3.0, 3.5][sx]       # 举盾时长: 到期判定与护盾时限共用这一份
 	st["up_until"] = battle._t + up_sec
 	st["raised"] = int(st.get("raised", 0)) + 1   # 同步触发证据(门禁看它, 不看有没有建节点)
+	battle._equip_sys.tally.credit(u, battle._equip_sys.key_of(u, "p2eq_081"), "raise", 1.0)   # 本局「举盾 N 次」(11-28 逐件审 #19)
 	var res: float = [50.0, 80.0, 140.0][sx]      # 双抗(护甲与魔抗各 +res)
 	u["base_def"] = float(u.get("base_def", 0.0)) + res
 	u["base_mr"] = float(u.get("base_mr", 0.0)) + res

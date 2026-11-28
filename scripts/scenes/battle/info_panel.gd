@@ -1266,7 +1266,7 @@ static func eq_stats_text(u: Dictionary, eid: String) -> String:
 ## 「本局」里伤害 / 治疗 / 护盾 / 减免 / 闪避之后的各行(键见 EquipTally.KEYS): [键, 文字]
 const EQ_STAT_LINES := [["energy", "获得龟能 %d"], ["coins", "获得深海币 %d 枚"],
 	["dot_bleed", "施加流血 %d 层"], ["dot_burn", "施加灼烧 %d 层"], ["dot_poison", "施加中毒 %d 层"],
-	["stun", "眩晕 %d 次"], ["knock", "击飞 %d 次"], ["cc_block", "免疫控制 %d 次"], ["ts_sec", "时停 %d 秒"], ["surge", "涨潮 %d 次"], ["dodge_ign", "无视闪避 %d 次"]]
+	["stun", "眩晕 %d 次"], ["knock", "击飞 %d 次"], ["cc_block", "免疫控制 %d 次"], ["ts_sec", "时停 %d 秒"], ["surge", "涨潮 %d 次"], ["dodge_ign", "无视闪避 %d 次"], ["raise", "举盾 %d 次"]]
 
 
 ## 描述框开着且是装备时, 每帧把统计改成最新(只改文字不重建); 由显隐变化时重算框高。
