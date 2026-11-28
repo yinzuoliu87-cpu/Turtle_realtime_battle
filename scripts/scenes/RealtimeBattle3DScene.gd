@@ -3306,7 +3306,7 @@ func _ripple_heal_vfx(pos2d: Vector2, size_px: float) -> void:
 	tw.tween_property(r, "modulate:a", 0.0, 0.6).set_ease(Tween.EASE_IN)
 	tw.chain().tween_callback(r.queue_free)
 
-const SHOTGUN_PELLET_DEG := 2.5   # 喇叭枪053: 相邻两颗弹珠的固定夹角(度) —— 发数越多扇面自然越宽
+const SHOTGUN_PELLET_DEG := 1.6   # 11-28 逐件审: 2.5 → 1.6, 扇面收窄 ⇒ 更多弹珠打在同一人身上(眩晕更好触发) · 喇叭枪053: 相邻两颗弹珠的固定夹角(度) —— 发数越多扇面自然越宽
 
 func _ensure_candle(u: Dictionary) -> void:
 	var ex = u.get("_candle_spr", null)

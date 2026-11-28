@@ -147,7 +147,7 @@ const SRC := {
 		{"k": "eq", "id": "p2eq_023", "at": EQS + ":_eq_on_hit", "arm": "p2eq_023"},
 		{"k": "eq", "id": "p2eq_023", "at": EQS + ":_fire_coral_wave_hit", "link": "\"p2eq_023\""},
 		{"k": "eq", "id": "p2eq_024", "at": "systems/equip/dragon_system.gd:_dragon_hit_enemy", "lf": EQS,
-			"link": "\"p2eq_024\":[^\\n]*\\n(?:[^\\n]*\\n){0,6}[^\\n]*_eq_dragon_breath\\(u, si\\)"},
+			"link": "\"p2eq_024\": _eq_dragon_breath\\(u, si\\)"},   # 11-28 龙蛋改周期件: 分派在 fire_equip_effect 同一行
 		{"k": "eq", "id": "p2eq_037", "at": EQS + ":_eq_candle_tick"},
 		{"k": "eq", "id": "p2eq_045", "at": EQS + ":_eq_check_hp_threshold", "arm": "p2eq_045"},
 		{"k": "eq", "id": "p2eq_080", "at": "systems/equip/eq_gun_batch.gd:heli_crash_explode"},

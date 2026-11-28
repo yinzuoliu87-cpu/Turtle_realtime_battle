@@ -28,6 +28,8 @@ const SW := preload("res://scripts/systems/equip/signal_wave_system.gd")
 
 const CANDLE_FLAT := [20.0, 30.0, 44.0]
 const CANDLE_COEF := [0.5, 0.7, 1.0]
+const CANDLE_HEAL_FLAT := [50.0, 80.0, 120.0]   # 11-28 逐件审: 回复与伤害拆开
+const CANDLE_HEAL_COEF := [0.8, 1.1, 1.5]
 const CANDLE_BURN := [20, 30, 40]
 const BAMBOO_CHARGES := [6, 10, 15]
 const BAMBOO_GROW := [50.0, 70.0, 90.0]
@@ -99,8 +101,8 @@ func _ready() -> void:
 		absf(hf0 - float(foe1["hp"])) < 0.01 and float(ally1.get("candle_hot_rate", 0.0)) == 0.0)
 	## 阶段 1 = 微弱 ⇒ 携带者 + 圈内友军拿到持续回血速率, 圈外的不拿
 	_s._equip_sys._eq_candle_tick(c1, 2, st1)
-	var want_rate: float = (CANDLE_FLAT[2] + float(c1["atk"]) * CANDLE_COEF[2]) / ES.CANDLE_IV
-	_ok("② ★★★【微弱】携带者回血速率 %.2f/秒(应 %.2f = (44+1.0×ATK)/%.0f 秒)"
+	var want_rate: float = (CANDLE_HEAL_FLAT[2] + float(c1["atk"]) * CANDLE_HEAL_COEF[2]) / ES.CANDLE_IV
+	_ok("② ★★★【微弱】携带者回血速率 %.2f/秒(应 %.2f = (120+1.5×ATK)/%.0f 秒)"
 		% [float(c1.get("candle_hot_rate", -1.0)), want_rate, ES.CANDLE_IV],
 		absf(float(c1.get("candle_hot_rate", -1.0)) - want_rate) < 0.01)
 	_ok("② ★★★圈内(60 码)友军按**半数**(%.2f 应 %.2f)"

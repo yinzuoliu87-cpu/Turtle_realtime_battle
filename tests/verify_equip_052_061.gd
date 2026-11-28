@@ -27,7 +27,7 @@ const RB := preload("res://scripts/scenes/RealtimeBattle3DScene.gd")
 
 const EXP_REVOLVER_AMMO := 6
 const EXP_SHOTGUN_N := [12, 14, 18]
-const EXP_SHOTGUN_COEF := 0.22
+const EXP_SHOTGUN_COEF := 0.30   # 11-28 逐件审: 0.22 → 0.30
 const EXP_SHOTGUN_STUN_HITS := 8
 const EXP_TRIGGER_DMG := 400
 const EXP_BOMB_PCT := [0.03, 0.06, 0.06]

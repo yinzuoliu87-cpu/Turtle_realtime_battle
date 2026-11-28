@@ -400,7 +400,7 @@ func _ready() -> void:
 			if pj is Dictionary and bool(pj.get("fireball", false)):
 				bs.append(int(pj.get("fire_burst", -1)))
 		got_burn.append(bs)
-	_ok("⑤ ★★★045 火球灼烧 30/70/100 层(★3 两个火球各 100)", got_burn == [[30], [70], [100, 100]], str(got_burn))
+	_ok("⑤ ★★★045 火球灼烧 20/40/60 层(★3 两个火球各 60; 11-28 逐件审)", got_burn == [[20], [40], [60, 60]], str(got_burn))
 
 	_done()
 

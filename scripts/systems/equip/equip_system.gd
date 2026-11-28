@@ -501,7 +501,7 @@ func _eq_candle_tick(u: Dictionary, si: int, stt: Dictionary) -> void:
 	elif ph == 1:   # 微弱: 蜡烛点亮 + 250码光圈 + 圈内友军5s逐渐回血
 		if c != null and is_instance_valid(c):
 			battle._reg_tween().tween_property(c, "modulate", Color(1, 1, 1, 1), 0.35)
-		var hv37: float = [20, 30, 44][si] + u["atk"] * [0.5, 0.7, 1.0][si]
+		var hv37: float = [50, 80, 120][si] + u["atk"] * [0.8, 1.1, 1.5][si]   # 11-28 逐件审: 回复与伤害拆开, 回复 (20/30/44 + 50/70/100%) → (50/80/120 + 80/110/150%)
 		battle._heal_circle_vfx(u["pos"], CANDLE_HEAL_R, CANDLE_IV)   # AI生成回血阵动画
 		u["candle_hot_rate"] = hv37 / CANDLE_IV + (float(u.get("candle_hot_rate", 0.0)) if is_equal_approx(float(u.get("candle_hot_until", -1.0)), t_end37) else 0.0)
 		u["candle_hot_until"] = battle._t + CANDLE_IV; u["candle_hot_by"] = [u, key_of(u, "p2eq_037")]   # ④ HoT 每跳记给这一件(11-15 原来漏记)
@@ -726,7 +726,7 @@ const XBOW_MIN_COEF := 0.8       # 满血时 ×ATK
 const XBOW_MAX_COEF := 1.3       # 已损到位时 ×ATK
 const XBOW_LOST_FULL := 0.30     # 已损这么多生命就吃满加伤
 const SHOTGUN_IV := 8.0           # 每几秒一次齐射(主场景 _EQ_CUSTOM_IV 引用本常量)
-const SHOTGUN_COEF := 0.22        # 每颗弹珠 ×ATK 物理
+const SHOTGUN_COEF := 0.30        # 每颗弹珠 ×ATK 物理(11-28 逐件审: 22% → 30%)
 const SHOTGUN_STUN_HITS := 8      # 同一次齐射被这么多颗及以上命中 → 眩晕
 const FPGA_IV := 6.0             # 每几秒抽一次(真值在主场景 _EQ_CUSTOM_IV, 那里引用本常量)
 ## FPGA板登场塞给敌人的枪数(逐星·用户 2026-08-31「随机1/2/3个敌人」)
@@ -2600,7 +2600,7 @@ func _eq_check_hp_threshold(u: Dictionary) -> void:
 				var balls: int = [1, 1, 2][si]
 				## 灼烧层数 30/70/100(用户 2026-11-14「三星时施加的灼烧层数现在是一百五十，需要削弱至一百层」; 原 30/70/150)
 				for o in battle._equip_tick_sys._eq_pick_distinct(u, balls):
-					battle._spawn_fireball(u, o, int(o["maxHp"] * [0.08, 0.17, 0.30][si]), [30, 70, 100][si])
+					battle._spawn_fireball(u, o, int(o["maxHp"] * [0.08, 0.17, 0.30][si]), [20, 40, 60][si])   # 灼烧 30/70/100 → 20/40/60(11-28 逐件审)
 				fired = true
 	ck_restore(_ckp2541)
 	if fired:
