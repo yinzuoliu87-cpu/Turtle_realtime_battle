@@ -1141,7 +1141,9 @@ static func _live_formula_more(t: String, vars: Dictionary, rows: Array, ipx: in
 			shown = "%s 层%s" % [n, noun.trim_suffix("层数")]
 		elif _LIVE_DMG.has(noun):
 			## 伤害整段上伤害色: 段内的当前档高亮记号让位(同 CodexDetail.equip_formula_shape)
-			shown = "<span class=\"%s\">%s %s</span>" % [str(EQ_DMG_CLASS[noun]), n.replace(char(0xE000), "").replace(char(0xE001), ""), noun]
+			## 结果后面还挂着别人的属性项(「120 + 10% 目标最大生命值」)⇒ 中间用「的」接名词(11-28 逐件审 055: 原来「…最大生命值 物理伤害」读着断)
+			var jn := "的" if str(calc[2]) != "" else " "
+			shown = "<span class=\"%s\">%s%s%s</span>" % [str(EQ_DMG_CLASS[noun]), n.replace(char(0xE000), "").replace(char(0xE001), ""), jn, noun]
 		else:
 			shown = "%s %s" % [n, noun]
 		var sp := " " if kind != "h" and before != "" and not " \n（(".contains(before.right(1)) else ""   # 「每秒回复…」: 「回复」原本紧贴前文

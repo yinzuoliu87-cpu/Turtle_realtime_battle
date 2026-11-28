@@ -653,7 +653,7 @@
     "baseStats1": "+攻9/15/21·+20龟能",
     "shopAvailable": 1,
     "emoji": "🎯",
-    "effectDesc1": "本战场累计造成 {C:HookBombSystem.TRIGGER_DMG} 伤害后，向最近的 1/1/2 名敌人发射钩索炸弹：炸弹附着在敌人身上，每 {C:HookBombSystem.BOMB_TICK} 秒对其造成其最大生命值 3/6/6% 的物理伤害，直到该敌人死亡。\n若携带炸弹的敌人死亡，则朝所有敌方单位发射钩索，眩晕 {C:HookBombSystem.PULL_STUN} 秒后将其拉向该敌人倒下处，聚拢后产生一次爆炸，造成（120/250/400 + {C:HookBombSystem.BLAST_MAXHP_PCT%}% 目标最大生命值）物理伤害。",
+    "effectDesc1": "本战场累计造成 {C:HookBombSystem.TRIGGER_DMG} 伤害后，向最近的 1/1/2 名敌人发射钩索炸弹。炸弹附着期间，每秒对该敌人造成相当于其 3/6/6% 最大生命值的物理伤害，直到其死亡。\n携带炸弹的敌人死亡时，向所有敌人发射钩索，眩晕 {C:HookBombSystem.PULL_STUN} 秒后将他们拉到倒下处，随后爆炸，造成（120/250/400 + {C:HookBombSystem.BLAST_MAXHP_PCT%}% 目标最大生命值）物理伤害。",
     "effectDesc3": "",
     "img": "equip/virus-arrow.png",
     "effectBrief": "累计造成 {C:HookBombSystem.TRIGGER_DMG} 伤害后投出钩索炸弹，持续造成伤害，直到目标死亡。"
