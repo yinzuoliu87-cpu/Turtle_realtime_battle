@@ -9756,8 +9756,8 @@ msgstr "Potion: ready"
 msgid "再释放 %d 次"
 msgstr "Recast %d times"
 
-msgid "增伤生效 %d 次，最近一次 +%d%%"
-msgstr "Damage boost applied %d times, last +%d%%"
+msgid "增伤生效 %d 次，多造成 %d 伤害"
+msgstr "Damage boost applied %d times, %d bonus damage"
 
 msgid "复活：待命"
 msgstr "Revive: ready"

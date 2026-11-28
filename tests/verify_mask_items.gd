@@ -130,13 +130,14 @@ func _ready() -> void:
 	for diff in [-500.0, 0.0, 1000.0, 2000.0, 4000.0]:
 		big["maxHp"] = 3000.0 + diff
 		amps[diff] = MB.fox_amp(me, big)
-	_ok("B 差 1000 ⇒ 一半(7.5%) · 差 2000 / 4000 ⇒ 到顶 15% · 不比自己高 ⇒ 0",
-		amps[-500.0] == 0.0 and amps[0.0] == 0.0 and absf(amps[1000.0] - 0.075) < 1e-6 and absf(amps[2000.0] - 0.15) < 1e-6 and absf(amps[4000.0] - 0.15) < 1e-6, str(amps))
+	var fmx: float = float(MB.FOX_MAX[0])   # ★1 上限(11-28 起 20%, 原 15%)
+	_ok("B 差 1000 ⇒ 一半(%.1f%%) · 差 2000 / 4000 ⇒ 到顶 %.0f%% · 不比自己高 ⇒ 0" % [fmx * 50.0, fmx * 100.0],
+		fmx > 0.0 and amps[-500.0] == 0.0 and amps[0.0] == 0.0 and absf(amps[1000.0] - fmx * 0.5) < 1e-6 and absf(amps[2000.0] - fmx) < 1e-6 and absf(amps[4000.0] - fmx) < 1e-6, str(amps))
 	big["maxHp"] = 5000.0
 	var d_fox: int = _s._resolve_dmg(me, 1000.0, big, true, false)
 	me.erase("_fox_max")
 	var d_plain: int = _s._resolve_dmg(me, 1000.0, big, true, false)
-	_ok("B 真走伤害结算: 1000 ⇒ ×1.15", absf(float(d_fox) / float(d_plain) - 1.15) < 0.01, "%d / %d" % [d_fox, d_plain])
+	_ok("B 真走伤害结算: 1000 ⇒ ×%.2f" % (1.0 + fmx), absf(float(d_fox) / float(d_plain) - (1.0 + fmx)) < 0.01, "%d / %d" % [d_fox, d_plain])
 
 	## ── C 129 京剧脸谱 ──
 	me = _mk("left", ["p2eq_129"])

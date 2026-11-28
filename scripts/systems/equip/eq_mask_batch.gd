@@ -29,7 +29,7 @@ const PAPER_SHIELD_PCT := [0.25, 0.40, 0.60]   # 登场物理护盾 = 自身最�
 const PAPER_COUNTER := [0.30, 0.50, 0.80]      # 反击 = 自身护甲 ×(物理伤害, 固定值)
 const PAPER_SPD := 300.0                       # 纸片飞行速度(11-28 逐件审: 900 时近战两帧就到, 看不出谁掷给谁 ⇒ 300, 近战约 0.2 秒、远程约 1.5 秒「飘过去」)
 # ── 128 狐狸面具 ──
-const FOX_MAX := [0.15, 0.25, 0.40]            # 最大增伤
+const FOX_MAX := [0.20, 0.30, 0.40]            # 最大增伤(11-28 逐件审用户「加强到 20/30/40」, 原 15/25/40)
 const FOX_FULL_DIFF := 2000.0                  # 最大生命值差到这个数时增伤到顶
 # ── 129 京剧脸谱 ──
 const FACE_IV := 8.0
@@ -304,7 +304,7 @@ func on_basic(u: Dictionary, tgt, eid: String, si: int) -> void:
 
 
 ## 128 狐狸面具: 这一下对目标的增伤到了上限一半以上 ⇒ 目标身上冒一簇狐火(只管画面; 同一个目标 0.6 秒内一次, 演出层里节流)
-func on_hit(src: Dictionary, tgt: Dictionary, _dmg: float, eid: String, _si: int) -> void:
+func on_hit(src: Dictionary, tgt: Dictionary, dmg: float, eid: String, _si: int) -> void:
 	if eid != "p2eq_128" or not tgt.get("alive", false):
 		return
 	var mx: float = float(src.get("_fox_max", 0.0))
@@ -315,6 +315,8 @@ func on_hit(src: Dictionary, tgt: Dictionary, _dmg: float, eid: String, _si: int
 		var fst: Dictionary = (src.get("eq_state", {}) as Dictionary).get(fck, {})
 		fst["fox_hits"] = int(fst.get("fox_hits", 0)) + 1
 		fst["fox_amp"] = amp
+		## 多造成的那部分 = 这一下 × 增伤 / (1 + 增伤)(增伤乘在出手伤害上, 这里拿到的是乘过之后的)
+		fst["fox_extra"] = float(fst.get("fox_extra", 0.0)) + maxf(0.0, dmg) * amp / (1.0 + amp)
 		src["eq_state"][fck] = fst
 	if mx > 0.0 and amp >= mx * 0.5:
 		_fx("fox_fire", [tgt])
