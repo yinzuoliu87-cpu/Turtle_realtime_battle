@@ -425,7 +425,7 @@
     "baseStats1": "+生命70/120/180",
     "shopAvailable": 1,
     "emoji": "🥚",
-    "effectDesc1": "每秒回复（2/5/10 + 0.3/0.8/1.2% 最大生命值）生命值。\n持续获得孵化进度：每 {C:RealtimeBattle3DScene.EQ_TICK} 秒获得 {C:EquipTickSystem.EGG_PER_CYCLE}，敌方单位阵亡时获得 {C:EquipTickSystem.EGG_ON_FOE_DEATH}，己方单位阵亡时获得 {C:EquipTickSystem.EGG_ON_ALLY_DEATH}，造成的伤害×{C:EquipTickSystem.EGG_DMG_RATIO} 与承受的伤害×{C:EquipTickSystem.EGG_DMG_RATIO} 计入进度。进度满 {C:EquipTickSystem.EGG_FULL} 时获得 1 点临时等级，每级提升 {C:EquipTickSystem.EGG_LV_GROWTH%}% 基础属性（上限 3/4/5 级）。临时等级在本局对局中保留到下路与终极战场，开始新对局时重置。\n孵满后为全队均摊 300/400/600 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，仅触发一次。",
+    "effectDesc1": "每秒回复（2/5/10 + 0.3/0.8/1.2% 最大生命值）生命值。\n持续获得孵化进度：每 {C:RealtimeBattle3DScene.EQ_TICK} 秒获得 {C:EquipTickSystem.EGG_PER_CYCLE}，敌方单位阵亡时获得 {C:EquipTickSystem.EGG_ON_FOE_DEATH}，己方单位阵亡时获得 {C:EquipTickSystem.EGG_ON_ALLY_DEATH}，造成的伤害×{C:EquipTickSystem.EGG_DMG_RATIO} 与承受的伤害×{C:EquipTickSystem.EGG_DMG_RATIO} 计入进度。进度满 {C:EquipTickSystem.EGG_FULL} 时获得 1 点临时等级，每级提升 {C:EquipTickSystem.EGG_LV_GROWTH%}% 基础属性，最多 3/4/5 级。临时等级在本局对局中保留到下路与终极战场，开始新对局时重置。\n孵满后为全队均摊 300/400/600 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，仅触发一次。",
     "effectDesc3": "",
     "img": "equip/p2eq_036.png",
     "effectBrief": "每秒回复（2/5/10 + 0.3/0.8/1.2% 最大生命值）生命值。孵化进度满 {C:EquipTickSystem.EGG_FULL} 时获得 1 点临时等级，上限 3/4/5 级。"
@@ -929,7 +929,7 @@
     "baseStats1": "+攻12/30/68·+破甲5/11/22",
     "shopAvailable": 1,
     "emoji": "⚡",
-    "effectDesc1": "每 {C:EqGunBatch.EEL_IV} 秒交替射击，仅在附近有敌人时开火。\n左管发射锥形霰弹，造成（15/25/40 + 30/60/100% 攻击力）物理伤害。\n右管发射电击弹，对首个目标造成 {C:EqGunBatch.EEL_BOLT_ATK%}% 攻击力的物理伤害与 50/100/180 魔法伤害。魔法伤害依次连锁至所有未被击中的敌人，每次跳跃降低 20/15/10%。\n金弹从轮到的那管射出并继承其效果，额外造成本段伤害 60/80/100% 的真实伤害（随枪羁绊件数），对电击弹首个目标与每次跳跃均生效。",
+    "effectDesc1": "每 {C:EqGunBatch.EEL_IV} 秒交替射击，仅在附近有敌人时开火。\n左管发射锥形霰弹，造成（15/25/40 + 30/60/100% 攻击力）物理伤害。\n右管发射电击弹，对首个目标造成 {C:EqGunBatch.EEL_BOLT_ATK%}% 攻击力的物理伤害与 50/100/180 魔法伤害。魔法伤害依次连锁至所有未被击中的敌人，每次跳跃降低 20/15/10%。\n金弹从轮到的那管射出并继承其效果，随枪羁绊件数额外造成本段伤害 60/80/100% 的真实伤害，对电击弹首个目标与每次跳跃均生效。",
     "effectDesc3": "",
     "img": "equip/p2eq_078.png",
     "effectBrief": "附近有敌人时，每 {C:EqGunBatch.EEL_IV} 秒左右两管交替开火：左管发射锥形霰弹，右管发射可连锁全场的电击弹。"
@@ -1028,7 +1028,7 @@
     "effectDesc1": "登场后每 {C:EqGadgetBatch.SEXT_GEN_IV} 秒生成一个环绕携带者的浮游炮，最多 {C:EqGadgetBatch.SEXT_CAP} 个。\n浮游炮每 {C:EqGadgetBatch.SEXT_FIRE_IV} 秒攻击一次随机敌人，造成携带者 30/40/50% 攻击力的物理伤害。\n每个浮游炮为携带者提供 10/15/20 魔抗。\n所有浮游炮累计发射 40/30/20 次攻击后，全部散开至战场随机位置，并向随机目标齐射贯穿的终极射线，每条对直线上的敌人各造成（130/260/500 + {C:EqGadgetBatch.SEXT_RAY_ATK_COEF%}% 攻击力）魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_086.png",
-    "effectBrief": "每 {C:EqGadgetBatch.SEXT_GEN_IV} 秒生成一个浮游炮（最多 {C:EqGadgetBatch.SEXT_CAP} 个），累计攻击次数达到后齐射终极射线。"
+    "effectBrief": "每 {C:EqGadgetBatch.SEXT_GEN_IV} 秒生成一个浮游炮，最多 {C:EqGadgetBatch.SEXT_CAP} 个，累计攻击次数达到后齐射终极射线。"
   },
   {
     "id": "p2eq_087",
@@ -1037,7 +1037,7 @@
     "baseStats1": "+护甲25/60/150·+生命150/420/1200",
     "shopAvailable": 1,
     "emoji": "🔔",
-    "effectDesc1": "每 15/10/4 秒从训龟大师的主动技能中随机偷取一个并释放。每个战场内不会偷取重复的技能，全部偷取并释放过后不再偷取。\n压载舱容量为携带者最大生命值的 60/90/150%，受到的伤害先存入压载舱，压载舱满后才扣除生命值。\n每 {C:EqGadgetBatch.DIVE_PUMP_IV} 秒将舱内 {C:EqGadgetBatch.DIVE_PUMP_FRAC%}% 的储量抽出并转化为生命值，同时向最远的敌人喷出水柱，造成抽出量的魔法伤害。\n舱内每储存携带者最大生命值的 {C:EqGadgetBatch.DIVE_STACK_FRAC%}%，携带者获得 {C:EqGadgetBatch.DIVE_MOVE_PER%}% 移动速度与 {C:EqGadgetBatch.DIVE_DEF_PER} 护甲（最多 {C:EqGadgetBatch.DIVE_STACK_CAP} 层）。",
+    "effectDesc1": "每 15/10/4 秒从训龟大师的主动技能中随机偷取一个并释放。每个战场内不会偷取重复的技能，全部偷取并释放过后不再偷取。\n压载舱容量为携带者最大生命值的 60/90/150%，受到的伤害先存入压载舱，压载舱满后才扣除生命值。\n每 {C:EqGadgetBatch.DIVE_PUMP_IV} 秒将舱内 {C:EqGadgetBatch.DIVE_PUMP_FRAC%}% 的储量抽出并转化为生命值，同时向最远的敌人喷出水柱，造成抽出量的魔法伤害。\n舱内每储存携带者最大生命值的 {C:EqGadgetBatch.DIVE_STACK_FRAC%}%，携带者获得 {C:EqGadgetBatch.DIVE_MOVE_PER%}% 移动速度与 {C:EqGadgetBatch.DIVE_DEF_PER} 护甲，最多 {C:EqGadgetBatch.DIVE_STACK_CAP} 层。",
     "effectDesc3": "",
     "img": "equip/p2eq_087.png",
     "effectBrief": "每 15/10/4 秒偷取并释放一个训龟大师的技能。受到的伤害先存入压载舱。"
