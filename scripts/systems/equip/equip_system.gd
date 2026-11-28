@@ -1600,7 +1600,7 @@ func _eq_on_hit(src: Dictionary, tgt: Dictionary, dmg: int, basic: bool = false,
 				var bs: int = maxi(1, roundi([0.075, 0.1, 0.15][si] * src["atk"]))
 				battle._damage._apply_dot_stacks(tgt, "bleed", battle._cyeq_n(bs), src)
 			"p2eq_003":   # 锋利鲨齿: 溅射200码内敌 + 醒目双层冲击环(no_depth_test防地板盖)+每敌立式火花(用户2026-07-19)
-				var frac: float = [0.15, 0.28, 0.50][si]
+				var frac: float = [0.20, 0.35, 0.55][si]   # 11-28 逐件审用户: 15/28/50% → 20/35/55%
 				battle._splash_ring_bold(tgt["pos"], Color(1.0, 0.80, 0.36, 0.95), SHARKTOOTH_SPLASH_R)   # 醒目双环从命中点扩到200码·恒画在地板之上
 				for o in battle._targeting._enemies_of(src):
 					if not is_same(o, tgt) and DetMath.vlen((o["pos"] - tgt["pos"])) <= SHARKTOOTH_SPLASH_R:

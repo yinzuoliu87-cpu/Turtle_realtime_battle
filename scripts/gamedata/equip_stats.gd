@@ -105,7 +105,7 @@ static func stat_line_all_stars(item_id: String) -> String:
 const STATS := {
 	"p2eq_001": [{"atk": 5, "crit": 0.10}, {"atk": 12, "crit": 0.15}, {"atk": 20, "crit": 0.25}],
 	"p2eq_002": [{"atk": 12}, {"atk": 24}, {"atk": 40}],
-	"p2eq_003": [{"atk": 8, "armorPen": 5, "crit": 0.15}, {"atk": 14, "armorPen": 7, "crit": 0.25}, {"atk": 30, "armorPen": 10, "crit": 0.40}],
+	"p2eq_003": [{"atk": 12, "armorPen": 5, "crit": 0.15}, {"atk": 22, "armorPen": 7, "crit": 0.25}, {"atk": 40, "armorPen": 10, "crit": 0.40}],   # 11-28 逐件审: 攻击力 8/14/30 → 12/22/40
 	"p2eq_004": [{"atk": 15, "crit": 0.25, "_lifestealPct": 5}, {"atk": 30, "crit": 0.35, "_lifestealPct": 9}, {"atk": 90, "crit": 0.60, "_lifestealPct": 15}],
 	"p2eq_005": [{"atk": 14, "_lifestealPct": 4, "_maxEnergy": 20}, {"atk": 30, "_lifestealPct": 7, "_maxEnergy": 20}, {"atk": 50, "_lifestealPct": 10, "_maxEnergy": 20}],
 	"p2eq_006": [{"atk": 18, "armorPen": 6}, {"atk": 40, "armorPen": 12}, {"atk": 90, "armorPen": 20}],
