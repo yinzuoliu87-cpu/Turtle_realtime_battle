@@ -1009,6 +1009,7 @@ static var _live_more_re: RegEx = null
 static var _live_term_re: RegEx = null
 static var _en_mult_re: RegEx = null
 static var _en_pct_re: RegEx = null
+static var _en_sec_re: RegEx = null
 
 
 ## 「A~B% 攻击力的X伤害」(049 手弩, 按目标已损生命在区间里取) → 「a~b X伤害」+ 公式行「X伤害: a~b = A~B% [攻击力图标]」。
@@ -1072,6 +1073,18 @@ static func _live_energy_mult(t: String, vars: Dictionary, rows: Array, ipx: int
 		var n: int = int(floor(cost * float(ps) / 100.0 + 0.0001))
 		out += t.substr(last, m.get_start() - last) + "并施加 %d 层%s" % [n, m.get_string("n")]
 		rows.append([html_to_bbcode("%s层数: %s%%×龟能消耗(%d) = %d" % [m.get_string("n"), ps, roundi(cost), n], ipx), ""])
+		last = m.get_end()
+	t = out + t.substr(last)
+	## 「持续时间等于这次技能消耗的龟能 × X 秒」(120 霜语魔典) → 「持续 N 秒」+ 拆解行「持续时间: 龟能消耗(C)×X = N 秒」(11-28 同 119)
+	if _en_sec_re == null:
+		_en_sec_re = RegEx.create_from_string("持续时间等于这次技能消耗的?龟能\\s*×\\s*(?<x>%s?\\d+(?:\\.\\d+)?%s?)\\s*秒" % [char(0xE000), char(0xE001)])
+	out = ""
+	last = 0
+	for m in _en_sec_re.search_all(t):
+		var xs2: String = m.get_string("x").replace(char(0xE000), "").replace(char(0xE001), "")
+		var sec: float = snappedf(cost * float(xs2), 0.1)
+		out += t.substr(last, m.get_start() - last) + "持续 %s 秒" % _num_s(sec)
+		rows.append([html_to_bbcode("持续时间: 龟能消耗(%d)×%s = %s 秒" % [roundi(cost), xs2, _num_s(sec)], ipx), ""])
 		last = m.get_end()
 	return out + t.substr(last)
 
