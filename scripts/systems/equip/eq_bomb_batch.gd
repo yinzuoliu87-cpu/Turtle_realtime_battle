@@ -35,7 +35,7 @@ const TUBE_SHIELD_SEC := BattleDamage.COMMON_SHIELD_SEC   # 通用护盾时长(1
 # ── 099 手雷 ──
 const GRENADE_IV := 6.0
 const GRENADE_R := 160.0
-const GRENADE_FLAT := [80.0, 150.0, 280.0]
+const GRENADE_FLAT := [70.0, 120.0, 190.0]   # 11-28 逐件审用户「固定伤害太高」: 80/150/280 → 70/120/190
 const GRENADE_ATK := 0.6
 const GRENADE_SHRED := [10.0, 18.0, 30.0]
 const GRENADE_SHRED_SEC := 4.0
