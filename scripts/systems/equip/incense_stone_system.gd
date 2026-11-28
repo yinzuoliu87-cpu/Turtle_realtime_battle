@@ -58,8 +58,8 @@ const ITEM_AMP := 0.002
 const ITEM_DR := 0.001
 const TEAM_AMP := 0.001
 const TEAM_DR := 0.0005
-## 主动: 每 12 秒强化下 4 次普攻(用户原文)
-const EMP_IV := 12.0
+## 主动: 每 9 秒强化下 4 次普攻(用户原文每 12 秒 → 11-28 逐件审改 9 秒)
+const EMP_IV := 9.0
 const EMP_SHOTS := 4
 ## 强化期间 +100% 攻速 与 10% 生命偷取(用户原文)
 const EMP_ASPD := 1.0

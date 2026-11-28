@@ -369,14 +369,14 @@ func _t_empower() -> void:
 		tgt["hp"] = 5000.0
 		_s._equip_sys._incense.on_spawn(u, "p2eq_093", si)
 
-		# 不到 12 秒不该就绪
-		_s._equip_sys._incense.tick_unit(u, 11.0)
+		# 不到 EMP_IV 秒不该就绪
+		_s._equip_sys._incense.tick_unit(u, IncenseStoneSystem.EMP_IV - 1.0)
 		var stt: Dictionary = u["eq_state"]["p2eq_093"]
-		_ok("⑦ si=%d 11 秒时还没就绪" % si, int(stt.get("emp", 0)) == 0,
+		_ok("⑦ si=%d 差 1 秒时还没就绪" % si, int(stt.get("emp", 0)) == 0,
 			"emp=%d" % int(stt.get("emp", 0)))
 		var aspd0: float = float(u.get("aspd_perm", 1.0))
 		_s._equip_sys._incense.tick_unit(u, 1.2)
-		_ok("⑦ si=%d 满 12 秒: 强化下 4 次普攻" % si, int(stt.get("emp", 0)) == 4,
+		_ok("⑦ si=%d 满 EMP_IV 秒: 强化下 4 次普攻" % si, int(stt.get("emp", 0)) == 4,
 			"emp=%d" % int(stt.get("emp", 0)))
 		_ok("⑦ si=%d 强化期间 +100% 攻速" % si,
 			is_equal_approx(float(u.get("aspd_perm", 1.0)), aspd0 + 1.0),
