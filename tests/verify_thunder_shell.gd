@@ -76,7 +76,7 @@ func _ready() -> void:
 	## ★第一版量的是三个敌人的总血量变化 —— 把**普攻也算进去了**(★3 报出 1799 道)。
 	##   memory [[fb-make-the-noise-deterministic]]: 别量世界净变化, 要量被测那件事的账。
 	for star_i in [0, 1, 2]:
-		var want: int = [2, 3, 4][star_i]   # 11-28 3 费实测后 1/2/3 → 2/3/4 道
+		var want: int = [1, 2, 3][star_i]
 		var carrier: Dictionary = _mk(500.0, 400.0, "left")
 		carrier["equips"] = [{"id": "p2eq_025", "star": [1, 2, 3][star_i]}]
 		carrier["eq_state"] = {"p2eq_025": {}}

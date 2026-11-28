@@ -16,8 +16,8 @@ extends Node
 const RB := preload("res://scripts/scenes/RealtimeBattle3DScene.gd")
 const CS := preload("res://scripts/systems/skills/crystal_system.gd")
 
-const SEGS := [3, 3, 3]
-const SEG_DMG := [80, 110, 150]
+const SEGS := [2, 2, 3]
+const SEG_DMG := [30, 35, 40]
 const BURST_PCT := [0.14, 0.17, 0.20]
 
 var _s = null

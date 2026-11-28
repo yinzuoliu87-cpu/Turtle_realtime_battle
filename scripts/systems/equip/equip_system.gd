@@ -286,7 +286,7 @@ func _eq_crystal_line(u: Dictionary, si: int) -> void:   # 粉色迷你水晶030
 	##   ★节拍与数值一个都没动: 仍是每段 0.2 秒、仍调同一个 `_crystal_line_seg`。
 	## ★2026-07-27 那条旧注释仍然成立: `_crystal_line_seg` 住在 CrystalSystem(2026-07-25 抽出),
 	##   写成 `battle._crystal_line_seg` 会每次触发刷 SCRIPT ERROR 且光束完全不结算。
-	for _seg in range(3):   # 11-28 实测后对齐同费用(小龟 · 6000 血 ×3 · 20 秒): 2/2/3 道 → 各 3 道
+	for _seg in range([2, 2, 3][si]):
 		battle._pending_shots.append({"delay": float(_seg) * CrystalSystem.LINE_SEG_GAP, "src": u, "fn":
 			battle._crystal_sys._crystal_line_seg.bind(u, si, dir2)})
 
@@ -402,7 +402,7 @@ func _eq_gatling_burst(u: Dictionary, si: int) -> void:   # 加特林050: 每8�
 	if not u.get("alive", false): return
 	var g_shred: float = [1.0, 2.0, 3.0][si]
 	var g_cap: float = [15.0, 25.0, 40.0][si]
-	var g_mul: float = [0.12, 0.14, 0.14][si]   # 11-28 4 费实测后加(小龟 · 20 秒 ★1/★2 只有同费一半): 10/12/14% → 12/14/14%
+	var g_mul: float = [0.1, 0.12, 0.14][si]
 	var fire50 := func():
 		if not u.get("alive", false): return
 		var es50 = battle._targeting._pick_enemies_of(u)
@@ -411,7 +411,7 @@ func _eq_gatling_burst(u: Dictionary, si: int) -> void:   # 加特林050: 每8�
 		battle._muzzle_flash(u["pos"], (o50["pos"] - u["pos"]), Color("#d0ffff"))
 		battle._spawn_eq_bolt(u, o50, battle._atk_dmg(u, g_mul, o50), "res://assets/sprites/vfx/bullet.png", Color("#d0ffff"), false, 0, 0.02)
 		battle._equip_tick_sys.gatling_shred_on_land(u, o50, g_shred, g_cap)
-	battle._queue_shots([30, 40, 60][si], 0.03, fire50, u, "p2eq_050")   # 20/30/60 → 30/40/60 发(11-28 4 费实测后)
+	battle._queue_shots([20, 30, 60][si], 0.03, fire50, u, "p2eq_050")
 
 func _eq_laser_pistol(u: Dictionary, si: int) -> void:   # 激光手枪051: 每8秒穿透红激光, 首敌满伤+流血, 身后敌半伤半流血
 	if not u.get("alive", false): return
@@ -717,13 +717,13 @@ const PISTOL_IV := 8.0           # 每几秒一道(主场景 _EQ_CUSTOM_IV 引�
 ## 【057 狙击枪】定时狙最残的敌人, 击杀就重新蓄力再来一枪。
 const SNIPER_IV := 8.0           # 每几秒一轮(主场景 _EQ_CUSTOM_IV 引用本常量)
 const SNIPER_MAX_CHAIN := 12     # 一轮内最多连狙几枪(防连狙无限递归)
-const XBOW_IV := 6.0             # 每几秒一轮(主场景 _EQ_CUSTOM_IV 引用本常量)
+const XBOW_IV := 8.0             # 每几秒一轮(主场景 _EQ_CUSTOM_IV 引用本常量)
 const XBOW_GAP := 0.12           # 同轮两发的间隔(秒)
-const XBOW_MIN_COEF := 1.2       # 满血时 ×ATK
-const XBOW_MAX_COEF := 2.0       # 已损到位时 ×ATK
+const XBOW_MIN_COEF := 0.8       # 满血时 ×ATK
+const XBOW_MAX_COEF := 1.3       # 已损到位时 ×ATK
 const XBOW_LOST_FULL := 0.30     # 已损这么多生命就吃满加伤
 const SHOTGUN_IV := 8.0           # 每几秒一次齐射(主场景 _EQ_CUSTOM_IV 引用本常量)
-const SHOTGUN_COEF := 0.45        # 每颗弹珠 ×ATK 物理(11-28 3 费实测后对齐(小龟 · 6000 血 ×3 · 20 秒): 0.22 → 0.45)
+const SHOTGUN_COEF := 0.22        # 每颗弹珠 ×ATK 物理
 const SHOTGUN_STUN_HITS := 8      # 同一次齐射被这么多颗及以上命中 → 眩晕
 const FPGA_IV := 6.0             # 每几秒抽一次(真值在主场景 _EQ_CUSTOM_IV, 那里引用本常量)
 ## FPGA板登场塞给敌人的枪数(逐星·用户 2026-08-31「随机1/2/3个敌人」)
@@ -1626,7 +1626,7 @@ func _eq_on_hit(src: Dictionary, tgt: Dictionary, dmg: int, basic: bool = false,
 				##   本次收掉的只是 023 这份【定额】。
 				if not basic:
 					continue   # ★2026-10-11: 原来是 return ⇒ 技能命中时排在后面的装备整批不触发(verify_onhit_order_independent)
-				var burn: int = maxi(1, roundi([1.0, 2.0, 4.0][si] + [0.03, 0.05, 0.07][si] * src["atk"]))   # 11-28 3 费实测后对齐(小龟 · 6000 血 ×3 · 20 秒): (2/5/8 + 7/11/15%) → (1/2/4 + 3/5/7%)
+				var burn: int = maxi(1, roundi([2.0, 5.0, 8.0][si] + [0.07, 0.11, 0.15][si] * src["atk"]))
 				battle._damage._apply_dot_stacks(tgt, "burn", battle._cyeq_n(burn), src)
 				## 被动的第二半: 每段命中 +10 **法器法力**(文案逐字:「并获得10点法力」)。
 				## ★2026-08-12 从它自己的 `fire_mana` 条改过来 —— 法器只有一条法力条,
@@ -2459,7 +2459,7 @@ func _eq_sniper(u: Dictionary, si: int, depth: int, locked = null) -> void:
 	for o in battle._targeting._enemies_of(u):
 		if battle._on_line(u["pos"], dir, o["pos"], 36.0):
 			var before: bool = o["alive"]
-			battle._damage._apply_damage_from(u, o, battle._atk_dmg(u, [4.0, 5.0, 7.0][si], o), Color("#ff4444"), 0.0, false, true)   # 11-28 4 费实测后加(小龟 · 20 秒 ★1/★2 只有同费一半): 200/300/700% → 400/500/700%
+			battle._damage._apply_damage_from(u, o, battle._atk_dmg(u, [2.0, 3.0, 7.0][si], o), Color("#ff4444"), 0.0, false, true)
 			if before and not o["alive"]:
 				killed = true
 	if killed:

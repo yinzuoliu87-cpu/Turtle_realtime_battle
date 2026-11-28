@@ -45,7 +45,7 @@ func _crystal_line_seg(u: Dictionary, si: int, dir: Vector2) -> void:
 	for o in battle._targeting._enemies_of(u):
 		if not o.get("alive", false): continue
 		if battle._on_line(origin, dir, o["pos"], LINE_HALF_W):
-			battle._damage._apply_damage_from(u, o, battle._resolve_dmg(u, float([80, 110, 150][si]), o, true), Color("#bfa8ff"), 0.0, false, true)
+			battle._damage._apply_damage_from(u, o, battle._resolve_dmg(u, float([30, 35, 40][si]), o, true), Color("#bfa8ff"), 0.0, false, true)
 			battle._equip_sys._eq_crystal_stack(u, o, si)
 
 func _crystal_spark(pos2d: Vector2, h: float = 0.9) -> void:
@@ -338,7 +338,7 @@ func _crystal_sweep_hits(u: Dictionary, si: int, reach: float, state: Dictionary
 			var ea: float = DetMath.datan2(float(o["pos"].y) - center.y, float(o["pos"].x) - center.x)
 			if battle._ang_in(prev, ang, ea):
 				# 伤害 60/130/250 (用户2026-08-01: 3★由 700 削到 250 —— 一次扫过全场敌人, 700 是全表最粗的一根)
-				battle._damage._apply_damage_from(u, o, battle._resolve_dmg(u, float([250, 420, 650][si]), o, true), Color("#bfa8ff"), 0.0, false, true)
+				battle._damage._apply_damage_from(u, o, battle._resolve_dmg(u, float([60, 130, 250][si]), o, true), Color("#bfa8ff"), 0.0, false, true)
 				# 偷魔抗【固定10%】(用户2026-08-01: 原 10/15/50% 随星级 → 3★一扫走对面一半魔抗, 且可叠)
 				var steal: float = maxf(0.0, float(o["mr"])) * MINI_MR_STEAL   # 真偷取: 目标-X 携带者+X, 永久到战场结束
 				if steal > 0.01:

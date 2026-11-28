@@ -13,8 +13,7 @@ const COL_PHYS := Color("#ff9a4a")
 const COL_MAGIC := Color("#4dabf7")
 # ── 137 竹矛: 每第 3 次攻击, 朝最远的敌人方向从地里刺出一道竹刺浪 ──
 const BAMBOO_EVERY := 3
-# 11-28 实测后对齐同费用(小龟 · 6000 血 ×3 · 20 秒): 60/80/120% → 300/400/600%
-const BAMBOO_PCT := [3.0, 4.0, 6.0]
+const BAMBOO_PCT := [0.60, 0.80, 1.20]
 const BAMBOO_LEN := 450.0         # 浪走多远
 const BAMBOO_SPD := 700.0         # 浪头推进速度
 const BAMBOO_W := 40.0            # 判定半宽(加敌人体型一半)
@@ -65,8 +64,7 @@ const FTJ_HEAL := [30.0, 50.0, 90.0]
 # ── 144 投矛器: 每 10 秒朝敌人最密集的位置落一圈矛雨 ──
 const ATL_IV := 10.0
 const ATL_N := [8, 12, 18]
-## 11-28 4 费实测后加(小龟 · 20 秒 ★1/★2 只有同费一半): 35/50/80% → 70/90/100%
-const ATL_PCT := [0.70, 0.90, 1.00]
+const ATL_PCT := [0.35, 0.50, 0.80]
 const ATL_R := 130.0              # 落点散在这一圈里(第一根落在目标本人身上)
 const ATL_HIT_R := 65.0           # 每根矛落地判定半径(加敌人体型一半)
 const ATL_SPREAD_SEC := 0.6       # 一批矛在这段时间里陆续出手

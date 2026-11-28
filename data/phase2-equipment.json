@@ -126,7 +126,7 @@
     "baseStats1": "+攻10/23/40·吸血15/24/33%·治疗增幅15/24/33%·盾增15/24/33%",
     "shopAvailable": 1,
     "emoji": "🌙",
-    "effectDesc1": "【法力】充满时，连斩随机敌人 5/6/8 次，每次造成（120/160/200 + 50/70/100% 攻击力）物理伤害，并附带 {C:EqBloodCombo.BLOOD_LIFESTEAL%}% 生命偷取。每刀伤害衰减为上一刀的 {C:EqBloodCombo.BLOOD_DECAY%}%。\n被动：溢出的治疗转化为血护盾，至多 200/350/500。",
+    "effectDesc1": "【法力】充满时，连斩随机敌人 5/6/8 次，每次造成（40/50/70 + 50/70/100% 攻击力）物理伤害，并附带 {C:EqBloodCombo.BLOOD_LIFESTEAL%}% 生命偷取。每刀伤害衰减为上一刀的 {C:EqBloodCombo.BLOOD_DECAY%}%。\n被动：溢出的治疗转化为血护盾，至多 200/350/500。",
     "effectDesc3": "",
     "img": "equip/eq011-icon.png",
     "effectBrief": "【法力】充满时连斩随机敌人 5/6/8 次。溢出的治疗转化为血护盾。"
@@ -270,7 +270,7 @@
     "baseStats1": "+生命40/60/80·攻10/25/40·魔穿5/8/13",
     "shopAvailable": 1,
     "emoji": "🔥",
-    "effectDesc1": "被动：攻击命中时额外施加（1/2/4 + 3/5/7% 攻击力）层灼烧。\n【法力】充满时，蓄力后朝敌方挥出一道火焰波，在 {C:EquipSystem.CORAL_ARC_DEG} 度扇形内推进，对扫过的敌人施加 40/60/90 层灼烧。\n<span style=\"color:#8a93a0\">攻击命中时回复 {C:EquipSystem.CORAL_MANA_PER_HIT} 法力，火焰波施加的灼烧不回复法力。</span>",
+    "effectDesc1": "被动：攻击命中时额外施加（2/5/8 + 7/11/15% 攻击力）层灼烧。\n【法力】充满时，蓄力后朝敌方挥出一道火焰波，在 {C:EquipSystem.CORAL_ARC_DEG} 度扇形内推进，对扫过的敌人施加 40/60/90 层灼烧。\n<span style=\"color:#8a93a0\">攻击命中时回复 {C:EquipSystem.CORAL_MANA_PER_HIT} 法力，火焰波施加的灼烧不回复法力。</span>",
     "effectDesc3": "",
     "img": "equip/p2eq_023.png",
     "effectBrief": "攻击额外施加灼烧。【法力】充满时挥出火焰波，施加灼烧。"
@@ -282,7 +282,7 @@
     "baseStats1": "+攻20/45/70·魔穿8/15/27·+20初始龟能",
     "shopAvailable": 1,
     "emoji": "🐲",
-    "effectDesc1": "装备时即拥有 3 层吐息，之后每 {C:RealtimeBattle3DScene.EQ_TICK} 秒获得 1 层。\n达到 3 层时重置层数，召唤喷火龙从携带者位置飞向最靠近敌群中心的敌人，直至飞过最远的敌人。龙经过的直线上，敌人受到（45/80/120 + 100% 攻击力）魔法伤害并被施加 8/14/22 层灼烧，友军与携带者回复（45/80/120 + 100% 攻击力）生命值。",
+    "effectDesc1": "装备时即拥有 3 层吐息，之后每 {C:RealtimeBattle3DScene.EQ_TICK} 秒获得 1 层。\n达到 3 层时重置层数，召唤喷火龙从携带者位置飞向最靠近敌群中心的敌人，直至飞过最远的敌人。龙经过的直线上，敌人受到（45/80/120 + 100% 攻击力）魔法伤害并被施加 20/35/50 层灼烧，友军与携带者回复（45/80/120 + 100% 攻击力）生命值。",
     "effectDesc3": "",
     "img": "equip/dungeon-dragon-egg.png",
     "effectBrief": "每 {C:RealtimeBattle3DScene.EQ_TICK} 秒积累 1 层吐息，达到 3 层时召唤喷火龙贯穿全场，对沿途敌人造成（45/80/120 + 100% 攻击力）魔法伤害并施加灼烧，为沿途友军与携带者回复（45/80/120 + 100% 攻击力）生命值。"
@@ -294,10 +294,10 @@
     "baseStats1": "+攻25/35/55",
     "shopAvailable": 1,
     "emoji": "🐚",
-    "effectDesc1": "每 {C:EquipTickSystem.THUNDER_IV} 秒降下 2/3/4 道雷，每道雷电击 1 名随机敌人，造成 {C:EquipTickSystem.THUNDER_ATK_COEF%}% 攻击力的真实伤害。",
+    "effectDesc1": "每 {C:EquipTickSystem.THUNDER_IV} 秒降下 1/2/3 道雷，每道雷电击 1 名随机敌人，造成 {C:EquipTickSystem.THUNDER_ATK_COEF%}% 攻击力的真实伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_025.png",
-    "effectBrief": "每 {C:EquipTickSystem.THUNDER_IV} 秒降下 2/3/4 道雷，每道造成 {C:EquipTickSystem.THUNDER_ATK_COEF%}% 攻击力真实伤害。"
+    "effectBrief": "每 {C:EquipTickSystem.THUNDER_IV} 秒降下 1/2/3 道雷，每道造成 {C:EquipTickSystem.THUNDER_ATK_COEF%}% 攻击力真实伤害。"
   },
   {
     "id": "p2eq_026",
@@ -354,7 +354,7 @@
     "baseStats1": "+攻7/12/20·生命20/40/80·魔穿5/8/13",
     "shopAvailable": 1,
     "emoji": "🔮",
-    "effectDesc1": "【法力】充满时，朝最近的敌人发射 3 道贯穿光束，每道对直线上的敌人造成 80/110/150 魔法伤害，并施加 1 层【迷你水晶】。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。",
+    "effectDesc1": "【法力】充满时，朝最近的敌人发射 2/2/3 道贯穿光束，每道对直线上的敌人造成 30/35/40 魔法伤害，并施加 1 层【迷你水晶】。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_030.png",
     "effectBrief": "【法力】充满时发射贯穿光束。【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆。"
@@ -366,7 +366,7 @@
     "baseStats1": "+攻7/12/20·生命20/40/80·魔穿3/6/10",
     "shopAvailable": 1,
     "emoji": "🔮",
-    "effectDesc1": "【法力】充满时，以携带者为中心进行持续 {C:CrystalSystem.SWEEP_SEC} 秒的 {C:CrystalSystem.SWEEP_ARC_DEG}° 水晶射线扫射，对扫中的敌人造成 250/420/650 魔法伤害，施加 1 层【迷你水晶】，并偷取其 {C:CrystalSystem.MINI_MR_STEAL%}% 魔抗，持续到本战场结束。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。",
+    "effectDesc1": "【法力】充满时，以携带者为中心进行持续 {C:CrystalSystem.SWEEP_SEC} 秒的 {C:CrystalSystem.SWEEP_ARC_DEG}° 水晶射线扫射，对扫中的敌人造成 60/130/250 魔法伤害，施加 1 层【迷你水晶】，并偷取其 {C:CrystalSystem.MINI_MR_STEAL%}% 魔抗，持续到本战场结束。\n【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆，造成 14/17/20% 目标最大生命值的魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_031.png",
     "effectBrief": "【法力】充满时进行 {C:CrystalSystem.SWEEP_ARC_DEG}° 水晶射线扫射并偷取魔抗。【迷你水晶】达到 {C:CrystalSystem.MINI_STACK_MAX} 层时引爆。"
@@ -581,7 +581,7 @@
     "baseStats1": "+攻15/32/50·暴击15/25/40%",
     "shopAvailable": 1,
     "emoji": "🏹",
-    "effectDesc1": "每 {C:EquipSystem.XBOW_IV} 秒朝距离自己最远的敌人方向依次连射 3/4/5 发，每发命中沿途第一个敌人，按目标已损失生命值造成 {C:EquipSystem.XBOW_MIN_COEF%}~{C:EquipSystem.XBOW_MAX_COEF%}% 攻击力的物理伤害，目标已损失 {C:EquipSystem.XBOW_LOST_FULL%}% 生命时伤害达到最大。",
+    "effectDesc1": "每 {C:EquipSystem.XBOW_IV} 秒朝距离自己最远的敌人方向依次连射 1/2/3 发，每发命中沿途第一个敌人，按目标已损失生命值造成 {C:EquipSystem.XBOW_MIN_COEF%}~{C:EquipSystem.XBOW_MAX_COEF%}% 攻击力的物理伤害，目标已损失 {C:EquipSystem.XBOW_LOST_FULL%}% 生命时伤害达到最大。",
     "effectDesc3": "",
     "img": "equip/repeat-crossbow.png",
     "effectBrief": "每 {C:EquipSystem.XBOW_IV} 秒朝最远的敌人连射 1/2/3 发，伤害随目标已损失生命值提升。"
@@ -593,10 +593,10 @@
     "baseStats1": "+攻20/50/120·护穿5/11/18",
     "shopAvailable": 1,
     "emoji": "🐚",
-    "effectDesc1": "每 {C:EquipSystem.GATLING_IV} 秒打出 30/40/60 发随机分布的子弹，每发对命中的敌人造成 12/14/14% 攻击力的物理伤害，并使其永久失去 1/2/3 护甲，对单一目标累计最多降低 15/25/40 护甲。",
+    "effectDesc1": "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发随机分布的子弹，每发对命中的敌人造成 10/12/14% 攻击力的物理伤害，并使其永久失去 1/2/3 护甲，对单一目标累计最多降低 15/25/40 护甲。",
     "effectDesc3": "",
     "img": "equip/ghost-gatling.png",
-    "effectBrief": "每 {C:EquipSystem.GATLING_IV} 秒打出 30/40/60 发子弹，命中的目标永久失去 1/2/3 护甲。"
+    "effectBrief": "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发子弹，命中的目标永久失去 1/2/3 护甲。"
   },
   {
     "id": "p2eq_051",
@@ -677,7 +677,7 @@
     "baseStats1": "+攻18/30/70·护穿10/16/30",
     "shopAvailable": 1,
     "emoji": "🔭",
-    "effectDesc1": "每 {C:EquipSystem.SNIPER_IV} 秒锁定生命值百分比最低的敌人并蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，随后开枪，对这条直线上的敌人各造成 400/500/700% 攻击力的物理伤害。\n若这一枪造成击杀，则重新选择生命值最低的目标再开一枪，每一枪均需重新蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，最多连续 {C:EquipSystem.SNIPER_MAX_CHAIN} 次。",
+    "effectDesc1": "每 {C:EquipSystem.SNIPER_IV} 秒锁定生命值百分比最低的敌人并蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，随后开枪，对这条直线上的敌人各造成 200/300/700% 攻击力的物理伤害。\n若这一枪造成击杀，则重新选择生命值最低的目标再开一枪，每一枪均需重新蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，最多连续 {C:EquipSystem.SNIPER_MAX_CHAIN} 次。",
     "effectDesc3": "",
     "img": "equip/sniper-barrel.png",
     "effectBrief": "每 {C:EquipSystem.SNIPER_IV} 秒狙击生命值百分比最低的敌人。若这一枪造成击杀，则重新蓄力再开一枪。"
@@ -905,7 +905,7 @@
     "baseStats1": "+攻20/50/115·+吸血6/11/18%·+暴伤15/28/50%",
     "shopAvailable": 1,
     "emoji": "🎯",
-    "effectDesc1": "被动：仅在弓箭羁绊激活时生效，每 {C:EqBowBatch.CORRODE_EVERY} 次攻击对目标施加 1 层【腐蚀】，与弓箭羁绊共用层数。\n主动：释放技能后，每 {C:EqBowBatch.VOLLEY_IV} 秒射出一支箭，箭数=本次技能消耗的龟能÷{C:EqBowBatch.ENERGY_PER_SHOT}。\n箭沿直线飞行，贯穿沿途敌人，每支造成 10/12/14% 攻击力的物理伤害与 18/24/30 真实伤害。每穿过一个敌人，伤害降低 {C:BowEqVfx.PIERCE_DECAY_DOWN%}%（最低 {C:BowEqVfx.PIERCE_FLOOR%}%），并从该敌人身上为携带者偷取 0.5/0.5/1 龟能。",
+    "effectDesc1": "被动：仅在弓箭羁绊激活时生效，每 {C:EqBowBatch.CORRODE_EVERY} 次攻击对目标施加 1 层【腐蚀】，与弓箭羁绊共用层数。\n主动：释放技能后，每 {C:EqBowBatch.VOLLEY_IV} 秒射出一支箭，箭数=本次技能消耗的龟能÷{C:EqBowBatch.ENERGY_PER_SHOT}。\n箭沿直线飞行，贯穿沿途敌人，每支造成 5/6/8% 攻击力的物理伤害与 9/13/16 真实伤害。每穿过一个敌人，伤害降低 {C:BowEqVfx.PIERCE_DECAY_DOWN%}%（最低 {C:BowEqVfx.PIERCE_FLOOR%}%），并从该敌人身上为携带者偷取 0.5/0.5/1 龟能。",
     "effectDesc3": "",
     "img": "equip/p2eq_076.png",
     "effectBrief": "释放技能后连续射出竹箭贯穿敌人，每穿过一个敌人偷取 0.5/0.5/1 龟能。"

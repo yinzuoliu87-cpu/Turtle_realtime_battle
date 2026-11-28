@@ -28,9 +28,9 @@ const EXP_GHOST_SHIELD := [30.0, 50.0, 120.0]
 const EXP_HAMMER_PCT := [0.01, 0.02, 0.03]   # 3★ 15%→8%(用户 2026-10-10); 4/6/8% → 1/2/3%(用户 2026-11-11)
 const EXP_HANDGUN_N := [4, 5, 6]
 const EXP_HANDGUN_COEF := [0.7, 1.15, 1.2]   # 11-19 用户加强(原 0.5/0.54/0.6); 11-28 ★1/★2 再加强(原 0.5/0.9)
-const EXP_XBOW_N := [3, 4, 5]
+const EXP_XBOW_N := [1, 2, 3]
 const EXP_XBOW_LOST_FULL := 0.30
-const EXP_GATLING_N := [30, 40, 60]   # 11-28 4 费实测后加
+const EXP_GATLING_N := [20, 30, 60]
 const EXP_GATLING_SHRED := [1.0, 2.0, 3.0]
 const EXP_GATLING_CAP := [15.0, 25.0, 40.0]
 const EXP_LASER_COEF := [1.5, 2.0, 2.8]
@@ -201,7 +201,7 @@ func _ready() -> void:
 			absf(hb - float(back["hp"])) < 0.01,
 			"文案明写「每发命中沿途第一个敌人(可被前排阻挡)」")
 
-	# ══════════════ 049 手弩: 3/4/5 发 · 按目标已损血加伤 ══════════════
+	# ══════════════ 049 手弩: 1/2/3 发 · 按目标已损血加伤 ══════════════
 	## ★判据卡住「已损 30% 吃满」那条线: 同一个目标, 满血 vs 已损 30%, 单发伤害之比
 	##   必须 = XBOW_MIN_COEF : XBOW_MAX_COEF。★3 只射 1 发以外的星级会叠加, 所以用 ★1。
 	for lost in [0.0, EXP_XBOW_LOST_FULL]:
@@ -213,7 +213,7 @@ func _ready() -> void:
 		tg4["hp"] = float(tg4["maxHp"]) * (1.0 - lost)
 		_s._units.append(tg4)
 		var h4: float = float(tg4["hp"])
-		_s._equip_sys.fire_equip_effect(c4, "p2eq_049", 1)   # ★1 = 3 发(11-28 起), 比的是同星级满血 vs 已损 · 2026-11-04 A1: 走真入口(049 已改成数据 + 解释器)
+		_s._equip_sys.fire_equip_effect(c4, "p2eq_049", 1)   # ★1 = 1 发, 好量 · 2026-11-04 A1: 走真入口(049 已改成数据 + 解释器)
 		_ok("④ ★分母(已损 %.0f%%): 排了 %d 发(★1 应 %d)" % [lost * 100.0, _s._pending_shots.size(), EXP_XBOW_N[0]],
 			_s._pending_shots.size() == EXP_XBOW_N[0])
 		for _k in range(int(1.0 / _s.SIM_DT)):
