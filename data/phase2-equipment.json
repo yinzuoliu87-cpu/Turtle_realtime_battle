@@ -458,7 +458,7 @@
     "id": "p2eq_039",
     "name": "竹弓",
     "cost": 2,
-    "baseStats1": "+生命80/140/200",
+    "baseStats1": "+生命80/140/200·攻速10/15/20%",
     "shopAvailable": 1,
     "emoji": "🎋",
     "effectDesc1": "获得 6/10/15 次生长充能，在本局对局中保留到下路与终极战场，开始新对局时重置。\n每 3 次攻击消耗 1 次充能，向最近的敌人射出一支强化竹箭，造成（25/30/35 + {C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% 最大生命值）魔法伤害。命中后回复携带者 {C:EquipSystem.BAMBOO_ARROW_MAXHP_PCT%}% 最大生命值，并使其最大生命值提升 50/70/90，持续到本局对局结束。",
