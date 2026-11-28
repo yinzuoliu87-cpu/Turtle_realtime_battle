@@ -706,7 +706,7 @@ func _type_line_checks(all: Array) -> void:
 	var txt: String = str((lines[0] as RichTextLabel).text)
 	print("     ⑫ 价格行原文: %s" % txt)
 	## 「[img]ic-deepsea.png[/img]N  ·  弓箭」
-	_chk("⑫ ★费用写深海币图标 + 数字(不写「N 深海币」「N 费」)", txt.begins_with("[img") and not txt.contains("深海币") and not txt.contains(" 费"))
+	_chk("⑫ ★费用写数字 + 深海币图标(不写「N 深海币」「N 费」)", txt.begins_with("[font_size") and not txt.contains("深海币") and not txt.contains(" 费"))
 	var sep: int = txt.find("  ·  ")
 	_chk("⑫ ★价格行上仍然写着类型(买之前要知道的事实)", sep >= 0)
 	if sep < 0:
