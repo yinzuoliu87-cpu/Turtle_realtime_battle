@@ -999,7 +999,7 @@ func _open_detail_card() -> void:
 	var img := str(edef.get("img", ""))
 	var tp := str(Phase2Types.type_of(eid))
 	## 标签 = 「[深海币]N  ·  羁绊」(11-28 起费用写深海币图标 + 数字, 与背包 / 图鉴 / 对局卡同一份 CostTag; 门禁 ⑫ 解析它)
-	var tag_bb := ("[color=#ffd93d]%s[/color]" % "★".repeat(clampi(star, 1, 3))) if own else CostTag.bb(_price(edef), 15)
+	var tag_bb := ("[color=#ffd93d]%s[/color]" % "★".repeat(clampi(star, 1, 3))) if own else CostTag.mark(_price(edef))
 	if tp != "":
 		tag_bb += "  ·  " + tp   # 11-28 羁绊名不带小图标(同图鉴副标; 用户「这个盾的图标…到底适合放这吗」)
 	## 「购买」在卡头右上角(用户 2026-10-22「你不要把购买按钮放地下，去放右上角」):

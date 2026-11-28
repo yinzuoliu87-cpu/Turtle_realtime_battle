@@ -220,7 +220,8 @@ func _head(vb: VBoxContainer, spec: Dictionary) -> void:
 	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var tag := str(spec.get("tag", ""))
 	if spec.has("tag_bb"):                # 带行内图标的标签(商店: 价格 · 类型图标 + 类型名)
-		var tr2 := _rtl(col, str(spec["tag_bb"]), 13, spec.get("tag_col", C_DIM))
+		## 费用占位(CostTag.mark)按这一行的实际字号排(_rtl 会把 13 抬到宿主下限 _min_px)
+		var tr2 := _rtl(col, CostTag.expand(str(spec["tag_bb"]), maxi(13, _min_px)), 13, spec.get("tag_col", C_DIM))
 		tr2.name = "Tag"
 		tr2.custom_minimum_size = Vector2(0, 0)
 	elif tag != "":

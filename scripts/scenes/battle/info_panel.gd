@@ -2435,7 +2435,7 @@ func _open_equip_card(u: Dictionary, eid: String, star: int, anchor: Control, ck
 		"frame_col": battle._equip_cost_color(int(edef.get("cost", 1))),
 		"title_col": battle._equip_cost_color(int(edef.get("cost", 1))),
 		## 11-28 标签与背包 / 商店卡同一种写法「★  1 费  ·  羁绊」(原来只写星)
-		"tag_bb": "[color=#ffd93d]%s[/color]  %s%s" % ["★".repeat(clampi(star, 1, 3)), CostTag.bb(int(edef.get("cost", 1)), 15),
+		"tag_bb": "[color=#ffd93d]%s[/color]  %s%s" % ["★".repeat(clampi(star, 1, 3)), CostTag.mark(int(edef.get("cost", 1))),
 			("  ·  " + str(_P2TypesT.type_of(eid))) if str(_P2TypesT.type_of(eid)) != "" else ""], "tag_col": Color("#e8dcc4"),
 		"stats": stats,
 		"body": str(live["body"]),
