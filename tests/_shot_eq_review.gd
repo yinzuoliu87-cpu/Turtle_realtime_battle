@@ -64,7 +64,9 @@ func _ready() -> void:
 		me.merge({"minion": true, "role": "front", "plain": true}, true)
 	var units: Array = [me,
 		_u("__minion__", "left", Vector2(-260, 90), {"minion": true, "role": "back", "level": 3, "plain": true, "hp": 6000.0, "hp_pct": 0.6, "idle": true})]
-	var spots := [Vector2(40, 0), Vector2(110, -80), Vector2(110, 80)]
+	## ENEMY_DX: 敌人整体往右挪多少码(11-28 140 骑枪: 默认摆位携带者只走 200 码就贴上, 攒不满 400 码冲势)
+	var edx := float(OS.get_environment("ENEMY_DX")) if OS.has_environment("ENEMY_DX") else 0.0
+	var spots := [Vector2(40 + edx, 0), Vector2(110 + edx, -80), Vector2(110 + edx, 80)]
 	for sp in spots:
 		units.append(_u("__minion__", "right", sp, {"minion": true, "role": "front", "level": 3, "plain": true, "hp": float(OS.get_environment("ENEMY_HP")) if OS.has_environment("ENEMY_HP") else 20000.0, "ai": true, "atk": float(OS.get_environment("ENEMY_ATK")) if OS.has_environment("ENEMY_ATK") else 40.0}))
 	GameState.test_mode = true
