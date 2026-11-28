@@ -550,7 +550,7 @@ func _eel_left(u: Dictionary, si: int, aim: Vector2) -> void:
 	if not u.get("alive", false):
 		return
 	var flat: float = [15.0, 25.0, 40.0][si]
-	var scale: float = [0.3, 0.6, 1.0][si]
+	var scale: float = [0.30, 0.55, 0.80][si]   # 11-28 逐件审用户: 30/60/100% → 30/55/80%
 	var half_cos: float = DetMath.dcos(deg_to_rad(EEL_CONE_DEG * 0.5))     # 60 度锥 ⇒ 半角 30 度
 	var apex: Vector2 = GunEqVfx.barrel_muzzle(Vector2(u["pos"]), aim, true)
 	var gpct: float = float(u.get("_golden_pct", 0.0))
@@ -600,7 +600,7 @@ func _eel_right(u: Dictionary, si: int) -> void:
 	if first == null or not first.get("alive", false):
 		return
 	# ★三元数组就近声明(契约 §6): 魔法基数 / 每跳衰减 / 金弹真伤比例, 都在 "p2eq_078" 锚点窗口内。
-	var mag: float = [50.0, 100.0, 180.0][si]
+	var mag: float = [45.0, 70.0, 110.0][si]   # 11-28 逐件审用户: 50/100/180 → 45/70/110
 	var decay: float = [0.20, 0.15, 0.10][si]
 	var gold_pct: float = [0.60, 0.80, 1.00][clampi(int(battle._synergy.tier_for(u, "枪")) - 1, 0, 2)]
 	battle._damage._apply_damage_from(u, first, battle._atk_dmg(u, EEL_BOLT_ATK, first), COL_PHYS, 0.0, false, true)
