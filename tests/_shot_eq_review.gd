@@ -62,7 +62,7 @@ func _ready() -> void:
 		_u("__minion__", "left", Vector2(-260, 90), {"minion": true, "role": "back", "level": 3, "plain": true, "hp": 6000.0, "hp_pct": 0.6, "idle": true})]
 	var spots := [Vector2(40, 0), Vector2(110, -80), Vector2(110, 80)]
 	for sp in spots:
-		units.append(_u("__minion__", "right", sp, {"minion": true, "role": "front", "level": 3, "plain": true, "hp": 20000.0, "ai": true, "atk": float(OS.get_environment("ENEMY_ATK")) if OS.has_environment("ENEMY_ATK") else 40.0}))
+		units.append(_u("__minion__", "right", sp, {"minion": true, "role": "front", "level": 3, "plain": true, "hp": float(OS.get_environment("ENEMY_HP")) if OS.has_environment("ENEMY_HP") else 20000.0, "ai": true, "atk": float(OS.get_environment("ENEMY_ATK")) if OS.has_environment("ENEMY_ATK") else 40.0}))
 	GameState.test_mode = true
 	var f := FileAccess.open("user://debug_setup.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify({"units": units, "loadouts": {}, "theme": BattleDebugArena.DEV_THEME}))
