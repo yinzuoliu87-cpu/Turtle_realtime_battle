@@ -5303,7 +5303,7 @@ msgstr "Each attack hit deals bonus magic damage equal to 2/2.5/3% of the target
 msgid "释放技能后，下次攻击额外造成（60/90/140% 攻击力 + 3/5/9% 目标最大生命值）物理伤害，并回复此伤害 {C:EqSpiritBatch.MANTIS_LEECH%}% 的生命值。\n本次技能每消耗 1 龟能，此伤害提高 {C:EqSpiritBatch.MANTIS_PER_ENERGY%}%。"
 msgstr "After casting an ability, the next attack deals (60/90/140% Attack + 3/5/9% of the target's max health) bonus physical damage and heals for {C:EqSpiritBatch.MANTIS_LEECH%}% of it.\nThis damage increases by {C:EqSpiritBatch.MANTIS_PER_ENERGY%}% for each Energy that ability cost."
 
-msgid "释放技能后获得 30/60/100% 攻击速度，持续时间为本次技能消耗的龟能×{C:EqSpiritBatch.RING_SEC_PER_ENERGY} 秒。\n携带者的攻击会对敌人施加一层【灵火】，在 3 层时引爆，对该敌人造成（15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% 攻击力 + 2.5/4/6% 目标最大生命值）真实伤害。"
+msgid "释放技能后获得 30/60/100% 攻击速度，持续时间等于这次技能消耗的龟能 × {C:EqSpiritBatch.RING_SEC_PER_ENERGY} 秒。\n携带者的攻击会对敌人施加一层【灵火】，在 3 层时引爆，对该敌人造成（15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% 攻击力 + 2.5/4/6% 目标最大生命值）真实伤害。"
 msgstr "After casting an ability, gains 30/60/100% attack speed for (Energy that ability cost × {C:EqSpiritBatch.RING_SEC_PER_ENERGY}) seconds.\nAttacks apply a [Spirit Flame] stack to enemies. At 3 stacks it detonates, dealing (15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% Attack + 2.5/4/6% of that enemy's max health) true damage."
 
 msgid "生命值首次降至 {C:EqSpiritBatch.GHOST_HP_LINE%}% 以下时，获得携带者最大生命值 50/80/160% 的【幽灵护盾】，在 {C:EqSpiritBatch.GHOST_DECAY} 秒内逐渐衰减。\n持有该护盾期间获得 {C:EqSpiritBatch.GHOST_DODGE%}% 闪避与 30/60/120 双抗。\n该护盾被击破或自然衰减耗尽时会爆炸，使附近的敌人陷入 {C:EqSpiritBatch.GHOST_CURSE_SEC} 秒【诅咒】。\n每个战场一次。"
@@ -6559,6 +6559,9 @@ msgstr "Damage Bonus #% Attack"
 
 msgid "攻击速度 +#%"
 msgstr "Attack Speed +#%"
+
+msgid "技能后攻击速度 +#%"
+msgstr "Post-Cast Attack Speed +#%"
 
 msgid "基础护盾 #"
 msgstr "Base Shield #"

@@ -749,7 +749,7 @@
     "baseStats1": "+攻速8/15/25%·+暴击10/18/30%",
     "shopAvailable": 1,
     "emoji": "🌀",
-    "effectDesc1": "释放技能后获得 30/60/100% 攻击速度，持续时间为本次技能消耗的龟能×{C:EqSpiritBatch.RING_SEC_PER_ENERGY} 秒。\n携带者的攻击会对敌人施加一层【灵火】，在 3 层时引爆，对该敌人造成（15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% 攻击力 + 2.5/4/6% 目标最大生命值）真实伤害。",
+    "effectDesc1": "释放技能后获得 30/60/100% 攻击速度，持续时间等于这次技能消耗的龟能 × {C:EqSpiritBatch.RING_SEC_PER_ENERGY} 秒。\n携带者的攻击会对敌人施加一层【灵火】，在 3 层时引爆，对该敌人造成（15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% 攻击力 + 2.5/4/6% 目标最大生命值）真实伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_063.png",
     "effectBrief": "释放技能后获得攻击速度。攻击对敌人施加一层【灵火】，可叠加 3 层，满层时引爆，造成基于该敌人最大生命值的真实伤害。"
