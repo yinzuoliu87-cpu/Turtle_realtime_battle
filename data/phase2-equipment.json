@@ -821,7 +821,7 @@
     "baseStats1": "+生命偷取5/9/15%·+龟能充能8/14/24%",
     "shopAvailable": 1,
     "emoji": "🍥",
-    "effectDesc1": "携带 {C:EqFoodBatch.CAKE_COUNT} 块蛋糕，生命值首次低于 {C:EqFoodBatch.CAKE_LINE_1%}%、{C:EqFoodBatch.CAKE_LINE_2%}%、{C:EqFoodBatch.CAKE_LINE_3%}% 时各吃下一块。\n第一块：获得 200/400/600 最大生命值，并在 {C:EqFoodBatch.CAKE_HOT1_SEC} 秒内每秒回复携带者 0.6/0.8/1% 最大生命值。\n第二块：获得 {C:EqFoodBatch.CAKE_LIFESTEAL%}% 生命偷取与 10/21/40 攻击力。\n第三块：获得 150/250/400 护盾与 {C:EqFoodBatch.CAKE_ENERGY} 龟能，攻击速度提高 40/60/80%，持续 {C:EqFoodBatch.CAKE_ASPD_SEC} 秒，并在 {C:EqFoodBatch.CAKE_HOT3_SEC} 秒内每秒回复携带者 1.3/1.6/2% 最大生命值。\n一次掉血跌过多条线时连续吃下多块。护盾持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，其余加成持续到本战场结束。",
+    "effectDesc1": "携带 {C:EqFoodBatch.CAKE_COUNT} 块蛋糕，生命值首次低于 {C:EqFoodBatch.CAKE_LINE_1%}%、{C:EqFoodBatch.CAKE_LINE_2%}%、{C:EqFoodBatch.CAKE_LINE_3%}% 时各吃下一块。\n第一块：获得 200/400/600 最大生命值，并在 {C:EqFoodBatch.CAKE_HOT1_SEC} 秒内每秒回复携带者 0.6/0.8/1% 最大生命值。\n第二块：获得 {C:EqFoodBatch.CAKE_LIFESTEAL%}% 生命偷取与 10/21/40 攻击力。\n第三块：获得持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒的 150/250/400 护盾与 {C:EqFoodBatch.CAKE_ENERGY} 龟能，攻击速度提高 40/60/80%，持续 {C:EqFoodBatch.CAKE_ASPD_SEC} 秒，并在 {C:EqFoodBatch.CAKE_HOT3_SEC} 秒内每秒回复携带者 1.3/1.6/2% 最大生命值。\n<span style=\"color:#8a93a0\">其余加成持续到本战场结束。</span>",
     "effectDesc3": "",
     "img": "equip/p2eq_069.png",
     "effectBrief": "生命值首次低于 {C:EqFoodBatch.CAKE_LINE_1%}%、{C:EqFoodBatch.CAKE_LINE_2%}%、{C:EqFoodBatch.CAKE_LINE_3%}% 时各吃下一块蛋糕，依次获得最大生命值、攻击力与护盾。"
