@@ -622,7 +622,7 @@ const DRAGON_WINDUP := 0.55       # 024 龙蛋前摇(秒·游戏钟)
 const CHAIN_HOP_GAP := 0.2        # 026 连锁闪电逐跳错峰(秒·游戏钟)
 const CORAL_SPEED := 320.0        # 波前推进速度(码/秒·游戏钟) ⇒ 550 码走 1.72 秒
 const CORAL_BAND := 65.0          # 波前判定带半宽(码) —— 演出的火簇就摆在这条带上
-const CORAL_BURN := [40, 60, 90]  # 每星级施加的灼烧层数(用户2026-07-19: 原固定60不吃星级)
+const CORAL_BURN := [35, 50, 70]  # 每星级施加的灼烧层数(用户2026-07-19: 原固定60不吃星级 · 11-28 逐件审 40/60/90 → 35/50/70)
 ## ── 火焰波的火簇素材(tools/assetgen/blender_firecrest.py 烤, truefire 调色板) ──
 const CORAL_CREST_TEX := "res://assets/sprites/vfx/fire-crest.png"
 const CORAL_CREST_FRAMES := 8
@@ -1620,7 +1620,7 @@ func _eq_on_hit(src: Dictionary, tgt: Dictionary, dmg: int, basic: bool = false,
 				##   本次收掉的只是 023 这份【定额】。
 				if not basic:
 					continue   # ★2026-10-11: 原来是 return ⇒ 技能命中时排在后面的装备整批不触发(verify_onhit_order_independent)
-				var burn: int = maxi(1, roundi([2.0, 5.0, 8.0][si] + [0.07, 0.11, 0.15][si] * src["atk"]))
+				var burn: int = maxi(1, roundi([1.0, 3.0, 5.0][si] + [0.07, 0.11, 0.15][si] * src["atk"]))
 				battle._damage._apply_dot_stacks(tgt, "burn", battle._cyeq_n(burn), src)
 				## 被动的第二半: 每段命中 +10 **法器法力**(文案逐字:「并获得10点法力」)。
 				## ★2026-08-12 从它自己的 `fire_mana` 条改过来 —— 法器只有一条法力条,
