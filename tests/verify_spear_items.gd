@@ -143,7 +143,7 @@ func _ready() -> void:
 		thrown == 1 and instant == 0.0 and fh - float(farf["hp"]) >= 1.5 * float(me["atk"]) - 1.0 and bleed > 0,
 		"掷 %d · 出手 %.0f · 到后 %.0f · 流血 %d" % [thrown, instant, fh - float(farf["hp"]), bleed])
 
-	## 140 骑枪(11-28 重做): 冲势 = 每秒 5 点 + 每 4 码 1 点, 满 100 ⇒ 下一击多 120% 物理 + 击飞眩晕 + 回 15 龟能; 每点 +1% 移速; 再下一击回到普通
+	## 140 骑枪(11-28 重做): 冲势 = 每秒 5 层 + 每 2.5 码 1 层, 满 100 ⇒ 下一击多 120% 物理 + 击飞眩晕 + 回 15 龟能; 每点 +1% 移速; 再下一击回到普通
 	me = _mk("left", ["p2eq_140"])
 	t1 = _mk("right")
 	_field([me, t1])
@@ -167,9 +167,9 @@ func _ready() -> void:
 	_s._basic_attack(me, t1)
 	var plain := h0 - float(t1["hp"])
 	var mp_after := float(me.get("_mp_lance", -1.0))
-	## 半程: 走 4×50 = 200 码(50 点) + 4×0.05 秒(1 点) = 51 点
-	_ok("140 骑枪: 走 200 码 + 0.2 秒 = 51 点冲势, 攒满后下一击多 120% + 眩晕 + 回龟能, 再下一击回到普通",
-		absf(half_way - 51.0) < 0.5 and absf((with_lance - plain) - 1.2 * float(me["atk"])) < 2.0 and stun_ok and en_got >= 15.0,
+	## 半程: 走 4×50 = 200 码(÷2.5 = 80 层) + 4×0.05 秒(1 层) = 81 层
+	_ok("140 骑枪: 走 200 码 + 0.2 秒 = 81 层冲势, 攒满后下一击多 120% + 眩晕 + 回龟能, 再下一击回到普通",
+		absf(half_way - 81.0) < 0.5 and absf((with_lance - plain) - 1.2 * float(me["atk"])) < 2.0 and stun_ok and en_got >= 15.0,
 		"半程 %.1f · 冲阵 %.0f / 普通 %.0f · 眩晕 %s · 龟能 %.0f" % [half_way, with_lance, plain, str(stun_ok), en_got])
 	_ok("140 骑枪: 满冲势时移速 ×%.2f(应 ×2.00), 冲阵用掉后回到 ×%.2f(应 ×1.00)" % [mp_full, mp_after],
 		absf(mp_full - 2.0) < 0.001 and absf(mp_after - 1.0) < 0.001)

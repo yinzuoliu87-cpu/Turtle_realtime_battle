@@ -36,7 +36,7 @@ const JAV_SPD := 900.0
 ## 冲势(用户 11-28 逐件审重做「充能会随时间和移动时计算…每一点充能还会为携带者提供百分之一移速」; 原来只靠走 400 码攒满, 一场基本只触发开局一次)
 const LANCE_MAX := 100.0          # 冲势上限(点)
 const LANCE_PER_SEC := 5.0        # 每秒自然积攒
-const LANCE_YARDS_PER_PT := 4.0   # 每移动这么多码 +1 点(走 400 码 = 满, 同原来)
+const LANCE_YARDS_PER_PT := 2.5   # 每移动这么多码 +1 层(走 250 码 = 满, 用户 11-28「改为两百五十码」)
 const LANCE_MSPD_PER := 0.01      # 每点冲势给携带者的移动速度
 const LANCE_PCT := [1.2, 1.8, 2.8]
 const LANCE_STUN := [0.8, 1.0, 1.25]
