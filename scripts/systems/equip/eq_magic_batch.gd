@@ -47,7 +47,7 @@ const FROST_ASPD_DOWN := 0.25   # 攻击速度 −25%(11-28 逐件审用户: 装
 # ── 121 风暴之书 ──
 const STORM_IV := 6.0
 const STORM_N := 3
-const STORM_FLAT := [40.0, 70.0, 120.0]
+const STORM_FLAT := [60.0, 70.0, 120.0]   # 11-28 逐件审: ★1 40 → 60
 const STORM_ATK := 0.4
 # ── 122 治愈圣典 ──
 const HOLY_FLAT := [20.0, 35.0, 60.0]
