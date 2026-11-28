@@ -114,7 +114,7 @@ const REMOTE_TRUE_PCT := [0.08, 0.12, 0.20]
 const REMOTE_BLEED := [40, 70, 120]
 const REMOTE_FWD := 120.0
 # ── 107 武士刀 ──
-const KATANA_HP := [700.0, 1300.0, 2700.0]
+const KATANA_HP := [800.0, 1400.0, 2700.0]   # 11-28 逐件审用户: 700/1300 → 800/1400(★3 不动)
 const KATANA_ATK := [40.0, 75.0, 140.0]
 const KATANA_EN_MAX := 60.0
 const KATANA_ASPD := 1.0        # 每秒攻击次数
