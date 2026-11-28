@@ -960,6 +960,7 @@ static func live_formula_bb(t: String, vars: Dictionary, font_px: int = 0, carri
 	var ipx := ICON_PX if font_px <= 0 else maxi(12, roundi(float(font_px) * 1.15))
 	var rows: Array = []
 	t = _live_energy_mult(t, vars, rows, ipx)   # 11-28 118 羊皮咒卷「消耗龟能 X 倍」
+	t = _live_atk_range(t, vars, rows, ipx)    # 11-28 049 手弩「A~B% 攻击力的物理伤害」
 	t = _live_formula_more(t, vars, rows, ipx, false, carrier_ctx)   # 11-28: 先换掉原换算不认的几种句式(见函数头), 剩下的照原来那条走
 	var out := ""
 	var last := 0
@@ -1006,6 +1007,36 @@ const _LIVE_DMG := ["物理伤害", "魔法伤害", "真实伤害"]
 static var _live_more_re: RegEx = null
 static var _live_term_re: RegEx = null
 static var _en_mult_re: RegEx = null
+
+
+## 「A~B% 攻击力的X伤害」(049 手弩, 按目标已损生命在区间里取) → 「a~b X伤害」+ 公式行「X伤害: a~b = A~B% [攻击力图标]」。
+##   原来只有后半「B% 攻击力」被通用换算认走 ⇒ 卡上写成「80~ 72 物理伤害」(11-28 逐件审查出)。
+static var _atk_range_re: RegEx = null
+static func _live_atk_range(t: String, vars: Dictionary, rows: Array, ipx: int) -> String:
+	if not vars.has("ATK"):
+		return t
+	if _atk_range_re == null:
+		var num := "%s?(\\d+(?:\\.\\d+)?)%s?" % [char(0xE000), char(0xE001)]
+		_atk_range_re = RegEx.create_from_string(num + "\\s*[~～]\\s*" + num + "\\s*%\\s*攻击力的?\\s*(物理伤害|魔法伤害|真实伤害)")
+	var atk: float = float(vars["ATK"])
+	var out := ""
+	var last := 0
+	for m in _atk_range_re.search_all(t):
+		var a: float = float(m.get_string(1))
+		var c: float = float(m.get_string(2))
+		var noun: String = m.get_string(3)
+		var lo: int = roundi(a / 100.0 * atk)
+		var hi: int = roundi(c / 100.0 * atk)
+		var before: String = t.substr(last, m.get_start() - last)
+		var sp := " " if before != "" and not " \n（(".contains(before.right(1)) else ""
+		out += before + sp + "<span class=\"%s\">%d~%d %s</span>" % [str(EQ_DMG_CLASS[noun]), lo, hi, noun]
+		rows.append([html_to_bbcode("%s: %d~%d = %s~%s%% <img src=\"res://assets/sprites/stats/atk-icon.png\"/>" % [noun, lo, hi, _num_s(a), _num_s(c)], ipx), ""])
+		last = m.get_end()
+	return out + t.substr(last)
+
+
+static func _num_s(x: float) -> String:
+	return str(int(x)) if absf(x - roundf(x)) < 0.001 else str(x)
 
 
 ## 「相当于这次消耗龟能 X 倍的护盾」(118 羊皮咒卷) → 「N 护盾」+ 拆解行「护盾: X×龟能消耗(C) = N」。
