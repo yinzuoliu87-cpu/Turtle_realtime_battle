@@ -63,8 +63,8 @@ const GOO_POISON := [5, 10, 18]
 const GOO_SLOW := 0.3
 # ── 102 地雷 ──
 const MINE_COUNT := [3, 4, 5]
-const MINE_DMG := [100.0, 180.0, 320.0]
-const MINE_STUN := 0.8
+const MINE_DMG := [150.0, 260.0, 420.0]   # 11-28 逐件审: 100/180/320 → 150/260/420
+const MINE_STUN := 1.2   # 11-28 逐件审: 0.8 → 1.2 秒
 const MINE_TRIGGER_R := 45.0
 const MINE_BLAST_R := 110.0
 ## 不摆时默认埋在己方队形中心往前这么远，竖着按颗数等距排开
