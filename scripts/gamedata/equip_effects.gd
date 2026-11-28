@@ -31,9 +31,9 @@ static func specs() -> Dictionary:
 		"p2eq_048": {"trigger": "interval", "iv": EquipSystem.HANDGUN_IV, "action": "volley", "aim": "nearest", "band": 36.0,
 			"shots": [4, 5, 6], "gap": 0.08, "dmg": {"coef": [0.7, 1.15, 1.2]},
 			"fx": {"flash": "#ffe08a", "tex": "res://assets/sprites/vfx/bullet.png", "col": "#fff0b0", "psize": 0.026}},
-		## 手弩: 每 8 秒朝最远的敌人方向依次射 1 / 2 / 3 发, 按目标已损生命加伤(原 equip_system._eq_crossbow_volley)
+		## 手弩: 每 8 秒朝最远的敌人方向依次射 3 / 4 / 4 发, 按目标已损生命加伤(原 equip_system._eq_crossbow_volley)
 		"p2eq_049": {"trigger": "interval", "iv": EquipSystem.XBOW_IV, "action": "volley", "aim": "farthest", "band": 42.0,
-			"shots": [1, 2, 3], "gap": EquipSystem.XBOW_GAP,
+			"shots": [3, 4, 4], "gap": EquipSystem.XBOW_GAP,   # 11-28 逐件审用户: 连射 1/2/3 → 3/4/4 发
 			"dmg": {"lost_hp_lerp": [EquipSystem.XBOW_MIN_COEF, EquipSystem.XBOW_MAX_COEF, EquipSystem.XBOW_LOST_FULL]},
 			"fx": {"flash": "#d8f0a8", "tex": "res://assets/sprites/vfx/crossbow-bolt.png", "col": "#eaffd0", "psize": 0.032}},
 	}

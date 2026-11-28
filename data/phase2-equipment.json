@@ -581,10 +581,10 @@
     "baseStats1": "+攻15/32/50·暴击15/25/40%",
     "shopAvailable": 1,
     "emoji": "🏹",
-    "effectDesc1": "每 {C:EquipSystem.XBOW_IV} 秒朝距离自己最远的敌人方向依次连射 1/2/3 发，每发命中沿途第一个敌人，按目标已损失生命值造成 {C:EquipSystem.XBOW_MIN_COEF%}~{C:EquipSystem.XBOW_MAX_COEF%}% 攻击力的物理伤害，目标已损失 {C:EquipSystem.XBOW_LOST_FULL%}% 生命时伤害达到最大。",
+    "effectDesc1": "每 {C:EquipSystem.XBOW_IV} 秒朝距离自己最远的敌人方向依次连射 3/4/4 发，每发命中沿途第一个敌人，按目标已损失生命值造成 {C:EquipSystem.XBOW_MIN_COEF%}~{C:EquipSystem.XBOW_MAX_COEF%}% 攻击力的物理伤害，目标已损失 {C:EquipSystem.XBOW_LOST_FULL%}% 生命时伤害达到最大。",
     "effectDesc3": "",
     "img": "equip/repeat-crossbow.png",
-    "effectBrief": "每 {C:EquipSystem.XBOW_IV} 秒朝最远的敌人连射 1/2/3 发，伤害随目标已损失生命值提升。"
+    "effectBrief": "每 {C:EquipSystem.XBOW_IV} 秒朝最远的敌人连射 3/4/4 发，伤害随目标已损失生命值提升。"
   },
   {
     "id": "p2eq_050",
