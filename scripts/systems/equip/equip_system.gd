@@ -717,7 +717,7 @@ const PISTOL_IV := 8.0           # 每几秒一道(主场景 _EQ_CUSTOM_IV 引�
 ## 【057 狙击枪】定时狙最残的敌人, 击杀就重新蓄力再来一枪。
 const SNIPER_IV := 8.0           # 每几秒一轮(主场景 _EQ_CUSTOM_IV 引用本常量)
 const SNIPER_MAX_CHAIN := 12     # 一轮内最多连狙几枪(防连狙无限递归)
-const XBOW_IV := 8.0             # 每几秒一轮(主场景 _EQ_CUSTOM_IV 引用本常量)
+const XBOW_IV := 7.0             # 每几秒一轮(主场景 _EQ_CUSTOM_IV 引用本常量; 11-28 逐件审用户 8 → 7)
 const XBOW_GAP := 0.12           # 同轮两发的间隔(秒)
 const XBOW_MIN_COEF := 0.8       # 满血时 ×ATK
 const XBOW_MAX_COEF := 1.3       # 已损到位时 ×ATK

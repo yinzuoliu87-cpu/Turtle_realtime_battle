@@ -4646,8 +4646,8 @@ msgstr "Each dodged attack grants a 30/50/120 shield for {C:BattleDamage.COMMON_
 msgid "每 {C:EquipSystem.HANDGUN_IV} 秒射出 4/5/6 发子弹，每发造成 70/115/120% 攻击力物理伤害。"
 msgstr "Every {C:EquipSystem.HANDGUN_IV} seconds, fires 4/5/6 bullets, each dealing 70/115/120% Attack as physical damage."
 
-msgid "每 {C:EquipSystem.XBOW_IV} 秒朝最远的敌人连射 3/4/4 发，伤害随目标已损失生命值提升。"
-msgstr "Every {C:EquipSystem.XBOW_IV} seconds, fires 3/4/4 bolts at the farthest enemy. Damage increases with the target's missing health."
+msgid "每 {C:EquipSystem.XBOW_IV} 秒朝最远的敌人连射 4/5/5 发，伤害随目标已损失生命值提升。"
+msgstr "Every {C:EquipSystem.XBOW_IV} seconds, fires 4/5/5 bolts at the farthest enemy. Damage increases with the target's missing health."
 
 msgid "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发子弹，命中的目标永久失去 1/2/3 护甲。"
 msgstr "Every {C:EquipSystem.GATLING_IV} seconds, fires 20/30/60 bullets. Targets hit permanently lose 1/2/3 Armor."
@@ -5252,8 +5252,8 @@ msgstr "Each successfully dodged attack instantly grants a 30/50/120 shield for 
 msgid "每 {C:EquipSystem.HANDGUN_IV} 秒依次射出 4/5/6 发子弹，每发命中沿途第一个敌人，各造成 70/115/120% 攻击力的物理伤害。"
 msgstr "Every {C:EquipSystem.HANDGUN_IV} seconds, fires 4/5/6 bullets in sequence. Each hits the first enemy in its path for 70/115/120% Attack as physical damage."
 
-msgid "每 {C:EquipSystem.XBOW_IV} 秒朝距离自己最远的敌人方向依次连射 3/4/4 发，每发命中沿途第一个敌人，按目标已损失生命值造成 {C:EquipSystem.XBOW_MIN_COEF%}~{C:EquipSystem.XBOW_MAX_COEF%}% 攻击力的物理伤害，目标已损失 {C:EquipSystem.XBOW_LOST_FULL%}% 生命时伤害达到最大。"
-msgstr "Every {C:EquipSystem.XBOW_IV} seconds, fires 3/4/4 bolts in sequence toward the farthest enemy. Each hits the first enemy in its path for {C:EquipSystem.XBOW_MIN_COEF%}–{C:EquipSystem.XBOW_MAX_COEF%}% Attack as physical damage based on the target's missing health, maxing out at {C:EquipSystem.XBOW_LOST_FULL%}% health missing."
+msgid "每 {C:EquipSystem.XBOW_IV} 秒朝距离自己最远的敌人方向依次连射 4/5/5 发，每发命中沿途第一个敌人，按目标已损失生命值造成 {C:EquipSystem.XBOW_MIN_COEF%}~{C:EquipSystem.XBOW_MAX_COEF%}% 攻击力的物理伤害，目标已损失 {C:EquipSystem.XBOW_LOST_FULL%}% 生命时伤害达到最大。"
+msgstr "Every {C:EquipSystem.XBOW_IV} seconds, fires 4/5/5 bolts in sequence toward the farthest enemy. Each hits the first enemy in its path for {C:EquipSystem.XBOW_MIN_COEF%}–{C:EquipSystem.XBOW_MAX_COEF%}% Attack as physical damage based on the target's missing health, maxing out at {C:EquipSystem.XBOW_LOST_FULL%}% health missing."
 
 msgid "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发随机分布的子弹，每发对命中的敌人造成 10/12/14% 攻击力的物理伤害，并使其永久失去 1/2/3 护甲，对单一目标累计最多降低 15/25/40 护甲。"
 msgstr "Every {C:EquipSystem.GATLING_IV} seconds, sprays 20/30/60 bullets. Each deals 10/12/14% Attack as physical damage to the enemy hit and permanently removes 1/2/3 Armor, up to 15/25/40 per target."
