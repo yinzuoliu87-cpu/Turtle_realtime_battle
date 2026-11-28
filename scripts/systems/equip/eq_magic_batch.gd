@@ -41,7 +41,7 @@ const FIRE_SPD := 800.0
 const FROST_R := 300.0
 const FROST_FLAT := [30.0, 50.0, 90.0]
 const FROST_ATK := 0.3
-const FROST_SEC_PER_EN := [0.02, 0.025, 0.03]
+const FROST_SEC_PER_EN := [0.04, 0.05, 0.06]   # 11-28 逐件审用户「加的是冰寒时长」: 0.02/0.025/0.03 → 0.04/0.05/0.06
 const FROST_MOVE_DOWN := 0.20   # 冰寒: 移动速度 −20%(同 028 冰冻药剂)
 const FROST_ASPD_DOWN := 0.10   # 攻击速度 −10%
 # ── 121 风暴之书 ──
