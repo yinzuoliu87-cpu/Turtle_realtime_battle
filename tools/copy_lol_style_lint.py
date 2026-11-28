@@ -84,7 +84,8 @@ def violations(text):
             out.append('禁用「%s」' % w)
     for m in PAREN.finditer(BRACE.sub('{}', text)):
         inner = m.group(1)
-        if '=' in inner or '×' in inner or re.search(r'%\s*(攻击力|最大生命值|护甲|魔抗)', inner):
+        ## 11-28: 「% 目标已损失生命值 / % 目标最大生命值」也是公式括号
+        if '=' in inner or '×' in inner or re.search(r'%\s*(目标)?(攻击力|最大生命值|已损失生命值|护甲|魔抗)', inner):
             continue
         core = _strip(inner)
         if len(core) > PAREN_MAX:
