@@ -917,10 +917,10 @@
     "baseStats1": "+暴击10/18/30%·+破甲4/9/18",
     "shopAvailable": 1,
     "emoji": "🔫",
-    "effectDesc1": "生成一把【小手枪】协同攻击，它每次受到的伤害至多 {C:EqGunBatch.PISTOL_DMG_CAP} 点。\n小手枪的攻击会触发枪羁绊【金弹】。",
+    "effectDesc1": "生成一把【小手枪】协同攻击。",
     "effectDesc3": "",
     "img": "equip/p2eq_077.png",
-    "effectBrief": "生成一把【小手枪】协同攻击，它每次受到的伤害至多 {C:EqGunBatch.PISTOL_DMG_CAP} 点。"
+    "effectBrief": "生成一把【小手枪】协同攻击。"
   },
   {
     "id": "p2eq_078",
