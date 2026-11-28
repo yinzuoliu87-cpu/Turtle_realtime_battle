@@ -408,7 +408,7 @@ func _tick_thunder(u: Dictionary, delta: float) -> void:
 		##   (反向验证当场抓到)。证据只能由**代码**提供。
 		## ★写清这条链: `text_claim_audit` 跟调用图收证据, 中间隔着通用队列时
 		##   名字不会出现在函数体里, 证据链会断(它当场把选靶那条报成对不上)。
-		for d in range([1, 2, 3][si]):                # 道间错峰
+		for d in range([2, 3, 4][si]):                # 道间错峰 · 11-28 3 费实测后对齐(小龟 · 6000 血 ×3 · 20 秒): 1/2/3 道 → 2/3/4 道
 			_bolt_q.append({"at": battle._t + float(d) * BOLT_GAP, "u": u,
 				"kind": "bolt", "o": null, "_tl": battle._equip_sys.tally.capture()})
 	battle._equip_sys.ck_restore(_ckp365)
@@ -859,7 +859,7 @@ func _tick_thunder_bolt(u: Dictionary) -> void:
 
 func _tick_thunder_hit(u: Dictionary, o: Dictionary) -> void:
 	if not (u.get("alive", false) and o.get("alive", false)): return
-	battle._damage._apply_damage_from(u, o, int(u["atk"]), Color("#cfefff"), 0.0, true, true)   # 1×ATK真实伤害(白字,飘在2.2=雷中间)
+	battle._damage._apply_damage_from(u, o, int(u["atk"] * 1.5), Color("#cfefff"), 0.0, true, true)   # 1.5×ATK真实伤害(11-28 3 费实测后对齐(小龟 · 6000 血 ×3 · 20 秒): 1× → 1.5×)(白字,飘在2.2=雷中间)
 
 
 ## 排队到点的雷 —— 由 `_tick_thunder` 每帧调(它本来就每帧被调)。

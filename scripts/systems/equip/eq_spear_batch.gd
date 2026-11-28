@@ -13,7 +13,8 @@ const COL_PHYS := Color("#ff9a4a")
 const COL_MAGIC := Color("#4dabf7")
 # ── 137 竹矛: 每第 3 次攻击, 朝最远的敌人方向从地里刺出一道竹刺浪 ──
 const BAMBOO_EVERY := 3
-const BAMBOO_PCT := [0.60, 0.80, 1.20]
+# 11-28 实测后对齐同费用(小龟 · 6000 血 ×3 · 20 秒): 60/80/120% → 300/400/600%
+const BAMBOO_PCT := [3.0, 4.0, 6.0]
 const BAMBOO_LEN := 450.0         # 浪走多远
 const BAMBOO_SPD := 700.0         # 浪头推进速度
 const BAMBOO_W := 40.0            # 判定半宽(加敌人体型一半)
@@ -45,7 +46,7 @@ const SHSP_IV := 8.0
 const SHSP_SEC := 4.0
 const SHSP_FLAT := [15.0, 25.0, 40.0]          # 举盾时每段伤害降低固定值
 const SHSP_SHIELD_PCT := [0.30, 0.45, 0.70]    # 放盾: 存下伤害 × ⇒ 护盾
-const SHSP_SHIELD_SEC := 6.0
+const SHSP_SHIELD_SEC := 4.0            # 11-28 逐件审: 跟通用护盾同为 4 秒(BattleDamage.COMMON_SHIELD_SEC), 原 6 秒
 const SHSP_WAVE_PCT := [0.50, 0.80, 1.20]      # 放盾: 存下伤害 × ⇒ 冲击波魔法伤害(路径上的敌人分摊)
 const SHSP_WAVE_LEN := 300.0
 const SHSP_WAVE_SPD := 600.0

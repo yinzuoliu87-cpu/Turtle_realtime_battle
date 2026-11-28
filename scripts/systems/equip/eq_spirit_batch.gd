@@ -257,7 +257,8 @@ func _eq_drill_snail(src: Dictionary, tgt: Dictionary, si: int, basic: bool = fa
 	## ★先判"这一击之前"是不是已经 20 层 —— 本次施加的层数不算进这一发的转真伤判定。
 	##   写反了的话第 19 层那一发就会提前变真伤(1/1/2 的 2 层刚好跨过去)。
 	var was_full: bool = breach_of(tgt) >= BREACH_CAP
-	var amount: float = float(tgt["maxHp"]) * [0.02, 0.025, 0.03][si]
+	## 11-28 实测后削 ★1/★2(同费用最高): 2/2.5/3% → 1.4/2/3%
+	var amount: float = float(tgt["maxHp"]) * [0.014, 0.02, 0.03][si]
 	if was_full:
 		## 满层 ⇒ 转真实伤害(raw = true), 不吃魔抗
 		battle._damage._apply_damage_from(src, tgt, maxi(1, int(round(amount))),
