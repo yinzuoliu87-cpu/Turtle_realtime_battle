@@ -135,7 +135,7 @@ func _ready() -> void:
 	me = _mk("left", c, ["p2eq_118"])
 	_place([me])
 	_cast(me, null)
-	## 11-28 起护盾 = 这次消耗的龟能 × 1.5/2.5/4(★3 = 4 倍)
+	## 11-28 起护盾 = 这次消耗的龟能 × 1.6/2.7/4.3(用户 11-28 定)
 	var _want118: float = COST * float(M.SCROLL_SHIELD_PER_EN[2])
 	_ok("118 释放技能 ⇒ 消耗 %.0f 龟能 × %.1f = %.0f 护盾" % [COST, float(M.SCROLL_SHIELD_PER_EN[2]), _want118], _want118 > 0.0 and _near(float(me["shield"]), _want118), "护盾 %.1f" % float(me["shield"]))
 
