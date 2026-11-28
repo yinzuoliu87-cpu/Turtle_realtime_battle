@@ -588,7 +588,7 @@ func _t075_amp() -> void:
 func _t075_rain() -> void:
 	print("── ③b 075 · 箭雨(最密集处 · 半径 400 · 6 跳) ──")
 	for si in range(3):
-		var per: float = [0.20, 0.30, 0.40][si]   # 11-28 逐件审削
+		var per: float = [0.15, 0.20, 0.25][si]   # 11-28 逐件审削(二次)
 		var stk: int = [3, 4, 5][si]
 		_s._units.clear()
 		_s._equip_sys._bow_sys.clear()

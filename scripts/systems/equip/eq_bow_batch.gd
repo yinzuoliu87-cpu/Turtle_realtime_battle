@@ -269,7 +269,7 @@ func rain_start(u: Dictionary, si: int) -> void:
 ##   不会回钩 on-hit ⇒ 拿不到 `_eq_on_hit` 里那条通用增伤。
 ## 返回本跳命中的敌人数(门禁分母)。
 func rain_hop(u: Dictionary, si: int, center: Vector2) -> int:
-	var per: float = float(u.get("atk", 0.0)) * [0.20, 0.30, 0.40][si]   # 11-28 逐件审用户: 25/35/50% → 20/30/40%(超模)
+	var per: float = float(u.get("atk", 0.0)) * [0.15, 0.20, 0.25][si]   # 11-28 逐件审用户: 25/35/50% → 20/30/40%(超模) → 15/20/25%(流血另算一份, 每跳物理再削)
 	var stacks: int = [3, 4, 5][si]
 	var r2: float = RAIN_RADIUS * RAIN_RADIUS
 	var n := 0

@@ -893,7 +893,7 @@
     "baseStats1": "+攻12/30/68·+射程40/60/90",
     "shopAvailable": 1,
     "emoji": "📏",
-    "effectDesc1": "每 {C:EqBowBatch.RAIN_IV} 秒在敌人最密集处降下一轮箭雨，持续 {C:EqBowBatch.RAIN_SEC} 秒，每 {C:EqBowBatch.RAIN_HOP_IV} 秒造成 20/30/40% 攻击力的物理伤害并施加 3/4/5 层流血。\n被动：目标与携带者的距离每有 {C:EqBowBatch.AMP_PER_PX} 码，攻击和技能对其造成的伤害提升 3/4/5%，无上限。此效果同样作用于箭雨。",
+    "effectDesc1": "每 {C:EqBowBatch.RAIN_IV} 秒在敌人最密集处降下一轮箭雨，持续 {C:EqBowBatch.RAIN_SEC} 秒，每 {C:EqBowBatch.RAIN_HOP_IV} 秒造成 15/20/25% 攻击力的物理伤害并施加 3/4/5 层流血。\n被动：目标与携带者的距离每有 {C:EqBowBatch.AMP_PER_PX} 码，攻击和技能对其造成的伤害提升 3/4/5%，无上限。此效果同样作用于箭雨。",
     "effectDesc3": "",
     "img": "equip/p2eq_075.png",
     "effectBrief": "每 {C:EqBowBatch.RAIN_IV} 秒在敌人最密集处降下一轮箭雨。目标每远离 {C:EqBowBatch.AMP_PER_PX} 码，攻击、技能与箭雨对其造成的伤害提升 3/4/5%。"
