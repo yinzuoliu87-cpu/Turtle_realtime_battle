@@ -127,7 +127,7 @@ func _ready() -> void:
 	var n3: int = int(_ms.stat["note"])
 	var lost_fly := _lost(t1)
 	_adv(1.0)
-	var w117: float = float(M.NOTE_FLAT[2]) + M.NOTE_ATK * 100.0
+	var w117: float = float(M.NOTE_FLAT[2]) + float(M.NOTE_ATK[2]) * 100.0
 	_ok("117 前两次不射、第 3 次射; 飞到才挨 %.0f 魔法" % w117, n2 == 0 and n3 == 1 and lost_fly == 0.0 and _near(_lost(t1), w117),
 		"射 %d→%d · 出手时掉 %.0f · 落地后 %.0f" % [n2, n3, lost_fly, _lost(t1)])
 

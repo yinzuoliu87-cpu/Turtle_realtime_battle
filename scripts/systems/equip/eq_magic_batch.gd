@@ -24,7 +24,8 @@ var vfx = null
 # ── 117 学徒笔记 ──
 const NOTE_EVERY := 3
 const NOTE_FLAT := [20.0, 35.0, 60.0]
-const NOTE_ATK := 0.3
+## 11-28 装备逐件审 #29 用户「飞弹的攻击力加成改为随星级变化…一星 35%、二星 45%、三星 60%」(原三星同 30%)
+const NOTE_ATK := [0.35, 0.45, 0.6]
 const NOTE_SPD := 900.0
 # ── 118 羊皮咒卷 ──
 const SCROLL_SHIELD := [60.0, 110.0, 200.0]
@@ -229,7 +230,7 @@ func on_basic(u: Dictionary, tgt, eid: String, si: int) -> void:
 				return
 			_set_acc(u, "note:" + ck, 0.0)
 			stat["note"] += 1
-			var base: float = float(NOTE_FLAT[si]) + NOTE_ATK * float(u.get("atk", 0.0))
+			var base: float = float(NOTE_FLAT[si]) + float(NOTE_ATK[si]) * float(u.get("atk", 0.0))
 			var src: Dictionary = u
 			var t: Dictionary = tgt
 			var node = vfx.note_launch(u, t) if vfx != null else null
