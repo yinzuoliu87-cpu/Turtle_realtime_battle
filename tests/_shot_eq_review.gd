@@ -33,6 +33,9 @@ static func _u(id: String, side: String, d: Vector2, extra: Dictionary = {}) -> 
 	return u
 
 
+var _team_shot := false
+
+
 func _ready() -> void:
 	await get_tree().process_frame
 	var ct := get_node_or_null("/root/CursorTheme")
@@ -88,9 +91,14 @@ func _process(d: float) -> void:
 			if uu is Dictionary and float(uu.get("_edit_hp_pct", 1.0)) < 1.0:
 				uu["hp"] = float(uu["maxHp"]) * float(uu["_edit_hp_pct"])
 		_el = 0.0
+		## 左右两栏头像框(装备格 + 充能条): 调试场不建, 这里补建一次, 3.5 秒时拍 teamcol.png(11-28 用户「左右两边信息栏上充能条呢」)
+		_b._hud._build_team_panels()
 		return
 	if not _started:
 		return
+	if not _team_shot and _el >= 3.5:
+		_team_shot = true
+		get_viewport().get_texture().get_image().save_png("%s/teamcol.png" % _dir)
 	## SYN=盾:1,剑:2 —— 直接给我方羁绊档位(实战里这件只在某个羁绊下出现 / 效果挂在羁绊档位上时用; 同 _rec_eq_stage 的 REC_SPEAR_TIER)
 	for p in OS.get_environment("SYN").split(",", false):
 		var kv := p.split(":")
