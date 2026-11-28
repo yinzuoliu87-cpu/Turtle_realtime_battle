@@ -101,7 +101,7 @@ func _process(d: float) -> void:
 		return
 	if not _started:
 		return
-	if not _team_shot and _el >= 3.5:
+	if not _team_shot and _el >= (float(OS.get_environment("TEAM_SHOT_AT")) if OS.has_environment("TEAM_SHOT_AT") else 3.5):
 		_team_shot = true
 		get_viewport().get_texture().get_image().save_png("%s/teamcol.png" % _dir)
 	## SYN=盾:1,剑:2 —— 直接给我方羁绊档位(实战里这件只在某个羁绊下出现 / 效果挂在羁绊档位上时用; 同 _rec_eq_stage 的 REC_SPEAR_TIER)
