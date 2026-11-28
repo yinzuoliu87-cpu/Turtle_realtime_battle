@@ -717,7 +717,7 @@ func _t079_aspd_live() -> void:
 
 
 func _t079_bullet() -> void:
-	print("── ③ 079 炮弹: 1ATK 物理 + 目标最大生命 1/1.5/2% 魔法 + 给最低血友军回 10/15/20 ──")
+	print("── ③ 079 炮弹: 1ATK 物理 + 目标最大生命 1/1.5/2% 魔法 + 给最低血友军回 16/22/28(11-28) ──")
 	_reset()
 	var u: Dictionary = _mk("fortune", "left", Vector2(-300.0, 0.0))
 	_equip(u, "p2eq_079", 2)                    # 2★: 攻 20 · 1.5% · 回 15
@@ -735,14 +735,14 @@ func _t079_bullet() -> void:
 	var dealt: float = f0 - float(foe["hp"])
 	var healed: float = float(ally["hp"]) - a0
 	_ok("③ 2★ 单发伤害 = 1×20 物理 + 1000×1.5% 魔法 = 35", _near(dealt, 35.0, 0.6), "实打 %.1f" % dealt)
-	_ok("③ 2★ 给最低血友军回 15", _near(healed, 15.0, 0.01), "回了 %.1f" % healed)
+	_ok("③ 2★ 给最低血友军回 22", _near(healed, 22.0, 0.01), "回了 %.1f" % healed)
 	# ★★本件专属: 金弹时回血【翻倍】(全表唯一例外)
 	var a1: float = float(ally["hp"])
 	t["_golden_pct"] = 0.80
 	_gun._tower_bullet(t, 1)
 	t["_golden_pct"] = 0.0
 	var healed_g: float = float(ally["hp"]) - a1
-	_ok("③ ★★金弹时回血翻倍: 15 → 30(全表唯一例外)", _near(healed_g, 30.0, 0.01),
+	_ok("③ ★★金弹时回血翻倍: 22 → 44(全表唯一例外)", _near(healed_g, 44.0, 0.01),
 		"回了 %.1f" % healed_g)
 	# 3★: 30 攻 + 2% + 回 20
 	_reset()
@@ -760,7 +760,7 @@ func _t079_bullet() -> void:
 	_pump()
 	_ok("③ 3★ 单发伤害 = 1×30 物理 + 1000×2% 魔法 = 50", _near(f3 - float(foe3["hp"]), 50.0, 0.6),
 		"实打 %.1f" % (f3 - float(foe3["hp"])))
-	_ok("③ 3★ 回血 20", _near(float(ally3["hp"]) - y3, 20.0, 0.01),
+	_ok("③ 3★ 回血 28", _near(float(ally3["hp"]) - y3, 28.0, 0.01),
 		"回了 %.1f" % (float(ally3["hp"]) - y3))
 	# ★★时序: 炮弹伤害落在**弹到达那一刻**, 回血则是开火当帧(治疗不飞)。
 	#   旧版两样都在当帧, 而曳光要飞 0.5 秒 ⇒ 血先掉、弹后到。
@@ -782,7 +782,7 @@ func _t079_bullet() -> void:
 	_ok("③T 开火当帧: 敌人【一滴血都不掉】(炮弹还在飞)",
 		_near(f4 - float(foe4["hp"]), 0.0, 0.01), "当帧掉血 %.1f" % (f4 - float(foe4["hp"])))
 	_ok("③T 开火当帧: 回血已经到位(治疗不需要飞)",
-		_near(float(ally4["hp"]) - y4, 20.0, 0.01), "当帧回了 %.1f" % (float(ally4["hp"]) - y4))
+		_near(float(ally4["hp"]) - y4, 28.0, 0.01), "当帧回了 %.1f" % (float(ally4["hp"]) - y4))
 	_ok("③T ★分母: 确实发了一颗在途的炮弹(按速度飞的通用飞行物)", _s._ballistics._flights.size() > 0,
 		"在途 %d 颗" % _s._ballistics._flights.size())
 	# ★★不能只断言"过了队列" —— delay0 写 0 也会过队列, "当帧不掉血"照样成立。

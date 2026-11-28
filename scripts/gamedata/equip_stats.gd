@@ -271,7 +271,7 @@ const STATS := {
 	"p2eq_076": [{"atk": 20, "_lifestealPct": 6, "critDmg": 0.15}, {"atk": 50, "_lifestealPct": 11, "critDmg": 0.28}, {"atk": 115, "_lifestealPct": 18, "critDmg": 0.5}],   # 弓箭 · 4费 · 连弩(2026-08-05 用户亲手重写·§0.5: 属性类别改成攻击力/吸血/暴伤, 原案的暴击与射程作废)
 	"p2eq_077": [{"crit": 0.1, "armorPen": 4}, {"crit": 0.18, "armorPen": 9}, {"crit": 0.3, "armorPen": 18}],   # 枪 · 1费 · 小手枪
 	"p2eq_078": [{"atk": 12, "armorPen": 5}, {"atk": 30, "armorPen": 11}, {"atk": 68, "armorPen": 22}],   # 枪 · 2费 · 双管枪
-	"p2eq_079": [{"hp": 90, "shieldHealPct": 10, "_aspdPct": 8}, {"hp": 200, "shieldHealPct": 18, "_aspdPct": 15}, {"hp": 420, "shieldHealPct": 30, "_aspdPct": 25}],   # 枪 · 3费 · 医疗塔
+	"p2eq_079": [{"hp": 150, "shieldHealPct": 10, "_aspdPct": 8}, {"hp": 240, "shieldHealPct": 18, "_aspdPct": 15}, {"hp": 420, "shieldHealPct": 30, "_aspdPct": 25}],   # 枪 · 3费 · 医疗塔
 	"p2eq_080": [{"atk": 30, "def": 12, "mr": 12}, {"atk": 90, "def": 28, "mr": 28}, {"atk": 260, "def": 60, "mr": 60}],   # 枪 · 5费 · 旋翼机
 	"p2eq_081": [{"hp": 50, "def": 6}, {"hp": 120, "def": 13}, {"hp": 260, "def": 22}],   # 盾 · 1费 · 藤编圆盾
 	"p2eq_082": [{"hp": 70, "mr": 8}, {"hp": 170, "mr": 17}, {"hp": 380, "mr": 30}],   # 盾 · 2费 · 砗磲护心甲

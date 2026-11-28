@@ -6482,8 +6482,8 @@ msgstr "+10/18/30% Crit · +4/9/18 Armor Pen"
 msgid "+攻12/30/68·+破甲5/11/22"
 msgstr "+12/30/68 Attack · +5/11/22 Armor Pen"
 
-msgid "+生命90/200/420·+治疗与护盾10/18/30%·+攻速8/15/25%"
-msgstr "+90/200/420 Health · +10/18/30% Heal & Shield Power · +8/15/25% Attack Speed"
+msgid "+生命150/240/420·+治疗与护盾10/18/30%·+攻速8/15/25%"
+msgstr "+150/240/420 Health · +10/18/30% Heal & Shield Power · +8/15/25% Attack Speed"
 
 msgid "+攻30/90/260·+双抗12/28/60"
 msgstr "+30/90/260 Attack · +12/28/60 Armor & MR"
