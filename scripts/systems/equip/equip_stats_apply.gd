@@ -441,7 +441,8 @@ func ebb_surge(u: Dictionary, hp_add: float, atk_add: float, dur: float, ck: Str
 	## 面板「本局」: 涨潮中这一件给了多少(读 eq_state, 随直播下发) + 涨潮次数(装备账)。纯显示, 不进结算。
 	var es41: Dictionary = (u["eq_state"] as Dictionary).get(ck, {})
 	es41["tide_on"] = true; es41["tide_hp"] = hp_add; es41["tide_atk"] = atk_add
-	es41["tide_end"] = float(battle._t) + dur   # 面板「N 秒后退潮」(EqCountdown; 只供显示)
+	es41["tide_end"] = float(battle._t) + dur   # 装备格充能条: 涨潮还剩多久(EqCountdown; 只供显示)
+	es41["tide_dur"] = dur
 	u["eq_state"][ck] = es41
 	battle._equip_sys.tally.credit(u, ck, "surge", 1.0)
 	u["atk_range"] = float(u.get("atk_range", 70.0)) + EquipSystem.TIDE_RANGE_UP

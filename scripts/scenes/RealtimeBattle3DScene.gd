@@ -8276,11 +8276,11 @@ func _make_panel_equip_slot(u: Dictionary, eid: String) -> Control:   # 头像�
 		cnt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.add_child(cnt)
 		(u["panel_count_labels"] as Array).append({"lbl": cnt, "iid": eid, "key": PANEL_COUNT[eid]})
-	if PANEL_CHARGE.has(eid):   # 充能进度条: 宽刃弯刀等
+	if PANEL_CHARGE.has(eid) or EqCountdown.SRC.has(eid):   # 充能进度条: 宽刃弯刀等; 周期件 = 下一次还要多久
 		## 值 = [字段名, 满值, 可选条色]。★这里【曾经】支持"一件多条"(023/026 各有
 		## 一条自己的老充能条 + 一条法器法力条), 2026-08-12 把那两条老充能并进法力条后
 		## 零使用者 ⇒ 撤掉, 免得留一条"写了没人读"的死泛化。构建在 _hud。
-		_hud.add_equip_charge_bar(u, slot, eid, PANEL_CHARGE[eid])
+		_hud.add_equip_charge_bar(u, slot, eid, PANEL_CHARGE.get(eid, []))
 	return slot
 
 func _make_mini_lv_badge(level: int) -> Panel:

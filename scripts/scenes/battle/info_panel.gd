@@ -116,6 +116,9 @@ func _update_team_panels() -> void:
 		for cb in u.get("panel_charge_bars", []):   # 装备格充能进度条
 			var cf = cb.get("fill", null)
 			if cf == null or not is_instance_valid(cf): continue
+			if bool(cb.get("cd", false)):   # 周期件: 下一次还要多久(EqCountdown)
+				EqCountdown.paint(cb["bg"], cf, u, str(cb["iid"]), false)
+				continue
 			var cstt = u.get("eq_state", {}).get(str(cb["iid"]), {})
 			var cfrac: float = clampf(float(cstt.get(str(cb["key"]), 0.0)) / float(cb["cap"]), 0.0, 1.0)
 			cf.size = Vector2(44.0 * cfrac, 4)
@@ -256,6 +259,11 @@ func _refresh_info_panel() -> void:
 		else:
 			## 充能/层数每帧都在动 —— 只改文字, 不重建节点。
 			for ent2 in _info_eq_readouts:
+				var ebar = (ent2 as Dictionary).get("bar", null)
+				if ebar != null:
+					if is_instance_valid(ebar):
+						EqCountdown.paint((ent2 as Dictionary)["bg"], ebar, ud, str((ent2 as Dictionary).get("ck", "")))
+					continue
 				var elb = (ent2 as Dictionary).get("lbl", null)
 				if elb == null or not is_instance_valid(elb):
 					continue
@@ -982,6 +990,22 @@ func _info_equip_slots(vb: VBoxContainer, u: Dictionary) -> void:
 		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		st.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		inner.add_child(st)
+		## 周期件下一次还要多久 = 底边一条充能条(EqCountdown; 用户 11-28「以充能条形式去展示倒计时」)。已有 CHARGE 条的件(075)不重复画
+		var has_cd: bool = EqCountdown.SRC.has(eid) and not EquipReadouts.CHARGE.has(eid)
+		if has_cd:
+			var cbg := ColorRect.new()
+			cbg.name = "CdBar"
+			cbg.color = Color(0, 0, 0, 0.6)
+			cbg.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+			cbg.offset_left = 4.0; cbg.offset_right = -4.0; cbg.offset_top = -7.0; cbg.offset_bottom = -3.0
+			cbg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			inner.add_child(cbg)
+			var cfl := ColorRect.new()
+			cfl.anchor_left = 0.0; cfl.anchor_top = 0.0; cfl.anchor_bottom = 1.0; cfl.anchor_right = 0.0
+			cfl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cbg.add_child(cfl)
+			EqCountdown.paint(cbg, cfl, u, ck)
+			_info_eq_readouts.append({"bar": cfl, "bg": cbg, "eid": eid, "ck": ck})
 		# 局内读数(压图标下沿) —— 与装备图标框同一个数据源
 		var ro := _equip_readout_text(u, eid, ck)
 		if ro != "":
@@ -989,7 +1013,7 @@ func _info_equip_slots(vb: VBoxContainer, u: Dictionary) -> void:
 			rl.add_theme_font_size_override("font_size", UIPalette.F_MICRO)
 			rl.add_theme_color_override("font_color", Color("#ffe9a8"))
 			rl.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-			rl.offset_top = -13.0; rl.offset_bottom = -1.0
+			rl.offset_top = -13.0 - (7.0 if has_cd else 0.0); rl.offset_bottom = -1.0 - (7.0 if has_cd else 0.0)
 			rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			rl.clip_text = true
 			rl.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1070,9 +1094,8 @@ func eq_stats_text_live(u: Dictionary, eid: String) -> String:
 					merged[k] = float(merged.get(k, 0.0)) + float(prev[k])
 	var tx: String = eq_stats_text({"_st_eq": {eid: merged}}, eid)
 	var live: Array = eq_live_lines(u, eid)
-	## 周期件「N 秒后<动作>」是此刻的状态 ⇒ 放「本局」第一行, 累计数在它下面(11-28 用户「下个东西还有多少秒释放…给玩家展示」; 数由 EqCountdown 每帧镜像)
-	var cdl: String = EqCountdown.line(u, eid)
-	var parts: Array = ([cdl] if cdl != "" else []) + ([tx] if tx != "" else []) + live
+	## (周期件下一次还要多久画在装备格的充能条上, 不在这里写字: 用户 11-28 #13「不需要加倒计时…以充能条形式」)
+	var parts: Array = ([tx] if tx != "" else []) + live
 	return "\n".join(parts)
 
 

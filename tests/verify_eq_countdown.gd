@@ -1,10 +1,11 @@
 extends Node
-## verify_eq_countdown.gd — 周期装备的「N 秒后<动作>」(用户 11-28「信息面板那里…向玩家去展示, 比如说下个东西还有多少秒释放」)。
-## 数据: EqCountdown 每帧把各件已有计时器换算成剩余整秒写进 u._eq_cd; 面板 InfoPanel.eq_live_lines 第一行读它。
-##   ① 静态对账: 文案写「每 X 秒」的装备, 每件要么登记了读哪个计时器(SRC), 要么在 LEDGER 写明不接的原因; 两边不重叠; 每件有动作词
-##   ② 真跑: 每件登记的装备单独带上、逐步推进 sim —— 倒计时必须真的「数到底又跳回去」, 两次跳回的间隔 = 这一件的周期。
-##      读错计时器(键名写错 / 读了别的件的)⇒ 不会跳回或间隔不对 ⇒ 红。
-##   ③ 面板那一行: 「N 秒后<动作>」是「本局」第一行(eq_stats_text_live = 小卡「本局」段的文字源)
+## verify_eq_countdown.gd — 周期装备「下一次还要多久」画成装备格充能条(用户 11-28「信息面板那里…向玩家去展示, 比如说下个东西还有多少秒释放」;
+##   同日 #13「不需要加倒计时…以充能条形式去展示」⇒ 取代「本局」第一行写字)。
+## 数据: EqCountdown 每帧把各件已有计时器换算成进度(0~FILL_Q)写进 u._eq_cd; 头像下装备格 / 信息面板装备格的条读它。
+##   ① 静态对账: 文案写「每 X 秒」的装备, 每件要么登记了读哪个计时器(SRC), 要么在 LEDGER 写明不接的原因; 两边不重叠
+##   ② 真跑: 每件登记的装备单独带上、逐步推进 sim —— 条必须真的「攒满又清空」, 两次清空的间隔 = 这一件的周期。
+##      读错计时器(键名写错 / 读了别的件的)⇒ 不会清空或间隔不对 ⇒ 红。
+##   ③ 条真画出来: 头像下装备格 + 信息面板装备格都挂了条, 填充比例 = 镜像的进度; 「本局」不再写「N 秒后」
 ##   ④ 直播: `_eq_cd` 在 StreamRecorder.UKEYS_INFO(观战 / 回放也看得到)
 const RB := preload("res://scripts/scenes/RealtimeBattle3DScene.gd")
 const DT := 1.0 / 30.0
@@ -30,7 +31,7 @@ func _ready() -> void:
 	print("")
 	print("  (共 %d 条断言)" % _n)
 	if _fail == 0:
-		print("ALL PASS — 周期装备倒计时")
+		print("ALL PASS — 周期装备充能条")
 	else:
 		print("FAIL x%d" % _fail)
 	get_tree().quit()
@@ -66,12 +67,6 @@ func _static() -> void:
 		if not ids.has(id):
 			stale.append(id)
 	_ok("台账里没有已不是周期件的旧条目", stale.is_empty(), str(stale))
-	var nov: Array = []
-	for id in EqCountdown.SRC:
-		var vb = EqCountdown.VERB.get(id, "")
-		if (vb is Array and (vb as Array).size() < 2) or (vb is String and vb == ""):
-			nov.append(id)
-	_ok("每件接了的都有动作词", nov.is_empty() and EqCountdown.VERB.size() == EqCountdown.SRC.size(), str(nov))
 	print("  (接了 %d 件 · 台账 %d 件)" % [EqCountdown.SRC.size(), EqCountdown.LEDGER.size()])
 
 
@@ -129,6 +124,7 @@ func _live() -> void:
 	print("── ② / ③ 真跑每一件 ──")
 	var bad_wrap: Array = []
 	var bad_line: Array = []
+	var bad_bar: Array = []
 	var tried := 0
 	for id in EqCountdown.SRC:
 		## 每件新开一个战斗场: 共用一个场时前一件留下的全局状态(时停 / 在途弹道…)会拖慢后一件(11-28 实测 093 钟只走了 18.8/25.5 秒)
@@ -148,29 +144,30 @@ func _live() -> void:
 		var prev := -9
 		var prev_ph := 0
 		var wraps: Array = []
-		var line_ok := false
+		var line_ok := true
 		var seen := {}
 		var ph_max := {}
+		var bar_ok := false
 		for k in range(steps):
 			s._sim_step(DT, false, false)
 			var vp: Array = EqCountdown.decode(u, id)
-			var v: int = int(vp[0])
+			## 进度量化成整数级(0~FILL_Q)比较
+			var v: int = roundi(float(vp[0]) * EqCountdown.FILL_Q) if float(vp[0]) >= 0.0 else -1
 			var ph: int = int(vp[1])
 			seen["%d@%d" % [v, ph]] = true
 			if v >= 0:
 				ph_max[ph] = maxi(int(ph_max.get(ph, 0)), v)
-			if prev >= 0 and (v > prev or ph != prev_ph):
+			## 清空 = 第 0 段(攒着)进度往回掉 / 第 1 段(进行中)进度往上跳 / 换段
+			if prev >= 0 and v >= 0 and ((ph == 0 and v < prev - 20) or (ph == 1 and v > prev + 20) or ph != prev_ph):
 				wraps.append(float(k + 1) * DT)
 			prev = v
 			prev_ph = ph
-			if v > 0 and not line_ok:
-				var vb = EqCountdown.VERB[id]
-				var verb: String = str((vb as Array)[ph]) if vb is Array else str(vb)
-				var tx: String = s._info_sys.eq_stats_text_live(u, id)
-				var want: String = "%d 秒后%s" % [v, verb]
-				if str((EqCountdown.SRC[id] as Array)[0]) == "cnt":
-					want = ("下次攻击%s" % verb) if v <= 1 else ("再攻击 %d 次后%s" % [v, verb])
-				line_ok = tx.split("\n")[0] == want
+			if v >= 30 and v <= 70 and not bar_ok:
+				bar_ok = _bars_match(u, id, float(vp[0]))
+				if s._info_sys.eq_stats_text_live(u, id).contains("秒后"):
+					line_ok = false
+		if not bar_ok:
+			bad_bar.append(id)
 		tried += 1
 		var gap: float = (float(wraps[1]) - float(wraps[0])) if wraps.size() >= 2 else -1.0
 		var ok_w: bool = wraps.size() >= 2 and absf(gap - iv) <= 0.25
@@ -181,16 +178,38 @@ func _live() -> void:
 					and absf(float(wraps[1]) - float(wraps[0]) - EqSpiritBatch.PARASOL_OPEN) <= 0.25 \
 					and absf(float(wraps[2]) - float(wraps[1]) - EqSpiritBatch.PARASOL_IDLE) <= 0.25
 			"p2eq_117":
-				## 按攻击次数(不是秒): 3 → 2 → 1 → 3…, 只见过 1..3, 至少跳回一次; 面板行另判
-				ok_w = not wraps.is_empty() and seen.has("1@0") and seen.has("3@0") and not seen.has("0@0") and not seen.has("4@0")
+				## 按攻击次数(不是秒): 每 3 次一发 ⇒ 条只有 0 / 33 / 67 三格, 至少清空一次
+				ok_w = not wraps.is_empty() and seen.has("0@0") and seen.has("33@0") and seen.has("67@0") and seen.size() == 3
 			"p2eq_041":
-				## 一次性两段: 涨潮前从 5 数起 → 涨潮中从 12(1★ 持续)数起 → 退潮后不显示
-				ok_w = int(ph_max.get(0, -1)) == int(EquipSystem.TIDE_DELAY) and int(ph_max.get(1, -1)) == 12 and prev == -1 \
+				## 一次性两段: 涨潮前攒满(5 秒) → 涨潮中从满往下走(12 秒) → 退潮后不显示
+				ok_w = int(ph_max.get(0, -1)) >= 95 and int(ph_max.get(1, -1)) >= 95 and prev == -1 \
 					and not wraps.is_empty() and absf(float(wraps[0]) - EquipSystem.TIDE_DELAY) <= 0.25
 		if not ok_w:
 			bad_wrap.append("%s(周期 %.1f, 跳回 %s, 见过 %s, 对局钟走了 %.2f / 步长合计 %.2f)" % [id, iv, str(wraps), str(seen.keys()), float(s._t) - t_start, float(steps) * DT])
 		if not line_ok:
 			bad_line.append(id)
 	_ok("★分母: 真跑了 %d 件" % tried, tried == EqCountdown.SRC.size() and tried >= 40)
-	_ok("★★② 每件的倒计时都数到底再跳回, 间隔 = 这件的周期", bad_wrap.is_empty(), "\n      " + "\n      ".join(bad_wrap))
-	_ok("★③ 「本局」第一行是「N 秒后<动作>」", bad_line.is_empty(), str(bad_line))
+	_ok("★★② 每件的条都攒满再清空, 间隔 = 这件的周期", bad_wrap.is_empty(), "\n      " + "\n      ".join(bad_wrap))
+	_ok("★★③ 头像下装备格 + 信息面板装备格都画了条, 填充比例 = 进度", bad_bar.is_empty(), str(bad_bar))
+	_ok("③ 「本局」不再写「N 秒后…」(改成条)", bad_line.is_empty(), str(bad_line))
+
+
+## 两处装备格真建出来、刷一遍, 量填充比例(锚点)是不是等于镜像的进度
+func _bars_match(u: Dictionary, id: String, f: float) -> bool:
+	u["panel_charge_bars"] = []
+	u["panel_count_labels"] = []
+	var slot: Control = s._make_panel_equip_slot(u, id)
+	var ok_h := false
+	for cb in u["panel_charge_bars"]:
+		if bool((cb as Dictionary).get("cd", false)):
+			ok_h = absf(((cb as Dictionary)["fill"] as ColorRect).anchor_right - f) < 0.011
+	slot.free()
+	if EquipReadouts.CHARGE.has(id):
+		return true   # 已有自己的充能条(075), 不另画
+	var vb := VBoxContainer.new()
+	add_child(vb)
+	s._info_sys._info_equip_slots(vb, u)
+	var cdb: Node = vb.find_child("CdBar", true, false)
+	var ok_i: bool = cdb != null and (cdb as Control).visible and absf(((cdb as Control).get_child(0) as ColorRect).anchor_right - f) < 0.011
+	vb.free()
+	return ok_h and ok_i

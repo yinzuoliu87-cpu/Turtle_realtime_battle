@@ -1,18 +1,20 @@
 class_name EqCountdown
 extends RefCounted
-## 周期装备「下一次还有几秒」(2026-11-28 装备逐件审 5–9 件, 用户「信息面板那里…向玩家去展示, 比如说下个东西还有多少秒释放」)。
-## 对局信息面板点开装备卡, 「本局」第一行写「N 秒后<动作>」(同 142 盾矛「N 秒后举盾」/ 146 圣枪「N 秒后引导」已有的写法)。
+## 周期装备「下一次还要多久」(2026-11-28 装备逐件审 5–9 件, 用户「信息面板那里…向玩家去展示, 比如说下个东西还有多少秒释放」)。
+## 显示成装备格上的**充能条**(用户 11-28 #13「不需要加倒计时…以这个进度条的形式…充能条形式」, 取代同日先做的「本局」第一行「N 秒后<动作>」):
+##   头像下装备格(与 CHARGE 表那些件同一种条) + 信息面板装备格底边一条。攒满 = 这一下要放了。
+##   多段件(041 涨潮中 / 060 撑伞中)第二段换条色、从满往下走(效果还剩多久)。
 ##
-## ★只读、只供显示: 每帧把各件**已有的**计时器换算成剩余整秒, 写进单位字段 `_eq_cd[份号]`。
+## ★只读、只供显示: 每帧把各件**已有的**计时器换算成进度(0~FILL_Q), 写进单位字段 `_eq_cd[份号]`。
 ##   不改任何计时器 ⇒ 不改对局结果(对局指纹 ReplayRecorder.fingerprint 不含它; RULES_VER 不动)。
-##   整数秒 ⇒ 一秒才变一次, 不把直播数据撑大(同 eq_spear_batch._live_put 的口径)。`_eq_cd` 在 StreamRecorder.UKEYS_INFO ⇒ 观战 / 回放一致。
+##   量化成 FILL_Q 级、只在变了时写 ⇒ 不把直播数据撑大。`_eq_cd` 在 StreamRecorder.UKEYS_INFO ⇒ 观战 / 回放一致。
 ## ★计时器各件存法不统一(历史原因: 主场景周期车 / 装备条目 / eq_state / 各批累加器), 这张表登记每件读哪个:
 ##   ["iv"]                 eq_state[份号].iv_t, 周期 = 主场景 _EQ_CUSTOM_IV / EquipSystem.EQ_IV_BATCH1(通用周期车 _tick_eq_intervals)
 ##   ["e", 键, 周期]        装备条目 e[键] 从 0 往上数(EquipTickSystem 那一族)
 ##   ["s", 键, 周期]        eq_state[份号][键] 往上数
 ##   ["acc", 字段, 前缀, 周期]  u[字段][前缀 + 份号] 往上数(各批 _acc)
 ##   ["fn", 名字]           特殊件, 见 _special
-##   ["cnt", 字段, 前缀, 每几次]  按攻击次数触发的件: u[字段][前缀 + 份号] = 已攒几次 ⇒ 还差几次攻击(面板写「再攻击 N 次后…」, 不是秒)
+##   ["cnt", 字段, 前缀, 每几次]  按攻击次数触发的件: u[字段][前缀 + 份号] = 已攒几次 ⇒ 条按次数一格一格涨
 ## 周期可以是数, 也可以是按星级的数组。
 ## ★一件周期件不在这张表里 ⇒ 必须在 LEDGER 里写明为什么(verify_eq_countdown 逐件对账, 新加的周期件漏登记就红)。
 const SRC := {
@@ -63,21 +65,6 @@ const SRC := {
 	"p2eq_144": ["acc", "_spear_acc", "atl:", EqSpearBatch.ATL_IV],
 }
 
-## 「N 秒后」后面接的动作(取自各件文案「每 X 秒……」那一句的动词, 不另起风味词)。多段件写数组, 按段号取。
-const VERB := {
-	"p2eq_001": "甩出飞斩剑气", "p2eq_004": "射出剧毒獠牙", "p2eq_006": "召出一排剑", "p2eq_007": "挥出剑气墙",
-	"p2eq_008": "发射珊瑚尖刺", "p2eq_012": "获得护盾", "p2eq_014": "汲取生命", "p2eq_016": "生成护盾",
-	"p2eq_018": "回复生命", "p2eq_019": "回复生命", "p2eq_020": "获得 1 层锻炼", "p2eq_021": "连接友军",
-	"p2eq_022": "抛出火瓶", "p2eq_025": "降下雷电", "p2eq_028": "抛出冰瓶", "p2eq_034": "派出小熊",
-	"p2eq_035": "获得 1 枚深海币", "p2eq_041": ["进入涨潮", "退潮"], "p2eq_037": "切换阶段", "p2eq_040": "随机抽取状态", "p2eq_042": "为全队回复生命",
-	"p2eq_048": "射出子弹", "p2eq_049": "连射弩箭", "p2eq_050": "打出子弹", "p2eq_051": "打出激光",
-	"p2eq_052": "射出子弹", "p2eq_053": "打出弹珠", "p2eq_057": "锁定目标并蓄力", "p2eq_060": ["撑开伞", "收起伞"], "p2eq_067": "投掷药瓶",
-	"p2eq_075": "降下箭雨", "p2eq_093": "强化普攻", "p2eq_095": "获得圣光护盾",
-	"p2eq_098": "引爆爆竹", "p2eq_099": "投掷手雷", "p2eq_100": "放出烟雾", "p2eq_101": "丢出粘弹",
-	"p2eq_104": "绑上定时炸弹", "p2eq_109": "射出柳叶飞刀", "p2eq_117": "射出魔法飞弹", "p2eq_110": "掷出苦无", "p2eq_121": "降下闪电",
-	"p2eq_138": "射出鱼叉", "p2eq_139": "掷出标枪", "p2eq_144": "投出长矛",
-}
-
 ## 文案写着「每 X 秒」却不进上表的, 逐件写原因(只许变短: 接上了就删)。
 const LEDGER := {
 	"p2eq_017": "节拍 0.25 秒(持续回血), 倒计时没有意义",
@@ -108,19 +95,22 @@ static func _iv_of(v, si: int) -> float:
 	return float(v)
 
 
-## 这一份装备离下一次还有几秒 + 第几段(多段件: 060 收伞 / 撑伞, 041 涨潮前 / 涨潮中; 动作词按段取 VERB 数组)。
-## x = 剩余秒数; HIDE = 这一刻不该显示(未开始 / 已停); ≤ 0 = 到点了还没放(被控 / 等目标进范围)⇒ 面板写「即将…」。
-## y = 段号(单段件恒 0)。
+## 这一份装备离下一次还有多久 + 第几段 + 这一段多长(多段件: 060 收伞 / 撑伞, 041 涨潮前 / 涨潮中)。
+## x = 剩余(秒; cnt 件是次数); HIDE = 这一刻不该显示(未开始 / 已停); ≤ 0 = 到点了还没放(被控 / 等目标进范围)⇒ 条满着。
+## y = 段号(单段件恒 0); z = 这一段的总长(同 x 的单位)。
 const HIDE := -1.0e9
-## _eq_cd 里一件只存一个整数: 段号 × PHASE_STRIDE + 整秒(-1 = 不显示)
+## _eq_cd 里一件只存一个整数: 段号 × PHASE_STRIDE + 进度(0~FILL_Q; -1 = 不显示)
 const PHASE_STRIDE := 10000
+const FILL_Q := 100
+## 条色: 第 0 段 = 攒着(同 CHARGE 表默认充能蓝); 第 1 段 = 效果进行中(还剩多久, 从满往下走)
+const BAR_COLORS := ["#5ad2ff", "#ffd93d"]
 
 
-static func left(battle, u: Dictionary, e: Dictionary, ck: String) -> Vector2:
+static func left(battle, u: Dictionary, e: Dictionary, ck: String) -> Vector3:
 	var iid := str(e.get("id", ""))
 	var src = SRC.get(iid, null)
 	if not (src is Array):
-		return Vector2(HIDE, 0)
+		return Vector3(HIDE, 0, 1)
 	var si := clampi(int(e.get("star", 1)), 1, 3) - 1
 	var stt = (u.get("eq_state", {}) as Dictionary).get(ck, {})
 	if not (stt is Dictionary):
@@ -131,53 +121,59 @@ static func left(battle, u: Dictionary, e: Dictionary, ck: String) -> Vector2:
 			var iv: float = float(battle._EQ_CUSTOM_IV.get(iid, 0.0))
 			if iv <= 0.0:
 				iv = float(EquipSystem.EQ_IV_BATCH1.get(iid, 0.0))
-			return Vector2(iv - float(stt.get("iv_t", 0.0)), 0)
+			return Vector3(iv - float(stt.get("iv_t", 0.0)), 0, iv)
 		"e":
-			return Vector2(_iv_of(a[2], si) - float(e.get(str(a[1]), 0.0)), 0)
+			return Vector3(_iv_of(a[2], si) - float(e.get(str(a[1]), 0.0)), 0, _iv_of(a[2], si))
 		"s":
-			return Vector2(_iv_of(a[2], si) - float(stt.get(str(a[1]), 0.0)), 0)
+			return Vector3(_iv_of(a[2], si) - float(stt.get(str(a[1]), 0.0)), 0, _iv_of(a[2], si))
 		"acc", "cnt":
 			var d = u.get(str(a[1]), {})
 			var t: float = float((d as Dictionary).get(str(a[2]) + ck, 0.0)) if d is Dictionary else 0.0
-			return Vector2(_iv_of(a[3], si) - t, 0)
+			return Vector3(_iv_of(a[3], si) - t, 0, _iv_of(a[3], si))
 		"fn":
 			return _special(battle, u, e, ck, stt, si, str(a[1]))
-	return Vector2(HIDE, 0)
+	return Vector3(HIDE, 0, 1)
 
 
-static func _special(battle, u: Dictionary, e: Dictionary, _ck: String, stt: Dictionary, si: int, nm: String) -> Vector2:
+static func _special(battle, u: Dictionary, e: Dictionary, _ck: String, stt: Dictionary, si: int, nm: String) -> Vector3:
 	match nm:
 		"fortress":
 			## 硬化没叠满之前不汲取(计时预置满格等着) ⇒ 不显示倒计时, 叠满后才开始
 			if int(stt.get("harden_stacks", 0)) < int(stt.get("harden_cap", EquipTickSystem.FORTRESS_CAP)):
-				return Vector2(HIDE, 0)
-			return Vector2(EquipTickSystem.FORTRESS_IV - float(e.get("fortress_t", 0.0)), 0)
+				return Vector3(HIDE, 0, 1)
+			return Vector3(EquipTickSystem.FORTRESS_IV - float(e.get("fortress_t", 0.0)), 0, EquipTickSystem.FORTRESS_IV)
 		"gear":
 			## 本场已经给满 GEAR_CAP 枚 ⇒ 不再给, 不显示
 			var gkey := "%s|%s|%d" % [str(u.get("side", "")), str(u.get("id", "")), (u.get("equips", []) as Array).find(e)]
 			if int(battle._equip_tick_sys._gear_made.get(gkey, 0)) >= int(EquipTickSystem.GEAR_CAP[si]):
-				return Vector2(HIDE, 0)
-			return Vector2(float(EquipTickSystem.GEAR_IV[si]) - float(stt.get("gear_t", 0.0)), 0)
+				return Vector3(HIDE, 0, 1)
+			return Vector3(float(EquipTickSystem.GEAR_IV[si]) - float(stt.get("gear_t", 0.0)), 0, float(EquipTickSystem.GEAR_IV[si]))
 		"holy":
 			## 圣光护盾是全场一个钟(ShieldSynergySystem._t_holy), 所有携带者同一刻拿盾
-			return Vector2(ShieldSynergySystem.HOLY_PERIOD - float(battle._shield_syn._t_holy), 0)
+			return Vector3(ShieldSynergySystem.HOLY_PERIOD - float(battle._shield_syn._t_holy), 0, ShieldSynergySystem.HOLY_PERIOD)
 		"parasol":
 			## 060 水母伞: 收着 PARASOL_IDLE 秒 → 撑开 PARASOL_OPEN 秒 → 收起…(计时 eq_state.pa_t, 每段从 0 数)
 			if bool(stt.get("pa_open", false)):
-				return Vector2(EqSpiritBatch.PARASOL_OPEN - float(stt.get("pa_t", 0.0)), 1)
-			return Vector2(EqSpiritBatch.PARASOL_IDLE - float(stt.get("pa_t", 0.0)), 0)
+				return Vector3(EqSpiritBatch.PARASOL_OPEN - float(stt.get("pa_t", 0.0)), 1, EqSpiritBatch.PARASOL_OPEN)
+			return Vector3(EqSpiritBatch.PARASOL_IDLE - float(stt.get("pa_t", 0.0)), 0, EqSpiritBatch.PARASOL_IDLE)
 		"tide":
 			## 041 潮汐药水: 登场 TIDE_DELAY 秒后涨潮(到点时刻 tide_due, 登场时记) → 涨潮中(tide_end, 涨潮时记) → 退潮后不再显示。
 			##   两个时刻只供显示(EquipStatsApply 记下, 结算走 _pending_shots, 不读它们)
 			if bool(stt.get("tide_on", false)):
-				return Vector2(float(stt.get("tide_end", 0.0)) - float(battle._t), 1)
+				return Vector3(float(stt.get("tide_end", 0.0)) - float(battle._t), 1, maxf(0.01, float(stt.get("tide_dur", 1.0))))
 			if stt.has("tide_due") and float(battle._t) < float(stt["tide_due"]) + 0.5:
-				return Vector2(float(stt["tide_due"]) - float(battle._t), 0)
-			return Vector2(HIDE, 0)
-	return Vector2(HIDE, 0)
+				return Vector3(float(stt["tide_due"]) - float(battle._t), 0, EquipSystem.TIDE_DELAY)
+			return Vector3(HIDE, 0, 1)
+	return Vector3(HIDE, 0, 1)
 
 
-## 每帧(通用周期车之后)把剩余整秒写进 u._eq_cd[份号]; 只在变了的时候写。
+## 条上该填多少(0~1): 第 0 段攒着 ⇒ 1 - 剩余 / 总长(到点 = 满); 第 1 段效果进行中 ⇒ 剩余 / 总长(从满往下走)。
+static func fill_of(lp: Vector3) -> float:
+	var r: float = clampf(lp.x / maxf(0.0001, lp.z), 0.0, 1.0)
+	return r if int(lp.y) >= 1 else 1.0 - r
+
+
+## 每帧(通用周期车之后)把进度写进 u._eq_cd[份号]; 只在变了的时候写。
 static func mirror(battle, u: Dictionary) -> void:
 	var eqs: Array = u.get("equips", [])
 	if eqs.is_empty():
@@ -192,8 +188,8 @@ static func mirror(battle, u: Dictionary) -> void:
 			continue
 		es.ck_set(u, e)
 		var ck: String = es.key_of(u, str(e["id"]))
-		var lp: Vector2 = left(battle, u, e, ck)
-		var v: int = -1 if lp.x <= HIDE * 0.5 else maxi(0, ceili(lp.x - 0.0001)) + int(lp.y) * PHASE_STRIDE
+		var lp: Vector3 = left(battle, u, e, ck)
+		var v: int = -1 if lp.x <= HIDE * 0.5 else roundi(fill_of(lp) * FILL_Q) + int(lp.y) * PHASE_STRIDE
 		if int(out.get(ck, -2)) != v:
 			out[ck] = v
 			changed = true
@@ -202,28 +198,25 @@ static func mirror(battle, u: Dictionary) -> void:
 		u["_eq_cd"] = out
 
 
-## 解出 [整秒, 段号]; 不显示 ⇒ [-1, 0]
+## 解出 [进度 0~1, 段号]; 不显示 ⇒ [-1.0, 0]
 static func decode(u: Dictionary, ck: String) -> Array:
 	var d = u.get("_eq_cd", {})
 	if not (d is Dictionary) or not (d as Dictionary).has(ck):
-		return [-1, 0]
+		return [-1.0, 0]
 	var raw: int = int(d[ck])
 	if raw < 0:
-		return [-1, 0]
-	return [raw % PHASE_STRIDE, raw / PHASE_STRIDE]
+		return [-1.0, 0]
+	return [float(raw % PHASE_STRIDE) / float(FILL_Q), raw / PHASE_STRIDE]
 
 
-## 面板一行: 「3 秒后获得护盾」; 到点了还没放(被控 / 等目标)⇒「即将获得护盾」; 不显示 ⇒ ""。
-static func line(u: Dictionary, ck: String) -> String:
+## 把一条充能条(填充 ColorRect, 锚在底条里)刷成这一份的进度: 宽度按锚点比例、颜色按段; 不显示 ⇒ 整条藏起来。
+## hide_off = false(头像下装备格): 不显示时只清空填充、底条留着(藏起来会让那一格高度跳)。
+static func paint(bar_bg: Control, fill: ColorRect, u: Dictionary, ck: String, hide_off: bool = true) -> void:
 	var vp: Array = decode(u, ck)
-	var v: int = int(vp[0])
-	if v < 0:
-		return ""
-	var vb = VERB.get(EquipCk.base_id(ck), "触发")
-	if vb is Array:
-		vb = (vb as Array)[clampi(int(vp[1]), 0, (vb as Array).size() - 1)]
-	var verb: String = Lang.t(str(vb))
-	if str((SRC.get(EquipCk.base_id(ck), [""]) as Array)[0]) == "cnt":
-		## 按攻击次数: 还差 1 次 =「下次攻击…」(11-28 逐件审 #30 学徒笔记)
-		return Lang.t("下次攻击%s") % verb if v <= 1 else Lang.t("再攻击 %d 次后%s") % [v, verb]
-	return Lang.t("即将%s") % verb if v == 0 else Lang.t("%d 秒后%s") % [v, verb]
+	var f: float = float(vp[0])
+	bar_bg.visible = f >= 0.0 or not hide_off
+	if f < 0.0:
+		fill.anchor_right = 0.0
+		return
+	fill.anchor_right = clampf(f, 0.0, 1.0)
+	fill.color = Color(str(BAR_COLORS[clampi(int(vp[1]), 0, BAR_COLORS.size() - 1)]))

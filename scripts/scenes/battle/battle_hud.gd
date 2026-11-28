@@ -2268,12 +2268,21 @@ func _topright_positions() -> Dictionary:
 ## (每段命中 +10/+25) 和法器羁绊的法力条(满值随档位 200/180/150/120/80)。
 ## 以前一件只画一条 ⇒ 紫色那条在局内零出口, 玩家只会看到"它自己突然放了"(2026-08-12 补)。
 ## `spec` = [字段名, 满值, 可选条色]；填充由 info_panel 每帧按 eq_state[id][字段] 刷。
+## `spec` 空 = 周期件(EqCountdown): 条 = 下一次还要多久(用户 11-28「以充能条形式去展示倒计时」), 按锚点比例填、颜色按段。
 func add_equip_charge_bar(u: Dictionary, slot: Control, eid: String, spec: Array) -> void:
 	var cb_bg := ColorRect.new()
 	cb_bg.color = Color(0, 0, 0, 0.6)
 	cb_bg.custom_minimum_size = Vector2(44, 4)
 	cb_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	slot.add_child(cb_bg)
+	if spec.is_empty():
+		var cd_fill := ColorRect.new()
+		cd_fill.anchor_bottom = 1.0
+		cd_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cb_bg.add_child(cd_fill)
+		EqCountdown.paint(cb_bg, cd_fill, u, eid, false)
+		(u["panel_charge_bars"] as Array).append({"fill": cd_fill, "bg": cb_bg, "iid": eid, "cd": true})
+		return
 	var cb_fill := ColorRect.new()
 	cb_fill.color = (Color(str(spec[2])) if spec.size() > 2 else Color("#5ad2ff"))   # 可选第3项=自定义条色(023火法力=火橙)
 	cb_fill.size = Vector2(0, 3)
