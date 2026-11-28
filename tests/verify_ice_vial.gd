@@ -74,7 +74,7 @@ func _ready() -> void:
 	_ok("① ★分母: 周期 %.0f 秒 / 冰寒 %.0f 秒 / 移速 -%.0f%% / 攻速 -%.0f%%"
 		% [ICE.VIAL_IV, ICE.VIAL_CHILL_SEC, ICE.VIAL_MOVE_DOWN * 100.0, ICE.VIAL_ASPD_DOWN * 100.0],
 		ICE.VIAL_IV > 0.0 and ICE.VIAL_CHILL_SEC > 0.0
-			and absf(ICE.VIAL_MOVE_DOWN - 0.20) < 0.001 and absf(ICE.VIAL_ASPD_DOWN - 0.10) < 0.001)
+			and absf(ICE.VIAL_MOVE_DOWN - 0.20) < 0.001 and absf(ICE.VIAL_ASPD_DOWN - 0.25) < 0.001)
 
 	# ── ② ★★★走真入口: 推 sim 之后瓶子**真的砸到人** ────────────────
 	## 这一条就是这次要修的那件事。改之前它恒为 0。

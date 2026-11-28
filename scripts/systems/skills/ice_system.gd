@@ -241,7 +241,7 @@ const VIAL_DMG_MAXHP := [0.03, 0.05, 0.09]
 ##   文案说的是"-20% / -10%" ⇒ 存语义值(降幅), 倍率现推。
 const VIAL_CHILL_SEC := 5.0     # 冰寒持续(秒)
 const VIAL_MOVE_DOWN := 0.20    # 移动速度 −
-const VIAL_ASPD_DOWN := 0.10    # 攻击速度 −
+const VIAL_ASPD_DOWN := 0.25    # 攻击速度 −(11-28 逐件审用户: 装备的冰寒统一减 25% 攻速, 原 10%; 同 120 霜语魔典)
 const VIAL_MOVE_MULT := 1.0 - VIAL_MOVE_DOWN   # 推导
 const VIAL_ASPD_MULT := 1.0 - VIAL_ASPD_DOWN   # 推导
 const VIAL_IV := 6.0            # 每几秒抛一次(主场景 _EQ_CUSTOM_IV 引用本常量)
