@@ -8565,8 +8565,8 @@ msgstr "Bamboo Spear"
 msgid "每第三次攻击刺出一道竹刺浪。"
 msgstr "Every third attack sends out a wave of bamboo spikes."
 
-msgid "每第 {C:EqSpearBatch.BAMBOO_EVERY} 次攻击，朝最远的敌人方向从地里刺出一道竹刺浪，对路径上的每名敌人造成 {C:EqSpearBatch.BAMBOO_PCT%}% 攻击力的物理伤害。"
-msgstr "Every {C:EqSpearBatch.BAMBOO_EVERY}rd attack, bamboo spikes burst from the ground toward the farthest enemy, dealing {C:EqSpearBatch.BAMBOO_PCT%}% Attack as physical damage to each enemy in the path."
+msgid "每第 {C:EqSpearBatch.BAMBOO_EVERY} 次攻击，朝最远的敌人方向从地里刺出一道竹刺浪，对路径上的每名敌人造成（{C:EqSpearBatch.BAMBOO_FLAT} + {C:EqSpearBatch.BAMBOO_PCT%}% 攻击力）物理伤害。"
+msgstr "Every {C:EqSpearBatch.BAMBOO_EVERY}rd attack, bamboo spikes burst from the ground toward the farthest enemy, dealing ({C:EqSpearBatch.BAMBOO_FLAT} + {C:EqSpearBatch.BAMBOO_PCT%}% Attack) physical damage to each enemy in the path."
 
 msgid "鱼叉"
 msgstr "Harpoon"

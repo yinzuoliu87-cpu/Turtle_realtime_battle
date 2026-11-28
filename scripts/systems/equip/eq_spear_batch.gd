@@ -14,6 +14,7 @@ const COL_MAGIC := Color("#4dabf7")
 # ── 137 竹矛: 每第 3 次攻击, 朝最远的敌人方向从地里刺出一道竹刺浪 ──
 const BAMBOO_EVERY := 3
 const BAMBOO_PCT := [0.60, 0.80, 1.20]
+const BAMBOO_FLAT := [80.0, 150.0, 280.0]   # 11-28 逐件审用户「加一段固定的数值」(实测原来 1 费里倒数第二)
 const BAMBOO_LEN := 450.0         # 浪走多远
 const BAMBOO_SPD := 700.0         # 浪头推进速度
 const BAMBOO_W := 40.0            # 判定半宽(加敌人体型一半)
@@ -384,7 +385,7 @@ func _tick_waves(delta: float) -> void:
 				continue
 			(w["hit"] as Array).append(o)
 			stat["bamboo_hit"] += 1
-			_phys(u, o, float(BAMBOO_PCT[int(w["si"])]) * float(u.get("atk", 0.0)))
+			_phys(u, o, float(BAMBOO_FLAT[int(w["si"])]) + float(BAMBOO_PCT[int(w["si"])]) * float(u.get("atk", 0.0)))
 		battle._equip_sys.tally.pop(tl)
 		while float(w["sp"]) <= r1:
 			_fx("bamboo_spike", [org + dir * float(w["sp"]), dir])

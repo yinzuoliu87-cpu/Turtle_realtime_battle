@@ -91,8 +91,8 @@ func _ready() -> void:
 	_s._basic_attack(me, t1)
 	var at_once := h_t2 - float(t2["hp"])
 	_adv(0.8, [me])
-	_ok("137 竹矛: 前两下没有浪, 第 3 下出手时 400 码外还没挨, 浪推过去才吃 60% 攻击力, 线外的不吃",
-		w0 == 0 and int(_b.stat["bamboo"]) == 1 and at_once == 0.0 and absf(h_t2 - float(t2["hp"]) - float(_s._phys_after_armor(me, 0.6 * float(me["atk"]), t2))) < 1.5 and float(off["hp"]) == h_off,
+	_ok("137 竹矛: 前两下没有浪, 第 3 下出手时 400 码外还没挨, 浪推过去才吃 (固定值 + 60% 攻击力), 线外的不吃",
+		w0 == 0 and int(_b.stat["bamboo"]) == 1 and at_once == 0.0 and absf(h_t2 - float(t2["hp"]) - float(_s._phys_after_armor(me, float(EqSpearBatch.BAMBOO_FLAT[0]) + 0.6 * float(me["atk"]), t2))) < 1.5 and float(off["hp"]) == h_off,
 		"浪 %d→%d · 出手时 %.0f · 推过去 %.0f · 线外 %.0f" % [w0, int(_b.stat["bamboo"]), at_once, h_t2 - float(t2["hp"]), h_off - float(off["hp"])])
 
 	## 138 鱼叉: 每 10 秒(一星)射向本场伤害最多的敌人; 飞到才中: 魔法伤害 + 眩晕 1.5 秒 + 每 0.5 秒拉近

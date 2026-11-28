@@ -1638,7 +1638,7 @@
     "baseStats1": "+攻6/12/20·护甲穿透3/5/8",
     "shopAvailable": 1,
     "emoji": "🔱",
-    "effectDesc1": "每第 {C:EqSpearBatch.BAMBOO_EVERY} 次攻击，朝最远的敌人方向从地里刺出一道竹刺浪，对路径上的每名敌人造成 {C:EqSpearBatch.BAMBOO_PCT%}% 攻击力的物理伤害。",
+    "effectDesc1": "每第 {C:EqSpearBatch.BAMBOO_EVERY} 次攻击，朝最远的敌人方向从地里刺出一道竹刺浪，对路径上的每名敌人造成（{C:EqSpearBatch.BAMBOO_FLAT} + {C:EqSpearBatch.BAMBOO_PCT%}% 攻击力）物理伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_137.png",
     "effectBrief": "每第三次攻击刺出一道竹刺浪。"
