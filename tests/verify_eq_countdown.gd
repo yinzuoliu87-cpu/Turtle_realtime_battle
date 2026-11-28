@@ -205,7 +205,7 @@ func _bars_match(u: Dictionary, id: String, f: float) -> bool:
 			ok_h = absf(((cb as Dictionary)["fill"] as ColorRect).anchor_right - f) < 0.011
 	slot.free()
 	if EquipReadouts.CHARGE.has(id):
-		return true   # 已有自己的充能条(075), 不另画
+		return true   # 已有自己的充能条(075): 两处画的是它自己那条, 不画周期条
 	var vb := VBoxContainer.new()
 	add_child(vb)
 	s._info_sys._info_equip_slots(vb, u)

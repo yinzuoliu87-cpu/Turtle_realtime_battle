@@ -87,6 +87,17 @@ func _readouts(s) -> void:
 		ip._equip_readout_text(_unit("p2eq_073", {"vine_buff_pct": 60.0}), "p2eq_073"))
 	_ok("对照: 081 照旧「充能 N%」", ip._equip_readout_text(_unit("p2eq_081", {"chg_pct": 29.0}), "p2eq_081") == "充能 29%",
 		ip._equip_readout_text(_unit("p2eq_081", {"chg_pct": 29.0}), "p2eq_081"))
+	## 信息面板装备格也画 CHARGE 那条(与头像下装备格同一份数据; 11-28 #16: 073 原来在这里什么都没有)
+	for c in [["p2eq_073", "vine_buff_pct", 60.0, "#8ce860"], ["p2eq_081", "chg_pct", 29.0, "#7cf07c"], ["p2eq_088", "mana_pct", 45.0, "#a98bff"]]:
+		var vb := VBoxContainer.new()
+		add_child(vb)
+		ip._info_equip_slots(vb, _unit(str(c[0]), {str(c[1]): float(c[2])}))
+		var bar: Node = vb.find_child("CdBar", true, false)
+		var fl: ColorRect = (bar as Control).get_child(0) as ColorRect if bar != null else null
+		_ok("%s 信息面板装备格有条, 填 %d%%、条色同头像栏" % [str(c[0]), int(c[2])],
+			fl != null and absf(fl.anchor_right - float(c[2]) / 100.0) < 0.001 and fl.color.is_equal_approx(Color(str(c[3]))),
+			"bar=%s fill=%s" % [str(bar != null), str(fl.anchor_right) if fl != null else "-"])
+		vb.free()
 
 
 func _live_lines() -> void:

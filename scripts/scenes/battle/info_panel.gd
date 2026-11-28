@@ -262,7 +262,10 @@ func _refresh_info_panel() -> void:
 				var ebar = (ent2 as Dictionary).get("bar", null)
 				if ebar != null:
 					if is_instance_valid(ebar):
-						EqCountdown.paint((ent2 as Dictionary)["bg"], ebar, ud, str((ent2 as Dictionary).get("ck", "")))
+						if bool((ent2 as Dictionary).get("chg", false)):
+							paint_charge(ebar, ud, str((ent2 as Dictionary)["eid"]), str((ent2 as Dictionary).get("ck", "")))
+						else:
+							EqCountdown.paint((ent2 as Dictionary)["bg"], ebar, ud, str((ent2 as Dictionary).get("ck", "")))
 					continue
 				var elb = (ent2 as Dictionary).get("lbl", null)
 				if elb == null or not is_instance_valid(elb):
@@ -990,8 +993,10 @@ func _info_equip_slots(vb: VBoxContainer, u: Dictionary) -> void:
 		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		st.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		inner.add_child(st)
-		## 周期件下一次还要多久 = 底边一条充能条(EqCountdown; 用户 11-28「以充能条形式去展示倒计时」)。已有 CHARGE 条的件(075)不重复画
-		var has_cd: bool = EqCountdown.SRC.has(eid) and not EquipReadouts.CHARGE.has(eid)
+		## 底边一条充能条, 与头像下装备格同一条(用户 11-28「以充能条形式去展示倒计时」):
+		##   周期件 = 下一次还要多久(EqCountdown); CHARGE 表里的件 = 它自己的充能 / 法力 / 持续时间(原来这里只写字, 073 连字都没有)
+		var is_chg: bool = EquipReadouts.CHARGE.has(eid)
+		var has_cd: bool = EqCountdown.SRC.has(eid) or is_chg
 		if has_cd:
 			var cbg := ColorRect.new()
 			cbg.name = "CdBar"
@@ -1004,8 +1009,11 @@ func _info_equip_slots(vb: VBoxContainer, u: Dictionary) -> void:
 			cfl.anchor_left = 0.0; cfl.anchor_top = 0.0; cfl.anchor_bottom = 1.0; cfl.anchor_right = 0.0
 			cfl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			cbg.add_child(cfl)
-			EqCountdown.paint(cbg, cfl, u, ck)
-			_info_eq_readouts.append({"bar": cfl, "bg": cbg, "eid": eid, "ck": ck})
+			if is_chg:
+				paint_charge(cfl, u, eid, ck)
+			else:
+				EqCountdown.paint(cbg, cfl, u, ck)
+			_info_eq_readouts.append({"bar": cfl, "bg": cbg, "eid": eid, "ck": ck, "chg": is_chg})
 		# 局内读数(压图标下沿) —— 与装备图标框同一个数据源
 		var ro := _equip_readout_text(u, eid, ck)
 		if ro != "":
@@ -1271,6 +1279,15 @@ func _refresh_eq_stats() -> void:
 		tx = EQ_STATS_EMPTY
 	if _eq_stats_lbl.text != tx:
 		_eq_stats_lbl.text = tx
+
+
+## CHARGE 表那几件的条(与头像下装备格同一份数据: eq_state[份号][字段] / 满值, 条色取表里第 3 项)
+static func paint_charge(fill: ColorRect, u: Dictionary, eid: String, ck: String) -> void:
+	var spec: Array = EquipReadouts.CHARGE[eid]
+	var stt = (u.get("eq_state", {}) as Dictionary).get(ck if ck != "" else eid, {})
+	var cur: float = float((stt as Dictionary).get(str(spec[0]), 0.0)) if stt is Dictionary else 0.0
+	fill.anchor_right = clampf(cur / maxf(0.0001, float(spec[1])), 0.0, 1.0)
+	fill.color = Color(str(spec[2])) if spec.size() > 2 else Color("#5ad2ff")
 
 
 ## ck = 份号(同名第 2 件起「id#2」; 空 = 原 id): 状态按这一件取, 读数表仍按装备 id 查。
