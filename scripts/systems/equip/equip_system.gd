@@ -707,7 +707,7 @@ static func truefire_burn_dmg(u: Dictionary, dmg: int) -> int:
 		return roundi(float(dmg) * (1.0 - float(EMBER_TRUEFIRE_EGG_REDUCE) / 100.0))
 	return dmg
 ## 【042 活力药水】定时给全队按【已损生命】回复。
-const RIPPLE_IV := 8.0           # 每几秒回一次(主场景 _EQ_CUSTOM_IV 引用本常量)
+const RIPPLE_IV := 6.0           # 每几秒回一次(主场景 _EQ_CUSTOM_IV 引用本常量; 11-28 逐件审用户: 8 → 6)
 ## 【048 燧发枪】定时连射, 每发只打沿途第一个敌人。
 const HANDGUN_IV := 8.0          # 每几秒一轮(主场景 _EQ_CUSTOM_IV 引用本常量)
 ## 【050 加特林】定时打一大把随机分布的子弹, 命中永久减甲。
