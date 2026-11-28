@@ -9803,3 +9803,6 @@ msgstr "Eaten %d / %d slices"
 
 msgid "+攻15/28/48·生命150/280/450"
 msgstr "+15/28/48 Attack · +150/280/450 Health"
+
+msgid "+生命100/200/350·暴击10/18/30%"
+msgstr "+100/200/350 Health · +10/18/30% Crit"

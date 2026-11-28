@@ -1323,7 +1323,7 @@
     "id": "p2eq_111",
     "name": "毒牙匕首",
     "cost": 3,
-    "baseStats1": "+生命120/240/450·魔抗10/18/30",
+    "baseStats1": "+生命100/200/350·暴击10/18/30%",
     "shopAvailable": 1,
     "emoji": "🗡️",
     "effectDesc1": "造成暴击时，使目标叠加相当于携带者 {C:EqDaggerBatch.FANG_POISON_ATK%}% 攻击力的中毒层数。",
