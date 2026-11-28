@@ -178,7 +178,7 @@ func _ready() -> void:
 	_field([me, foe])
 	var L: Dictionary = _m.lion_state(0)
 	var lion: Dictionary = L.get("u", {})
-	_ok("D 召唤舞狮: 生命 900(用户定)、攻击 20", not lion.is_empty() and absf(float(lion["maxHp"]) - 900.0) < 1e-3 and absf(float(lion["base_atk"]) - 20.0) < 1e-3,
+	_ok("D 召唤舞狮: 生命 1100(用户 11-28 定)、攻击 20", not lion.is_empty() and absf(float(lion["maxHp"]) - 1100.0) < 1e-3 and absf(float(lion["base_atk"]) - 20.0) < 1e-3,
 		"%s" % ("无" if lion.is_empty() else "%.0f / %.0f" % [float(lion["maxHp"]), float(lion["base_atk"])]))
 	lion["pos"] = Vector2(me["pos"]) + Vector2(20.0, 0.0)
 	lion["target"] = foe
