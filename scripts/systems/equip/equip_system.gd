@@ -2246,7 +2246,7 @@ func _eq_on_target(u: Dictionary, src: Dictionary, dmg: int) -> void:
 							var _usb: float = float(u.get("shield", 0.0))
 							var _uhb: float = float(u.get("_holyShieldVal", 0.0))
 							# shield-perm-ok: 013 是【特殊护盾】—— 文案写了「该护盾在 10 秒内逐渐衰减」, 下一行的 urchin_sh_rate 就是它自己的衰减机制; 走通用 4 秒过期会变成"第4秒直接归零"与文案不符
-							battle._damage._grant_shield(u, [200.0, 350.0, 500.0][si] + u["maxHp"] * [0.10, 0.15, 0.25][si])   # 11-28 加强: 100/170/250 + 5/12/20% → 200/350/500 + 10/15/25%
+							battle._damage._grant_shield(u, [200.0, 350.0, 500.0][si] + u["maxHp"] * [0.15, 0.25, 0.40][si])   # 11-28 加强: 100/170/250 + 5/12/20% → 200/350/500 + 15/25/40%(逐件审用户「生命值加成可以再高一点」)
 							## ★10-16: 实际获盾(经 shield_amp 后)且扣掉同次转出的盾羁绊圣光盾 —— 否则 10 秒衰减会连圣光盾一起扣
 							var _ugot: float = maxf(0.0, float(u.get("shield", 0.0)) - _usb - maxf(0.0, float(u.get("_holyShieldVal", 0.0)) - _uhb))
 							u["urchin_sh_left"] = _ugot

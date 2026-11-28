@@ -4535,8 +4535,8 @@ msgstr "[Mana] When full, slashes random enemies 5/6/8 times. Overflow healing b
 msgid "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾。每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
 msgstr "On spawn, gains a Magic Shield equal to {C:MagicShield.SEAWEED_MAXHP_PCT%}% of max health. Every {C:EquipTickSystem.JELLY_IV} seconds, gains a {C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% max health shield for {C:BattleDamage.COMMON_SHIELD_SEC} seconds."
 
-msgid "每次被攻击或技能命中时叠加 1 层硬化，每层提供 2/3/4 护甲和魔抗，最多叠加 {C:EquipSystem.URCHIN_CAP} 层，层数达到上限时获得护盾。"
-msgstr "Gains 1 Harden stack whenever hit by an attack or ability. Each stack grants 2/3/4 Armor and Magic Resist (max {C:EquipSystem.URCHIN_CAP} stacks). At max stacks, gains a shield."
+msgid "每次被攻击或技能命中时叠加 1 层硬化，每层提供 1/1.5/2 护甲和魔抗，最多叠加 {C:EquipSystem.URCHIN_CAP} 层，层数达到上限时获得护盾。"
+msgstr "Gains 1 Harden stack whenever hit by an attack or ability. Each stack grants 1/1.5/2 Armor and Magic Resist (max {C:EquipSystem.URCHIN_CAP} stacks). At max stacks, gains a shield."
 
 msgid "每次被攻击或技能命中时叠加 1 层硬化，每层提供 {C:EquipTickSystem.FORTRESS_HARDEN_INC} 护甲和魔抗。达到 {C:EquipTickSystem.FORTRESS_CAP} 层后，每 {C:EquipTickSystem.FORTRESS_IV} 秒对全体敌人汲取生命。"
 msgstr "Gains 1 Harden stack whenever hit by an attack or ability, each granting {C:EquipTickSystem.FORTRESS_HARDEN_INC} Armor and Magic Resist. At {C:EquipTickSystem.FORTRESS_CAP} stacks, drains health from all enemies every {C:EquipTickSystem.FORTRESS_IV} seconds."
@@ -5141,8 +5141,8 @@ msgstr "[Mana] When full, slashes random enemies 5/6/8 times, each dealing (40/5
 msgid "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾，该护盾只吸收魔法伤害。\n每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
 msgstr "On spawn, gains a Magic Shield equal to {C:MagicShield.SEAWEED_MAXHP_PCT%}% of max health that absorbs only magic damage.\nEvery {C:EquipTickSystem.JELLY_IV} seconds, gains a shield of {C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% of max health for {C:BattleDamage.COMMON_SHIELD_SEC} seconds."
 
-msgid "每次被攻击或技能命中时获得 1 层硬化，每层提供 2/3/4 护甲和魔抗，最多叠加 {C:EquipSystem.URCHIN_CAP} 层。\n层数达到上限时获得【海胆护盾】：（200/350/500 + 10/15/25% 最大生命值）护盾，在 {C:EquipSystem.URCHIN_DECAY} 秒内逐渐衰减。"
-msgstr "Gains 1 Harden stack whenever hit by an attack or ability. Each stack grants 2/3/4 Armor and Magic Resist (max {C:EquipSystem.URCHIN_CAP} stacks).\nAt max stacks, gains an [Urchin Shield] of (200/350/500 + 10/15/25% max health) that decays over {C:EquipSystem.URCHIN_DECAY} seconds."
+msgid "每次被攻击或技能命中时获得 1 层硬化，每层提供 1/1.5/2 护甲和魔抗，最多叠加 {C:EquipSystem.URCHIN_CAP} 层。\n层数达到上限时获得【海胆护盾】：（200/350/500 + 15/25/40% 最大生命值）护盾，在 {C:EquipSystem.URCHIN_DECAY} 秒内逐渐衰减。"
+msgstr "Gains 1 Harden stack whenever hit by an attack or ability. Each stack grants 1/1.5/2 Armor and Magic Resist (max {C:EquipSystem.URCHIN_CAP} stacks).\nAt max stacks, gains an [Urchin Shield] of (200/350/500 + 15/25/40% max health) that decays over {C:EquipSystem.URCHIN_DECAY} seconds."
 
 msgid "每次被攻击或技能命中时获得 1 层硬化，每层提供 {C:EquipTickSystem.FORTRESS_HARDEN_INC} 护甲和魔抗，最多叠加 {C:EquipTickSystem.FORTRESS_CAP} 层。\n硬化层数达到上限时立即汲取一次，此后每 {C:EquipTickSystem.FORTRESS_IV} 秒对全体敌人汲取生命，每名敌人受到相当于 80/100/250% 护甲与魔抗之和的魔法伤害。每汲取 1 名敌人，回复 50/100/250 生命值，外加相当于携带者已损失生命值 {C:EquipTickSystem.FORTRESS_HEAL_LOST%}% 的生命值。"
 msgstr "Gains 1 Harden stack whenever hit by an attack or ability, each granting {C:EquipTickSystem.FORTRESS_HARDEN_INC} Armor and Magic Resist (max {C:EquipTickSystem.FORTRESS_CAP} stacks).\nAt max stacks, drains immediately, then drains health from all enemies every {C:EquipTickSystem.FORTRESS_IV} seconds. Each enemy takes magic damage equal to 80/100/250% of the holder's combined Armor and Magic Resist. For each enemy drained, heals 50/100/250 plus {C:EquipTickSystem.FORTRESS_HEAL_LOST%}% of own missing health."

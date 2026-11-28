@@ -150,10 +150,10 @@
     "baseStats1": "+生命60/110/200·反伤8/11/15%",
     "shopAvailable": 1,
     "emoji": "🦪",
-    "effectDesc1": "每次被攻击或技能命中时获得 1 层硬化，每层提供 2/3/4 护甲和魔抗，最多叠加 {C:EquipSystem.URCHIN_CAP} 层。\n层数达到上限时获得【海胆护盾】：（200/350/500 + 10/15/25% 最大生命值）护盾，在 {C:EquipSystem.URCHIN_DECAY} 秒内逐渐衰减。",
+    "effectDesc1": "每次被攻击或技能命中时获得 1 层硬化，每层提供 1/1.5/2 护甲和魔抗，最多叠加 {C:EquipSystem.URCHIN_CAP} 层。\n层数达到上限时获得【海胆护盾】：（200/350/500 + 15/25/40% 最大生命值）护盾，在 {C:EquipSystem.URCHIN_DECAY} 秒内逐渐衰减。",
     "effectDesc3": "",
     "img": "equip/eq013-icon.png",
-    "effectBrief": "每次被攻击或技能命中时叠加 1 层硬化，每层提供 2/3/4 护甲和魔抗，最多叠加 {C:EquipSystem.URCHIN_CAP} 层，层数达到上限时获得护盾。"
+    "effectBrief": "每次被攻击或技能命中时叠加 1 层硬化，每层提供 1/1.5/2 护甲和魔抗，最多叠加 {C:EquipSystem.URCHIN_CAP} 层，层数达到上限时获得护盾。"
   },
   {
     "id": "p2eq_014",
