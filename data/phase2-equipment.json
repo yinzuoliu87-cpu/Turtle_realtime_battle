@@ -234,7 +234,7 @@
     "baseStats1": "+生命100/140/210·护甲&魔抗3/4/6·+10%龟能充能速率",
     "shopAvailable": 1,
     "emoji": "🏋️",
-    "effectDesc1": "每 {C:EquipTickSystem.DUMBBELL_IV} 秒获得 1 层锻炼，每层提供 40/75/110 最大生命值并回复等量生命值。锻炼层数在本局对局中保留到下路与终极战场，开始新对局时重置。获得锻炼时立即投掷哑铃砸向最近的敌人，造成相当于携带者 5/7/10% 最大生命值的物理伤害，并将其击飞。",
+    "effectDesc1": "每 {C:EquipTickSystem.DUMBBELL_IV} 秒获得 1 层锻炼，每层提供 40/75/110 最大生命值并回复等量生命值。锻炼层数持续到本局对局结束。获得锻炼时立即投掷哑铃砸向最近的敌人，造成相当于携带者 5/7/10% 最大生命值的物理伤害，并将其击飞。",
     "effectDesc3": "",
     "img": "equip/eq020-icon.png",
     "effectBrief": "每 {C:EquipTickSystem.DUMBBELL_IV} 秒获得 1 层锻炼，提供 40/75/110 最大生命值，并投掷哑铃击飞最近的敌人。"
@@ -1242,7 +1242,7 @@
     "baseStats1": "+攻20/38/90·护穿12/20/36",
     "shopAvailable": 1,
     "emoji": "💣",
-    "effectDesc1": "每 {C:EqBombBatch.TIMER_IV} 秒给最近的敌人绑一颗定时炸弹，{C:EqBombBatch.TIMER_FUSE} 秒后爆炸，对附近的敌人造成（{C:EqBombBatch.TIMER_FLAT} + {C:EqBombBatch.TIMER_ATK%}% 攻击力）物理伤害。每绑一颗，之后的定时炸弹伤害提高 {C:EqBombBatch.TIMER_STACK%}%，在本局对局中保留到下路与终极战场，开始新对局时重置。",
+    "effectDesc1": "每 {C:EqBombBatch.TIMER_IV} 秒给最近的敌人绑一颗定时炸弹，{C:EqBombBatch.TIMER_FUSE} 秒后爆炸，对附近的敌人造成（{C:EqBombBatch.TIMER_FLAT} + {C:EqBombBatch.TIMER_ATK%}% 攻击力）物理伤害。每绑一颗，之后的定时炸弹伤害提高 {C:EqBombBatch.TIMER_STACK%}%，持续到本局对局结束。",
     "effectDesc3": "",
     "img": "equip/p2eq_104.png",
     "effectBrief": "定时给敌人绑炸弹，每绑一颗之后的伤害都更高。"
