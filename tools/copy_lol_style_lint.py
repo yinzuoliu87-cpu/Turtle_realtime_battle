@@ -215,6 +215,9 @@ def main():
         n_chars += len(_strip(t))
         n_par += sum(1 for m in PAREN.finditer(BRACE.sub('{}', t)) if '=' not in m.group(1) and '×' not in m.group(1) and not re.search(r'%\s*(攻击力|最大生命值|护甲|魔抗)', m.group(1))
                      and CJK.search(_strip(m.group(1))))
+        ## 11-29 用户「库里面要么就统一」: 装备说明不写「被动：」「主动：」(自走棋装备全是自动触发, 「主动」会让玩家去找按钮; 云顶不标)
+        if 'phase2-equipment' in f and re.search(r'(^|\n)(被动|主动)：', t):
+            bad.append('%s %s: %s' % (f, p, '装备说明不写「被动：」「主动：」标签'))
         for v in violations(t):
             bad.append('%s %s: %s' % (f, p, v))
     dens = n_par / max(1, n_chars) * 10000.0

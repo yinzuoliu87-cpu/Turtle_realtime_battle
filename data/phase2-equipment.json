@@ -126,7 +126,7 @@
     "baseStats1": "+攻10/23/40·吸血15/24/33%·治疗增幅15/24/33%·盾增15/24/33%",
     "shopAvailable": 1,
     "emoji": "🌙",
-    "effectDesc1": "【法力】充满时，连斩随机敌人 5/6/8 次，每次造成（40/50/70 + 55/75/95% 攻击力）物理伤害，并附带 {C:EqBloodCombo.BLOOD_LIFESTEAL%}% 生命偷取。每刀伤害衰减为上一刀的 {C:EqBloodCombo.BLOOD_DECAY%}%。\n被动：溢出的治疗转化为血护盾，至多 200/350/500。",
+    "effectDesc1": "【法力】充满时，连斩随机敌人 5/6/8 次，每次造成（40/50/70 + 55/75/95% 攻击力）物理伤害，并附带 {C:EqBloodCombo.BLOOD_LIFESTEAL%}% 生命偷取。每刀伤害衰减为上一刀的 {C:EqBloodCombo.BLOOD_DECAY%}%。\n溢出的治疗转化为血护盾，至多 200/350/500。",
     "effectDesc3": "",
     "img": "equip/eq011-icon.png",
     "effectBrief": "【法力】充满时连斩随机敌人 5/6/8 次。溢出的治疗转化为血护盾。"
@@ -270,7 +270,7 @@
     "baseStats1": "+生命40/60/80·攻10/25/40·魔穿5/8/13",
     "shopAvailable": 1,
     "emoji": "🔥",
-    "effectDesc1": "被动：攻击命中时额外施加（1/3/5 + 5/8/11% 攻击力）层灼烧。\n【法力】充满时，蓄力后朝敌方挥出一道火焰波，在 {C:EquipSystem.CORAL_ARC_DEG} 度扇形内推进，对扫过的敌人施加 35/50/70 层灼烧。\n<span style=\"color:#8a93a0\">攻击命中时回复 {C:EquipSystem.CORAL_MANA_PER_HIT} 法力，火焰波施加的灼烧不回复法力。</span>",
+    "effectDesc1": "攻击命中时额外施加（1/3/5 + 5/8/11% 攻击力）层灼烧。\n【法力】充满时，蓄力后朝敌方挥出一道火焰波，在 {C:EquipSystem.CORAL_ARC_DEG} 度扇形内推进，对扫过的敌人施加 35/50/70 层灼烧。\n<span style=\"color:#8a93a0\">攻击命中时回复 {C:EquipSystem.CORAL_MANA_PER_HIT} 法力，火焰波施加的灼烧不回复法力。</span>",
     "effectDesc3": "",
     "img": "equip/p2eq_023.png",
     "effectBrief": "攻击额外施加灼烧。【法力】充满时挥出火焰波，施加灼烧。"
@@ -833,7 +833,7 @@
     "baseStats1": "+生命120/300/700·+攻击18/45/100",
     "shopAvailable": 1,
     "emoji": "🐟",
-    "effectDesc1": "每次攻击附带携带者 3/4.5/7% 最大生命值的物理伤害，并对目标周围的敌人造成携带者 1/1.5/2% 最大生命值的物理伤害。\n被动：受到伤害的 30/40/50% 存入灰色血条，每秒将灰色血条的 {C:EqFoodBatch.GREY_CONVERT%}% 转化为生命回复。携带者每有 100 最大生命值，获得 1% 攻击速度。",
+    "effectDesc1": "每次攻击附带携带者 3/4.5/7% 最大生命值的物理伤害，并对目标周围的敌人造成携带者 1/1.5/2% 最大生命值的物理伤害。\n受到伤害的 30/40/50% 存入灰色血条，每秒将灰色血条的 {C:EqFoodBatch.GREY_CONVERT%}% 转化为生命回复。携带者每有 100 最大生命值，获得 1% 攻击速度。",
     "effectDesc3": "",
     "img": "equip/p2eq_070.png",
     "effectBrief": "攻击附带携带者 3/4.5/7% 最大生命值的伤害并溅射。受到的伤害存入灰色血条并转化为生命回复。"
@@ -893,7 +893,7 @@
     "baseStats1": "+攻12/30/68·+射程40/60/90",
     "shopAvailable": 1,
     "emoji": "📏",
-    "effectDesc1": "每 {C:EqBowBatch.RAIN_IV} 秒在敌人最密集处降下一轮箭雨，持续 {C:EqBowBatch.RAIN_SEC} 秒，每 {C:EqBowBatch.RAIN_HOP_IV} 秒造成 15/20/25% 攻击力的物理伤害并施加 3/4/5 层流血。\n被动：目标与携带者的距离每有 {C:EqBowBatch.AMP_PER_PX} 码，攻击和技能对其造成的伤害提升 3/4/5%，无上限。此效果同样作用于箭雨。",
+    "effectDesc1": "每 {C:EqBowBatch.RAIN_IV} 秒在敌人最密集处降下一轮箭雨，持续 {C:EqBowBatch.RAIN_SEC} 秒，每 {C:EqBowBatch.RAIN_HOP_IV} 秒造成 15/20/25% 攻击力的物理伤害并施加 3/4/5 层流血。\n目标与携带者的距离每有 {C:EqBowBatch.AMP_PER_PX} 码，攻击和技能对其造成的伤害提升 3/4/5%，无上限。此效果同样作用于箭雨。",
     "effectDesc3": "",
     "img": "equip/p2eq_075.png",
     "effectBrief": "每 {C:EqBowBatch.RAIN_IV} 秒在敌人最密集处降下一轮箭雨。目标每远离 {C:EqBowBatch.AMP_PER_PX} 码，攻击、技能与箭雨对其造成的伤害提升 3/4/5%。"
@@ -905,7 +905,7 @@
     "baseStats1": "+攻20/50/115·+吸血6/11/18%·+暴伤15/28/50%",
     "shopAvailable": 1,
     "emoji": "🎯",
-    "effectDesc1": "被动：仅在弓箭羁绊激活时生效，每 {C:EqBowBatch.CORRODE_EVERY} 次攻击对目标施加 1 层【腐蚀】，与弓箭羁绊共用层数。\n主动：释放技能后，每 {C:EqBowBatch.VOLLEY_IV} 秒射出一支箭，这次技能每消耗 {C:EqBowBatch.ENERGY_PER_SHOT} 点龟能射出一支。\n箭沿直线飞行，贯穿沿途敌人，每支造成 20/25/30% 攻击力的物理伤害与 9/13/16 真实伤害。每穿过一个敌人，伤害降低 {C:BowEqVfx.PIERCE_DECAY_DOWN%}%，最低降到原伤害的 {C:BowEqVfx.PIERCE_FLOOR%}%，并从该敌人身上为携带者偷取 0.5/0.5/1 龟能。",
+    "effectDesc1": "仅在弓箭羁绊激活时生效，每 {C:EqBowBatch.CORRODE_EVERY} 次攻击对目标施加 1 层【腐蚀】，与弓箭羁绊共用层数。\n释放技能后，每 {C:EqBowBatch.VOLLEY_IV} 秒射出一支箭，这次技能每消耗 {C:EqBowBatch.ENERGY_PER_SHOT} 点龟能射出一支。\n箭沿直线飞行，贯穿沿途敌人，每支造成 20/25/30% 攻击力的物理伤害与 9/13/16 真实伤害。每穿过一个敌人，伤害降低 {C:BowEqVfx.PIERCE_DECAY_DOWN%}%，最低降到原伤害的 {C:BowEqVfx.PIERCE_FLOOR%}%，并从该敌人身上为携带者偷取 0.5/0.5/1 龟能。",
     "effectDesc3": "",
     "img": "equip/p2eq_076.png",
     "effectBrief": "释放技能后连续射出竹箭贯穿敌人，每穿过一个敌人偷取 0.5/0.5/1 龟能。"
