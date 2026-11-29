@@ -25,7 +25,7 @@ const ET := preload("res://scripts/systems/equip/equip_tick_system.gd")
 
 const BEAR_HP := [1600.0, 3000.0, 15000.0]
 const BEAR_ATK := [70.0, 120.0, 2000.0]
-const LAYER_CAP := [5, 3, 1]   # 派出几只小熊后召大熊(期望写字面量, 不读被测常量)
+const LAYER_CAP := [4, 3, 1]   # 派出几只小熊后召大熊(期望写字面量, 不读被测常量)
 const DOLL_FLAT := [100.0, 210.0, 1000.0]
 const DOLL_COEF := [1.0, 2.0, 5.0]
 
@@ -106,7 +106,7 @@ func _ready() -> void:
 		% [ET.DOLL_IV, int(c2["eq_state"]["p2eq_034"].get("bears_sent", 0))],
 		int(c2["eq_state"]["p2eq_034"].get("bears_sent", 0)) == 1)
 
-	# ── ③ ★★★派出 5/3/1 只 → 装备销毁 + 召出大熊, 属性吃星级 ───────────
+	# ── ③ ★★★派出 4/3/1 只 → 装备销毁 + 召出大熊, 属性吃星级 ───────────
 	for si in [0, 1, 2]:
 		_s._units.clear()
 		var c3: Dictionary = _mk(500.0, 400.0, "left")
@@ -120,7 +120,7 @@ func _ready() -> void:
 		_ok("③ ★★%d 星: 派出 %d 只就进入蓄力(应 %d 只)"
 			% [si + 1, int(c3["eq_state"]["p2eq_034"].get("bears_sent", 0)), LAYER_CAP[si]],
 			bool(c3["eq_state"]["p2eq_034"].get("bear_charging", false)),
-			"文案: 派出 5/3/1 只小熊后装备销毁")
+			"文案: 派出 4/3/1 只小熊后装备销毁")
 		## 蓄力是 `await _wait_sim(DOLL_CHARGE_SEC)` —— 走**游戏钟**, 推 sim 就能到点。
 		## ★★但**必须 await 帧**: `_wait_sim` 内部是 `while _t < t_end: await process_frame`,
 		##   只在 for 里连推 `_sim_step` 而不让出帧, 那个协程**永远没机会醒**

@@ -10,7 +10,7 @@ extends RefCounted
 const BEAR_PAW_HIT_AT := 0.07 * 7.0 * 0.45
 const DOLL_IV := 4.0            # 每几秒派一只小熊
 const DOLL_CHARGE_SEC := 1.2    # 派够小熊后, 携带者蓄力几秒才召大熊
-const DOLL_BEARS_TO_SUMMON := [5, 3, 1]   # 派出几只小熊后召大熊(★1/★2/★3; 2026-11-27 起不叫「层」)
+const DOLL_BEARS_TO_SUMMON := [4, 3, 1]   # 派出几只小熊后召大熊(★1/★2/★3; 2026-11-27 起不叫「层」; 11-29 逐件审 用户 ★1 5 → 4)
 const BEAR_ASPD := 0.7          # 大熊攻速(次/秒) ⇒ atk_interval = 1/它
 const BEAR_RANGE := 70.0        # 大熊射程(码·近战)
 ## 大熊立绘的世界高度 = TARGET_BODY_H(2.0m) × BEAR_COL_SIZE / 56。
