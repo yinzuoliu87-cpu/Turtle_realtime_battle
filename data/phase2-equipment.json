@@ -665,7 +665,7 @@
     "baseStats1": "+攻45/90/400·攻速40/80/150%",
     "shopAvailable": 1,
     "emoji": "🎯",
-    "effectDesc1": "靶子：任何敌人被己方击飞时，获得【靶子】标记，该标记不会自行消失。\n飞镖：每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出 1 枚飞镖，造成（130/190/600 + 150/300/900% 攻击力）物理伤害并施加 {C:EquipSystem.DART_BLEED_COEF%}% 攻击力的流血层数，命中后移除该敌人的靶子。\n钉击：每第 {C:EquipSystem.DART_EVERY} 次攻击命中时将目标击飞 {C:EquipSystem.DART_KNOCKUP_SEC} 秒。",
+    "effectDesc1": "任何敌人被己方击飞时，获得【靶子】标记，该标记不会自行消失。\n每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出 1 枚飞镖，造成（130/190/600 + 150/300/900% 攻击力）物理伤害并施加 {C:EquipSystem.DART_BLEED_COEF%}% 攻击力的流血层数，命中后移除该敌人的靶子。\n每第 {C:EquipSystem.DART_EVERY} 次攻击命中时将目标击飞 {C:EquipSystem.DART_KNOCKUP_SEC} 秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_056.png",
     "effectBrief": "被击飞的敌人获得靶子标记。每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出一枚飞镖。"
@@ -809,7 +809,7 @@
     "baseStats1": "+生命180/460/1100·+攻速10/18/30%·+治疗与护盾15/25/40%",
     "shopAvailable": 1,
     "emoji": "🧪",
-    "effectDesc1": "储气：受到伤害的 60/100/200% 存为氧气，上限为（30/50/100% 最大生命值）。\n氧气爆发：战斗开始 {C:EqPotionBatch.CAN_PERIOD} 秒后起，每 {C:EqPotionBatch.CAN_PERIOD} 秒消耗全部氧气，获得相当于氧气 100/120/300% 的法力护盾，在 {C:EqPotionBatch.CAN_SHIELD_DECAY} 秒内逐渐衰减，护盾存在期间不再储气。同时朝最远的敌人发射一道持续 {C:PotionEqVfx.BEAM_SEC} 秒的法力激光，激光追踪该敌人，目标死亡后转向当前最远的敌人，共造成相当于氧气 100/120/600% 的魔法伤害，由被扫到的敌人按照射时长分摊。\n换气：攻击额外获得 {C:EqPotionBatch.CAN_HIT_ENERGY} 龟能并回复 20/35/50 生命值。",
+    "effectDesc1": "受到伤害的 60/100/200% 存为氧气，上限为（30/50/100% 最大生命值）。\n战斗开始 {C:EqPotionBatch.CAN_PERIOD} 秒后起，每 {C:EqPotionBatch.CAN_PERIOD} 秒消耗全部氧气，获得相当于氧气 100/120/300% 的法力护盾，在 {C:EqPotionBatch.CAN_SHIELD_DECAY} 秒内逐渐衰减，护盾存在期间不再储存氧气。同时朝最远的敌人发射一道持续 {C:PotionEqVfx.BEAM_SEC} 秒的法力激光，激光追踪该敌人，目标死亡后转向当前最远的敌人，共造成相当于氧气 100/120/600% 的魔法伤害，由被扫到的敌人按照射时长分摊。\n攻击额外获得 {C:EqPotionBatch.CAN_HIT_ENERGY} 龟能并回复 20/35/50 生命值。",
     "effectDesc3": "",
     "img": "equip/p2eq_068.png",
     "effectBrief": "将受到的伤害储存为氧气。每 {C:EqPotionBatch.CAN_PERIOD} 秒消耗全部氧气，转化为法力护盾并发射激光。"
@@ -857,7 +857,7 @@
     "baseStats1": "+生命200/550/1400·+护甲10/24/55·+魔抗10/24/55",
     "shopAvailable": 1,
     "emoji": "🎂",
-    "effectDesc1": "终极护盾：获得（50/80/120% 最大生命值）【终极护盾】，持续到被打破为止。\n礼盒形态：终极护盾存在时，携带者化为蛋糕礼盒，射程变为近战，攻击与技能换成下面三项，终极护盾破碎时变回原样。\n甜蜜诱惑：嘲讽附近所有敌人。每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 护甲和 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 魔抗。\n礼盒撞击：攻击造成（{C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力）物理伤害。\n蛋糕法阵：取代原本的技能，每隔携带者的技能冷却时间召唤蛋糕法阵，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。\n礼盒分身：携带者阵亡时分裂出两个【蛋糕礼盒】。",
+    "effectDesc1": "获得（50/80/120% 最大生命值）【终极护盾】，持续到被打破为止。\n礼盒形态：终极护盾存在时，携带者化为蛋糕礼盒，射程变为近战，并嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 护甲和 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 魔抗。攻击造成（{C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力）物理伤害。技能换成每隔携带者的技能冷却时间召唤蛋糕法阵，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。终极护盾破碎时变回原样。\n携带者阵亡时分裂出两个【蛋糕礼盒】。",
     "effectDesc3": "",
     "img": "equip/p2eq_072.png",
     "effectBrief": "获得携带者最大生命值 50/80/120% 的终极护盾，护盾存在期间化身蛋糕礼盒并嘲讽敌人。"

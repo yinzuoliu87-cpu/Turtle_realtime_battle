@@ -41,7 +41,7 @@ func _ready() -> void:
 	var names: Array = []
 	for e in es:
 		names.append(str(e.get("name", "")))
-	_ok("① 技能格 = 甜蜜诱惑 · 蛋糕法阵 / 礼盒撞击 / 无", es.size() == 3 and names[0].contains("甜蜜诱惑") and names[1].contains("礼盒撞击") and bool(es[2].get("none", false)), str(names))
+	_ok("① 技能格 = 嘲讽 · 蛋糕法阵 / 礼盒攻击 / 无", es.size() == 3 and names[0].contains("嘲讽") and names[1].contains("礼盒攻击") and bool(es[2].get("none", false)), str(names))
 	_ok("① 说明里没有没展开的占位符", not str(es[0].get("desc", "")).contains("{") and not str(es[1].get("desc", "")).contains("{"), str(es[1].get("desc", "")).substr(0, 60))
 	u["_cake_box"] = false
 	var tex2: Texture2D = s._hud.unit_portrait(u)
