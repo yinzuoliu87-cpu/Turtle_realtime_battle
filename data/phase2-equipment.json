@@ -1866,10 +1866,10 @@
     "baseStats1": "+生命500",
     "shopAvailable": 1,
     "emoji": "🪙",
-    "effectDesc1": "每次攻击或受到攻击获得 {C:EqChipBatch.GREY_ATK} 攻击力、{C:EqChipBatch.GREY_RES} 护甲和魔抗、{C:EqChipBatch.GREY_HP} 最大生命值，最多叠加 {C:EqChipBatch.GREY_CAP} 次。叠满时额外获得 {C:EqChipBatch.GREY_FULL_AMP%}% 增伤与 {C:EqChipBatch.GREY_FULL_DR%}% 减伤。\n<span style=\"color:#8a93a0\">一场对局后消失。</span>",
+    "effectDesc1": "每次攻击或受到攻击获得 {C:EqChipBatch.GREY_ATK} 攻击力、{C:EqChipBatch.GREY_RES} 护甲和魔抗、{C:EqChipBatch.GREY_HP} 最大生命值，最多获得 {C:EqChipBatch.GREY_CAP} 次。获得满 {C:EqChipBatch.GREY_CAP} 次后，额外获得 {C:EqChipBatch.GREY_FULL_AMP%}% 增伤与 {C:EqChipBatch.GREY_FULL_DR%}% 减伤。\n<span style=\"color:#8a93a0\">一场对局后消失。</span>",
     "effectDesc3": "",
     "img": "equip/p2eq_156.png",
-    "effectBrief": "攻击或受到攻击时叠加攻击力、护甲、魔抗与生命值。"
+    "effectBrief": "每次攻击或受到攻击获得攻击力、护甲、魔抗与生命值。"
   },
   {
     "id": "p2eq_157",

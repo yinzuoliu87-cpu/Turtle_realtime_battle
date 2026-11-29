@@ -1251,7 +1251,7 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 			if gn > 0:
 				out.append(Lang.t("累计获得 %d 攻击力、%d 护甲和魔抗、%d 最大生命值") % [gn * int(EqChipBatch.GREY_ATK), gn * int(EqChipBatch.GREY_RES), gn * int(EqChipBatch.GREY_HP)])   # 11-29 不写没名字的「层」
 				if gn >= int(EqChipBatch.GREY_CAP):
-					out.append(Lang.t("叠满：额外获得 %d%% 增伤与 %d%% 减伤") % [roundi(EqChipBatch.GREY_FULL_AMP * 100.0), roundi(EqChipBatch.GREY_FULL_DR * 100.0)])
+					out.append(Lang.t("获得满 %d 次：额外获得 %d%% 增伤与 %d%% 减伤") % [int(EqChipBatch.GREY_CAP), roundi(EqChipBatch.GREY_FULL_AMP * 100.0), roundi(EqChipBatch.GREY_FULL_DR * 100.0)])
 		"tide":
 			if bool(st.get("tide_on", false)):
 				out.append(Lang.t("涨潮中：获得 %d 最大生命值、%d 攻击力") % [int(round(float(st.get("tide_hp", 0.0)))), int(round(float(st.get("tide_atk", 0.0))))])
