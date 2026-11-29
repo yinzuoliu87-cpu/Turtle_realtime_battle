@@ -509,7 +509,7 @@
     "baseStats1": "+生命80/200/5000·盾疗10/20/30%",
     "shopAvailable": 1,
     "emoji": "🌊",
-    "effectDesc1": "【法力】充满时，掀起一道横贯战场的浪墙。友军获得 65/150/400 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并获得 2/3/5 护甲和 2/3/5 魔抗。敌人受到 190/350/800 魔法伤害并被击飞，且失去 2/3/5 护甲和 2/3/5 魔抗。护甲和魔抗的增减持续到本局对局结束。\n负面被动：充满所需的法力提高 50/25/0%。",
+    "effectDesc1": "【法力】充满时，掀起一道横贯战场的浪墙。友军获得 65/150/400 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并获得 2/3/5 护甲和 2/3/5 魔抗。敌人受到 190/350/800 魔法伤害并被击飞，且失去 2/3/5 护甲和 2/3/5 魔抗。护甲和魔抗的增减持续到本局对局结束。\n负面被动：充满所需的法力提高 35/15/0%。",
     "effectDesc3": "",
     "img": "equip/p2eq_043.png",
     "effectBrief": "【法力】充满时掀起横贯全场的浪墙：友军获得护盾、护甲和魔抗，敌人被击飞并失去护甲和魔抗。"
@@ -593,7 +593,7 @@
     "baseStats1": "+攻20/50/120·护穿5/11/18",
     "shopAvailable": 1,
     "emoji": "🐚",
-    "effectDesc1": "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发随机分布的子弹，每发对命中的敌人造成 10/12/14% 攻击力的物理伤害，并使其失去 1/2/3 护甲，持续到本战场结束，对单一目标累计最多降低 15/25/40 护甲。",
+    "effectDesc1": "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发随机分布的子弹，每发对命中的敌人造成 15/18/21% 攻击力的物理伤害，并使其失去 1/2/3 护甲，持续到本战场结束，对单一目标累计最多降低 15/25/40 护甲。",
     "effectDesc3": "",
     "img": "equip/ghost-gatling.png",
     "effectBrief": "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发子弹，命中的目标永久失去 1/2/3 护甲。"
@@ -677,7 +677,7 @@
     "baseStats1": "+攻18/30/70·护穿10/16/30",
     "shopAvailable": 1,
     "emoji": "🔭",
-    "effectDesc1": "每 {C:EquipSystem.SNIPER_IV} 秒锁定生命值百分比最低的敌人并蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，随后开枪，对这条直线上的敌人各造成 200/300/700% 攻击力的物理伤害。\n若这一枪造成击杀，则重新选择生命值最低的目标再开一枪，每一枪均需重新蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，最多连续 {C:EquipSystem.SNIPER_MAX_CHAIN} 次。",
+    "effectDesc1": "每 {C:EquipSystem.SNIPER_IV} 秒锁定生命值百分比最低的敌人并蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，随后开枪，对这条直线上的敌人各造成 280/420/700% 攻击力的物理伤害。\n若这一枪造成击杀，则重新选择生命值最低的目标再开一枪，每一枪均需重新蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，最多连续 {C:EquipSystem.SNIPER_MAX_CHAIN} 次。",
     "effectDesc3": "",
     "img": "equip/sniper-barrel.png",
     "effectBrief": "每 {C:EquipSystem.SNIPER_IV} 秒狙击生命值百分比最低的敌人。若这一枪造成击杀，则重新蓄力再开一枪。"

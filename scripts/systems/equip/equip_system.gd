@@ -405,7 +405,7 @@ func _eq_gatling_burst(u: Dictionary, si: int) -> void:   # 加特林050: 每8�
 	if not u.get("alive", false): return
 	var g_shred: float = [1.0, 2.0, 3.0][si]
 	var g_cap: float = [15.0, 25.0, 40.0][si]
-	var g_mul: float = [0.1, 0.12, 0.14][si]
+	var g_mul: float = [0.15, 0.18, 0.21][si]   # 11-29 逐件审「稍微加强」10/12/14% → 15/18/21%
 	var fire50 := func():
 		if not u.get("alive", false): return
 		var es50 = battle._targeting._pick_enemies_of(u)
@@ -2466,7 +2466,7 @@ func _eq_sniper(u: Dictionary, si: int, depth: int, locked = null) -> void:
 	for o in battle._targeting._enemies_of(u):
 		if battle._on_line(u["pos"], dir, o["pos"], 36.0):
 			var before: bool = o["alive"]
-			battle._damage._apply_damage_from(u, o, battle._atk_dmg(u, [2.0, 3.0, 7.0][si], o), Color("#ff4444"), 0.0, false, true)
+			battle._damage._apply_damage_from(u, o, battle._atk_dmg(u, [2.8, 4.2, 7.0][si], o), Color("#ff4444"), 0.0, false, true)
 			if before and not o["alive"]:
 				killed = true
 	if killed:

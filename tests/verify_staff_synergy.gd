@@ -330,7 +330,7 @@ func _ready() -> void:
 	#   ★满值因此从【按人算】变成【按件算】—— 同一个单位身上两件法器的满值可以不一样。
 	var a43: Dictionary = _mk("left", [staffs[0]])
 	_run([a43])
-	for cs in [[1, 300.0], [2, 250.0], [3, 200.0]]:
+	for cs in [[1, 270.0], [2, 230.0], [3, 200.0]]:   # 11-29 负面被动 35/15/0%
 		_ok("⑮ 043 ★%d 的满值 = %.0f(档0基准200 × (1+%.0f%%))" % [int(cs[0]), float(cs[1]),
 				float(StaffSyn.MANA_FULL_PCT["p2eq_043"][int(cs[0]) - 1])],
 			absf(_s._staff_syn.mana_full_for(a43, "p2eq_043", int(cs[0])) - float(cs[1])) < 0.01,
@@ -340,8 +340,8 @@ func _ready() -> void:
 		"089★1 实得 %.1f" % _s._staff_syn.mana_full_for(a43, "p2eq_089", 1))
 	# 有羁绊时按档位满值【成比例】放大, 不是写死 150
 	_s._synergy._by_side = {"left": {"法器": 4}, "right": {}}       # 档4 ⇒ 基准 80
-	_ok("⑮ ★顶档时也成比例(80 × 1.5 = 120), 不是写死的 300",
-		absf(_s._staff_syn.mana_full_for(a43, "p2eq_043", 1) - 120.0) < 0.01,
+	_ok("⑮ ★顶档时也成比例(80 × 1.35 = 108), 不是写死的 270",
+		absf(_s._staff_syn.mana_full_for(a43, "p2eq_043", 1) - 108.0) < 0.01,
 		"实得 %.1f" % _s._staff_syn.mana_full_for(a43, "p2eq_043", 1))
 	_s._synergy._by_side = {"left": {}, "right": {}}
 

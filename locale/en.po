@@ -5243,8 +5243,8 @@ msgstr "{C:EquipSystem.TIDE_DELAY} seconds after spawning, enters [High Tide] fo
 msgid "每 {C:EquipSystem.RIPPLE_IV} 秒为包括携带者在内的全队各回复其已损失生命值的 3/6/10%。3 星时，生命值百分比最低的友军获得双倍回复。"
 msgstr "Every {C:EquipSystem.RIPPLE_IV} seconds, heals each member of the team, including the holder, for 3/6/10% of its missing health. At 3 stars, the ally with the lowest health percentage heals double."
 
-msgid "【法力】充满时，掀起一道横贯战场的浪墙。友军获得 65/150/400 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并获得 2/3/5 护甲和 2/3/5 魔抗。敌人受到 190/350/800 魔法伤害并被击飞，且失去 2/3/5 护甲和 2/3/5 魔抗。护甲和魔抗的增减持续到本局对局结束。\n负面被动：充满所需的法力提高 50/25/0%。"
-msgstr "[Mana] When full, raises a wave wall across the battlefield. Allies gain a 65/150/400 shield for {C:BattleDamage.COMMON_SHIELD_SEC} seconds and 2/3/5 Armor and Magic Resist. Enemies take 190/350/800 magic damage, are knocked up, and lose 2/3/5 Armor and Magic Resist. Armor and Magic Resist changes last until the match ends.\nDrawback: needs 50/25/0% more mana to fill."
+msgid "【法力】充满时，掀起一道横贯战场的浪墙。友军获得 65/150/400 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并获得 2/3/5 护甲和 2/3/5 魔抗。敌人受到 190/350/800 魔法伤害并被击飞，且失去 2/3/5 护甲和 2/3/5 魔抗。护甲和魔抗的增减持续到本局对局结束。\n负面被动：充满所需的法力提高 35/15/0%。"
+msgstr "[Mana] When full, raises a wave wall across the battlefield. Allies gain a 65/150/400 shield for {C:BattleDamage.COMMON_SHIELD_SEC} seconds and 2/3/5 Armor and Magic Resist. Enemies take 190/350/800 magic damage, are knocked up, and lose 2/3/5 Armor and Magic Resist. Armor and Magic Resist changes last until the match ends.\nDrawback: needs 35/15/0% more mana to fill."
 
 msgid "生命值首次降至 {C:EquipSystem.LOWHP_GATE%}% 以下时，在 {C:EquipSystem.NECKLACE_HOT_SEC} 秒内逐渐回复 40/85/130% 最大生命值，每个战场一次。"
 msgstr "The first time health drops below {C:EquipSystem.LOWHP_GATE%}%, heals 40/85/130% of max health over {C:EquipSystem.NECKLACE_HOT_SEC} seconds. Once per battle."
@@ -5261,8 +5261,8 @@ msgstr "Every {C:EquipSystem.HANDGUN_IV} seconds, fires 4/5/6 bullets in sequenc
 msgid "每 {C:EquipSystem.XBOW_IV} 秒朝距离自己最远的敌人方向依次连射 4/5/6 发，每发命中沿途第一个敌人，按目标已损失生命值造成 {C:EquipSystem.XBOW_MIN_COEF%}~{C:EquipSystem.XBOW_MAX_COEF%}% 攻击力的物理伤害，目标已损失 {C:EquipSystem.XBOW_LOST_FULL%}% 生命时伤害达到最大。"
 msgstr "Every {C:EquipSystem.XBOW_IV} seconds, fires 4/5/6 bolts in sequence toward the farthest enemy. Each hits the first enemy in its path for {C:EquipSystem.XBOW_MIN_COEF%}–{C:EquipSystem.XBOW_MAX_COEF%}% Attack as physical damage based on the target's missing health, maxing out at {C:EquipSystem.XBOW_LOST_FULL%}% health missing."
 
-msgid "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发随机分布的子弹，每发对命中的敌人造成 10/12/14% 攻击力的物理伤害，并使其失去 1/2/3 护甲，持续到本战场结束，对单一目标累计最多降低 15/25/40 护甲。"
-msgstr "Every {C:EquipSystem.GATLING_IV} seconds, sprays 20/30/60 bullets. Each deals 10/12/14% Attack as physical damage to the enemy hit and permanently removes 1/2/3 Armor, up to 15/25/40 per target."
+msgid "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发随机分布的子弹，每发对命中的敌人造成 15/18/21% 攻击力的物理伤害，并使其失去 1/2/3 护甲，持续到本战场结束，对单一目标累计最多降低 15/25/40 护甲。"
+msgstr "Every {C:EquipSystem.GATLING_IV} seconds, sprays 20/30/60 bullets. Each deals 15/18/21% Attack as physical damage to the enemy hit and permanently removes 1/2/3 Armor, up to 15/25/40 per target."
 
 msgid "攻击和技能每段命中后，有 50/75/100% 几率追加一次刺击，造成 65/70/75% 攻击力的物理伤害。"
 msgstr "Each attack and ability hit has a 50/75/100% chance to add a stab dealing 65/70/75% Attack as physical damage."
@@ -5282,8 +5282,8 @@ msgstr "After dealing {C:HookBombSystem.TRIGGER_DMG} total damage this battle, f
 msgid "任何敌人被己方击飞时，为其施加【靶子】标记，该标记不会自行消失。\n携带者每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出 1 枚飞镖，造成（130/190/600 + 150/300/900% 攻击力）物理伤害并施加 {C:EquipSystem.DART_BLEED_COEF%}% 攻击力的流血层数，命中后移除该敌人的靶子。\n此外，携带者每第 {C:EquipSystem.DART_EVERY} 次攻击命中时将目标击飞 {C:EquipSystem.DART_KNOCKUP_SEC} 秒。"
 msgstr "Whenever your team knocks up an enemy, it gets a [Target] mark that doesn't expire on its own.\nEvery {C:RealtimeBattle3DScene.EQ_TICK} seconds, throws 1 dart at each marked enemy, dealing (130/190/600 + 150/300/900% Attack) physical damage and Bleed stacks equal to {C:EquipSystem.DART_BLEED_COEF%}% of Attack. A hit removes the mark.\nAlso, every {C:EquipSystem.DART_EVERY}th attack hit knocks the target up for {C:EquipSystem.DART_KNOCKUP_SEC} seconds."
 
-msgid "每 {C:EquipSystem.SNIPER_IV} 秒锁定生命值百分比最低的敌人并蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，随后开枪，对这条直线上的敌人各造成 200/300/700% 攻击力的物理伤害。\n若这一枪造成击杀，则重新选择生命值最低的目标再开一枪，每一枪均需重新蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，最多连续 {C:EquipSystem.SNIPER_MAX_CHAIN} 次。"
-msgstr "Every {C:EquipSystem.SNIPER_IV} seconds, locks onto the enemy with the lowest health percentage, aims for {C:EquipSystem.SNIPER_WINDUP} seconds, then fires, dealing 200/300/700% Attack as physical damage to each enemy on the line.\nIf the shot kills, it picks the new lowest-health target and fires again, aiming for {C:EquipSystem.SNIPER_WINDUP} seconds each time (up to {C:EquipSystem.SNIPER_MAX_CHAIN} in a row)."
+msgid "每 {C:EquipSystem.SNIPER_IV} 秒锁定生命值百分比最低的敌人并蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，随后开枪，对这条直线上的敌人各造成 280/420/700% 攻击力的物理伤害。\n若这一枪造成击杀，则重新选择生命值最低的目标再开一枪，每一枪均需重新蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，最多连续 {C:EquipSystem.SNIPER_MAX_CHAIN} 次。"
+msgstr "Every {C:EquipSystem.SNIPER_IV} seconds, locks onto the enemy with the lowest health percentage, aims for {C:EquipSystem.SNIPER_WINDUP} seconds, then fires, dealing 280/420/700% Attack as physical damage to each enemy on the line.\nIf the shot kills, it picks the new lowest-health target and fires again, aiming for {C:EquipSystem.SNIPER_WINDUP} seconds each time (up to {C:EquipSystem.SNIPER_MAX_CHAIN} in a row)."
 
 msgid "登场时召唤一座不可移动的炮台。炮台拥有 650/1400/2500 外加 {C:EquipSystem.TURRET_HP_PER_ATK}×自身攻击力 的最大生命值、70/120/180 外加 1×自身攻击力 的攻击力、每秒 {C:EquipSystem.TURRET_ASPD} 次的攻击速度与 {C:EquipSystem.TURRET_RANGE} 码射程。\n炮台的攻击造成 100% 攻击力物理伤害，并使炮台永久获得 {C:EquipSystem.TURRET_CRIT_PER_SHOT%}% 暴击率，持续到本战场结束。\n自身存活时炮台获得 70/85/100 护甲与魔抗。自身位于炮台附近时，自身获得 {C:EquipSystem.TURRET_BUFF_ASPD%}% 攻击速度。"
 msgstr "On spawn, summons an immobile turret with 650/1400/2500 + {C:EquipSystem.TURRET_HP_PER_ATK} × the holder's Attack max health, 70/120/180 + 1 × the holder's Attack attack damage, {C:EquipSystem.TURRET_ASPD} attacks per second and {C:EquipSystem.TURRET_RANGE} range.\nThe turret's attacks deal 100% Attack as physical damage and permanently grant it {C:EquipSystem.TURRET_CRIT_PER_SHOT%}% Crit Chance until the battle ends.\nWhile the holder is alive, the turret has 70/85/100 Armor and Magic Resist. While the holder is near the turret, the holder gains {C:EquipSystem.TURRET_BUFF_ASPD%}% attack speed."
