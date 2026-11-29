@@ -440,7 +440,7 @@ func _eq_shotgun_blast(u: Dictionary, si: int) -> void:   # 喇叭枪053: 朝最
 	if not u.get("alive", false): return
 	var t53 = battle._targeting._nearest_enemy(u)
 	var dir53: Vector2 = DetMath.norm((t53["pos"] - u["pos"])) if t53 != null else Vector2.RIGHT
-	battle._vfx.shotgun_muzzle_fx(u, dir53)   # 枪口闪 + 爆环(纯演出, 住 battle_vfx)
+	battle._vfx.shot53.blast(u, dir53)   # 枪口星闪 / V 字枪口焰 / 硝烟 / 弹壳(纯演出, ShotgunVfx, 11-28 重做)
 	var n53: int = [12, 14, 18][si]
 	var step53: float = deg_to_rad(battle.SHOTGUN_PELLET_DEG)
 	## 11-25 每颗弹珠按 SHOTGUN_PELLET_SPD 沿自己的直线飞, 每步碰撞、撞到第一个敌人才结算(原来出手就定好打谁、按固定时长落;
@@ -450,9 +450,12 @@ func _eq_shotgun_blast(u: Dictionary, si: int) -> void:   # 喇叭枪053: 朝最
 	for k in range(n53):
 		var off53: float = (float(k) - float(n53 - 1) * 0.5) * step53   # 均匀分布在中线两侧
 		var d53: Vector2 = DetMath.rotated(dir53, off53)
-		battle._ballistics.fire_pellet(u, d53, 1800.0, SHOTGUN_PELLET_SPD, 40.0, Color(1.0, 0.86, 0.5, 0.95), func(tg: Dictionary) -> void:   # 没挡住→飞出场外
+		## 头节点由 ShotgunVfx 建(亮头 + 渐隐尾 + 落下烟迹), 移动 / 碰撞仍走弹道系统 ⇒ 判定一字不变(11-28 特效重做)
+		var head53: Sprite3D = battle._vfx.shot53.pellet(u, d53)
+		battle._ballistics.fire_skillshot(u, d53, 1800.0, SHOTGUN_PELLET_SPD, 40.0, "", 0.0, func(tg: Dictionary) -> void:   # 没挡住→飞出场外
 			if not tg.get("alive", false): return
 			battle._damage._apply_damage_from(u, tg, battle._atk_dmg(u, SHOTGUN_COEF, tg), Color("#ffd07a"), 0.0, false, true)
+			battle._vfx.shot53.hit(tg["pos"], d53)
 			var row = null
 			for r in tally53:
 				if is_same(r[0], tg):
@@ -463,7 +466,8 @@ func _eq_shotgun_blast(u: Dictionary, si: int) -> void:   # 喇叭枪053: 朝最
 				tally53.append(row)
 			row[1] = int(row[1]) + 1
 			if int(row[1]) == SHOTGUN_STUN_HITS and tg.get("alive", false):
-				battle._freeze(tg, battle.CTRL_SEC))
+				battle._vfx.shot53.slam(tg)   # 满梭重击(11-28)
+				battle._freeze(tg, battle.CTRL_SEC), null, 0.0, head53)
 
 func _eq_ripple_tick(u: Dictionary, si: int) -> void:
 	var low042 = null; var lv042 := INF

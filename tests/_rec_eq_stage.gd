@@ -56,6 +56,10 @@ static func cases() -> Dictionary:
 		## 羁绊: 持有人不动不打(只为凑 3 件炸弹 = 1 档), 只看导弹本身
 		"missile": [[_me(Vector2(-300, 0), _eq([102, 103, 97]), {"idle": true})] + _dummies(60, 3) + [_u("__minion__", "right", Vector2(280, 0), {"minion": true, "plain": true, "hp": 20000.0, "killable": false})], 15.0],
 		"cracker": [[_me(Vector2(-10, 0), _eq([97]))] + _dummies(60, 3), 12.0],
+		## 053 喇叭枪(11-28 逐件审看特效): 携带者站住, 靶子 3 只站在 250 码外(扇面在中距离才看得出散开)
+		## 141 长戟(11-28 逐件审看特效): 小龟近战, 三个靶子扇形站在前方 ⇒ 每次横扫都能扫到
+		"halberd": [[_u("basic", "left", Vector2(-120, 0), {"equips": _eq([141], 3), "hp": 8000.0, "killable": false})] + _ring_dummies(Vector2(-120, 0), [Vector2(90, -60), Vector2(110, 0), Vector2(90, 60)]), 10.0],
+		"blunderbuss": [[_me(Vector2(-200, 0), _eq([53], 3), {"hold": true})] + _dummies(250, 3), 18.0],
 		## 010 激光长刃(11-27 重做): 携带者站住(2 星, 近战扇形半径 = 射程 + 250 码); 三个靶子都在扇形里 ⇒ 一刀扫过三个人, 不追加直线斩
 		"laser_multi": [[_me(Vector2(-160, 0), _eq([10], 2), {"hold": true})] + _ring_dummies(Vector2(-160, 0), [Vector2(170, -110), Vector2(220, 0), Vector2(170, 110)]), 6.0],
 		## 只放一个靶子 ⇒ 扇形斩只中一人 ⇒ 追加直线斩(光带波前推过去)

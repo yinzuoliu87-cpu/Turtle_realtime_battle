@@ -18,7 +18,10 @@ const SkillIcons = preload("res://scripts/gamedata/skill_icons.gd")
 const ShellSystem = preload("res://scripts/systems/skills/shell_system.gd")
 
 
+var shot53: ShotgunVfx   # 053 喇叭枪九层演出(shotgun_vfx.gd, 11-28)
+
 func _init(b) -> void:
+	shot53 = ShotgunVfx.new(b)
 	battle = b
 	_syn = SynergyVfx.new(b)
 
