@@ -698,9 +698,9 @@ func gold_new_of(side: String) -> Dictionary:
 	return out
 
 
-## 背包卡上的一行: 这一件攒下的层数(局外也看得到, 11-27)
+## 背包卡上的一行: 这一件累计提供了多少(局外也看得到, 11-27; 11-29 用户「提供一层什么？」⇒ 不写没名字的「层」, 直接写累计属性)
 static func gold_progress_text(stk: int) -> String:
-	return Lang.t("金光层数 %d（每层 +%d 生命值、+%d 攻击力）") % [maxi(0, stk), int(GOLD_STK_HP), int(GOLD_STK_ATK)]
+	return Lang.t("累计提供 %d 最大生命值、%d 攻击力") % [int(GOLD_STK_HP) * maxi(0, stk), int(GOLD_STK_ATK) * maxi(0, stk)]
 
 
 ## 本场层数账的键: 一方 + 龟 + 份号(换路后同一只龟、同一件拿到同一个键)
