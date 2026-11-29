@@ -27,7 +27,9 @@ const SELF_TRUE_PCT := 0.01
 
 ## 持枪单位面板里那一格「枪」的说明卡(用户 11-29「对面拿到装备的时候，对面的显示面板里面点这个装备会去显示」)。
 ##   它不是背包装备(不在 phase2-equipment.json), 卡片用这份虚拟定义; 文案进 copy_lol_style_lint 扫描名单。
-const CARD_DESC := "敌方 FPGA板扔来的枪，每多一把效果叠加一次。持枪者获得 {C:GremlinGun.ATK_PER_GUN} 攻击力、{C:GremlinGun.HP_PER_GUN} 最大生命值和 {C:GremlinGun.ASPD_PCT_PER_GUN%}% 攻击速度，但每次攻击对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害，可致死。这份伤害由扔枪的敌人造成。"
+const CARD_DESC := "攻击时对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害。"
+## 卡片「属性」那一行(与背包装备同一种: 图标 + 数), 一把枪的量
+const CARD_STATS := {"atk": ATK_PER_GUN, "hp": HP_PER_GUN, "_aspdPct": ASPD_PCT_PER_GUN * 100.0}
 
 static func card_def() -> Dictionary:
 	return {"id": "gremlin_gun", "name": "古灵精怪枪", "img": "vfx/gremlin-gun.png", "cost": 1, "effectDesc1": CARD_DESC}

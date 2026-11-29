@@ -9810,11 +9810,11 @@ msgstr "+100/200/350 Health · +10/18/30% Crit"
 msgid "无视目标 %d%% 护甲"
 msgstr "Ignores %d%% of target Armor"
 
-msgid "敌方 FPGA板扔来的枪，每多一把效果叠加一次。持枪者获得 {C:GremlinGun.ATK_PER_GUN} 攻击力、{C:GremlinGun.HP_PER_GUN} 最大生命值和 {C:GremlinGun.ASPD_PCT_PER_GUN%}% 攻击速度，但每次攻击对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害，可致死。这份伤害由扔枪的敌人造成。"
-msgstr "A gun thrown by an enemy FPGA Board; each extra gun stacks the effect. The holder gains {C:GremlinGun.ATK_PER_GUN} Attack, {C:GremlinGun.HP_PER_GUN} Max Health and {C:GremlinGun.ASPD_PCT_PER_GUN%}% attack speed, but every attack deals true damage to itself equal to {C:GremlinGun.SELF_TRUE_PCT%}% of its max health, which can kill. This damage counts as dealt by the enemy who threw the gun."
+msgid "攻击时对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害。"
+msgstr "Attacks deal true damage to the holder equal to {C:GremlinGun.SELF_TRUE_PCT%}% of its max health."
 
-msgid "持有 %d 把，因枪受到 %d 真实伤害"
-msgstr "Holding %d, took %d true damage from guns"
+msgid "因枪受到 %d 真实伤害"
+msgstr "Took %d true damage from guns"
 
 msgid "持有 %d 把"
 msgstr "Holding %d"

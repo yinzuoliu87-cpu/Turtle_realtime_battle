@@ -1189,7 +1189,7 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 			if gs > 0:
 				out.append(Lang.t("%d 层：获得 %d 最大生命值、%d 攻击力") % [gs, gs * int(EqMaskBatch.GOLD_STK_HP), gs * int(EqMaskBatch.GOLD_STK_ATK)])
 		"gun":
-			out.append(Lang.t("持有 %d 把，因枪受到 %d 真实伤害") % [int(st.get("n", 0)), int(round(float(st.get("lost", 0.0))))])
+			out.append(Lang.t("因枪受到 %d 真实伤害") % int(round(float(st.get("lost", 0.0)))))   # 把数写在卡片标签上, 这里不重复
 		"pierce":
 			out.append(Lang.t("无视目标 %d%% 护甲") % int(round(float(st.get("pierce", 0.0)) * 100.0)))
 		"cake":
@@ -2442,7 +2442,7 @@ func _open_equip_card(u: Dictionary, eid: String, star: int, anchor: Control, ck
 	var edef: Dictionary = GremlinGun.card_def() if eid == "gremlin_gun" else DataRegistry.phase2_equipment_by_id.get(eid, {})
 	var img := str(edef.get("img", ""))
 	var stats: Array = []
-	for kv in _EquipStatsT.stat_lines(eid, star):
+	for kv in (_EquipStatsT.lines_of(GremlinGun.CARD_STATS) if eid == "gremlin_gun" else _EquipStatsT.stat_lines(eid, star)):
 		var ik := str(_EQ_STAT_ICON.get(str(kv[0]), ""))
 		var ip := ("res://assets/sprites/stats/%s-icon.png" % ik) if ik != "" else ""
 		stats.append([ip, str(kv[1]) if ip != "" else "%s %s" % [Lang.t(str(kv[0])), kv[1]], Color("#f4ead8")])
