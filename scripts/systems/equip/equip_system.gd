@@ -599,6 +599,8 @@ const CANDLE_HEAL_R := 250.0   # 微弱阶段: 友军回血光圈半径(码)
 const CANDLE_ALLY_HALF := 0.5  # 圈内友军按【半数】回复
 const CANDLE_BURN_R := 500.0   # 燃烧阶段: 爆燃半径(码)
 ## 【004 暴君之牙】斩杀线随暴击率抬高; 处决后按有没有龟能给不同奖励。
+const FANG_FLAT := [60.0, 120.0, 250.0]   # 毒牙固定伤害(11-29 逐件审: 用户「固定伤害加上攻击加成」)
+const FANG_ATK := [1.0, 1.5, 2.5]          # 毒牙攻击力加成(原纯 1/1.8/4×ATK)
 const FANG_IV := 6.0            # 每几秒射一颗毒牙(主场景 _EQ_CUSTOM_IV 引用本常量)
 const FANG_LIFESTEAL := 1.00    # 毒牙回复 = 造成伤害 ×
 const FANG_EXEC_ENERGY := 20.0  # 处决后回龟能(有龟能系统的单位)
@@ -1315,10 +1317,10 @@ func _eq_sword_storm(u: Dictionary, si: int) -> void:   # 千刃风暴(用户改
 			ft.tween_callback(sp2.queue_free)
 
 # ---- 暴君之牙p2eq_004 主动: 剧毒獠牙(参考LoL蛇女Cassiopeia E「双生毒牙」·用户2026-07-19) ----
-func _eq_tyrantfang_tick(u: Dictionary, si: int) -> void:   # 每6秒(经_EQ_CUSTOM_IV)射毒牙: 魔法伤1/1.8/4×ATK + 回复100%造成伤害(削弱·用户2026-07-23, 原2/3/7)
+func _eq_tyrantfang_tick(u: Dictionary, si: int) -> void:   # 每6秒(经_EQ_CUSTOM_IV)射毒牙: 魔法伤 60/120/250 + 1/1.5/2.5×ATK + 回复100%造成伤害(11-29 逐件审; 07-23 是 1/1.8/4×ATK)
 	var t = battle._targeting._nearest_enemy(u)
 	if t == null: return
-	battle._ballistics._fire_venom_fang(u, t, [1.0, 1.8, 4.0][si] * float(u.get("atk", 0.0)))
+	battle._ballistics._fire_venom_fang(u, t, float(FANG_FLAT[si]) + float(FANG_ATK[si]) * float(u.get("atk", 0.0)))
 
 # 给单位"+N点龟能": 实时版龟能=冷却充能同一事实, 折算 N×0.075 秒扣掉所有技能剩余冷却.
 func _eq_grant_energy(u: Dictionary, amount: float) -> void:   # 给龟能=存"龟能银行"(溢出留到下次不浪费, 用户: 贝母021)

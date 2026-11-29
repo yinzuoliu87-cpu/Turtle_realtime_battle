@@ -42,7 +42,7 @@
     "baseStats1": "+攻15/30/90·暴击25/35/60%·吸血5/9/15%",
     "shopAvailable": 1,
     "emoji": "😈",
-    "effectDesc1": "攻击和技能可处决生命值低于斩杀线的敌人，斩杀线为目标最大生命值的 4/6/12%×（1+暴击率）。击杀敌人后回复 {C:EquipSystem.FANG_EXEC_ENERGY} 龟能，无龟能的单位转而回复 {C:EquipSystem.FANG_EXEC_HEAL} 生命值。\n此外，每 {C:EquipSystem.FANG_IV} 秒向最近的敌人射出一颗剧毒獠牙，造成 100/180/400% 攻击力的魔法伤害，并回复相当于该伤害 {C:EquipSystem.FANG_LIFESTEAL%}% 的生命值。",
+    "effectDesc1": "攻击和技能可处决生命值低于斩杀线的敌人，斩杀线为目标最大生命值的 4/6/12%×（1+暴击率）。击杀敌人后回复 {C:EquipSystem.FANG_EXEC_ENERGY} 龟能，无龟能的单位转而回复 {C:EquipSystem.FANG_EXEC_HEAL} 生命值。\n此外，每 {C:EquipSystem.FANG_IV} 秒向最近的敌人射出一颗剧毒獠牙，造成（60/120/250 + 100/150/250% 攻击力）魔法伤害，并回复相当于该伤害 {C:EquipSystem.FANG_LIFESTEAL%}% 的生命值。",
     "effectDesc3": "",
     "img": "equip/tyrant-fang-new.png",
     "effectBrief": "攻击和技能可处决生命值低于最大生命值 4/6/12% 的敌人。每 {C:EquipSystem.FANG_IV} 秒射出一颗毒牙并回复生命值。"
