@@ -54,7 +54,7 @@ const HOLY_FLAT := [30.0, 35.0, 60.0]   # 11-28 逐件审: ★1 20 → 30
 const HOLY_ATK := [0.10, 0.15, 0.20]
 const HOLY_SEC_PER_EN := 0.1
 # ── 123 亡者之书 ──
-const SKEL_SEC_PER_EN := 0.15
+const SKEL_SEC_PER_EN := 0.25   # 11-29 逐件审 用户「存活时间加强」0.15 → 0.25
 const SKEL_EN_MAX := 80.0
 const SKEL_KINDS := ["skel_warrior", "skel_mage", "skel_priest"]
 const SKW_HP := [500.0, 1000.0, 2400.0]
@@ -85,7 +85,7 @@ const SKP_BASIC := 0.6   # 祭司普攻 60% 攻击力魔法(主场景 BASIC_ATK[
 const SKM_BASIC := 1.0   # 法师普攻 100% 攻击力魔法(BASIC_ATK["_summon_skel_mage"])
 const WAVE_SPD := 300.0
 const WAVE_LEN := 700.0
-const WAVE_W := 60.0
+const WAVE_W := 200.0   # 亡灵浪潮宽度(码; 11-29 用户「相当于两百码宽的亡灵浪潮」原 60)
 const WAVE_DMG := [80.0, 160.0, 360.0]
 const WAVE_HEAL := [80.0, 160.0, 360.0]
 const WAVE_KNOCK_VY := 11.0   # 滞空 = 2 × 11 / 22 = 1 秒
