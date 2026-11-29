@@ -1037,10 +1037,10 @@
     "baseStats1": "+护甲25/60/150·+生命150/420/1200",
     "shopAvailable": 1,
     "emoji": "🔔",
-    "effectDesc1": "每 15/10/4 秒从训龟大师的主动技能中随机偷取一个并释放。每个战场内不会偷取重复的技能，全部偷取并释放过后不再偷取。\n压载舱容量为（60/90/150% 最大生命值），受到的伤害先存入压载舱，压载舱满后才扣除生命值。\n每 {C:EqGadgetBatch.DIVE_PUMP_IV} 秒将舱内 {C:EqGadgetBatch.DIVE_PUMP_FRAC%}% 的储量抽出并转化为生命值，同时向最远的敌人喷出水柱，造成抽出量的魔法伤害。\n舱内每储存携带者最大生命值的 {C:EqGadgetBatch.DIVE_STACK_FRAC%}%，携带者获得 {C:EqGadgetBatch.DIVE_MOVE_PER%}% 移动速度与 {C:EqGadgetBatch.DIVE_DEF_PER} 护甲，最多 {C:EqGadgetBatch.DIVE_STACK_CAP} 层。",
+    "effectDesc1": "每 15/10/4 秒随机偷取训龟大师的一个主动技能并施放，同一战场内不会偷取重复的技能，全部偷取过后不再触发。\n压载舱可吸收（60/90/150% 最大生命值）的伤害，吸收的伤害储存为舱内的水。\n每 {C:EqGadgetBatch.DIVE_PUMP_IV} 秒排出舱内 {C:EqGadgetBatch.DIVE_PUMP_FRAC%}% 的水，回复等量的生命值，并朝最远的敌人喷出水柱，造成等量的魔法伤害。\n舱内每储存相当于 {C:EqGadgetBatch.DIVE_STACK_FRAC%}% 最大生命值的水，获得 {C:EqGadgetBatch.DIVE_MOVE_PER%}% 移动速度与 {C:EqGadgetBatch.DIVE_DEF_PER} 护甲，最多 {C:EqGadgetBatch.DIVE_STACK_CAP} 层。",
     "effectDesc3": "",
     "img": "equip/p2eq_087.png",
-    "effectBrief": "每 15/10/4 秒偷取并释放一个训龟大师的技能。受到的伤害先存入压载舱。"
+    "effectBrief": "每 15/10/4 秒偷取并施放一个训龟大师的技能。压载舱吸收受到的伤害。"
   },
   {
     "id": "p2eq_088",
