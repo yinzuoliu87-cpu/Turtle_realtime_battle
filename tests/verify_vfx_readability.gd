@@ -515,24 +515,25 @@ func _g10_090_leap() -> void:
 	_arc.clear()
 	var root = _arc.pestle_leap(u, 0.6)
 	_ok("⑪ ★分母: 起跳建出了根节点", root != null and is_instance_valid(root))
-	if root != null:
-		# ★★2026-08-08 **水柱已删**(用户:「我从始至终说的高高跃起, 加什么水柱啊」)
-		#   ⇒ 起跳现在建两样: 地面影子 + 雷电预警圈。
-		_ok("⑪ 起跳一次建两样(影子/雷电预警圈) 实测 %d" % root.get_child_count(),
-			root.get_child_count() >= 2)
-		# ★★原来这里钉的是"水柱高度跟着滞空涨"。水柱没了 ⇒ 换成**更该守的那条**:
-		#   用户「预警环我不想要缩的, 就是实际范围的」。旧版会从 2.6 倍收拢到 110 码
-		#   (而伤害是 1000 码, 差九倍) ⇒ 这条直接量**预警圈的真实横向跨度全程不变**。
-		var w0: float = _leap_warn_span(root)
-		u["height"] = WANT_APEX_M                 # 模拟跳到顶点
-		_arc.tick(0.1)
-		var w1: float = _leap_warn_span(root)
-		_ok("⑪ ★预警圈全程【不缩】(旧版会收拢到伤害半径的九分之一) (%.1f → %.1f)" % [w0, w1],
-			w0 > 1.0 and absf(w1 - w0) < w0 * 0.05)
-		var sh1: float = _leap_shadow_r(root)
-		u["height"] = 0.0                          # 落回地面
-		_arc.tick(0.1)
-		var sh2: float = _leap_shadow_r(root)
+	## 11-29 画面整层换成 PestleTideVfx: 量新分层 —— 预警潮圈全程不缩(用户「预警环我不想要缩的，就是实际范围的」)、影子跟高度缩放
+	var td = _arc._tide
+	_ok("⑪ ★起跳建出潮水分层(1 次跃起)", td != null and (td._runs as Array).size() == 1)
+	if td != null and (td._runs as Array).size() == 1:
+		var run: Dictionary = td._runs[0]
+		var t0: float = float(run["t0"])
+		td._tick_runs(t0 + 0.3)
+		var ring: Sprite3D = (run["nodes"]["ring_bits"] as Array)[0]
+		var shd: Sprite3D = run["nodes"]["shadow"]
+		var dest3: Vector3 = _arc.battle._world_pos(Vector2(run["dest"]), 0.05)
+		var w0: float = Vector2(ring.position.x - dest3.x, ring.position.z - dest3.z).length()
+		u["height"] = WANT_APEX_M
+		td._tick_runs(t0 + 0.5)
+		var w1: float = Vector2(ring.position.x - dest3.x, ring.position.z - dest3.z).length()
+		var sh1: float = shd.scale.x
+		_ok("⑪ ★预警潮圈铺开后全程【不缩】(白沫团离落点 %.2f → %.2f 米)" % [w0, w1], w0 > 1.0 and absf(w1 - w0) < 0.05)
+		u["height"] = 0.0
+		td._tick_runs(t0 + 0.55)
+		var sh2: float = shd.scale.x
 		_ok("⑪ ★影子跟着高度回胀 (%.3f → %.3f)" % [sh1, sh2], sh2 > sh1)
 	_arc.clear()
 

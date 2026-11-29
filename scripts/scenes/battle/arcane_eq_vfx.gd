@@ -1046,75 +1046,35 @@ func _warn_band(root: Node3D, a: Vector2, b: Vector2, half_w_px: float, col: Col
 
 ## `dest`: 这一跳的**落点**。预警圈钉在它上面(用户 2026-08-13:「需要正确的显示预警区,
 ## 即落点的多少范围而不是起跳的」); 影子仍跟着龟走 —— 那两样本来就该分开。
+var _tide: PestleTideVfx = null   # 090 镇海杵潮水分层(11-29 · pestle_tide_vfx.gd)
+
+
+func _tidev() -> PestleTideVfx:
+	if _tide == null:
+		_tide = PestleTideVfx.new(battle)
+	return _tide
+
+
 func pestle_leap(u, sec: float, dest = null) -> Node3D:
 	if not _has_world() or not (u is Dictionary):
 		return null
 	var pos2: Vector2 = (u as Dictionary)["pos"]
+	## 11-29 画面整层换成 PestleTideVfx(分层设计表 docs/studies/20261129-镇海杵-分层设计表.md);
+	##   这里只留一个「leap」事件节点给记账 / 门禁数(落地那一步由 drop_leap 收掉)。
 	var root := Node3D.new()
 	root.position = battle._world_pos(pos2, 0.0)
 	_adopt(root, "leap")
-	# ★★2026-08-08 **删掉水柱**。用户:「我从始至终说的高高跃起, 加什么水柱啊」——
-	#   他说得对: 规格里从来没有水柱, 那是我接手前就在那儿、我又没质疑就留着了。
-	#   "高高跃起"该看到的是**龟真的飞得很高 + 地面影子缩小**, 不是脚下长出一根柱子。
-	# 地面影子
-	var sh := MeshInstance3D.new()
-	sh.mesh = _ring_mesh()
-	sh.material_override = _mat(COL_WAVE, 8)
-	sh.scale = Vector3(LEAP_SHADOW_PX * 0.5 * float(battle.WS), 1.0, LEAP_SHADOW_PX * 0.5 * float(battle.WS))
-	root.add_child(sh)
-	# ★★雷电预警圈(2026-08-08 重做)。旧版是一圈**收拢的硬边环**, 而且收拢到
-	#   `LEAP_WINDUP_PX = 110` 码 —— 真正挨砸的是 `SLAM_R_PX = 1000` 码, **差九倍**:
-	#   玩家读到"圈收到这么小 = 只有这一小圈挨砸", 站 300 码外照样吃 3ATK+5000 魔法+8 秒眩晕。
-	#   (节点上还 `set_meta("radius_px", SLAM_R_PX)` 写着 1000 ⇒ **元数据说 1000、画出来 110**,
-	#    门禁只验 meta 就抓不到 —— memory [[fb-write-without-reader-and-fake-gates]] 那一族。)
-	#   ⇒ 现在: **固定在真实半径、不缩**, 且是**活的电弧**(每 WARN_REFRESH 秒整批重生)。
-	var warn := Node3D.new()
-	warn.position = Vector3.ZERO
-	root.add_child(warn)
-	var side_col: Color = WARN_ALLY if str(battle._eff_side(u)) == "left" else WARN_FOE
-	_warn_batch(warn, pos2, SLAM_R_PX, side_col)
-	## ★雷雾: 真粒子, 铺满整个预警圆盘(见 `_mist_particles`)。
-	## ⚠ 必须挂在 **root** 下, 不能挂 `warn` —— tick 里电弧每 WARN_REFRESH(0.07 秒)
-	##   把 `warn` 的子节点**整批 queue_free 重生**, 挂那儿的粒子会被反复清掉(等于没有)。
-	##   挂 root 则跟着 `drop_leap`/寿命一起收, 生命周期正好。
-	var mist := _mist_particles(pos2, SLAM_R_PX, side_col)
-	mist.position = battle._world_pos(pos2, 0.10) - root.position
-	root.add_child(mist)
 	root.set_meta("radius_px", SLAM_R_PX)
-	_fx.append({"node": root, "unit": u, "shadow": sh, "warn": warn,
+	_fx.append({"node": root, "unit": u, "shadow": null, "warn": null,
 		"dest": (dest if dest is Vector2 else pos2),
-		"warn_col": side_col, "warn_t": 0.0,
-		## ★★`life` 只用来算进度 q(电弧越接近落地越快越亮), **不再用它退场**。
-		##   2026-08-09 用户:「还没落地怎么雷雾和预警消失了」—— 就是它:
-		##   演出 tick 走 `tick_global`(顿帧期间照跑), 而跳跃被 `if frozen` 冻住
-		##   ⇒ 演出比人先"到点", 圈和雾在半空就没了。这与砸落提前是**同一个 bug 的两半**,
-		##   我上一轮只修了结算侧。⇒ 退场只认 `drop_leap`(真实落地事件), `watchdog` 兜底防孤儿。
-		"t": 0.0, "life": maxf(0.05, sec), "kind": "leap",
+		"warn_t": 0.0, "t": 0.0, "life": maxf(0.05, sec), "kind": "leap",
 		"watchdog": maxf(0.05, sec) * 3.0 + 2.0})
+	_tidev().leap(u, sec, (dest if dest is Vector2 else pos2))
 	return root
 
 
-## 砸落。★★2026-08-08 重做 —— 旧版**就一句 `_ring_fx`**: 一圈柔和扩张环, 别的什么都没有。
-## 从 7 米砸下来只出一个环, 跟"镇海杵猛砸整个战场"完全不匹配(用户:「砸击特效到底怎么做」)。
-## 现在四样, 全是水(这件是镇海杵):
-##   ① **水炸开** —— 一大蓬水滴从落点向外抛射(各自走抛物线, 落回地面)
-##   ② **冲击波环** —— 半径就是真实的伤害半径(`SLAM_R_PX ≡ EqArcaneBatch.PESTLE_RADIUS` = **500** 码,
-##      由 `pestle_slam(c, PESTLE_RADIUS)` 传进来), 从 0 扩到满。
-##      ★这里原写"1000"是 2026-08-09 用户拍板 1000→500 之前的旧半径(1000 是现在的**直径**)。
-##   ③ **落点水花** —— 一圈贴地的溅水
-##   ④ **震屏** —— 7 米砸下来得有分量
-## 收掉某只龟的起跳演出(预警圈 + 影子)。★由**真实落地事件**调, 不靠自己数秒 ——
-## 演出的寿命和物理的落地是两条时钟, 一旦分叉就会出现"人落地了圈还亮着"。
-## (2026-08-09: 砸落改成落地事件触发后, 门禁当场量到 结算那一帧 预警圈=1。)
-## 携带者在【半空阵亡】: 起跳演出改成【按自己的自然寿命走完】再消失。
-##
-## ★为什么需要这个: 退场本来只认两条路 —— `drop_leap()`(真实落地事件) 或 watchdog 兜底。
-##   人死在半空就永远不会有落地事件 ⇒ 预警圈要一直亮到 watchdog(= jump_sec×3+2 ≈ **7.0 秒**),
-##   而这一跳本来只有 1.67 秒 ⇒ 圈在尸体上多亮 5 秒多。
-## ★用户 2026-08-13 定的语义:「携带者阵亡, 预警特效还是持续到正常消失, 只是没有拍地和
-##   击飞特效了」= **演出善终、效果作废**。效果侧本来就对(`_tick_slams` 每帧验 alive 就丢记录),
-##   这里补的是演出侧。
 func orphan_leap(u) -> void:
+	_tidev().orphan(u)
 	for f in _fx:
 		if str(f.get("kind", "")) != "leap":
 			continue
@@ -1124,6 +1084,7 @@ func orphan_leap(u) -> void:
 
 
 func drop_leap(u) -> void:
+	_tidev().land(u)
 	for i in range(_fx.size() - 1, -1, -1):
 		var f: Dictionary = _fx[i]
 		if str(f.get("kind", "")) != "leap":
@@ -1134,174 +1095,31 @@ func drop_leap(u) -> void:
 
 
 func pestle_slam(pos2d: Vector2, radius_px: float) -> Node3D:
-	# ★★2026-08-08 冲击波重做(用户:「你这冲击波环做的不好, 节奏也有问题」):
-	#   旧版是**一圈软环 + 从出生就线性淡出** ⇒ 扩到最满的那一刻 alpha 恰好 0,
-	#   看得见的只有中间那段半亮的慢爬, 而且拖 0.85 秒不散(节奏拖沓)。
-	#   ⇒ 拆两层, 各管一件事:
-	#     · **硬前沿**: `_boundary_mesh`(硬边, 与预警圈同族) 快速冲出去, **前 55% 满亮**才收
-	#     · **余波**: 软环跟在后面、更淡更慢 —— 只负责"刚才这里炸过"
-	#   两层都走 Sedov(r ∝ t^0.4), 但**寿命不同** ⇒ 前沿先到边、余波慢慢散, 这就是节奏。
-	## ★★波前 = 一圈**朝外站立的碎浪**(生成素材, 9 帧), 半径按 Sedov 往外推。
-	##   旧版是 `_boundary_mesh` 被 scale 撑大 —— 那是"一个环在变大", 环本身是死的。
-	var crest: Texture2D = _crest_sheet()
-	if crest != null:
-		var ring_root := Node3D.new()
-		ring_root.position = battle._world_pos(pos2d, 0.0)
-		_adopt(ring_root, "slam")
-		for k in range(CREST_N):
-			var ang: float = TAU * float(k) / float(CREST_N)
-			var cs := Sprite3D.new()
-			cs.texture = crest
-			cs.hframes = CREST_SHEET_FRAMES
-			cs.frame = k % CREST_SHEET_FRAMES         # 起始帧错开: 一圈不齐步
-			cs.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-			cs.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-			cs.shaded = false
-			cs.transparent = true
-			cs.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
-			cs.render_priority = 12
-			cs.pixel_size = CREST_H_M / 64.0
-			## 朝外站: 绕 Y 轴转到背对圆心 ⇒ 玩家看到的是一堵朝自己压过来的水墙
-			cs.rotation = Vector3(0.0, -ang + PI * 0.5, 0.0)
-			cs.set_meta("ang", ang)
-			ring_root.add_child(cs)
-		_fx.append({"node": ring_root, "t": 0.0, "life": SLAM_EDGE_SEC,
-			"kind": "crestring", "r": radius_px, "c": pos2d})
-	else:
-		var edge := _node(_boundary_mesh(), _mat_boundary(COL_SLAM),
-			battle._world_pos(pos2d, 0.05), "slam")
-		edge.scale = Vector3(0.001, 1.0, 0.001)
-		_fx.append({"node": edge, "t": 0.0, "life": SLAM_EDGE_SEC, "kind": "slamedge", "r": radius_px})
-	var ring := _ring_fx(pos2d, radius_px, COL_SLAM, SLAM_SEC, "slam")
-	if not _has_world():
-		return ring
-	var rng: RandomNumberGenerator = battle._juice_rng
-	# ① 水炸开: **GPU 粒子**一次性喷发(旧版是 46 个 BoxMesh 各自算抛物线 ⇒ 实拍就是一堆蓝方块,
-	#   正是用户说的"方块不像水")。粒子: 半球初速 + 重力回落 + 尺寸曲线 + 深浅两色。
-	var burst := GPUParticles3D.new()
-	burst.amount = SLAM_BURST_DROPS * 3
-	burst.lifetime = SLAM_BURST_SEC
-	burst.one_shot = true
-	burst.explosiveness = 0.92
-	burst.randomness = 1.0
-	burst.local_coords = false
-	var bpm := ParticleProcessMaterial.new()
-	bpm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
-	bpm.emission_sphere_radius = SLAM_SPLASH_PX * 0.25 * float(battle.WS)
-	bpm.direction = Vector3(0, 1, 0)
-	bpm.spread = 72.0
-	bpm.initial_velocity_min = SLAM_BURST_UP * 0.55
-	bpm.initial_velocity_max = SLAM_BURST_UP * 1.35
-	bpm.gravity = Vector3(0, -18.0, 0)
-	bpm.damping_min = 0.4
-	bpm.damping_max = 1.6
-	bpm.scale_min = 0.5
-	bpm.scale_max = 1.5
-	var bcv := Curve.new()
-	bcv.add_point(Vector2(0.0, 1.0))
-	bcv.add_point(Vector2(0.75, 0.85))
-	bcv.add_point(Vector2(1.0, 0.0))
-	var bct := CurveTexture.new()
-	bct.curve = bcv
-	bpm.scale_curve = bct
-	var bgr := Gradient.new()
-	bgr.set_color(0, Color(1.0, 1.0, 1.0, 1.0))
-	bgr.set_color(1, Color(COL_WATER_DEEP.r, COL_WATER_DEEP.g, COL_WATER_DEEP.b, 0.0))
-	bgr.add_point(0.30, COL_WATER)
-	var bgt := GradientTexture1D.new()
-	bgt.gradient = bgr
-	bpm.color_ramp = bgt
-	burst.process_material = bpm
-	var bdm := StandardMaterial3D.new()
-	bdm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	bdm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	bdm.vertex_color_use_as_albedo = true
-	bdm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	bdm.albedo_texture = _mist_tex()
-	bdm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	var bqm := QuadMesh.new()
-	bqm.size = Vector2(WATER_DROP_PX * 2.2 * float(battle.WS), WATER_DROP_PX * 2.2 * float(battle.WS))
-	bqm.material = bdm
-	burst.draw_pass_1 = bqm
-	burst.position = battle._world_pos(pos2d, 0.35)
-	_adopt(burst, "slam_drop")
-	burst.emitting = true
-	_fx.append({"node": burst, "t": 0.0, "life": SLAM_BURST_SEC + 0.3, "kind": "keepalive"})
-	# ③ 落点水花: **生成的 9 帧水盘**(逐帧泡沫重排), 贴地平铺、边播边扩。
-	#   ★不是"一个环被 scale 撑大" —— 表面每帧都在翻搅, 扩散只负责把它铺开。
-	#   ⚠ 诚实记录: 同一批还生成过"扩散的环", 实测它**没在扩**(逐帧量平均半径 36.6→34.3),
-	#     所以扩散仍由代码给, 素材给的是**表面运动**。两者分工写在这, 别再当它是纯帧驱动。
-	var sp_sheet: Texture2D = _splash_sheet()
-	if sp_sheet != null:
-		var spr := Sprite3D.new()
-		spr.texture = sp_sheet
-		spr.hframes = SPLASH_SHEET_FRAMES
-		spr.frame = 0
-		spr.axis = Vector3.AXIS_Y            # ★AXIS_Y 本身就是平铺, 别再 rotation.x=-90(会抵消)
-		spr.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-		spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		spr.shaded = false
-		spr.transparent = true
-		spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
-		spr.render_priority = 11
-		spr.pixel_size = SLAM_SPLASH_PX * float(battle.WS) / 128.0
-		spr.position = battle._world_pos(pos2d, 0.07)
-		_adopt(spr, "splash")
-		_fx.append({"node": spr, "t": 0.0, "life": SLAM_SEC * 0.9, "kind": "splashsheet",
-			"px0": spr.pixel_size})
-	else:
-		_ring_fx(pos2d, SLAM_SPLASH_PX, COL_WATER, SLAM_SEC * 0.7, "splash")   # 素材缺失兜底
-	# ④ 震屏
-	battle._shake(SLAM_SHAKE)
-	return ring
-
-
-## 浪潮折线: 每一跳画一段拱形(4·h·s(1−s)), 拱高 = 跨度的 ARC_PEAK_FRAC。
-## ★同步建完就返回 —— 伤害早在 `EqArcaneBatch.wave_chain` 里结算过了, 这里纯画。
-## 浪潮: **一簇水**沿抛物线从一个目标跳到下一个, 每落一处溅一下。
-##
-## ★★2026-08-08 用户:「浪潮弹射是**一簇水**在目标之间跳来跳去, **有高度变化**,
-##   **并不是闪电连锁**, 你理解有问题」—— 他是对的, 而且这是我读错了规格:
-##   原话「发射一片浪潮**如同闪电一样**」说的是"**快**得像闪电", 我读成了"**形状**像闪电",
-##   于是做成折线电弧还加了抖动。这件是**镇海杵**, 整件都该是水。
-## ⇒ 现在: 一簇水滴(WATER_DROPS 颗, 各带随机小偏移)整体沿**真抛物线**飞,
-##   峰高 = 跨度 × ARC_PEAK_FRAC; 每跳到一个目标就 `_water_splash` 溅一圈, 再飞下一跳。
-##   飞行节拍与结算侧共用 `EqArcaneBatch.wave_hop_delay(i)`(不各算一份)。
-func wave_path(pts: Array) -> Node3D:
-	if not _has_world() or pts.size() < 2:
-		return null
+	## 11-29 画面整层换成 PestleTideVfx(亮闪 / 巨浪冲击环 外沿 = 判定半径 / 一圈水花柱 / 水渍裂地 / 飞溅水滴);
+	##   这里只留一个「slam」事件节点给记账 / 门禁数。
 	var root := Node3D.new()
-	root.position = Vector3.ZERO
-	_adopt(root, "wave")
-	# 带的每一节先全部堆在起点, 之后由 tick 逐段追头(见 "water" 分支)
-	var chain: Array = []
-	var start: Vector2 = pts[0]
-	for k in range(FLOW_SEGS):
-		chain.append({"p": start, "h": 0.45})
-	# 每两节之间一块四边形(每帧重建 —— 形体在变, 顶点也得跟着变)
-	var quads: Array = []
-	for k2 in range(FLOW_SEGS - 1):
-		var mi := MeshInstance3D.new()
-		## 第一次 tick 画之前先挂一份带出处键的空网格(录流不会把它当占位)
-		mi.mesh = VfxTex.gen_empty_mesh()
-		var wm := _mat_solid(COL_WATER, 12)
-		## ⚠ 带子必须**双面可见**: `_mat_solid` 默认 CULL_BACK, 而这些四边形是每帧按
-		##   `perp` 现算顶点的 —— 头尾方向一变绕向就翻, 整条带子会被剔掉。
-		##   (2026-08-09 实拍: 画面上只剩两个灰块, 那其实是每跳的落点水花, 带子一节都没显示。)
-		wm.cull_mode = BaseMaterial3D.CULL_DISABLED
-		## 头亮尾淡靠**顶点色**(写了得有人读 ⇒ 必须开 vertex_color_use_as_albedo)
-		wm.vertex_color_use_as_albedo = true
-		mi.material_override = wm
-		root.add_child(mi)
-		quads.append(mi)
-	root.set_meta("path_len", path_length(pts))
-	_fx.append({"node": root, "t": 0.0,
-		"life": EqArcaneBatch.wave_hop_delay(pts, pts.size() - 2) + WATER_TAIL_SEC,
-		"kind": "water", "pts": pts, "chain": chain, "quads": quads, "splashed": 0})
+	if _has_world():
+		root.position = battle._world_pos(pos2d, 0.0)
+		_adopt(root, "slam")
+		_fx.append({"node": root, "t": 0.0, "life": SLAM_SEC, "kind": "slamroot"})
+		_tidev().slam(pos2d, radius_px)
 	return root
 
 
-## 落点溅水: 一圈贴地小环 + 几颗向外弹的水滴。
+func wave_path(pts: Array) -> Node3D:
+	if not _has_world() or pts.size() < 2:
+		return null
+	## 11-29 画面整层换成 PestleTideVfx(亮头 + 拖尾沿拱起的弧线飞, 到达时间 = 结算; 到了炸水花)
+	var root := Node3D.new()
+	root.position = Vector3.ZERO
+	_adopt(root, "wave")
+	root.set_meta("path_len", path_length(pts))
+	_fx.append({"node": root, "t": 0.0,
+		"life": EqArcaneBatch.wave_hop_delay(pts, pts.size() - 2) + WATER_TAIL_SEC, "kind": "waveroot"})
+	_tidev().wave(pts)
+	return root
+
+
 func _water_splash(at: Vector2) -> void:
 	if not _has_world():
 		return
@@ -1338,6 +1156,8 @@ func _ring_fx(pos2d: Vector2, radius_px: float, col: Color, sec: float, kind: St
 
 ## 每帧推进。★纯同步, 门禁可以喂任意 delta; 不依赖 tween。
 func tick(delta: float) -> void:
+	if _tide != null:
+		_tide.tick()   # 090 潮水分层(11-29)
 	if delta <= 0.0 or _fx.is_empty():
 		return
 	for i in range(_fx.size() - 1, -1, -1):
@@ -1605,6 +1425,8 @@ func _free_fx(i: int) -> void:
 
 ## 撤场: 全部释放。返回释放了几个(门禁数它)。
 func clear() -> int:
+	if _tide != null:
+		_tide.clear_all()
 	var n: int = 0
 	for x in _owned:
 		if is_instance_valid(x):

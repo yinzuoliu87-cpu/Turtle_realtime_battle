@@ -71,6 +71,8 @@ static func cases() -> Dictionary:
 		"storm006_up": [[_me(Vector2(-40, 260), _eq([6], 3), {"hold": true})] + _ring_dummies(Vector2(-40, 260), [Vector2(0, -150), Vector2(150, -250), Vector2(-130, -330), Vector2(60, -470)]), 12.0],
 		"storm006_down": [[_me(Vector2(40, -260), _eq([6], 3), {"hold": true})] + _ring_dummies(Vector2(40, -260), [Vector2(0, 150), Vector2(-150, 250), Vector2(130, 330), Vector2(-60, 470)]), 12.0],
 		"storm006_diag": [[_me(Vector2(-300, 220), _eq([6], 3), {"hold": true})] + _ring_dummies(Vector2(-300, 220), [Vector2(130, -90), Vector2(220, -200), Vector2(330, -150), Vector2(380, -330)]), 12.0],
+		## 090 镇海杵(11-29 用户「镇海杵的特效给我看看」): 携带者站住, 一圈靶子(法力满 ⇒ 跃起猛砸 + 每 3 次攻击一道弹跳浪潮)
+		"pestle090": [[_me(Vector2(-60, 0), _eq([90], 1), {"fe": true})] + _ring_dummies(Vector2(-60, 0), [Vector2(170, 0), Vector2(-150, 120), Vector2(60, -170), Vector2(-120, -130)]), 30.0],
 		## 010 激光长刃(11-27 重做): 携带者站住(2 星, 近战扇形半径 = 射程 + 250 码); 三个靶子都在扇形里 ⇒ 一刀扫过三个人, 不追加直线斩
 		"laser_multi": [[_me(Vector2(-160, 0), _eq([10], 2), {"hold": true})] + _ring_dummies(Vector2(-160, 0), [Vector2(170, -110), Vector2(220, 0), Vector2(170, 110)]), 6.0],
 		## 只放一个靶子 ⇒ 扇形斩只中一人 ⇒ 追加直线斩(光带波前推过去)

@@ -1010,97 +1010,112 @@ func _t090_mana_lock() -> void:
 	_s._units.clear()
 	_s._units.clear()
 
-	## ── ③G 演出的**技术底座**(2026-08-09 大重做) ────────────────────────
-	## 用户:「雷雾别拿个程序化的线条糊弄我啊, 3d 该有的粒子、动画深的什么的呢, 冲击波也不行」。
-	## 事实核查: 项目里 GPUParticles3D / .gdshader / 精灵表逐帧 **都在用**(5 个文件 / 4 个 / 一大堆),
-	##   只有 090 一处没用 —— 全是 SurfaceTool 拼四边形 + 每帧手写 alpha。
-	## ⚠ GPU 粒子在无头 CI 下不推进 ⇒ 这里量的是**配置**(发射半径/数量/材质/贴图在位),
-	##   不是"粒子真实位置"。判据落在能同步读到的东西上(同 CLAUDE.md §3.5 的原则)。
+	## ── ③G 090 画面层(11-29 整层换成 PestleTideVfx, 分层设计表 docs/studies/20261129-镇海杵-分层设计表.md) ──
+	##   用户 11-29「得以这个特效师的角度去进行重做…预警区、起跳、落地、砸开、浪潮弹跳」。
+	##   判据: 各层真的建出来; 预警潮圈与冲击环外沿 = 判定半径; 浪潮每跳一套亮头 + 拖尾; 只用 Sprite3D(看直播能同步)。
 	_arc().vfx.clear()
 	_s._units.clear()
 	var gu: Dictionary = _equip(_mk("basic", "left", Vector2(0, 0)), "p2eq_090", 3)
 	_s._units = [gu]
 	_s._equip_sys.fire_equip_effect(gu, "p2eq_090", 3)
-	var mist_n: GPUParticles3D = null
-	var arc_n: Sprite3D = null
-	for x in _arc().vfx._owned:
-		if not is_instance_valid(x):
-			continue
-		for d in _all_desc(x as Node):
-			if d is GPUParticles3D and mist_n == null:
-				mist_n = d as GPUParticles3D
-			if d is Sprite3D and arc_n == null:
-				arc_n = d as Sprite3D
-	_ok("③G ★雷雾是真粒子(GPUParticles3D), 不是几条线段", mist_n != null)
-	if mist_n != null:
-		var mpm := mist_n.process_material as ParticleProcessMaterial
-		_ok("③G 雷雾分母: 挂了 ParticleProcessMaterial", mpm != null)
-		_ok("③G ★雷雾发射半径 ≡ 伤害半径(整个预警范围内都有雾, 不是只在边上)",
-			mpm != null and absf(mpm.emission_ring_radius - ArcaneEqVfx.SLAM_R_PX * float(_s.WS)) < 1e-3,
-			"发射 %.3f / 应为 %.3f" % [mpm.emission_ring_radius if mpm != null else -1.0,
-				ArcaneEqVfx.SLAM_R_PX * float(_s.WS)])
-		_ok("③G 雷雾从圆心起(内径 0 ⇒ 实心圆盘)",
-			mpm != null and mpm.emission_ring_inner_radius <= 1e-6)
-		_ok("③G 雷雾开了湍流(会翻涌, 不是一层静止的膜)",
-			mpm != null and mpm.turbulence_enabled)
-		var mqm := mist_n.draw_pass_1 as QuadMesh
-		var mmat := (mqm.material if mqm != null else null) as StandardMaterial3D
-		_ok("③G ★雷雾粒子有贴图(没贴图的 QuadMesh 就是实心方片 —— 实拍满屏蓝方块的根因)",
-			mmat != null and mmat.albedo_texture != null)
-	_ok("③G ★电弧是精灵表(Sprite3D 多帧), 不是程序化折线", arc_n != null)
-	if arc_n != null:
-		_ok("③G 电弧帧数 = %d(> 1 才叫动画)" % ArcaneEqVfx.ARC_SHEET_FRAMES,
-			arc_n.hframes == ArcaneEqVfx.ARC_SHEET_FRAMES and arc_n.hframes > 1,
-			"hframes=%d" % arc_n.hframes)
-		_ok("③G ★电弧不能用 ALPHA_CUT_DISCARD(阈值 0.5 会把压暗到 0.45 的整条弧丢光)",
-			arc_n.alpha_cut == SpriteBase3D.ALPHA_CUT_DISABLED)
-	for pth in [ArcaneEqVfx.ARC_SHEET_PATH, ArcaneEqVfx.SPLASH_SHEET_PATH, ArcaneEqVfx.CREST_SHEET_PATH]:
-		_ok("③G 生成素材在位: " + pth, ResourceLoader.exists(pth))
-	## 波前 = 一圈朝外站的碎浪(而不是一个被 scale 撑大的环)
+	var td = _arc().vfx._tide
+	_ok("③G 分母: 起跳建出了潮水分层(1 次跃起)", td != null and (td._runs as Array).size() == 1,
+		"runs=%d" % ((td._runs as Array).size() if td != null else -1))
+	var ws: float = float(_s.WS)
+	if td != null and (td._runs as Array).size() == 1:
+		var nd: Dictionary = td._runs[0]["nodes"]
+		var all5 := true
+		for key in ["whirl", "glow", "shadow", "beam"]:
+			if not (nd.get(key) is Sprite3D):
+				all5 = false
+		var bits: Array = nd.get("ring_bits", [])
+		_ok("③G ★起跳各层都在(落点潮圈 %d 团白沫 / 漩涡 / 光晕 / 影子 / 俯冲水柱)" % bits.size(), all5 and bits.size() == PestleTideVfx.RING_BITS, str(nd.keys()))
+		## 铺开后(0.2 秒)每团白沫离落点的距离 = 判定半径
+		td._tick_runs(float(td._runs[0]["t0"]) + 0.3)
+		var dest: Vector2 = td._runs[0]["dest"]
+		var worst: float = 0.0
+		for bs in bits:
+			var d3: Vector3 = (bs as Sprite3D).position - _s._world_pos(dest, 0.05)
+			worst = maxf(worst, absf(Vector2(d3.x, d3.z).length() - EqArcaneBatch.PESTLE_RADIUS * ws))
+		_ok("③G ★落点潮圈白沫团都在判定半径上(最大偏差 %.3f 米)" % worst, bits.size() > 0 and worst < 0.05)
+		var hd_n := 0
+		for x in bits + [nd.get("whirl")]:
+			if x is Sprite3D and str(((x as Sprite3D).texture as Texture2D).resource_path).contains("/hd_"):
+				hd_n += 1
+		_ok("③G ★预警圈与漩涡用的是 Aseprite 手画序列帧(hd_*)(%d / %d)" % [hd_n, bits.size() + 1], hd_n == bits.size() + 1)
+		## 11-29 用户「预警区内部…要有雷电雾那种特效」: 圈内铺手画雷云, 每团都在判定半径以内
+		var fogs: Array = nd.get("fog", [])
+		var fog_in := 0
+		for fs in fogs:
+			if fs is Sprite3D and str(((fs as Sprite3D).texture as Texture2D).resource_path).contains("/hd_storm"):
+				var fd: Vector3 = (fs as Sprite3D).position - _s._world_pos(dest, 0.0)
+				if Vector2(fd.x, fd.z).length() <= EqArcaneBatch.PESTLE_RADIUS * ws:
+					fog_in += 1
+		_ok("③G ★预警圈里铺了 %d 团手画雷云(都在判定圈内 %d)" % [fogs.size(), fog_in], fogs.size() == PestleTideVfx.STORM_N and fog_in == fogs.size())
+		var bolt_n := 0
+		for t_i in range(30):
+			td._tick_runs(float(td._runs[0]["t0"]) + 0.3 + 0.05 * float(t_i), 0.05)
+		for f3 in td._fx:
+			if str(f3["kind"]) == "bolt":
+				bolt_n += 1
+		_ok("③G ★雷雾里真的在打闪电(1.5 秒内 %d 道)" % bolt_n, bolt_n >= 4)
 	_arc().vfx.clear()
 	_arc().vfx.pestle_slam((gu["pos"] as Vector2), EqArcaneBatch.PESTLE_RADIUS)
-	var crest_n: int = 0
-	var burst_n: int = 0
-	for x2 in _arc().vfx._owned:
-		if not is_instance_valid(x2):
-			continue
-		for d2 in _all_desc(x2 as Node):
-			## ⚠ 别拿 hframes 当身份: 落点水花也是 9 帧 ⇒ 会被一起数进来(实测 21 而非 20)。
-			##   按**贴图路径**认才是它自己。
-			if d2 is Sprite3D and (d2 as Sprite3D).texture != null 					and str(((d2 as Sprite3D).texture as Texture2D).resource_path) == ArcaneEqVfx.CREST_SHEET_PATH:
-				crest_n += 1
-			if d2 is GPUParticles3D:
-				burst_n += 1
-	_ok("③G ★冲击波前沿 = %d 段碎浪精灵(不是一个被撑大的环)" % ArcaneEqVfx.CREST_N,
-		crest_n == ArcaneEqVfx.CREST_N, "实测 %d 段" % crest_n)
-	_ok("③G ★炸开的水是粒子(旧版 46 个 BoxMesh ⇒ 实拍一堆蓝方块)",
-		burst_n >= 1, "粒子节点 %d 个" % burst_n)
-	## ③G-W 浪潮的水流带 —— 2026-08-09。**它一直是隐形的**: 四边形每帧按 `perp` 现算顶点,
-	##   方向一变绕向就翻, 而材质是 CULL_BACK ⇒ 整条带子被剔掉。实拍画面上只剩两个灰块,
-	##   那其实是每跳的落点水花, 带子一节都没显示 —— 而我差点判成"浪潮没触发"。
+	td = _arc().vfx._tide
+	var crest_ok := false
+	var crest_n := 0
+	var spl := 0
+	var drops := 0
+	for f in td._fx:
+		var sn = f["node"]
+		if str(f["kind"]) == "crest" and sn is Sprite3D:
+			crest_n += 1
+			crest_ok = absf(float(f["r"]) - EqArcaneBatch.PESTLE_RADIUS) < 1e-6 and str(((sn as Sprite3D).texture as Texture2D).resource_path).contains("/hd_crest")
+		if str(f["kind"]) == "splash":
+			spl += 1
+		if str(f["kind"]) == "drop":
+			drops += 1
+	_ok("③G ★巨浪冲击环 = %d 段手画浪头, 冲到判定半径为止" % crest_n, crest_ok and crest_n == PestleTideVfx.CREST_N)
+	_ok("③G 砸地一圈水花柱(8 + 中心 1 = %d)" % spl, spl == 9)
+	_ok("③G 飞溅水滴 %d 颗(%d)" % [PestleTideVfx.SLAM_DROPS, drops], drops == PestleTideVfx.SLAM_DROPS)
+	## 11-29 第三版: 冲击主体是 3D 网格(水墙环 / 高水柱 / 碗形水冠), 网格挂出处键 ⇒ 看直播端能现生成
+	var mesh_n := 0
+	var mesh_tag := 0
+	var wall_r_ok := false
+	for f2 in td._fx:
+		if f2["node"] is MeshInstance3D:
+			mesh_n += 1
+			if ((f2["node"] as MeshInstance3D).mesh as Resource).has_meta(&"stream_gen"):
+				mesh_tag += 1
+			if str(f2["kind"]) == "wall_out" and absf(float(f2["r"]) - EqArcaneBatch.PESTLE_RADIUS * ws) < 1e-6:
+				wall_r_ok = true
+	_ok("③G ★砸地 3D 网格 4 个(水墙环 ×2 / 高水柱 / 碗)且都挂出处键(%d / 挂键 %d)" % [mesh_n, mesh_tag], mesh_n == 4 and mesh_tag == 4)
+	_ok("③G ★水墙环冲到的半径 = 判定半径", wall_r_ok)
 	_arc().vfx.clear()
 	var wpath: Array = [Vector2(400, 300), Vector2(600, 320), Vector2(760, 280)]
 	var wroot = _arc().vfx.wave_path(wpath)
-	_ok("③G-W 分母: 水流带建出来了", wroot != null and is_instance_valid(wroot))
-	var wq: int = 0
-	var wq_culled: int = 0
-	var wq_vcol: int = 0
-	if wroot != null:
-		for wc in (wroot as Node3D).get_children():
-			if not (wc is MeshInstance3D):
-				continue
-			wq += 1
-			var wmat := (wc as MeshInstance3D).material_override as StandardMaterial3D
-			if wmat != null and wmat.cull_mode != BaseMaterial3D.CULL_DISABLED:
-				wq_culled += 1
-			if wmat != null and wmat.vertex_color_use_as_albedo:
-				wq_vcol += 1
-	_ok("③G-W 带子分 %d 节 ⇒ %d 块面" % [ArcaneEqVfx.FLOW_SEGS, ArcaneEqVfx.FLOW_SEGS - 1],
-		wq == ArcaneEqVfx.FLOW_SEGS - 1, "实测 %d 块" % wq)
-	_ok("③G-W ★★每一块都必须双面可见(CULL_DISABLED) —— 否则整条带子在画面上消失",
-		wq > 0 and wq_culled == 0, "被剔面的块数=%d/%d" % [wq_culled, wq])
-	_ok("③G-W 头亮尾淡的顶点色有人读(vertex_color_use_as_albedo)",
-		wq > 0 and wq_vcol == wq, "%d/%d" % [wq_vcol, wq])
+	td = _arc().vfx._tide
+	_ok("③G-W 分母: 浪潮事件节点建出来了", wroot != null and is_instance_valid(wroot))
+	var wv_ok := false
+	if td != null and (td._waves as Array).size() == 1:
+		var wv: Dictionary = td._waves[0]
+		wv_ok = (wv["heads"] as Array).size() == 2 and (wv["trails"] as Array).size() == 2 and ((wv["trails"] as Array)[0] as Array).size() == 6
+		_ok("③G-W ★每跳到达时间 = 结算的 wave_hop_delay", absf(float(wv["arr"][1]) - EqArcaneBatch.wave_hop_delay(wpath, 1)) < 1e-6)
+	_ok("③G-W ★2 跳 ⇒ 2 套亮头 + 各 6 节拖尾", wv_ok)
+	var bad := 0
+	var tot := 0
+	var probe: Array = []
+	if td != null:
+		for wv2 in td._waves:
+			for hd in wv2["heads"]:
+				probe.append_array(hd)
+			for tr in wv2["trails"]:
+				probe.append_array(tr)
+	for x in probe:
+		tot += 1
+		if not (x is Sprite3D):
+			bad += 1
+	_ok("③G ★全部是 Sprite3D(看直播能同步; 不用 GPUParticles / 现拼网格)(%d 个, 非精灵 %d)" % [tot, bad], tot > 0 and bad == 0)
 	_arc().vfx.clear()
 	_arc().vfx.clear()
 	_s._units.clear()
@@ -1364,20 +1379,10 @@ func _t_vfx_nodes() -> void:
 	var wave = _arc().vfx.wave_path(pts)
 	_ok("⑥ 浪潮折线建出来了", wave != null and is_instance_valid(wave))
 	if wave != null:
-		# ★★2026-08-08 浪潮从"一簇离散水滴"改成**一条跟随的水流带**
-		#   (用户:「浪潮你自己想想到底怎么实现水流感」—— 一袋颗粒做不出水流)。
-		#   带 = FLOW_SEGS 节, 相邻两节之间一块四边形 ⇒ 子节点数 = FLOW_SEGS − 1。
-		_ok("⑥ 水流带: %d 节 ⇒ %d 块面" % [ArcaneEqVfx.FLOW_SEGS, ArcaneEqVfx.FLOW_SEGS - 1],
-			(wave as Node).get_child_count() == ArcaneEqVfx.FLOW_SEGS - 1,
-			"children=%d" % (wave as Node).get_child_count())
-		# ★★"有高度变化": 量**真实几何**。⚠ 带的顶点是**世界坐标**建的 ⇒ 节点 position 恒为 0,
-		#   读 position 会永远得到 0(第一版就是这么读的, 两条都读出 0.000)。
-		#   ⇒ 读网格 AABB 的中心 Y —— 那才是它真正画在哪。
-		var _q0 = (wave as Node).get_child(0)
-		_feed(EqArcaneBatch.wave_hop_delay(pts, 0) * 0.5)
-		var y_mid: float = ((_q0 as MeshInstance3D).mesh as Mesh).get_aabb().get_center().y
-		_feed(EqArcaneBatch.wave_hop_delay(pts, 0) * 0.5)
-		var y_end: float = ((_q0 as MeshInstance3D).mesh as Mesh).get_aabb().get_center().y
+		## 11-29 画面换成 PestleTideVfx: 每跳一颗亮头沿拱起的弧线飞(照娜美 W) ⇒ 量弧线本身: 半路比落点高
+		var td = _arc().vfx._tide
+		var y_mid: float = td._wave_pos(pts[0], pts[1], 0.5).y
+		var y_end: float = td._wave_pos(pts[0], pts[1], 1.0).y
 		_ok("⑥ ★有高度变化: 跳到一半时比落点高(平着飞就不叫跳)",
 			y_mid > y_end + 0.15, "中点 y=%.3f 落点 y=%.3f" % [y_mid, y_end])
 		_ok("⑥ 折线记着真实几何长度 400 码",
