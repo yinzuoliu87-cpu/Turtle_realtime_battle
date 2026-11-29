@@ -67,8 +67,8 @@ func _ready() -> void:
 
 	# ── ① ★★跳数吃星级: 7/10/15; 每一跳排进去的伤害 = 基础 + 10% 攻击力 ──────────
 	## 数它**自己排进队列的跳**, 不量世界净血量(025 那轮量净血量把普攻算进去了)
-	_ok("① 常量 = 用户定的数(7/10/15 跳 · 25/40/70 + 10%% 攻击力)",
-		ES.CHAIN_HOPS == [7, 10, 15] and ES.CHAIN_DMG == [25, 40, 70] and absf(ES.CHAIN_ATK_COEF - 0.1) < 1e-9)
+	_ok("① 常量 = 用户定的数(7/10/15 跳 · 25/40/70 + 25%% 攻击力, 11-29)",
+		ES.CHAIN_HOPS == [7, 10, 15] and ES.CHAIN_DMG == [25, 40, 70] and absf(ES.CHAIN_ATK_COEF - 0.25) < 1e-9)
 	for star_i in [0, 1, 2]:
 		var want: int = ES.CHAIN_HOPS[star_i]
 		_s._units.clear()
@@ -84,14 +84,14 @@ func _ready() -> void:
 		_ok("① ★★★%d 星排了 %d 跳(应 %d 跳)" % [[1, 2, 3][star_i], queued, want],
 			queued == want,
 			"第 2 跳以后原来挂在 tween 上, 无头下根本不落")
-		## 每一跳绑定的伤害(_chain_segment 的最后一个参数) = 基础 + 300 × 10%
-		var want_dmg: int = int(ES.CHAIN_DMG[star_i]) + 30
+		## 每一跳绑定的伤害(_chain_segment 的最后一个参数) = 基础 + 300 × 25%
+		var want_dmg: int = int(ES.CHAIN_DMG[star_i]) + 75
 		var bad_dmg: Array = []
 		for it in ets._bolt_q:
 			var args: Array = ((it as Dictionary)["fn"] as Callable).get_bound_arguments()
 			if args.is_empty() or int(args[args.size() - 1]) != want_dmg:
 				bad_dmg.append(args)
-		_ok("① ★★%d 星每一跳伤害 = %d + 10%% × 攻击力 300 = %d" % [[1, 2, 3][star_i], int(ES.CHAIN_DMG[star_i]), want_dmg],
+		_ok("① ★★%d 星每一跳伤害 = %d + 25%% × 攻击力 300 = %d" % [[1, 2, 3][star_i], int(ES.CHAIN_DMG[star_i]), want_dmg],
 			queued > 0 and bad_dmg.is_empty(), str(bad_dmg.slice(0, 2)))
 
 	# ── ② ★★每一跳都真的结算掉 ──────────────────────────────────
