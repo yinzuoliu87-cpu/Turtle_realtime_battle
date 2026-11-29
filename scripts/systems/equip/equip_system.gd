@@ -55,6 +55,7 @@ var tally: EquipTally
 
 func _init(b) -> void:
 	battle = b
+	_storm_fx = SwordStormVfx.new(b)   # 006 千刃风暴画面层(见 _sword_storm_fx)
 	_stats = EquipStatsApply.new(b)
 	_sigwave = SignalWaveSystem.new(b)
 	_conch_worm = preload("res://scripts/systems/equip/conch_worm.gd").new(b)
@@ -560,7 +561,7 @@ const BSW_WALL_PX := 0.095        # 剑气墙: 42px x 0.095 = 4.0 米高 = 龟(2
 const BSW_SCRAPE_PX := 0.055      # 刮痕: 43px x 0.055 = 2.4 米长
 const BSW_CHOP_STEP := 0.045      # 劈砍每格停多久(游戏秒) —— 与 006 同一条: 走 _wait_sim 不走 tween
 ## 劈砍的弧: 从"高举"(左上 135°)扫到"下劈"(右下 315°), 经 90/45/0 共 5 格。
-## ★方向表的角度是**屏幕角**, 与 _sword_fly_frame 同一套。
+## ★方向表的角度是**屏幕角**, 与 _screen_dir_frame 同一套。
 const BSW_CHOP_FROM_R := 3        # 敌在右: 从左上 135° 抡到右下 315°
 const BSW_CHOP_FROM_L := 1        # 敌在左: 镜像, 从右上 45° 抡到左下 225°
 const BSW_CHOP_ARC := 4           # 抡过 4 格(半圈)
@@ -975,17 +976,8 @@ func _bsw_scrape(at: Vector2, dir: Vector2) -> void:
 	ft.tween_property(sp, "modulate:a", 0.0, 0.45)
 	ft.tween_callback(sp.queue_free)
 
-## ── 006 千刃风暴的两个素材件(2026-09-07 从程序生成换成 Blender 真素材) ──
-var _sword_up: Texture2D = null
-var _sword_fly: Texture2D = null
-var _ground_slit: Texture2D = null
-const SWORD_TEX_PATH := "res://assets/sprites/vfx/eq006-sword.png"
-## 飞行姿态方向表(8 向)。★用户 2026-09-08 实拍后问「剑飞的时候是竖着的？」——
-##   第一版整段冲刺剑都是**立着平移**过去的。一把在空中平移的剑没有任何理由保持刃朝上,
-##   这与「不能凭空没有逻辑出现」是同一类问题。⇒ 立起来那一下改成蓄力, 发射瞬间转成刃朝前。
-## ★为什么是方向表: 像素风只能 90° 无损旋转, 45° 一转就糊(001 飞斩 / 004 毒牙同一条)。
-##   角度由 Blender 在渲染时转好(tools/assetgen/blender_sword.py --dirs 8), 运行时只选帧。
-const SWORD_FLY_TEX_PATH := "res://assets/sprites/vfx/eq006-sword-fly.png"
+## ── 006 千刃风暴 ── 11-29 画面整层换成 SwordStormVfx(scripts/scenes/battle/sword_storm_vfx.gd); 下面只剩判定 / 共用要的常量。
+## 旧版飞行姿态方向表的格数(8 向)。★画面已不用方向表, 但「转锋等几格」是对局口径(决定出手时机), 照旧按它算。
 const SWORD_FLY_DIRS := 8
 ## 飞行姿态表里"朝上"那一格 = 立姿的同一个朝向(90°)。转平就是从它开始逐格转过去。
 const SWORD_UP_FRAME := 2
@@ -1006,32 +998,12 @@ const SWORD_SCREEN_SQUASH := BattleCam.SIN_P
 ##   2026-11-16 镜头 51° → 40° 时 verify_rules_fingerprint 红了: 格数原来跟着屏幕压缩系数走 ⇒ 改镜头 = 改出手时机。
 ##   镜头是演出, 不许改对局结果 ⇒ 等几格用 51° 时的 0.78 钉住; 画面转到哪一帧才用 SWORD_SCREEN_SQUASH。
 const SWORD_TURN_SQUASH_SIM := 0.78
-const SLIT_TEX_PATH := "res://assets/sprites/vfx/eq006-groundslit.png"
-const GROUND_SLIT_FRAMES := 6   # 地缝裂开的帧数(tools/assetgen/blender_groundslit.py 渲)
-const SWORD_CELL := 48          # 剑贴图单元格边长(像素) —— 遮罩式"升起"要按它算
-const SWORD_TIP_ROW := 2        # 剑尖所在行(上面两行是空白余量) —— 遮罩高度不能小于它
-## ★★这两个 pixel_size 是**成对**的, 别单独调其中一个:
-##   缝是预兆、剑是正主, 预兆一旦比正主大就抢镜(0.075 那版缝长 3.1 米 vs 剑 1.7 米,
-##   实拍里七个大灰盘子把剑完全盖住)。verify_sword_storm_chain 焊着 缝长 ≤ 剑高×1.2。
-const SLIT_PIXEL_SIZE := 0.045    # 缝: 42 像素 × 0.045 = 1.89 米长
-const SWORD_PIXEL_SIZE := 0.040   # 剑: 44 像素 × 0.040 = 1.76 米高(龟立绘 2.0 米)
-const SWORD_RANK_N := 7           # 剑阵把数 = 地缝道数(预兆自带信息量: 数量与位置都是真的)
+const SWORD_RANK_N := 7           # 剑阵把数 = 召唤缝道数(预兆自带信息量: 数量与位置都是真的)
 const SWORD_RANK_GAP := 85.0      # 相邻两把的横向间距(码)
 const SWORD_SPAWN_BACK := 130.0   # 剑阵在携带者【身后】多远出生(码)
 ## 冲之前整排先往后收一步的落点。★冲刺循环的起点必须**也**用它, 两处写死同一个数
 ##   就会漂(我第一版写了两个 -175, 改一个另一个不动 ⇒ 冲刺第一帧瞬移)。
 const SWORD_BRACE_BACK := 175.0
-
-func _sword_up_tex() -> Texture2D:
-	if _sword_up == null:
-		_sword_up = load(SWORD_TEX_PATH)
-	return _sword_up
-
-func _ground_slit_tex() -> Texture2D:
-	if _ground_slit == null:
-		_ground_slit = load(SLIT_TEX_PATH)
-	return _ground_slit
-
 
 var _bsw_sword: Texture2D = null
 var _bsw_wall: Texture2D = null
@@ -1052,18 +1024,7 @@ func _bsw_scrape_tex() -> Texture2D:
 		_bsw_scrape_t = load(BSW_SCRAPE_TEX)
 	return _bsw_scrape_t
 
-func _sword_fly_tex() -> Texture2D:
-	if _sword_fly == null:
-		_sword_fly = load(SWORD_FLY_TEX_PATH)
-	return _sword_fly
-
-## 行进方向 → 飞行姿态帧下标。★量的是【屏幕投影角】不是场地角:
-##   场地 y 轴被相机俯角压掉一截, 直接拿场地角选帧, 斜着飞时剑的朝向会偏。
-##   屏幕 y 向下、场地 y 也向下 ⇒ 数学角要取负。
-func _sword_fly_frame(dir: Vector2) -> int:
-	return _screen_dir_frame(dir, SWORD_FLY_DIRS)
-
-## 场地方向 → 【屏幕投影角】的第几格。006 与 007 共用这一份, 别各抄一份
+## 场地方向 → 【屏幕投影角】的第几格。006(转锋等几格) 与 007 共用这一份, 别各抄一份
 ## (memory fb-hand-rolled-copies-drift: 手抄的副本必然落后)。
 ## ★量的是屏幕投影角不是场地角: 相机有俯角(BattleCam.PITCH_DEG), 场地 y 投到屏幕要乘 SWORD_SCREEN_SQUASH。
 ##   屏幕 y 向下、场地 y 也向下 ⇒ 数学角取负。
@@ -1093,40 +1054,14 @@ func _frame_arc(a: int, b: int) -> int:
 	var d: int = posmod(b - a, SWORD_FLY_DIRS)
 	return d if d < SWORD_FLY_DIRS / 2 else d - SWORD_FLY_DIRS
 
-## 转平的一步: t ∈ [0,1] → 沿 arc 逐格转。
-## ★★从 tween 里抽成具名函数(CLAUDE.md §3.5 海盗钩索): 无头 CI 推不动 tween,
-##   埋在 tween 里就没法验"转平到底是不是瞬间的"。演出调它, 门禁也直接调它。
-func sword_turn(spr: Sprite3D, from_f: int, arc: int, t: float) -> void:
-	if not is_instance_valid(spr):
-		return
-	spr.frame = posmod(from_f + int(round(float(arc) * clampf(t, 0.0, 1.0))), SWORD_FLY_DIRS)
+## 006 画面层。★在构造时就建好(它常驻连着 sim_stepped 推进自己的钟): 懒建的话第一次放千刃风暴才连上,
+##   会被 verify_lane_coroutine_epoch 当成「一条在途协程」数进去(它数 sim_stepped 的连接数)。
+var _storm_fx: SwordStormVfx = null
 
-## 剑"从地里长出来"的一步: 只画贴图最上 rows 行, 并把这段的【下沿钉在地面】。
-## ★★按 CLAUDE.md §3.5(海盗钩索)从 tween 里抽出来: 无头 CI 推不动 tween,
-##   逻辑埋在 tween 末尾就等于门禁永远验不到 —— 演出调它, 门禁也直接调它。
-## ★不变量: `offset.y * 2 == region_rect.size.y`。它就是"下沿钉地"这句话本身;
-##   一旦有人改回"整把剑从 y=-0.25 平移上来", 这条当场红。
-func sword_reveal(spr: Sprite3D, rows: float) -> void:
-	if not is_instance_valid(spr):
-		return
-	var hi: int = clampi(int(round(rows)), SWORD_TIP_ROW + 1, SWORD_CELL)
-	spr.region_rect = Rect2(0.0, 0.0, float(SWORD_CELL), float(hi))
-	spr.offset = Vector2(0.0, float(hi) * 0.5)
-
-## 地缝收尾: 淡出交给 tween(纯观感), **真正的 free 走 `_wait_sim` 主链**。
-## ★同上一条: 把 queue_free 埋在 tween 末尾, "有开就有合"这条就没法验。
-func _close_slits(slits: Array) -> void:
-	for sl in slits:
-		if is_instance_valid(sl):
-			var t: Tween = battle._reg_tween()
-			t.tween_interval(0.30)
-			t.tween_property(sl, "modulate:a", 0.0, 0.22)
-	await battle._wait_sim(0.62)
-	if not is_instance_valid(battle):
-		return
-	for sl2 in slits:
-		if is_instance_valid(sl2):
-			(sl2 as Node).queue_free()
+func _sword_storm_fx() -> SwordStormVfx:
+	if _storm_fx == null:
+		_storm_fx = SwordStormVfx.new(battle)
+	return _storm_fx
 
 func _eq_sword_storm(u: Dictionary, si: int) -> void:   # 千刃风暴(用户改造): 蓄力→身后召一排剑→剑阵前移穿过全体敌
 	var flat: int = [90, 140, 400][si]   # 11-29 逐件审「千刃风暴也要稍微加强」70/100 → 90/140(★3 不动)
@@ -1134,190 +1069,57 @@ func _eq_sword_storm(u: Dictionary, si: int) -> void:   # 千刃风暴(用户改
 	var t = battle._targeting._nearest_enemy(u)
 	var dir: Vector2 = (DetMath.norm((t["pos"] - u["pos"])) if t != null else Vector2.RIGHT)
 	if DetMath.vlen(dir) < 0.1: dir = Vector2.RIGHT
-	var perp: Vector2 = Vector2(-dir.y, dir.x)
-	var ang: float = -DetMath.datan2(dir.y, dir.x)
-	## ★★【锚点在施法那一刻定死】。整套演出跨 3 秒, 而携带者这期间是在走路的:
-	##   原来每一段都现读 `u["pos"]`, 于是地缝开在 A 点、0.45 秒后剑从 B 点冒出来
-	##   —— 实测差 1.19 米(≈50 码), **剑根本不是从我裂开的那道缝里出来的**。
-	##   这正是"不能凭空出现"要防的那件事: 因和果对不上位置, 因果链就断了。
-	##   (verify_sword_storm_chain 的第 ② 条就是逐把量这个距离, 阈值 0.06 米。)
+	## ★★【锚点在施法那一刻定死】: 整套演出跨 3 秒而携带者在走路, 召唤缝开在哪、剑就从哪出来(因果链, 用户 09-07「你不能凭空没有逻辑出现」)。
 	var anchor: Vector2 = u["pos"]
 	battle._anticipate(u); battle._shake(battle.JUICE_SHAKE_HEAVY)
-	## ★★★蓄力 = 【地面在剑的出生点上裂开 7 道口子】(2026-09-07 用户:「你不能凭空没有逻辑出现」)
-	##   改造前两版都错: 原版是 `_make_fire_glow_tex()` 的纯软球(模糊灰云),
-	##   我第一次改成一颗八向星 —— 用户直接指出**没解决问题**: 星和球一样是"通用闪光",
-	##   既不说明技能要干什么, 自己也照样是凭空出现的。
-	##   ⇒ 要的是【因果链】: 地面裂开 → 剑从缝里升起来 → 剑阵前推。
-	##     缝的位置与数量**就是**剑阵的位置与数量 ⇒ 预兆自带信息量(对手能读出"会被扫到哪")。
+	## ★★画面 11-29 整层换成 SwordStormVfx(用户 11-28「特效比较生硬…需要重做。强度挺适合的，不需要动」):
+	##   分层见 docs/studies/20261129-千刃风暴-分层设计表.md。下面的等待 / 判定与重做前逐行相同, 只是把建节点换成调画面层。
+	var fx := _sword_storm_fx()
 	var n := SWORD_RANK_N
-	var slits: Array = []
-	for k in range(n):
-		var soff: float = (float(k) - float(n - 1) / 2.0) * SWORD_RANK_GAP
-		var sl := Sprite3D.new()
-		sl.texture = _ground_slit_tex()
-		sl.hframes = GROUND_SLIT_FRAMES
-		sl.frame = 0
-		sl.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-		sl.axis = Vector3.AXIS_Y          # 贴地
-		sl.no_depth_test = true           # 恒画在地板之上(同 _splash_ring_bold)
-		sl.render_priority = 5
-		sl.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		sl.shaded = false; sl.transparent = true
-		## ★★缝的世界长度必须≈剑高, 不能比剑还大。0.075 那版单元格 3.6 米、缝长 3.1 米,
-		##   而剑只有 1.7 米 —— **预兆比正主还大一倍**, 实拍里七个大灰盘子把剑完全盖过去。
-		##   0.045 ⇒ 缝长 42px × 0.045 = 1.89 米, 与剑高 1.76 米配对。
-		sl.pixel_size = SLIT_PIXEL_SIZE
-		## 缝【沿剑的行进方向】开 —— 剑从缝里冲出来, 缝当然顺着它冲的方向。
-		sl.rotation = Vector3(0.0, ang, 0.0)
-		sl.position = battle._world_pos(anchor - dir * SWORD_SPAWN_BACK + perp * soff, 0.06)
-		battle._world.add_child(sl)
-		slits.append(sl)
-		var slr := sl
-		var slt: Tween = battle._reg_tween()
-		## 逐帧"裂开", 错峰 0.03 秒 —— 与后面剑的错峰同一个节奏
-		slt.tween_method(func(f: float) -> void:
-			if not is_instance_valid(slr):
-				return
-			slr.frame = clampi(int(f), 0, GROUND_SLIT_FRAMES - 1),
-			0.0, float(GROUND_SLIT_FRAMES), 0.40)
+	var run: Dictionary = fx.begin(u, anchor, dir, n, SWORD_RANK_GAP, SWORD_SPAWN_BACK, SWORD_BRACE_BACK, SWORD_FLY_H)   # 召唤线 + 7 道召唤缝(= 剑的位置与数量)
 	await battle._wait_sim(0.45, u)
 	if not is_instance_valid(battle): return   ## ★await 期间战斗可能已结束(场景 free), 回来必须重新确认
 	if not u.get("alive", false): return
-	var swords: Array = []
-	for k in range(n):   # 从每道地缝里【长出来】一把剑: 剑尖先冒头, 逐步露出整把
-		var off: float = (float(k) - float(n - 1) / 2.0) * SWORD_RANK_GAP
-		var sp := Sprite3D.new()
-		## ★★剑【立起来】, 不再贴地(2026-09-07 实拍 48 帧后改)。
-		##   贴地(`axis = AXIS_Y`)那版在俯角 51° 的相机下被压掉 37%, 七把剑读成七条斜杠;
-		##   而且四方向表的剑尖**四个方向全被画布平切**(逐行量: 刃恒宽 6px 直到护手)。
-		##   立起来之后正对相机 ⇒ 方向由"剑阵往哪推"表达, 贴图只要一帧, 也不再需要方向表。
-		##   (见 tools/assetgen/blender_sword.py 头注)
-		sp.texture = _sword_up_tex()
-		sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED   # 与全项目单位立绘同一套
-		sp.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		sp.shaded = false; sp.transparent = true; sp.pixel_size = SWORD_PIXEL_SIZE
-		## ★★"从地里升起来"用【遮罩】不用位移, 也不用缩放:
-		##   `region_rect` 只画贴图最上 h 行, `offset = h/2` 把这段的**下沿钉在地面**。
-		##   于是剑尖高度 = (h - 剑尖行) × pixel_size, h 从 3 涨到 48 就是剑从地里顶出来。
-		##   为什么不位移: 展示台没有地板遮挡, 埋在地下的部分照样画得出来 ⇒ 看着是"整把剑往上飘"。
-		##   为什么不缩放: 像素风只能整数倍缩放, 非整数缩放会把像素网格打烂(001/004 同一条)。
-		sp.region_enabled = true
-		sword_reveal(sp, float(SWORD_TIP_ROW + 1))          # 出生: 只露剑尖
-		sp.position = battle._world_pos(anchor - dir * SWORD_SPAWN_BACK + perp * off, 0.0)
-		sp.modulate = Color(0.85, 0.9, 1.0, 1.0)
-		battle._world.add_child(sp)
-		## ★捕获 weakref 不捕获剑节点(2026-10-04 tween 捕获台账那轮)。时停里携带者的这条协程照走,
-		##   而这条 tween 若建在时停之前就被定格 ⇒ 剑飞完被释放了它还没放完, 时停一解除它接着跑,
-		##   Godot 在调用 lambda 之前就报「Lambda capture ... freed」。门禁: verify_tween_capture_lane。
-		var st: Tween = battle._reg_tween()
-		var spr0w: WeakRef = weakref(sp)
-		st.tween_interval(float(k) * 0.03)   # 错峰: 从中间往两边依次顶出来
-		st.tween_method(func(h: float) -> void:
-			var s0 = spr0w.get_ref()
-			if is_instance_valid(s0):
-				sword_reveal(s0, h),
-			float(SWORD_TIP_ROW + 1), float(SWORD_CELL), 0.30)
-		swords.append(sp)
-	_close_slits(slits)   # 缝在剑升起来之后合上 —— 有开就要有合, 不能一直裂着
+	fx.rise(run)   # 剑从缝里长出来
 	await battle._wait_sim(0.42, u)   # 等一排剑生成完
-	if not is_instance_valid(battle): return   ## ★await 期间战斗可能已结束(场景 free), 回来必须重新确认
+	if not is_instance_valid(battle): return
 	if not u.get("alive", false): return
-	## ★★"预备"改成【整排往后收一步再冲】 —— 位移, 不是缩放。
-	##   改造前是 tween `rotation:y` 转向(自由旋转打烂像素网格), 我上一版换成 scale 弹一下,
-	##   1.18 倍**同样是非整数缩放**, 同一条禁忌只是换了个属性。
-	##   往后收一步既是纯平移(像素安全), 本身也有因果: 冲之前先蓄一下。
-	for bi in range(swords.size()):
-		var spr = swords[bi]
-		if is_instance_valid(spr):
-			var boff: float = (float(bi) - float(n - 1) / 2.0) * SWORD_RANK_GAP
-			var tw2: Tween = battle._reg_tween()
-			tw2.tween_property(spr, "position",
-				battle._world_pos(anchor - dir * SWORD_BRACE_BACK + perp * boff, 0.0), 0.16
-				).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	fx.brace(run)   # 整排往后收一步、往后仰(蓄势)
 	await battle._wait_sim(0.34, u)
-	if not is_instance_valid(battle): return   ## ★await 期间战斗可能已结束(场景 free), 回来必须重新确认
+	if not is_instance_valid(battle): return
 	if not u.get("alive", false): return
-	## ★★【转平 = 发射】(2026-09-08 用户拍板)。用户看完上一版实拍问「剑飞的时候是竖着的？」
-	##   —— 是的, 整段冲刺剑都立着平移。一把在空中平移的剑没有任何理由保持刃朝上。
-	##   ⇒ 立起来那一下变成蓄力, 这里**唰地转成刃朝前**并抬到胸高, 然后才射出去。
-	##   转向靠【选帧】不靠转 node: 像素风 45° 旋转会把网格打烂(001/004 同一条)。
-	var fly_frame: int = _sword_fly_frame(dir)
-	## ★★【逐格转, 不是一帧跳过去】(2026-09-08 用户第二问:「怎么转，你是瞬间吗」)。
-	##   第一版这里是 `sf.frame = fly_frame` 一次赋值 —— 立姿 90° 到水平 0° 一帧跳完。
-	##   而方向表里**本来就有 45° 那一格**, 白跳的。现在从"朝上"那格出发逐格转到目标格。
-	var arc: int = _frame_arc(SWORD_UP_FRAME, fly_frame)
-	## 等几格是对局口径(SWORD_TURN_SQUASH_SIM 钉死), 画面在这几格里从立姿转到 fly_frame(跟镜头)。
+	## 转锋 = 发射前的停顿。★等几格是对局口径(SWORD_TURN_SQUASH_SIM 钉死, 不跟镜头), 每格 SWORD_TURN_STEP 游戏秒、
+	##   最后再停一格; 逐格等而不是合成一次等(每次 _wait_sim 各自取整到 sim 步, 合起来会差一步 = 改出手时机)。
 	var turn_steps: int = absi(_frame_arc(SWORD_UP_FRAME, _screen_dir_frame(dir, SWORD_FLY_DIRS, SWORD_TURN_SQUASH_SIM)))
-	## 出生高度: 立姿是"下沿钉地"(offset=半格), 飞行姿态以自身为中心 ⇒
-	## 换算过来中心要在半格高, 才不会在换装那一瞬间往下掉半把剑。
-	var swap_h: float = float(SWORD_CELL) * SWORD_PIXEL_SIZE * 0.5
-	for spr3 in swords:
-		if is_instance_valid(spr3):
-			var sf: Sprite3D = spr3
-			sf.texture = _sword_fly_tex()
-			sf.region_enabled = false        # 结束"从地里长出来"的遮罩, 回到整张贴图
-			sf.frame = 0                     # ★改 hframes 前先归零: setter 会拿新乘积校验当前 frame
-			sf.hframes = SWORD_FLY_DIRS
-			sf.vframes = 1
-			sf.offset = Vector2.ZERO         # 飞行姿态以自身为中心, 不再把下沿钉地
-			sf.position.y = swap_h           # 同上: 抵掉 offset 变化, 视觉上原地不动
-			sword_turn(sf, SWORD_UP_FRAME, arc, 0.0)   # 起手 = 立姿那一格, 与上一拍无缝
-			var lt: Tween = battle._reg_tween()
-			lt.tween_property(sf, "position:y", SWORD_FLY_H,
-				SWORD_TURN_STEP * float(maxi(1, turn_steps))
-				).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	## 逐格转, **走游戏时钟**(见 SWORD_TURN_STEP 头注)。第 0 格上面已经摆好了。
-	for step in range(1, turn_steps + 1):
+	fx.turn(run, SWORD_TURN_STEP * float(turn_steps + 1))   # 后仰 → 甩成刃朝前、抬到胸高
+	for _step in range(1, turn_steps + 1):
 		await battle._wait_sim(SWORD_TURN_STEP, u)
 		if not is_instance_valid(battle): return
 		if not u.get("alive", false): return
-		for spr4 in swords:
-			if is_instance_valid(spr4):
-				sword_turn(spr4, SWORD_UP_FRAME, arc, float(step) / float(maxi(1, turn_steps)))
-	## 对局格数是 0 而画面要转(两个系数恰好落在相邻两格)时, 也得落到目标帧
-	for spr5 in swords:
-		if is_instance_valid(spr5):
-			sword_turn(spr5, SWORD_UP_FRAME, arc, 1.0)
-	await battle._wait_sim(SWORD_TURN_STEP, u)   # 转到位再停一格, 让"刃朝前"这一下看得见
+	await battle._wait_sim(SWORD_TURN_STEP, u)   # 转到位再停一格
 	if not is_instance_valid(battle): return
 	if not u.get("alive", false): return
 	battle._shake(battle.JUICE_SHAKE_HEAVY)
 	var reach := 1050.0
 	var traveled := 0.0
 	var hit: Array = []
-	## ★起点跟着上面"往后收一步"走, 不能还写 -SWORD_SPAWN_BACK —— 否则冲刺第一帧会瞬移回去一格。
+	## ★起点跟着"往后收一步"走(SWORD_BRACE_BACK), 不能写 -SWORD_SPAWN_BACK —— 否则冲刺第一帧会瞬移回去一格。
 	var start_along := -SWORD_BRACE_BACK
+	fx.launch(run)   # 发射闪 + 冲击环 + 拖尾 / 残影 + 前沿带
 	while is_instance_valid(battle) and traveled < reach and is_instance_valid(self):
 		await battle._dl_sys.lane_step()
 		if not is_instance_valid(battle): return   ## ★await 期间战斗可能已结束(场景 queue_free), 回来必须重新确认
 		if battle._timestop.holds(u): continue   # 时停: 被定格的单位这一步不推进(携带者照常; 顿帧行为不变)
 		traveled += 650.0 * battle._frame_sim_dt   # 剑速(用户:慢点)
 		var front_along: float = start_along + traveled
-		for i in range(swords.size()):
-			var sp = swords[i]
-			if is_instance_valid(sp):
-				var off2: float = (float(i) - float(n - 1) / 2.0) * SWORD_RANK_GAP
-				sp.position = battle._world_pos(anchor + dir * front_along + perp * off2, SWORD_FLY_H)
-				## ★最终朝向【不留在 tween 里】: 冲刺每帧钉一次。
-				##   转平的过程是 tween 演的, 但"飞的时候刃朝前"这个**结果**不该依赖它跑完
-				##   (tween 被打断 ⇒ 剑朝上飞 = 用户 2026-09-08 报的那个问题)。
-				## ⚠ 这一行**没有断言单独守着**: 变异掉它, 转平的 tween 也会落到同一格 ⇒ 门禁不红。
-				##   已在 verify_sword_storm_chain 头注按"显式登记缺口"记在案。
-				(sp as Sprite3D).frame = fly_frame
+		fx.front(run, front_along)   # 剑排中心钉在判定前沿上
 		for o in battle._targeting._enemies_of(u):
 			if battle._arr_has_unit(hit, o) or not o.get("alive", false): continue
 			if DetMath.dot((o["pos"] - anchor), dir) <= front_along:
 				hit.append(o)
 				battle._damage._apply_damage_from(u, o, battle._resolve_dmg(u, u["atk"] * sc + float(flat), o, false), Color("#dfe8ff"), 0.0, false, true)
-				## ★命中反馈从"白圆环"换成【钢碰壳的火花】(2026-09-07)。
-				##   圆环是我记过的通病之一("无含义圆环与白球"): 一把立着的剑扫过去,
-				##   地上凭空冒一个圈说明不了任何事; 火花才是这件事本身的结果。
-				battle._vfx._hit_spark(o)
-	for sp2 in swords:
-		if is_instance_valid(sp2):
-			var ft = battle._reg_tween()
-			ft.tween_property(sp2, "modulate:a", 0.0, 0.14)
-			ft.tween_callback(sp2.queue_free)
+				fx.hit(run, o)   # 斩光 + 亮核 + 钢屑, 就在结算这一步(画面命中 = 结算命中)
+	fx.finish(run)   # 收势: 照原速再滑 0.3 秒淡掉
 
 # ---- 暴君之牙p2eq_004 主动: 剧毒獠牙(参考LoL蛇女Cassiopeia E「双生毒牙」·用户2026-07-19) ----
 func _eq_tyrantfang_tick(u: Dictionary, si: int) -> void:   # 每6秒(经_EQ_CUSTOM_IV)射毒牙: 魔法伤 60/120/250 + 1/1.5/2.5×ATK + 回复100%造成伤害(11-29 逐件审; 07-23 是 1/1.8/4×ATK)

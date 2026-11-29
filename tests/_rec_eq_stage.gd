@@ -60,6 +60,17 @@ static func cases() -> Dictionary:
 		## 141 长戟(11-28 逐件审看特效): 小龟近战, 三个靶子扇形站在前方 ⇒ 每次横扫都能扫到
 		"halberd": [[_u("basic", "left", Vector2(-120, 0), {"equips": _eq([141], 3), "hp": 8000.0, "killable": false})] + _ring_dummies(Vector2(-120, 0), [Vector2(90, -60), Vector2(110, 0), Vector2(90, 60)]), 10.0],
 		"blunderbuss": [[_me(Vector2(-200, 0), _eq([53], 3), {"hold": true})] + _dummies(250, 3), 18.0],
+		## 022 燃烧瓶【真火】(11-29 画面重做, 配 REC_ZOOM=2): 携带者站住, 第 8 秒扔第一瓶; 一只靶子在 260 码外 ⇒ 看真火挂上 → 烧 5 秒 → 熄
+		"fire022": [[_me(Vector2(-200, 0), _eq([22], 3), {"hold": true})] + _ring_dummies(Vector2(-200, 0), [Vector2(260, 0)]), 14.5],
+		## 032 骨哨【尸爆】(11-29 画面重做, 配 REC_ZOOM=1.4): 一星骷髅活 13 秒到点自爆(半径 200 码); 三只靶子围在它要打的那只附近, 第四只站在 330 码外(圈外不挨)
+		"skel032": [[_me(Vector2(-260, 0), _eq([32], 1), {"hold": true})] + _ring_dummies(Vector2(-60, 0), [Vector2(0, 0), Vector2(90, -110), Vector2(90, 110), Vector2(330, 0)]), 15.5],
+		## 006 千刃风暴(11-29 画面重做, 配 REC_ZOOM=1.4): 携带者站住(每 7 秒一排剑); 四个靶子前后左右错开站, 看剑排扫过每一个、横向不在剑线上的也挨
+		"storm006": [[_me(Vector2(-200, 0), _eq([6], 3), {"hold": true})] + _ring_dummies(Vector2(-200, 0), [Vector2(150, 0), Vector2(260, -150), Vector2(360, 130), Vector2(470, -40)]), 16.0],
+		## 006 其他方向(11-29 用户「006 其他角度的考虑了吗」): 往左 / 往上 / 往下 / 斜着, 各放一次(第 7 秒)
+		"storm006_left": [[_me(Vector2(200, 0), _eq([6], 3), {"hold": true})] + _ring_dummies(Vector2(200, 0), [Vector2(-150, 0), Vector2(-260, 150), Vector2(-360, -130), Vector2(-470, 40)]), 12.0],
+		"storm006_up": [[_me(Vector2(-40, 260), _eq([6], 3), {"hold": true})] + _ring_dummies(Vector2(-40, 260), [Vector2(0, -150), Vector2(150, -250), Vector2(-130, -330), Vector2(60, -470)]), 12.0],
+		"storm006_down": [[_me(Vector2(40, -260), _eq([6], 3), {"hold": true})] + _ring_dummies(Vector2(40, -260), [Vector2(0, 150), Vector2(-150, 250), Vector2(130, 330), Vector2(-60, 470)]), 12.0],
+		"storm006_diag": [[_me(Vector2(-300, 220), _eq([6], 3), {"hold": true})] + _ring_dummies(Vector2(-300, 220), [Vector2(130, -90), Vector2(220, -200), Vector2(330, -150), Vector2(380, -330)]), 12.0],
 		## 010 激光长刃(11-27 重做): 携带者站住(2 星, 近战扇形半径 = 射程 + 250 码); 三个靶子都在扇形里 ⇒ 一刀扫过三个人, 不追加直线斩
 		"laser_multi": [[_me(Vector2(-160, 0), _eq([10], 2), {"hold": true})] + _ring_dummies(Vector2(-160, 0), [Vector2(170, -110), Vector2(220, 0), Vector2(170, 110)]), 6.0],
 		## 只放一个靶子 ⇒ 扇形斩只中一人 ⇒ 追加直线斩(光带波前推过去)

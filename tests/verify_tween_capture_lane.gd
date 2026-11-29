@@ -11,7 +11,7 @@ extends Node
 ##       - 顿帧: `_step_sim_tweens` 照走, 而 `_pending_shots` / `_wait_sim` 不走
 ##         ⇒ tween 跑在延时回调前面 ⇒ tween 链先把节点释放了, 延时回调才来取它。(场景②: 财宝风暴)
 ##       - 时停: 时停前建的 tween 被定格, 而携带者的协程照走
-##         ⇒ 协程先把节点释放了, 时停一解除定格的 tween 接着跑。(场景③: 千刃风暴)
+##         ⇒ 协程先把节点释放了, 时停一解除定格的 tween 接着跑。(场景③: 千刃风暴; 11-29 起它的画面不挂 tween, ③ 改守「时停里照样走完、零报错」)
 ##
 ## ★判据量【引擎真的报了几条】(Logger·Godot 4.5+), 不数我插的标记。
 ##   「Lambda capture ... freed」是引擎在**调用 lambda 之前**打的, lambda 体里的
@@ -229,45 +229,43 @@ func _t_chest_hitstop() -> void:
 	_tap_off(tap, "顿帧·财宝风暴")
 
 
-# ──────────────── ③ 时停: 千刃风暴「剑长出来」的 tween 被定格, 携带者的协程先把剑飞完释放 ────────────────
+# ──────────────── ③ 时停: 千刃风暴 —— 携带者的协程照走, 画面层跟着携带者的钟走 ────────────────
+## 11-29 起 006 的画面整层换成 SwordStormVfx: **不再挂 tween**, 每个 sim 步按「游戏钟增量 + 时停里携带者那一份」推进
+##   (与判定的 `_wait_sim(秒, 携带者)` 同一口径)。原来「定格的 tween 解冻后接着跑、捕获物已被释放」那个局面不再存在,
+##   这一场改守: 时停里携带者放的剑照样长出来 → 飞完 → 收掉, 全程引擎零报错; 解冻后也不再有人去碰已释放的剑。
 func _t_sword_timestop() -> void:
-	print("--- ③ 时停: 千刃风暴(携带者协程照走, 定格的 tween 解冻后接着跑) ---")
+	print("--- ③ 时停: 千刃风暴(携带者的协程与画面层照走, 剑飞完收掉) ---")
 	_reset_field()
 	var sw: Dictionary = _mk("basic", "left", Vector2(-420, 0))
 	_mk("basic", "right", Vector2(150, 0))
-	var sword_tex := "res://assets/sprites/equip_vfx/sword_up.png"
+	var sword_tex: String = SwordStormVfx.TD + "sword.png"
 	var tap := _tap_on()
 	_s._equip_sys._eq_sword_storm(sw, 1)
-	## 等剑冒出来(地缝 0.45 秒之后)
+	## 等剑冒出来(召唤缝 0.45 秒之后)
 	var swords: Array = []
 	var guard := 0
 	while swords.is_empty() and guard < 120:
 		await _steps(1)
 		guard += 1
 		for c in _s._world.get_children():
-			if c is Sprite3D and not c.is_queued_for_deletion() and (c as Sprite3D).region_enabled \
-					and (c as Sprite3D).texture != null and (c as Sprite3D).texture == _s._equip_sys._sword_up_tex():
+			if c is Sprite3D and not c.is_queued_for_deletion() and (c as Sprite3D).region_enabled 					and (c as Sprite3D).texture != null and str((c as Sprite3D).texture.resource_path) == sword_tex:
 				swords.append(c)
 	_ok("★分母: 剑冒出来了(%d 把, 第 %d 步)" % [swords.size(), guard], swords.size() >= 3)
-	## 剑刚冒头 = 「长出来」那条 tween 刚建好 ⇒ 此刻开时停, 它就被定格
+	## 剑刚冒头就开时停: 携带者是唯一能动的人
 	_s._timestop._ts_charge_casters = [sw]
 	_s._timestop._ts_maxstar = 3
 	_s._timestop._ts_fire()
-	var frozen_n: int = _s._timestop._ts_frozen_tweens.size()
-	_ok("★分母: 时停真的开了(携带者 %d 个), 定格了 %d 条 tween" % [_s._timestop._ts_active.size(), frozen_n],
-		_s._timestop._ts_active.size() == 1 and frozen_n >= swords.size())
-	## 时停里推 5 秒: 携带者的协程 蓄力→转平→飞完→淡出释放
+	_ok("★分母: 时停真的开了(携带者 %d 个)" % _s._timestop._ts_active.size(), _s._timestop._ts_active.size() == 1)
+	var t_frozen: float = float(_s._t)
+	## 时停里推 5 秒: 携带者的协程 出剑→后撤→转锋→飞完; 画面层按携带者的钟走完收势、释放
 	await _steps(int(5.0 / _s.SIM_DT), false, true)
 	var freed := 0
 	for x in swords:
 		if not is_instance_valid(x):
 			freed += 1
-	var still := 0
-	for tw in _s._timestop._ts_frozen_tweens:
-		if tw != null and tw.is_valid():
-			still += 1
-	_ok("★分母: 剑已被携带者协程释放(%d/%d), 而定格的 tween 还有 %d 条没放完 —— 「捕获物先释放」真的形成" % [freed, swords.size(), still],
-		freed == swords.size() and still >= 1)
+	_ok("★分母: 时停期间游戏钟确实没走(%.3f → %.3f)" % [t_frozen, float(_s._t)], absf(float(_s._t) - t_frozen) < 1.0e-6)
+	_ok("时停里携带者的剑照样飞完并收掉(%d/%d) —— 画面钟跟携带者走, 不跟定格的世界" % [freed, swords.size()],
+		freed == swords.size())
 	_s._timestop._end_timestop()
-	await _steps(int(1.0 / _s.SIM_DT))                  # 解冻: 定格的 tween 接着跑完
+	await _steps(int(1.0 / _s.SIM_DT))                  # 解冻后再推 1 秒: 不许有人再碰已释放的剑
 	_tap_off(tap, "时停·千刃风暴")
