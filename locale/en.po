@@ -6533,8 +6533,8 @@ msgstr "+50/70/100 Health · +10/22/40 MR"
 msgid "+攻10/20/36·+破甲3/7/11·+法穿3/7/11"
 msgstr "+10/20/36 Attack · +3/7/11 Armor Pen · +3/7/11 Magic Pen"
 
-msgid "+攻25/62/140·+破甲6/13/22·+生命120/300/700·+移速5/9/14"
-msgstr "+25/62/140 Attack · +6/13/22 Armor Pen · +120/300/700 Health · +5/9/14 Move Speed"
+msgid "+生命200/450/1000·+护甲15/28/50·+魔抗15/28/50·+治疗与护盾8/12/20%"
+msgstr "+200/450/1000 Health · +15/28/50 Armor · +15/28/50 Magic Resist · +8/12/20% Heal & Shield Power"
 
 msgid "+生命250"
 msgstr "+250 Health"

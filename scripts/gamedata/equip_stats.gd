@@ -289,6 +289,6 @@ const STATS := {
 	# 就这两项, 所以原来的 atk/_lifestealPct 一并换掉(不是加在它们之上)。
 	"p2eq_092": [{"hp": 50, "mr": 10}, {"hp": 70, "mr": 22}, {"hp": 100, "mr": 40}],   # 遗物 · 2费 · 毒蛾
 	"p2eq_093": [{"atk": 10, "armorPen": 3, "magicPen": 3}, {"atk": 20, "armorPen": 7, "magicPen": 7}, {"atk": 36, "armorPen": 11, "magicPen": 11}],   # 遗物 · 2费 · 香火石
-	"p2eq_094": [{"atk": 25, "armorPen": 6, "hp": 120, "_mspdPct": 5}, {"atk": 62, "armorPen": 13, "hp": 300, "_mspdPct": 9}, {"atk": 140, "armorPen": 22, "hp": 700, "_mspdPct": 14}],   # 遗物 · 4费 · 墓碑
+	"p2eq_094": [{"hp": 200, "def": 15, "mr": 15, "shieldHealPct": 8}, {"hp": 450, "def": 28, "mr": 28, "shieldHealPct": 12}, {"hp": 1000, "def": 50, "mr": 50, "shieldHealPct": 20}],   # 遗物 · 4费 · 墓碑(11-29 用户「属性定位不对」→ 辅助位坦克: 原 攻25/62/140·破甲6/13/22·生命120/300/700·移速5/9/14)
 	"p2eq_095": [{"hp": 250}, {"hp": 250}, {"hp": 250}],   # 圣光护盾(盾羁绊3档赠送·不占容量·三星同值: 它不参与合成)
 }

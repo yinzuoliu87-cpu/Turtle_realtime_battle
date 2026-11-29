@@ -283,10 +283,12 @@ func _t_stats() -> void:
 	var b: Array = _s.EquipStats.STATS.get("p2eq_094", [])
 	_ok("094 三星分母", b.size() == 3, "N=%d" % b.size())
 	if b.size() == 3:
-		_ok("094 攻击 25/62/140", float(b[0].get("atk", 0)) == 25.0 and float(b[1].get("atk", 0)) == 62.0 and float(b[2].get("atk", 0)) == 140.0)
-		_ok("094 破甲 6/13/22", float(b[0].get("armorPen", 0)) == 6.0 and float(b[1].get("armorPen", 0)) == 13.0 and float(b[2].get("armorPen", 0)) == 22.0)
-		_ok("094 生命 120/300/700", float(b[0].get("hp", 0)) == 120.0 and float(b[1].get("hp", 0)) == 300.0 and float(b[2].get("hp", 0)) == 700.0)
-		_ok("094 移速 5/9/14", float(b[0].get("_mspdPct", 0)) == 5.0 and float(b[1].get("_mspdPct", 0)) == 9.0 and float(b[2].get("_mspdPct", 0)) == 14.0)
+		## 11-29 用户「属性定位不对」→ 辅助位坦克
+		_ok("094 生命 200/450/1000", float(b[0].get("hp", 0)) == 200.0 and float(b[1].get("hp", 0)) == 450.0 and float(b[2].get("hp", 0)) == 1000.0)
+		_ok("094 护甲 15/28/50", float(b[0].get("def", 0)) == 15.0 and float(b[1].get("def", 0)) == 28.0 and float(b[2].get("def", 0)) == 50.0)
+		_ok("094 魔抗 15/28/50", float(b[0].get("mr", 0)) == 15.0 and float(b[1].get("mr", 0)) == 28.0 and float(b[2].get("mr", 0)) == 50.0)
+		_ok("094 治疗与护盾 8/12/20%", float(b[0].get("shieldHealPct", 0)) == 8.0 and float(b[1].get("shieldHealPct", 0)) == 12.0 and float(b[2].get("shieldHealPct", 0)) == 20.0)
+		_ok("094 不再给攻击 / 破甲 / 移速", not b[0].has("atk") and not b[0].has("armorPen") and not b[0].has("_mspdPct"))
 
 
 # ═════════════════════════════════════════════════════════════
