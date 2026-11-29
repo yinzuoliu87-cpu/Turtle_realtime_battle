@@ -22,12 +22,12 @@ const DEEP := Color(0.078, 0.376, 0.722)   # #1460B8 深海
 const DARK := Color(0.024, 0.07, 0.12)     # #06121F 压暗
 const GRAV := 14.0          # 粒子重力(米/秒²)
 const RING_CREST := 0.92    # (门禁读)
-const RING_BITS := 48       # ② 落点潮圈白沫团数
-const CREST_N := 24         # ㉓ 砸地浪头段数
-const SLAM_DROPS := 40      # ㉗ 砸地水珠
-const SLAM_CHUNKS := 25     # ㉔ 砸地水块
-const SLAM_SHARDS := 30     # ㉕ 砸地白沫碎
-const STORM_N := 28         # ④b 预警圈里的雷云团数(圈半径 12 米, 每团宽 3~4 米)
+const RING_BITS := 32       # ② 落点潮圈白沫团数(11-29 直播体积: 48 → 32, 水墙环本身已是一整圈)
+const CREST_N := 16         # ㉓ 砸地浪头段数(11-29 直播体积: 24 → 16)
+const SLAM_DROPS := 20      # ㉗ 砸地水珠(11-29 直播体积: 40 → 20)
+const SLAM_CHUNKS := 14     # ㉔ 砸地水块(11-29 直播体积: 25 → 14)
+const SLAM_SHARDS := 16     # ㉕ 砸地白沫碎(11-29 直播体积: 30 → 16)
+const STORM_N := 20         # ④b 预警圈里的雷云团数(圈半径 12 米, 每团宽 3~4 米)
 const ARC := Color(0.424, 0.91, 1.0)   # #6CE8FF 电弧青
 
 var battle
@@ -164,9 +164,14 @@ func _col(n, c: Color, a: float) -> void:
 		return
 	var g := n as GeometryInstance3D
 	if g.material_override is StandardMaterial3D:
-		(g.material_override as StandardMaterial3D).albedo_color = Color(c.r, c.g, c.b, clampf(a, 0.0, 1.0))
+		(g.material_override as StandardMaterial3D).albedo_color = Color(c.r, c.g, c.b, _qa(a))
 	elif n is Sprite3D:
-		(n as Sprite3D).modulate = Color(c.r, c.g, c.b, clampf(a, 0.0, 1.0))
+		(n as Sprite3D).modulate = Color(c.r, c.g, c.b, _qa(a))
+
+
+## 透明度按 1/16 台阶(直播: 录流器颜色变了就发一次, 连续渐变 = 每 2 步每个节点发一次; 台阶肉眼看不出)
+static func _qa(a: float) -> float:
+	return roundf(clampf(a, 0.0, 1.0) * 16.0) / 16.0
 
 
 func _free(n) -> void:
@@ -340,7 +345,7 @@ func slam(c: Vector2, r_px: float) -> void:
 		var pm: Vector2 = c + Vector2(cos(a2), sin(a2)) * r_px * _rr(0.1, 0.6)
 		_add("mist", _spr(OD + "smoke.png", _wp(pm, 0.4), _rr(1.6, 2.6), false, false, FOAM),
 			{"life": _rr(3.0, 4.0), "p0": _wp(pm, 0.4), "vy": _rr(0.3, 0.6), "dl": 0.15})
-	for i in range(20):
+	for i in range(6):
 		var a3: float = _rng.randf() * TAU
 		var pb: Vector2 = c + Vector2(cos(a3), sin(a3)) * r_px * _rr(0.05, 0.5)
 		_add("bubble", _spr(TD + "drop.png", _wp(pb, 0.1), _rr(0.12, 0.24), false, false, FOAM),
@@ -360,7 +365,7 @@ func slam(c: Vector2, r_px: float) -> void:
 func _hit_set(p: Vector2, k: float) -> void:
 	_flash(_wp(p, 1.0), 1.6 * k, 0.15)
 	_add("splash", _spr(TD + "hd_splash.png", _wp(p, 0.0), 2.4 * k, false, false, Color.WHITE, 6, true), {"life": 0.4, "hit": true})
-	_burst("hitdrop", TD + "drop.png", 1, _wp(p, 0.9), int(round(12.0 * k)), Vector2(0.14, 0.24), Vector2(1.5, 4.0), Vector2(2.0, 5.0), Vector2(0.4, 0.7), FOAM)
+	_burst("hitdrop", TD + "drop.png", 1, _wp(p, 0.9), int(round(4.0 * k)), Vector2(0.14, 0.24), Vector2(1.5, 4.0), Vector2(2.0, 5.0), Vector2(0.4, 0.7), FOAM)
 	_foam_burst(p, 6, 0.3, 1.2 * k, 0.4)
 
 
@@ -445,9 +450,9 @@ func _tick_runs(t: float, dt: float = 0.0) -> void:
 					_col(w, SEA, 0.75 * k0)
 				else:
 					_col(w, FOAM, (0.2 + 0.4 * q) * k0)
-		## ② 白沫团: 从里铺到判定边, 绕圈转
+		## ② 白沫团: 0.2 秒从里铺到判定边, 之后停在圈上只翻帧(11-29 直播体积: 原来一直绕圈转, 48 团每步都在发变换)
 		var rr: float = EqArcaneBatch.PESTLE_RADIUS * (0.5 + 0.5 * ke)
-		var spin: float = el * (0.15 + 0.35 * q)
+		var spin: float = 0.0
 		var bits: Array = nd.get("ring_bits", [])
 		for bi in range(bits.size()):
 			var bs = bits[bi]
@@ -456,8 +461,8 @@ func _tick_runs(t: float, dt: float = 0.0) -> void:
 			var ab: float = TAU * float(bi) / float(bits.size()) + spin
 			(bs as Sprite3D).position = _wp(up + Vector2(cos(ab), sin(ab)) * rr, 0.05)
 			(bs as Sprite3D).rotation.y = -ab + PI * 0.5
-			(bs as Sprite3D).frame = (int(el * (6.0 + 8.0 * q)) + bi) % 4
-			_col(bs, Color.WHITE, (0.5 + 0.5 * q) * k0)
+			(bs as Sprite3D).frame = (int(el * (4.0 + 4.0 * q)) + bi) % 4
+			_col(bs, Color.WHITE, _qa((0.5 + 0.5 * q) * k0))
 		## ③ 漩涡 · 压暗底
 		var w2 = nd.get("whirl")
 		if w2 != null and is_instance_valid(w2):
@@ -475,20 +480,19 @@ func _tick_runs(t: float, dt: float = 0.0) -> void:
 			if fs == null or not is_instance_valid(fs):
 				continue
 			var pr: Array = fpar[fi]
-			var af: float = float(pr[1]) + el * 0.12
-			(fs as Sprite3D).position = _wp(up + Vector2(cos(af), sin(af)) * EqArcaneBatch.PESTLE_RADIUS * float(pr[0]), float(pr[3]) + 0.15 * sin(el * 1.6 + float(pr[2])))
-			(fs as Sprite3D).frame = (int(el * 5.0) + fi) % 4
-			_col(fs, Color.WHITE, (0.2 + 0.3 * q) * k0)
+			## 11-29 直播体积: 原来绕圈慢转 + 上下浮(28 团每步发变换) ⇒ 原地翻帧 + 透明度台阶; 翻滚感靠手画 4 帧
+			(fs as Sprite3D).frame = (int(el * 3.0) + fi) % 4
+			_col(fs, Color.WHITE, _qa((0.2 + 0.3 * q) * k0))
 		if not fogs.is_empty():
 			## ④c 云内闪: 随机一团云被照亮(叠加柔光盖上去)
-			run["flash_acc"] = float(run["flash_acc"]) + dt * (4.0 + 10.0 * q)
+			run["flash_acc"] = float(run["flash_acc"]) + dt * (1.5 + 3.5 * q)
 			while float(run["flash_acc"]) >= 1.0:
 				run["flash_acc"] = float(run["flash_acc"]) - 1.0
 				var ff = fogs[_rng.randi() % fogs.size()]
 				if ff != null and is_instance_valid(ff):
 					_add("pulse", _spr(BD + "glow.png", (ff as Sprite3D).position, 3.2, false, true, ARC), {"life": 0.12, "c": ARC, "s0": 0.8, "s1": 1.1, "a": 0.8})
 			## ④d 云间雷弧(手画横向闪电 4 种 × 3 帧) + 背后叠加柔光
-			run["bolt_acc"] = float(run["bolt_acc"]) + dt * (3.0 + 9.0 * q)
+			run["bolt_acc"] = float(run["bolt_acc"]) + dt * (1.5 + 3.5 * q)
 			while float(run["bolt_acc"]) >= 1.0:
 				run["bolt_acc"] = float(run["bolt_acc"]) - 1.0
 				var ar: float = sqrt(_rng.randf()) * 0.85
@@ -502,7 +506,7 @@ func _tick_runs(t: float, dt: float = 0.0) -> void:
 				_add("bolt", bs, {"life": 0.18, "base": v * 3})
 				_add("pulse", _spr(BD + "glow.png", bp, 2.4, false, true, ARC), {"life": 0.15, "c": ARC, "s0": 0.9, "s1": 1.2, "a": 0.6})
 			## ④e 落雷(手画竖向闪电 3 种 × 3 帧)劈到地上 + 贴地闪 + 电火花
-			run["strike_acc"] = float(run["strike_acc"]) + dt * (0.6 + 2.4 * q)
+			run["strike_acc"] = float(run["strike_acc"]) + dt * (0.4 + 1.0 * q)
 			while float(run["strike_acc"]) >= 1.0:
 				run["strike_acc"] = float(run["strike_acc"]) - 1.0
 				var sr: float = sqrt(_rng.randf()) * 0.8
@@ -517,7 +521,7 @@ func _tick_runs(t: float, dt: float = 0.0) -> void:
 				_add("pulse", _spr(BD + "glow.png", _wp(sp2, 0.05), 2.0, true, true, ARC), {"life": 0.2, "c": ARC, "s0": 0.6, "s1": 1.1, "a": 0.9})
 				_burst("spark", TD + "drop.png", 1, _wp(sp2, 0.2), 6, Vector2(0.08, 0.14), Vector2(1.5, 3.5), Vector2(1.5, 4.0), Vector2(0.25, 0.4), ARC)
 		## ④ 向心水丝: 每秒 30 条从圈边流向中心
-		run["stream_acc"] = float(run["stream_acc"]) + dt * 30.0
+		run["stream_acc"] = float(run["stream_acc"]) + dt * 6.0
 		while float(run["stream_acc"]) >= 1.0:
 			run["stream_acc"] = float(run["stream_acc"]) - 1.0
 			var a4: float = _rng.randf() * TAU
@@ -534,7 +538,7 @@ func _tick_runs(t: float, dt: float = 0.0) -> void:
 					(g as Sprite3D).frame = int(el * 12.0) % 4
 					_col(g, Color.WHITE, 0.28)
 				else:
-					_col(g, SEA, 0.35 + 0.15 * sin(el * 12.0))
+					_col(g, SEA, _qa(0.35 + 0.15 * sin(el * 12.0)))
 		var sh = nd.get("shadow")
 		if sh != null and is_instance_valid(sh):
 			(sh as Sprite3D).position = _wp(pu, 0.04)
@@ -542,7 +546,7 @@ func _tick_runs(t: float, dt: float = 0.0) -> void:
 			_col(sh, DARK, 0.45 * clampf(1.0 - hm / 10.0, 0.2, 1.0))
 		## ⑪ 水滴拖尾: 每秒 60 颗
 		if hm > 0.4:
-			run["drip_acc"] = float(run["drip_acc"]) + dt * 60.0
+			run["drip_acc"] = float(run["drip_acc"]) + dt * 10.0
 			while float(run["drip_acc"]) >= 1.0:
 				run["drip_acc"] = float(run["drip_acc"]) - 1.0
 				var p3: Vector3 = _wp(pu, hm + _rr(0.3, 1.1)) + Vector3(_rr(-0.4, 0.4), 0.0, _rr(-0.4, 0.4))
@@ -618,7 +622,7 @@ func _tick_waves(t: float, dt: float = 0.0) -> void:
 					(x2 as Sprite3D).position = _wave_pos(a, b, kj)
 					_col(x2, SEA.lerp(FOAM, 0.2), 0.85 - 0.12 * float(j))
 			## ㊳ 水滴拖尾每秒 100
-			wv["drip_acc"] = float(wv["drip_acc"]) + dt * 100.0
+			wv["drip_acc"] = float(wv["drip_acc"]) + dt * 12.0
 			while float(wv["drip_acc"]) >= 1.0:
 				wv["drip_acc"] = float(wv["drip_acc"]) - 1.0
 				_add("drip", _spr(TD + "drop.png", pos, _rr(0.1, 0.2), false, false, SEA),
