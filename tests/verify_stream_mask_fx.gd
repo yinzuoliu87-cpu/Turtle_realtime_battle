@@ -55,10 +55,12 @@ func _cat(b: Node, unit_list: Array) -> Dictionary:
 			k = "隐去"
 		elif m.b > m.r * 1.5 and m.b > 0.9:
 			k = "偏蓝"          # 偷脸复制体(先判颜色: 它带 0.75 透明度, 放后面会被归进半透明)
-		elif m.r < 0.75 and m.g < 0.7 and m.b < 0.8:
-			k = "发灰"
-		elif m.a < 0.85:
-			k = "半透明"
+		elif m.a < 0.85 or (m.r < 0.75 and m.g < 0.7 and m.b < 0.8):
+			## 半透明 / 发灰 各数各的(11-29: 被偷一次就灰 35%, 同一只又倒地半透明时两样都算; 原来互斥, 总有一类数到 0)
+			if m.a < 0.85:
+				by["半透明"] = int(by.get("半透明", 0)) + 1
+			if m.r < 0.75 and m.g < 0.7 and m.b < 0.8:
+				by["发灰"] = int(by.get("发灰", 0)) + 1
 		if k != "":
 			by[k] = int(by.get(k, 0)) + 1
 	var plate = b._ui_layer.find_child("LanePlate", true, false)
