@@ -88,9 +88,10 @@ static func pool_of(tid: String) -> String:
 	return ""
 
 
-## 图鉴「获得方式」一句(11-29 改短: 原「宝箱龟被动【藏宝图】第 1-2 箱开箱时从基础池中随机获得…新的大轮开始时重置」一整段)。
-static func source_text(group: String) -> String:
-	return Lang.t("宝箱龟【藏宝图】%s随机开出，同一大轮内不重复。本大轮内持续生效。") % box_text(group)
+## 图鉴「获得方式」一句: 只写来源(11-29 用户「就说获得方式来自宝箱龟的藏宝图…同一大轮内不重复…这种东西没必要一直重复去说」;
+##   第几个宝箱 / 一大轮常驻这些规则写在宝箱龟被动【藏宝图】里, 品级在名字下面的标签里)。参数留着(调用方不改)。
+static func source_text(_group: String) -> String:
+	return Lang.t("来自宝箱龟的【藏宝图】。")
 
 
 static func icon_path(tid: String) -> String:

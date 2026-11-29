@@ -118,7 +118,7 @@ func _ready() -> void:
 				bad.append("%s:效果「%s」" % [tid, _plain(ds.text).left(16)])
 			if sub.text.find(str(ChestLoot.POOL_NAME.get(g, "?"))) < 0 or ChestLoot.box_text(g) == "":   # 11-29 副标只写品级, 第几个宝箱在「获得方式」里
 				bad.append("%s:副标「%s」" % [tid, sub.text])
-			if _plain(src.text).find(ChestLoot.box_text(g)) < 0 or _plain(src.text).find("藏宝图") < 0:
+			if _plain(src.text).find("藏宝图") < 0:   # 11-29 获得方式只写来源
 				bad.append("%s:获得方式「%s」" % [tid, _plain(src.text).left(16)])
 			# ③ 详情框内 / 屏幕内(横向; 竖向超出由详情框自己滚)
 			var clip: Rect2 = (_c.detail.get_parent() as Control).get_global_rect()

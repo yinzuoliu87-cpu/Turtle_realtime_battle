@@ -3332,8 +3332,8 @@ msgstr "%d Level Booster(s)"
 msgid "第 %s 个宝箱"
 msgstr "Chest %s"
 
-msgid "宝箱龟【藏宝图】%s随机开出，同一大轮内不重复。本大轮内持续生效。"
-msgstr "Randomly found in %s of the Treasure Chest Turtle's [Treasure Map], with no repeats in the same Season. Stays active for the rest of the Season."
+msgid "来自宝箱龟的【藏宝图】。"
+msgstr "From the Treasure Chest Turtle's [Treasure Map]."
 
 msgid "冰封 %d 次"
 msgstr "Froze %d times"
