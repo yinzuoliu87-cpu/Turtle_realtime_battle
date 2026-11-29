@@ -83,6 +83,10 @@ const OW_ICON_BACK := "res://assets/sprites/ui/hud-ow-back.png"
 const OWV := "res://assets/sprites/vfx/"
 var _ow_btn: Button = null
 var _ow_btn_ic: TextureRect = null
+var _ow_btn_cd: Label = null      # 按钮右下角倒计时(千变世界还剩几秒)
+var _ow_btn_t0 := 0.0             # 千变世界开的时刻(播放端没有 sim 侧的 ow.t0, 按发现 `_ow` 那一帧记)
+var _ow_btn_pulse := 0.0          # 刚出现时闪几下, 让观众注意到(秒)
+var _ow_btn_on := false           # 这一次千变世界的按钮已经亮出来了(收起时清掉)
 var _ow_stage: OtherworldStage = null
 var _ow_rifts: Array = []     # {node, label}
 var _ow_auras: Array = []     # {u, node}
@@ -165,13 +169,53 @@ func ow_open() -> void:
 
 
 ## 只建 / 显示镜头切换按钮(场景是 3D 节点, 看直播时由镜像给; 按钮是 2D 界面, 播放端得自己建 —— 见 stream_sync)
+## 位置(11-29 用户「顶上那个异世界按钮，你都没有考虑到那个位置合不合适」): 原来放屏幕正上方离顶 64 像素,
+##   正好压在 VS 下面那块路名计时牌底下, 本机和观战画面里都被计时牌盖住、看不见。
+##   现在挂在路名计时牌【正下方】居中(跟着牌子走: 回放时牌子左边多一枚小签也对得上), 找不到牌子才退回屏幕中上。
+const OW_BTN_SIZE := Vector2(76, 58)
+
+
+func _ow_btn_place() -> void:
+	if _ow_btn == null or not is_instance_valid(_ow_btn):
+		return
+	var plate: Control = null
+	var l = _ow_ui_parent()
+	if l != null:
+		plate = l.find_child("LanePlate", true, false) as Control
+	if plate != null and plate.is_visible_in_tree() and plate.size.x > 0.0:
+		var r: Rect2 = plate.get_global_rect()
+		_ow_btn.position = Vector2(r.position.x + r.size.x * 0.5 - OW_BTN_SIZE.x * 0.5, r.end.y + 8.0)
+	else:
+		var vs: Vector2 = battle.get_viewport().get_visible_rect().size
+		_ow_btn.position = Vector2(vs.x * 0.5 - OW_BTN_SIZE.x * 0.5, 132.0)
+
+
+## 倒计时 + 刚出现时的闪动; 本机在 _tick_ow、播放端在 stream_sync 里每帧调
+func _ow_btn_tick(delta: float) -> void:
+	if _ow_btn == null or not is_instance_valid(_ow_btn) or not _ow_btn.visible:
+		return
+	_ow_btn_place()
+	if _ow_btn_cd != null and is_instance_valid(_ow_btn_cd):
+		var left: float = OtherworldSystem.OW_SEC - (float(battle._t) - _ow_btn_t0)
+		_ow_btn_cd.text = str(int(ceil(clampf(left, 0.0, OtherworldSystem.OW_SEC))))
+	if _ow_btn_pulse > 0.0:
+		_ow_btn_pulse = maxf(0.0, _ow_btn_pulse - delta)
+		var k: float = 0.5 + 0.5 * sin(_ow_btn_pulse * TAU * 2.0)
+		_ow_btn.pivot_offset = OW_BTN_SIZE * 0.5
+		_ow_btn.scale = Vector2.ONE * (1.0 + 0.12 * k)
+		_ow_btn.modulate = Color(1.0 + 0.6 * k, 1.0 + 0.3 * k, 1.0 + 0.8 * k)
+	else:
+		_ow_btn.scale = Vector2.ONE
+		_ow_btn.modulate = Color.WHITE
+
+
 func _ow_button_show() -> void:
 	var p = _ow_ui_parent()
 	if p == null:
 		return
 	if _ow_btn == null or not is_instance_valid(_ow_btn):
 		_ow_btn = Button.new()
-		_ow_btn.size = Vector2(60, 46)
+		_ow_btn.size = OW_BTN_SIZE
 		battle._style_hud_btn(_ow_btn)
 		if battle.get("_hud") != null and battle._hud.has_method("_insp_btn_skin"):
 			battle._hud._insp_btn_skin(_ow_btn)
@@ -187,12 +231,29 @@ func _ow_button_show() -> void:
 		_ow_btn_ic.offset_top = 4
 		_ow_btn_ic.offset_bottom = -4
 		_ow_btn.add_child(_ow_btn_ic)
+		_ow_btn_cd = Label.new()
+		_ow_btn_cd.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_ow_btn_cd.add_theme_font_size_override("font_size", 18)
+		_ow_btn_cd.add_theme_color_override("font_color", Color("#e9d4ff"))
+		_ow_btn_cd.add_theme_color_override("font_outline_color", Color(0.1, 0.0, 0.16))
+		_ow_btn_cd.add_theme_constant_override("outline_size", 5)
+		_ow_btn_cd.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		_ow_btn_cd.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		_ow_btn_cd.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_ow_btn_cd.offset_right = -3
+		_ow_btn_cd.offset_bottom = 1
+		_ow_btn.add_child(_ow_btn_cd)
 		_ow_btn.pressed.connect(_ow_toggle)
 		p.add_child(_ow_btn)
-	var vs: Vector2 = battle.get_viewport().get_visible_rect().size
-	_ow_btn.position = Vector2(vs.x * 0.5 - 30.0, 64.0)
+	## 新建的 Button 默认就是可见的 ⇒ 不能拿 visible 判「刚出现」, 单独记一个开关
+	if not _ow_btn_on:
+		_ow_btn_on = true
+		_ow_btn_t0 = float(battle._t)
+		_ow_btn_pulse = 1.5
 	_ow_btn.visible = true
+	_ow_btn_place()
 	_ow_refresh()
+	_ow_btn_tick(0.0)
 
 
 func _ow_toggle() -> void:
@@ -217,6 +278,7 @@ func ow_close(_reason: String, returned: Array = []) -> void:
 	battle._equip_sys._mask_sys.ow_view = false
 	if _ow_btn != null and is_instance_valid(_ow_btn):
 		_ow_btn.visible = false
+		_ow_btn_on = false
 	_ow_refresh()
 	if _ow_stage != null:
 		_ow_stage.free_stage()
@@ -237,6 +299,7 @@ func ow_close(_reason: String, returned: Array = []) -> void:
 ##   单位的 `_ow`(在里世界)字段在流里 ⇒ 有活着的单位在里世界 = 里世界开着: 显示切换按钮、隐去不在观众所看世界的人(ow_hidden);
 ##   没有了 = 关了: 收按钮、镜头回主世界。(11-26 夜探针 _probe_stream_mask: 原来本机按钮 89 次 / 播放 0 次, 隐去 178 / 0)
 func stream_sync(units: Array) -> void:
+	_ow_btn_tick(1.0 / 60.0)
 	var m = battle._equip_sys._mask_sys
 	var any := false
 	for u in units:
@@ -252,10 +315,12 @@ func stream_sync(units: Array) -> void:
 		m.ow_view = false
 		if _ow_btn != null and is_instance_valid(_ow_btn):
 			_ow_btn.visible = false
+		_ow_btn_on = false
 		_ow_refresh()
 
 
 func _tick_ow(delta: float) -> void:
+	_ow_btn_tick(delta)
 	if _ow_stage != null:
 		_ow_stage.tick(delta)
 	## 倒计时数字
@@ -353,6 +418,7 @@ func clear() -> void:
 		battle._apply_cam_zoom()
 	if _ow_btn != null and is_instance_valid(_ow_btn):
 		_ow_btn.visible = false
+		_ow_btn_on = false
 
 
 # ════════════════════════════════════════ 偷脸 / 127 / 129 / 130 / 131 / 132 / 133 ════════════════════════════════════════

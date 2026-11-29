@@ -61,9 +61,13 @@ func _cat(b: Node, unit_list: Array) -> Dictionary:
 			k = "半透明"
 		if k != "":
 			by[k] = int(by.get(k, 0)) + 1
+	var plate = b._ui_layer.find_child("LanePlate", true, false)
 	for c in b._ui_layer.get_children():
 		if c is Button and (c as Button).visible and str((c as Button).tooltip_text).contains("世界"):
 			by["里世界按钮"] = int(by.get("里世界按钮", 0)) + 1
+			## 11-29: 原来按钮放在屏幕正上方, 被路名计时牌整个盖住(本机和观战都看不见) ⇒ 数「压住计时牌」的次数, 应为 0
+			if plate is Control and (plate as Control).is_visible_in_tree() and (c as Button).get_global_rect().intersects((plate as Control).get_global_rect()):
+				by["按钮压住计时牌"] = int(by.get("按钮压住计时牌", 0)) + 1
 	return by
 
 
@@ -89,6 +93,8 @@ func _ready() -> void:
 	print("  播放 %s" % str(_pl_tot))
 	for k in CATS:
 		_ok("⓪ 分母 · 本机画过「%s」(%d 次)" % [k, int(_nat_tot.get(k, 0))], int(_nat_tot.get(k, 0)) > 0)
+	_ok("② ★千变世界按钮不压住路名计时牌(本机 %d 次 / 播放 %d 次)" % [int(_nat_tot.get("按钮压住计时牌", 0)), int(_pl_tot.get("按钮压住计时牌", 0))],
+		int(_nat_tot.get("按钮压住计时牌", 0)) == 0 and int(_pl_tot.get("按钮压住计时牌", 0)) == 0, "观众看不见切换按钮")
 	for k in CATS:
 		var nv := int(_nat_tot.get(k, 0))
 		var pv := int(_pl_tot.get(k, 0))

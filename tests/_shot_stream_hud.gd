@@ -4,7 +4,7 @@ extends Node
 ## ★顶栏名字: 播放端按入口给的名字(这里给任务单里两份快照的名字); 本机那边是这台机器自己的账号名(服务器上没有意义)。
 ## 跑法(离屏窗口、静音; 无头没有画面可拍):
 ##   SHOT_OUT=<目录> QUIET=1 <godot> --position 5000,5000 --resolution 1280x720 --audio-driver Dummy --path . res://tests/_shot_stream_hud.tscn
-## 环境 SHOT_JOB = heavy(默认, 最重那局) | mirror; SHOT_STEPS = 逗号分隔的步号(要是渲染采样步: first + 奇数)。
+## 环境 SHOT_JOB = heavy(默认, 最重那局) | mirror | mask(面具批那局, 甲方石头龟带 136 千面 ⇒ 第 8 秒开千变世界, 看观战画面里切换按钮放哪); SHOT_STEPS = 逗号分隔的步号(要是渲染采样步: first + 奇数)。
 ## 本机那一遍: 裁判模式 + 录流(与服务器同一条路), 预算压到每帧 1 步, 到目标步那一帧停住、等两帧画出来再拍;
 ## 播放那一遍: 用刚录的块建播放模式战斗场, 手动推到同一步再拍。
 
@@ -32,6 +32,13 @@ func _ready() -> void:
 	if au != null:
 		au.mute_sfx = true
 	var job: Dictionary = J.mirror(gs) if OS.get_environment("SHOT_JOB") == "mirror" else J.heavy()
+	if OS.get_environment("SHOT_JOB") == "mask":
+		## 同 verify_stream_mask_fx 那一局(11-29 看千变世界按钮在观战画面里的位置)
+		var w = load("res://tests/verify_stream_parity_wide.gd").new()
+		var a: Dictionary = w._snap(gs, ["stone", "lava", "candy"], [_eqs([136, 134, 132]), _eqs([135, 130, 129]), _eqs([127, 131, 133])], "g_mk_a", "甲", 0)
+		var b2: Dictionary = w._snap(gs, ["bubble", "hunter", "ninja"], [_eqs([137, 138, 139]), _eqs([140, 141, 142]), _eqs([143, 144, 145])], "g_mk_b", "乙", 1)
+		w.free()
+		job = J.job(a, b2, 7260001)
 	var steps: Array = []
 	for x in (OS.get_environment("SHOT_STEPS") if OS.get_environment("SHOT_STEPS") != "" else "1501,2701,7801").split(","):
 		steps.append(int(x))
@@ -124,3 +131,10 @@ func _save_pair(s: int, a: Image, b: Image) -> void:
 	var path := _out.path_join("hud-step%05d-本机跑_左-播放_右.png" % s)
 	out.save_png(path)
 	print("[S2SHOT] 存 ", path)
+
+
+static func _eqs(ids: Array) -> Array:
+	var o: Array = []
+	for i in ids:
+		o.append({"id": "p2eq_%03d" % int(i), "star": 2})
+	return o
