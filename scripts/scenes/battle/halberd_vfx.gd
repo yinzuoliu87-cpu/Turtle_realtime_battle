@@ -85,11 +85,6 @@ func _add(kind: String, node: Node, extra: Dictionary) -> void:
 	_fx.append(f)
 
 
-## 2D 方向 dir 转 a 弧度(与 gen_fan 本地角同向: 网格绕 Y 转 yaw_of(dir) 后, 本地角 a 落在 2D 的 dir 转 +a)
-static func _rot(dir: Vector2, a: float) -> Vector2:
-	return Vector2(dir.x * cos(a) - dir.y * sin(a), dir.x * sin(a) + dir.y * cos(a))
-
-
 ## 这个携带者这次往哪边扫(左右交替, 像来回抡)
 func _next_flip(u: Dictionary) -> bool:
 	var id := str(u.get("id", ""))
@@ -142,12 +137,12 @@ func play(u: Dictionary, fdir: Vector2, rng: float, hits: Array) -> void:
 	arc.rotation.y = yaw
 	_add("arc", arc, {})
 	## ⑤ 戟尖光点(沿外缘跑)
-	_add("tip", _spr("mote.png", battle._world_pos(org + _rot(fdir, _ang_at(0.0, flip)) * rng, H_BODY), 1.0, false, HOT), {"org": org, "dir": fdir, "r": rng, "flip": flip})
+	_add("tip", _spr("mote.png", battle._world_pos(org + VfxGeom.rot2(fdir, _ang_at(0.0, flip)) * rng, H_BODY), 1.0, false, HOT), {"org": org, "dir": fdir, "r": rng, "flip": flip})
 	## ⑧ 飞散小光点: 锋扫到哪甩到哪, 顺扫的方向(切向) + 往外
 	for i in range(9):
 		var k: float = (float(i) + rs.randf_range(0.1, 0.9)) / 9.0
 		var a: float = _ang_at(k, flip)
-		var rad: Vector2 = _rot(fdir, a)
+		var rad: Vector2 = VfxGeom.rot2(fdir, a)
 		var tang: Vector2 = Vector2(-rad.y, rad.x) * (-1.0 if flip else 1.0)
 		var p0: Vector2 = org + rad * rng * rs.randf_range(0.75, 1.0)
 		var v: Vector2 = (tang * rs.randf_range(1.6, 3.2) + rad * rs.randf_range(0.4, 1.2))
@@ -222,7 +217,7 @@ func _step(f: Dictionary, n, el: float) -> bool:
 			return el < LIFE_ARC
 		"tip":
 			var k: float = clampf(el / SW, 0.0, 1.0)
-			var d2: Vector2 = _rot(Vector2(f["dir"]), _ang_at(k, bool(f["flip"])))
+			var d2: Vector2 = VfxGeom.rot2(Vector2(f["dir"]), _ang_at(k, bool(f["flip"])))
 			n.position = battle._world_pos(Vector2(f["org"]) + d2 * float(f["r"]), H_BODY)
 			var a: float = 1.0 if el < SW else 1.0 - clampf((el - SW) / 0.08, 0.0, 1.0)
 			n.scale = Vector3.ONE * (0.9 + 0.3 * sin(el * 90.0))

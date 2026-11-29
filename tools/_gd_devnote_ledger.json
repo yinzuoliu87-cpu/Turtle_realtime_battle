@@ -7,12 +7,12 @@
    "word": "待定"
   },
   "scripts/scenes/battle/battle_debug_arena.gd|右队(假人)": {
-   "line": 819,
+   "line": 824,
    "sink": "text",
    "word": "右队"
   },
   "scripts/scenes/battle/battle_debug_arena.gd|左队(友军)": {
-   "line": 819,
+   "line": 824,
    "sink": "text",
    "word": "左队"
   },

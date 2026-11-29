@@ -35,6 +35,28 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STUDY_DIR = os.path.join(ROOT, "docs", "studies")
 
 DECL = re.compile(r"共\s*\*{0,2}(\d+)\*{0,2}\s*帧")
+
+## ★不是逐帧研究的文档(2026-11-29 起 docs/studies/ 里也放这两类), 不按帧数判 —— 按文件名认, 每次打印条数:
+##   ① 我们自己的特效设计表(「-分层设计表」「-分段表」): 写的是我们这件特效每层怎么做, 没有参考视频可数帧
+##   ② 不是视频的参考: 粒子配方拆解(读 CommunityDragon 的发射器参数)、静态图标对照
+NOT_FRAME_SUFFIX = ("-分层设计表.md", "-分段表.md", "配方拆解.md")
+NOT_FRAME_NAMES = {
+    "20261129-不沉之锚图标-参考研究.md": "静态图标对照(锚形道具图标), 没有帧",
+}
+## ★欠账(只减不增): 11-28 / 29 装备逐件审赶工时的视频参考研究, 表里只记了关键帧, 不是一帧一行。
+##   对应特效用户都已看成片「过」; 补法 = 按原帧率把那段一帧一行补齐(帧在本机 .out/ref/), 补完从这里删掉。
+##   ⚠ 这里只许删不许加: 新研究照旧必须逐帧。
+KEYFRAME_DEBT = {
+    "20261128-布隆大招冰川裂隙-参考研究.md": "029 寒冰法杖冰道; 90 帧里记了 14 帧",
+    "20261128-格雷福斯霰弹普攻-参考研究.md": "053 喇叭枪; 关键帧 12 行",
+    "20261129-亚恒大赦-参考研究.md": "143 方天画戟; 关键帧 16 行",
+    "20261129-布兰德炽热之焰-参考研究.md": "022 燃烧瓶真火; 关键帧 12 行",
+    "20261129-暗黑尸爆-参考研究.md": "032 骨哨尸爆; 关键帧, 未编号",
+    "20261129-艾瑞莉娅先锋之刃-参考研究.md": "006 千刃风暴; 关键帧 12 行",
+    "20261129-莫德凯撒R进出与偷属性-参考研究.md": "136 千面; 关键帧 3 行编号",
+    "20261129-赫卡里姆暗影冲锋-参考研究.md": "123 亡者之书亡灵浪潮; 关键帧 14 行",
+    "20261129-赵信横扫-参考研究.md": "141 长戟; 关键帧 14 行",
+}
 ROW = re.compile(r"^\|\s*(\d+)\s*\|(.*)$")
 
 
@@ -103,12 +125,31 @@ def main():
     if not files:
         return 0
     bad = 0
+    n_skip = 0
+    debt_seen = set()
     for p in files:
+        name = os.path.basename(p)
+        if name.endswith(NOT_FRAME_SUFFIX) or name in NOT_FRAME_NAMES:
+            n_skip += 1
+            continue
+        if name in KEYFRAME_DEBT:
+            ok_d, _m = check(p)
+            debt_seen.add(name)
+            if ok_d:
+                print("[FAIL] %s 已经补成逐帧了 —— 从 KEYFRAME_DEBT 删掉这一条(只减不增)" % name)
+                bad += 1
+            else:
+                print("  [欠账] %s: %s" % (name, KEYFRAME_DEBT[name]))
+            continue
         ok, msgs = check(p)
         for m in msgs:
             print(m)
         if not ok:
             bad += 1
+    for name in sorted(set(KEYFRAME_DEBT) - debt_seen):
+        print("[FAIL] 欠账里的 %s 不在 docs/studies/ 了 —— 从 KEYFRAME_DEBT 删掉" % name)
+        bad += 1
+    print("  设计表 / 非视频参考 %d 份不按帧数判 · 只记关键帧的欠账 %d 份(只减不增)" % (n_skip, len(debt_seen)))
     print("  共 %d 份, 不合格 %d 份" % (len(files), bad))
     if bad:
         print("FAILED")

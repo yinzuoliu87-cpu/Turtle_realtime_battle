@@ -185,9 +185,9 @@ func step(h, b: Vector2) -> void:
 		var rs := RandomNumberGenerator.new()
 		rs.seed = int(b.x * 13.0) ^ int(b.y * 71.0)
 		for k in range(3):
-			var s := rs.randf_range(-0.85, 0.85)
-			var m := _spr("mist.png", 1, _on_arc(h, s, -WALL_D * rs.randf_range(0.6, 1.3), 0.05), 1.0, true, true, Color(0.35, 0.8, 0.8, 0.0), rs.randf_range(0.0, TAU))
-			_add("mist", m, {"life": rs.randf_range(0.7, 1.1), "sz": rs.randf_range(1.1, 2.2), "a": rs.randf_range(0.3, 0.55)})
+			var s := DetMath.rrange(rs, -0.85, 0.85)
+			var m := _spr("mist.png", 1, _on_arc(h, s, -WALL_D * DetMath.rrange(rs, 0.6, 1.3), 0.05), 1.0, true, true, Color(0.35, 0.8, 0.8, 0.0), DetMath.rrange(rs, 0.0, TAU))
+			_add("mist", m, {"life": DetMath.rrange(rs, 0.7, 1.1), "sz": DetMath.rrange(rs, 1.1, 2.2), "a": DetMath.rrange(rs, 0.3, 0.55)})
 
 
 ## 推完: 进入收尾(⑧)

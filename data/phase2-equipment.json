@@ -90,7 +90,7 @@
     "baseStats1": "+攻8/15/30·护穿4/8/12·魔穿4/8/12",
     "shopAvailable": 1,
     "emoji": "🪸",
-    "effectDesc1": "每 {C:EquipTickSystem.CORAL_IV} 秒向距离携带者最远的敌人发射一根珊瑚尖刺，命中时造成100/120/150% 攻击力的物理伤害，外加相当于目标最大生命值 8/12/18% 的魔法伤害。",
+    "effectDesc1": "每 {C:EquipTickSystem.CORAL_IV} 秒向距离携带者最远的敌人发射一根珊瑚尖刺，命中时造成 100/120/150% 攻击力的物理伤害，外加相当于目标最大生命值 8/12/18% 的魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_008.png",
     "effectBrief": "每 {C:EquipTickSystem.CORAL_IV} 秒向最远的敌人射出珊瑚刺，造成 100/120/150% 攻击力物理伤害，外加 8/12/18% 目标最大生命值的魔法伤害。"
@@ -809,7 +809,7 @@
     "baseStats1": "+生命180/460/1100·+攻速10/18/30%·+治疗与护盾15/25/40%",
     "shopAvailable": 1,
     "emoji": "🧪",
-    "effectDesc1": "受到伤害的 60/100/200% 存为氧气，上限为（30/50/100% 最大生命值）。\n战斗开始 {C:EqPotionBatch.CAN_PERIOD} 秒后起，每 {C:EqPotionBatch.CAN_PERIOD} 秒消耗全部氧气，获得相当于氧气 100/120/300% 的法力护盾，在 {C:EqPotionBatch.CAN_SHIELD_DECAY} 秒内逐渐衰减，护盾存在期间不再储存氧气。同时朝最远的敌人发射一道持续 {C:PotionEqVfx.BEAM_SEC} 秒的法力激光，激光追踪该敌人，目标死亡后转向当前最远的敌人，共造成相当于氧气 100/120/600% 的魔法伤害，由被扫到的敌人按照射时长分摊。\n攻击额外获得 {C:EqPotionBatch.CAN_HIT_ENERGY} 龟能并回复 20/35/50 生命值。",
+    "effectDesc1": "受到伤害的 60/100/200% 存为氧气，上限为（30/50/100% 最大生命值）。\n每个战场开始 {C:EqPotionBatch.CAN_PERIOD} 秒后起，每 {C:EqPotionBatch.CAN_PERIOD} 秒消耗全部氧气，获得相当于氧气 100/120/300% 的法力护盾，在 {C:EqPotionBatch.CAN_SHIELD_DECAY} 秒内逐渐衰减，护盾存在期间不再储存氧气。同时朝最远的敌人发射一道持续 {C:PotionEqVfx.BEAM_SEC} 秒的法力激光，激光追踪该敌人，目标死亡后转向当前最远的敌人，共造成相当于氧气 100/120/600% 的魔法伤害，由被扫到的敌人按照射时长分摊。\n攻击额外获得 {C:EqPotionBatch.CAN_HIT_ENERGY} 龟能并回复 20/35/50 生命值。",
     "effectDesc3": "",
     "img": "equip/p2eq_068.png",
     "effectBrief": "将受到的伤害储存为氧气。每 {C:EqPotionBatch.CAN_PERIOD} 秒消耗全部氧气，转化为法力护盾并发射激光。"

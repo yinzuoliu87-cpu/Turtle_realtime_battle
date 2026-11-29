@@ -133,7 +133,7 @@ func _axis(s, pos: Vector3, ax: Vector3, sx: float = 1.0, sy: float = 1.0) -> vo
 	(s as Node3D).transform = Transform3D(Basis(x * sx, y * sy, z), pos)
 
 
-func _flat(s, pos: Vector3, yaw: float, sx: float = 1.0, sz: float = 1.0) -> void:
+func _place_flat(s, pos: Vector3, yaw: float, sx: float = 1.0, sz: float = 1.0) -> void:
 	if s == null or not is_instance_valid(s):
 		return
 	(s as Node3D).position = pos
@@ -174,7 +174,7 @@ func begin(u: Dictionary, anchor: Vector2, dir: Vector2, n: int, gap: float, bac
 	run["line"] = line
 	var width_m: float = float(n - 1) * gap * float(battle.WS) + 2.4
 	run["width_m"] = width_m
-	_flat(line, battle._world_pos(anchor - dir * back0, 0.05), yaw + PI * 0.5, 0.0, 1.0)
+	_place_flat(line, battle._world_pos(anchor - dir * back0, 0.05), yaw + PI * 0.5, 0.0, 1.0)
 	var mid: float = float(n - 1) / 2.0
 	for k in range(n):
 		var off: float = (float(k) - mid) * gap
@@ -182,7 +182,7 @@ func begin(u: Dictionary, anchor: Vector2, dir: Vector2, n: int, gap: float, bac
 		var g2: Vector2 = anchor - dir * back0 + run["perp"] * off
 		var sd := {"off": off, "stg": stg, "g2": g2}
 		sd["slot"] = _spr("slot.png", 0.42, "flat", true, HOT, 9)
-		_flat(sd["slot"], battle._world_pos(g2, 0.06), yaw, 0.4, 0.0)
+		_place_flat(sd["slot"], battle._world_pos(g2, 0.06), yaw, 0.4, 0.0)
 		var motes: Array = []
 		for _j in range(2):
 			motes.append(_spr("mote.png", 0.32, "bb", true, ICE, 11))
@@ -376,7 +376,7 @@ func _step_run(run: Dictionary) -> bool:
 		var la: float = 0.2 * clampf(c / 0.08, 0.0, 1.0)
 		if brace_c >= 0.0:
 			la *= 1.0 - clampf((c - brace_c) / 0.3, 0.0, 1.0)
-		_flat(line, battle._world_pos(anchor - dir * float(run["back0"]), 0.05), yaw + PI * 0.5,
+		_place_flat(line, battle._world_pos(anchor - dir * float(run["back0"]), 0.05), yaw + PI * 0.5,
 			grow * float(run["width_m"]) / (256.0 * (line as Sprite3D).pixel_size), 1.0)
 		_a(line, la * fade)
 	## ⑩ 前沿带: 跟着判定前沿
@@ -386,7 +386,7 @@ func _step_run(run: Dictionary) -> bool:
 		if end_c >= 0.0 and not bool(run["dead"]):
 			fr += SPEED * (c - end_c)
 		## 贴图 v=0 那一侧是前沿亮边(在 8% 处), 往后拖尾流 ⇒ 中心放在前沿身后 0.42 个带长
-		_flat(band, battle._world_pos(anchor + dir * fr, 0.04) - Vector3(dir.x, 0.0, dir.y) * (BAND_LEN * 0.42), yaw + BAND_YAW,
+		_place_flat(band, battle._world_pos(anchor + dir * fr, 0.04) - Vector3(dir.x, 0.0, dir.y) * (BAND_LEN * 0.42), yaw + BAND_YAW,
 			(float(run["width_m"]) + 2.0) / (256.0 * (band as Sprite3D).pixel_size), 1.0)
 		_a(band, 0.22 * _eo((c - launch_c) / 0.1) * fade)
 	for sd in run["swords"]:
@@ -423,7 +423,7 @@ func _step_sword(run: Dictionary, sd: Dictionary, c: float, fade: float) -> void
 			_free(slot)
 			sd["slot"] = null
 		else:
-			_flat(slot, battle._world_pos(sd["g2"], 0.06), yaw, lerpf(0.4, 1.0, op) * (1.0 - 0.3 * close_k), maxf(0.001, op * (1.0 - close_k)))
+			_place_flat(slot, battle._world_pos(sd["g2"], 0.06), yaw, lerpf(0.4, 1.0, op) * (1.0 - 0.3 * close_k), maxf(0.001, op * (1.0 - close_k)))
 			_a(slot, sa * (1.0 - close_k) * fade)
 	## ③ 聚光点: 往缝里吸
 	var motes: Array = sd["motes"]

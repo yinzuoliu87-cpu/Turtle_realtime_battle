@@ -91,15 +91,6 @@ func _glow(path: String, h_m: float, col: Color, flat: bool = false) -> Sprite3D
 	return s
 
 
-static func _set_a(s: Sprite3D, a: float) -> void:
-	a = clampf(a, 0.0, 1.0)
-	if s.material_override is StandardMaterial3D:
-		var m: StandardMaterial3D = s.material_override
-		m.albedo_color = Color(m.albedo_color.r, m.albedo_color.g, m.albedo_color.b, a)
-	else:
-		s.modulate.a = a
-
-
 func _add(kind: String, node: Sprite3D, extra: Dictionary) -> void:
 	if node == null:
 		return
@@ -183,7 +174,7 @@ func _step(f: Dictionary, n, el: float) -> bool:
 	var p0: Vector3 = f["p"]
 	if e2 < 0.0:
 		s.position = p0
-		_set_a(s, 0.0)
+		VfxTex.set_alpha(s, 0.0)
 		return true
 	var q: float = e2 / float(f["life"])
 	if q >= 1.0:
@@ -192,21 +183,21 @@ func _step(f: Dictionary, n, el: float) -> bool:
 		"flash":
 			s.position = p0
 			s.scale = Vector3.ONE * lerpf(float(f["s0"]), float(f["s1"]), 1.0 - pow(1.0 - q, 2.0))
-			_set_a(s, 1.0 - q)
+			VfxTex.set_alpha(s, 1.0 - q)
 		"burst":
 			s.position = p0
 			s.frame = mini(BURST_PLAY - 1, int(q * float(BURST_PLAY)))
-			_set_a(s, 0.95)
+			VfxTex.set_alpha(s, 0.95)
 		"wave":
 			s.position = p0
 			var k: float = clampf(e2 / 0.22, 0.0, 1.0)
 			s.scale = Vector3.ONE * lerpf(0.22, 1.0, 1.0 - pow(1.0 - k, 3.0))
 			s.rotation.y = float(f["yaw"]) + e2 * 0.6          # 烟带慢慢翻滚(转)
-			_set_a(s, 0.92 * minf(1.0, e2 / 0.06) * (1.0 - smoothstep(0.48, 1.0, q)))
+			VfxTex.set_alpha(s, 0.92 * minf(1.0, e2 / 0.06) * (1.0 - smoothstep(0.48, 1.0, q)))
 		"stain":
 			s.position = p0
 			s.scale = Vector3.ONE * lerpf(0.55, 1.0, minf(1.0, e2 / 0.18))
-			_set_a(s, 0.85 * minf(1.0, e2 / 0.1) * (1.0 - smoothstep(0.6, 1.0, q)))
+			VfxTex.set_alpha(s, 0.85 * minf(1.0, e2 / 0.1) * (1.0 - smoothstep(0.6, 1.0, q)))
 		"bone":
 			## 抛物线(按游戏钟算): 落地后躺着、0.45 秒内淡掉
 			var tf: float = f["tf"]
@@ -215,17 +206,17 @@ func _step(f: Dictionary, n, el: float) -> bool:
 			s.position = Vector3(p0.x, y, p0.z) + Vector3(f["d"]) * float(f["vh"]) * tt
 			if e2 < tf:
 				s.frame = int(f["row"]) * 4 + (int(f["ph"]) + int(e2 * float(f["spin"]))) % 4
-			_set_a(s, 1.0 if e2 < tf else 1.0 - (e2 - tf) / maxf(0.01, float(f["life"]) - tf))
+			VfxTex.set_alpha(s, 1.0 if e2 < tf else 1.0 - (e2 - tf) / maxf(0.01, float(f["life"]) - tf))
 		"gas":
 			var kk: float = 1.0 - pow(1.0 - q, 2.4)
 			s.position = p0 + Vector3(f["d"]) * float(f["r1"]) * kk + Vector3.UP * (0.25 * q)
 			s.scale = Vector3.ONE * float(f["sz"]) * (0.55 + 0.75 * q)
-			_set_a(s, 0.78 * sin(minf(q * 2.5, 1.0) * PI * 0.5) * (1.0 - q))
+			VfxTex.set_alpha(s, 0.78 * sin(minf(q * 2.5, 1.0) * PI * 0.5) * (1.0 - q))
 		"skull":
 			s.position = p0 + Vector3.UP * (1.6 * (1.0 - pow(1.0 - q, 1.6)))
 			s.frame = mini(5, int(q * 6.0))
 			s.scale = Vector3.ONE * lerpf(0.75, 1.15, minf(1.0, q * 3.0))
-			_set_a(s, 0.95 * minf(1.0, q / 0.12))
+			VfxTex.set_alpha(s, 0.95 * minf(1.0, q / 0.12))
 	return true
 
 

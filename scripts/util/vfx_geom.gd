@@ -68,3 +68,9 @@ static func tri(st: SurfaceTool, a: Array, b: Array, c: Array) -> void:
 ##     这也是为什么 6 个消费方各留一行适配器, 而不是直接改 53 个调用点。
 static func flat(r: float, th: float, a: float, gy: float) -> Array:
 	return [Vector3(r * cos(th), gy, r * sin(th)), Color(1, 1, 1, a)]
+
+
+## 2D 方向 dir 转 a 弧度(与 gen_fan 本地角同向: 网格绕 Y 转 yaw_of(dir) 后, 本地角 a 落在 2D 的 dir 转 +a)。
+##   长戟 / 激光长刃的扇形扫刀共用(11-29 dup_primitive_audit: 原来两份一样的 _rot)。
+static func rot2(dir: Vector2, a: float) -> Vector2:
+	return Vector2(dir.x * cos(a) - dir.y * sin(a), dir.x * sin(a) + dir.y * cos(a))

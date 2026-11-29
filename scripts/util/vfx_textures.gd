@@ -947,3 +947,13 @@ static func _make_tentacle_skin() -> ImageTexture:
 	var t := ImageTexture.create_from_image(img)
 	return tag(t, "_make_tentacle_skin", [])
 
+
+## 设 Sprite3D 的透明度: 有 StandardMaterial3D 覆盖材质就改材质色的 a, 否则改 modulate.a(钳到 0~1)。
+##   真火 / 骨哨尸爆共用(11-29 dup_primitive_audit: 原来两份一样的 _set_a)。
+static func set_alpha(s: Sprite3D, a: float) -> void:
+	a = clampf(a, 0.0, 1.0)
+	if s.material_override is StandardMaterial3D:
+		var m: StandardMaterial3D = s.material_override
+		m.albedo_color = Color(m.albedo_color.r, m.albedo_color.g, m.albedo_color.b, a)
+	else:
+		s.modulate.a = a

@@ -135,11 +135,6 @@ func _swing(org: Vector2, dir: Vector2, t_start: float) -> void:
 		_p(flare, tip, {"texel": 1.3, "life": 0.1, "s0": 1.2, "s1": 0.5, "a0": 1.0, "a1": 0.0, "tint": L_PINK, "add": true, "prio": 12, "t0": t_start - SWING_RAISE})
 
 
-## 2D 方向 dir 转 a 弧度(与 gen_fan 本地角同向: 网格绕 Y 转 yaw_of(dir) 后, 本地角 a 落在 2D 的 dir 转 +a)
-static func _rot(dir: Vector2, a: float) -> Vector2:
-	return Vector2(dir.x * cos(a) - dir.y * sin(a), dir.x * sin(a) + dir.y * cos(a))
-
-
 # ════════════════════════════════════════════════════════════════════════════
 #  ①②③④ 扇形斩。org / dir = 结算用的那一份(dir 已吸附到 16 档), rng = 判定半径(码), arc = 全角(弧度), hits = 结算打到的人
 # ════════════════════════════════════════════════════════════════════════════
@@ -172,9 +167,9 @@ func sweep(org: Vector2, dir: Vector2, rng_c: float, arc: float, ss: float) -> v
 		for i in range(12):
 			var f: float = (float(i) + 0.5) / 12.0
 			var a: float = lerpf(-arc * 0.5, arc * 0.5, f)
-			var out: Vector2 = _rot(dir, a)
+			var out: Vector2 = VfxGeom.rot2(dir, a)
 			var rr: float = rng_c * rng.randf_range(0.82, 1.0)
-			var tang: Vector2 = _rot(dir, a + PI * 0.5)
+			var tang: Vector2 = VfxGeom.rot2(dir, a + PI * 0.5)
 			var v2: Vector2 = (out * rng.randf_range(0.9, 1.6) + tang * rng.randf_range(0.6, 1.2))
 			_p(flare, battle._world_pos(org + out * rr, SLASH_H), {"texel": rng.randf_range(0.35, 0.55), "life": rng.randf_range(0.22, 0.34),
 				"vel": Vector3(v2.x, rng.randf_range(0.8, 1.6), v2.y), "grav": 7.0, "s0": 1.0, "s1": 0.4, "a0": 1.0, "a1": 0.0,

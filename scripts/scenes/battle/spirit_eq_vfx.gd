@@ -1149,9 +1149,9 @@ func mantis_consume(u: Dictionary) -> void:
 	var cur = u.get("_mready_h", null)
 	if cur is Array:
 		for s in cur:
-			if s is Node and is_instance_valid(s):
+			if is_instance_valid(s) and s is Node:
 				(s as Node).queue_free()
-	elif cur is Node and is_instance_valid(cur):
+	elif is_instance_valid(cur) and cur is Node:
 		(cur as Node).queue_free()
 	u["_mready_h"] = null
 

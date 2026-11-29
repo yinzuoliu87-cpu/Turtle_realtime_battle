@@ -94,15 +94,6 @@ func _glow(path: String, h_m: float, col: Color) -> Sprite3D:
 	return s
 
 
-static func _set_a(s: Sprite3D, a: float) -> void:
-	a = clampf(a, 0.0, 1.0)
-	if s.material_override is StandardMaterial3D:
-		var m: StandardMaterial3D = s.material_override
-		m.albedo_color = Color(m.albedo_color.r, m.albedo_color.g, m.albedo_color.b, a)
-	else:
-		s.modulate.a = a
-
-
 ## 身体框(米): {h = 画到的高度, w = 画到的宽度, foot = 画到的最低点离脚底}。量立绘第一帧有画的部分(按贴图缓存), 量不到用龟的常见尺寸。
 func body_box(u: Dictionary) -> Dictionary:
 	var sp = u.get("sprite", null)
@@ -160,7 +151,7 @@ func attach(u: Dictionary, anchor: Sprite3D) -> void:
 	_burns.append(bn)
 	if bn["glow"] != null:
 		(bn["glow"] as Sprite3D).position = _foot(u) + Vector3.UP * 0.8
-		_set_a(bn["glow"], 0.0)              # 下一次 tick 才摆到身上 ⇒ 这之前不露
+		VfxTex.set_alpha(bn["glow"], 0.0)              # 下一次 tick 才摆到身上 ⇒ 这之前不露
 	_ignite(bn)
 
 
@@ -234,7 +225,7 @@ func _tick_burn(bn: Dictionary, now: float) -> bool:
 		(gl as Sprite3D).position = c
 		(gl as Sprite3D).pixel_size = (H * 1.35) / 64.0
 		var fl: float = 0.5 + 0.3 * sin(now * 13.0) + 0.2 * sin(now * 23.7 + 1.3)
-		_set_a(gl, 0.14 + 0.10 * fl)
+		VfxTex.set_alpha(gl, 0.14 + 0.10 * fl)
 	var ign: bool = now - float(bn["ig"]) < IGNITE_SEC
 	## ③⑤⑥ 按游戏钟排期: 下一条的时刻 = 上一条的排期 + 间隔(不是「现在 + 间隔」), 错过的补上, 粒子的 t0 记排期时刻
 	##   ⇒ 服务器(每 2 个 sim 步一次渲染步)与观战端(每帧一次)在同一时刻场上粒子一样多(11-29 verify_stream_parity 全量普查抓到 8 / 6)
@@ -354,19 +345,19 @@ func _step(f: Dictionary, n, el: float) -> bool:
 		"flash":
 			s.position = base + Vector3.UP * float(f["dy"])
 			s.scale = Vector3.ONE * lerpf(0.6, 1.3, minf(q * 2.5, 1.0))
-			_set_a(s, 1.0 - q * q)
+			VfxTex.set_alpha(s, 1.0 - q * q)
 		"tongue":
 			## 8 帧 = 一条火舌的一生; 边升边烧, 头尾 15% 淡入淡出
 			s.frame = int(f["row"]) * TONGUE_N + mini(TONGUE_N - 1, int(q * float(TONGUE_N)))
 			s.position = base + _right() * float(f["xo"]) + Vector3.UP * (float(f["yo"]) + float(f["rise"]) * q)
-			_set_a(s, float(f["a"]) * minf(1.0, q / 0.15) * minf(1.0, (1.0 - q) / 0.2))
+			VfxTex.set_alpha(s, float(f["a"]) * minf(1.0, q / 0.15) * minf(1.0, (1.0 - q) / 0.2))
 		"ember":
 			s.position = base + _right() * (float(f["xo"]) + float(f["vx"]) * el + 0.08 * sin(el * 9.0)) + Vector3.UP * (float(f["yo"]) + float(f["vy"]) * el)
-			_set_a(s, (1.0 - q) * minf(1.0, q / 0.1))
+			VfxTex.set_alpha(s, (1.0 - q) * minf(1.0, q / 0.1))
 		"smoke":
 			s.position = base + _right() * (float(f["xo"]) + float(f["vx"]) * el) + Vector3.UP * (float(f["yo"]) + float(f["vy"]) * el)
 			s.scale = Vector3.ONE * (0.7 + 0.9 * q)
-			_set_a(s, 0.55 * sin(q * PI) * minf(1.0, float(f.get("k", 1.0))))
+			VfxTex.set_alpha(s, 0.55 * sin(q * PI) * minf(1.0, float(f.get("k", 1.0))))
 	return true
 
 

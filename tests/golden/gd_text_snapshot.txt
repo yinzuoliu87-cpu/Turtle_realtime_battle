@@ -389,11 +389,13 @@ scripts/gamedata/glossary.gd|lit|时间停止
 scripts/gamedata/glossary.gd|lit|星波
 scripts/gamedata/glossary.gd|lit|星际龟的技能：以自身为中心释放一圈向外扩散的环形波。
 scripts/gamedata/glossary.gd|lit|星际龟的技能：扭曲一片区域的空间。
+scripts/gamedata/glossary.gd|lit|枪势
 scripts/gamedata/glossary.gd|lit|枪羁绊：每发射若干发普通子弹后发射一发金弹，金弹继承该发子弹的全部效果并额外造成真实伤害。
 scripts/gamedata/glossary.gd|lit|每个战场开始时为全队提供的护盾，永久不衰减。护盾被击破时对周围的敌人造成伤害。
 scripts/gamedata/glossary.gd|lit|每件法器各自的法力条：每 2.5 秒回复 15 点，携带者用技能造成伤害或受到伤害时也会回复。充满时释放该法器的主动效果，随后重新回复。法器效果自身造成的伤害不回复法力。激活法器羁绊可减少充满所需的法力。
 scripts/gamedata/glossary.gd|lit|毒蛾的毒雾叠加在敌人身上的层数，降低移动速度与魔抗。一段时间未被施加后逐层消退。
 scripts/gamedata/glossary.gd|lit|永久不衰减的护盾。护盾存在期间，自身化为蛋糕礼盒，获得近战攻击，攻击与技能也替换为礼盒专属版本。
+scripts/gamedata/glossary.gd|lit|永恒之枪的积攒值：随时间、造成和受到伤害增长，满时投出永恒之枪。
 scripts/gamedata/glossary.gd|lit|沙漏释放的全场定格：除持有全场最高星级沙漏的龟之外，所有单位、弹道与特效全部静止。
 scripts/gamedata/glossary.gd|lit|法力
 scripts/gamedata/glossary.gd|lit|海胆护盾
@@ -2152,7 +2154,7 @@ scripts/scenes/battle/info_panel.gd|lit|真火
 scripts/scenes/battle/info_panel.gd|lit|眩晕
 scripts/scenes/battle/info_panel.gd|lit|眩晕 %d 次
 scripts/scenes/battle/info_panel.gd|lit|礼盒攻击 (普攻)
-scripts/scenes/battle/info_panel.gd|lit|礼盒的攻击造成（{C:EqFoodBatch.BOX_HIT_COEF%}%×攻击力({ATK}) = {N:EqFoodBatch.BOX_HIT_COEF*ATK}）物理伤害。
+scripts/scenes/battle/info_panel.gd|lit|礼盒的攻击造成 {N:EqFoodBatch.BOX_HIT_COEF*ATK} 物理伤害。
 scripts/scenes/battle/info_panel.gd|lit|移动速度，受减速、加速效果影响。
 scripts/scenes/battle/info_panel.gd|lit|移速
 scripts/scenes/battle/info_panel.gd|lit|移速 %d
@@ -3017,7 +3019,6 @@ scripts/systems/equip/eq_countdown.gd|lit|装备格已有自己的充能条(ball
 scripts/systems/equip/eq_countdown.gd|lit|装备格已有自己的充能条(can_pct: 受伤存进的充能), 不再叠一条周期条
 scripts/systems/equip/eq_countdown.gd|lit|装备格已有自己的充能条(shots_pct: 离终极射线还差几发), 不再叠一条周期条
 scripts/systems/equip/eq_countdown.gd|lit|计时在旋翼机召唤物身上(看召唤物面板)
-scripts/systems/equip/eq_countdown.gd|lit|计时挂在被钩住的敌人身上, 不是携带者的周期
 scripts/systems/equip/eq_countdown.gd|lit|跟全局 2.5 秒装备节拍, 且只在有靶子时出手
 scripts/systems/equip/eq_countdown.gd|lit|阵亡后墓碑的计时, 携带者已不在场
 scripts/systems/equip/eq_dagger_batch.gd|lit|仪式
