@@ -4757,7 +4757,7 @@ msgstr "On spawn, summons a gyrocopter that strafes enemies. At full Energy, it 
 msgid "每 {C:EquipTickSystem.CORAL_IV} 秒向最远的敌人射出珊瑚刺，造成 100/120/150% 攻击力物理伤害，外加 8/12/18% 目标最大生命值的魔法伤害。"
 msgstr "Every {C:EquipTickSystem.CORAL_IV} seconds, fires a coral spike at the farthest enemy, dealing 100/120/150% Attack as physical damage plus 8/12/18% of the target's max health as magic damage."
 
-msgid "每累计受到 40/35/30% 最大生命值的伤害，举盾 2.5/3/3.5 秒，期间获得护盾与双抗。"
+msgid "每累计受到 40/35/30% 最大生命值的伤害，举盾 2.5/3/3.5 秒，期间获得护盾、护甲和魔抗。"
 msgstr "For every 40/35/30% of max health taken as damage, raises its shield for 2.5/3/3.5 seconds, gaining a shield, Armor and Magic Resist."
 
 msgid "每受到一段攻击反伤 5/10/15 点。每反伤 {C:EqBladeBatch.CLAM_PER_CHARGE} 次获得一层充能，攻击消耗充能并回复生命值。"
@@ -5360,7 +5360,7 @@ msgstr "On spawn, summons an untargetable, fully immune gyrocopter that circles 
 msgid "每 {C:EquipTickSystem.CORAL_IV} 秒向距离携带者最远的敌人发射一根珊瑚尖刺，命中时造成100/120/150% 攻击力的物理伤害，外加相当于目标最大生命值 8/12/18% 的魔法伤害。"
 msgstr "Every {C:EquipTickSystem.CORAL_IV} seconds, fires a coral spike at the farthest enemy. On hit, deals 100/120/150% Attack as physical damage plus magic damage equal to 8/12/18% of the target's max health."
 
-msgid "每累计受到 40/35/30% 最大生命值的伤害，举盾 2.5/3/3.5 秒，期间获得 60/100/160 护盾与 50/80/140 双抗。"
+msgid "每累计受到 40/35/30% 最大生命值的伤害，举盾 2.5/3/3.5 秒，期间获得 60/100/160 护盾、50/80/140 护甲和 50/80/140 魔抗。"
 msgstr "For every 40/35/30% of max health taken as damage, raises the shield for 2.5/3/3.5 seconds, gaining a 60/100/160 shield and 50/80/140 Armor and Magic Resist."
 
 msgid "每受到一段攻击，对攻击者造成 5/10/15 魔法伤害。\n每反伤 {C:EqBladeBatch.CLAM_PER_CHARGE} 次获得一层充能。携带者的攻击消耗一层充能，回复其最大生命值的 5/7/10%，并附带其 100% 魔抗的魔法伤害。"
@@ -6458,10 +6458,10 @@ msgstr "+120/300/700 Health · +18/45/100 Attack"
 msgid "+攻5/10/20·生命20/45/100"
 msgstr "+5/10/20 Attack · +20/45/100 Health"
 
-msgid "+治疗与护盾14/26/45%·+双抗10/22/40"
+msgid "+治疗与护盾14/26/45%·+护甲10/22/40·+魔抗10/22/40"
 msgstr "+14/26/45% Heal & Shield Power · +10/22/40 Armor & MR"
 
-msgid "+生命200/550/1400·+双抗10/24/55"
+msgid "+生命200/550/1400·+护甲10/24/55·+魔抗10/24/55"
 msgstr "+200/550/1400 Health · +10/24/55 Armor & MR"
 
 msgid "+暴击10/18/30%·+射程50/70/100"
@@ -6485,7 +6485,7 @@ msgstr "+12/30/68 Attack · +5/11/22 Armor Pen"
 msgid "+生命150/240/420·+治疗与护盾10/18/30%·+攻速8/15/25%"
 msgstr "+150/240/420 Health · +10/18/30% Heal & Shield Power · +8/15/25% Attack Speed"
 
-msgid "+攻30/90/260·+双抗12/28/60"
+msgid "+攻30/90/260·+护甲12/28/60·+魔抗12/28/60"
 msgstr "+30/90/260 Attack · +12/28/60 Armor & MR"
 
 msgid "+攻8/15/30·护穿4/8/12·魔穿4/8/12"
@@ -8499,7 +8499,7 @@ msgstr "Deals more damage to enemies with higher max health than the holder. The
 msgid "京剧脸谱"
 msgstr "Opera Mask"
 
-msgid "定时按红、黑、白轮换脸谱：红脸加真伤，黑脸减伤加双抗，白脸加攻速并偷龟能。"
+msgid "定时按红、黑、白轮换脸谱：红脸加真伤，黑脸减伤并加护甲和魔抗，白脸加攻速并偷龟能。"
 msgstr "Periodically cycles Red, Black and White faces: Red adds true damage, Black reduces damage taken and grants Armor and Magic Resist, White grants Attack Speed and steals Energy."
 
 msgid "每 {C:EqMaskBatch.FACE_IV} 秒按红、黑、白的顺序换一次脸谱。红脸：攻击额外造成 {C:EqMaskBatch.FACE_RED_TRUE%}% 攻击力的真实伤害。黑脸：每段受到的伤害减少 {C:EqMaskBatch.FACE_BLACK_FLAT} 点，并获得 {C:EqMaskBatch.FACE_BLACK_RES} 护甲和魔抗。白脸：获得 {C:EqMaskBatch.FACE_WHITE_ASPD%}% 攻击速度，攻击偷取目标 {C:EqMaskBatch.FACE_WHITE_EN} 龟能。"
@@ -8652,7 +8652,7 @@ msgstr "Builds charge during combat: {C:EqSpearBatch.ETERNAL_PS} per second and 
 msgid "圣枪"
 msgstr "Holy Spear"
 
-msgid "首次半血时获得圣枪护盾与双抗。护盾存入储能，定期引导光球：强化友军或攻击敌人。"
+msgid "首次半血时获得圣枪护盾、护甲和魔抗。护盾存入储能，定期引导光球：强化友军或攻击敌人。"
 msgstr "The first time it drops to half health, gains a Holy Spear shield, Armor and Magic Resist. Shields fill Stored Energy, which periodically channels light orbs that empower allies or strike enemies."
 
 msgid "每个战场中生命值首次低于 {C:EqSpearBatch.HOLY_GUARD_AT%}% 时，在 {C:EqSpearBatch.HOLY_GUARD_SEC} 秒内每秒获得一层圣枪护盾，共计（{C:EqSpearBatch.HOLY_GUARD_PCT%}% 最大生命值）护盾，圣枪护盾不会衰减。同时获得 {C:EqSpearBatch.HOLY_RESIST} 护甲和魔抗，持续到本战场结束。\n获得任何护盾时，将护盾存入储能，储能上限为携带者最大生命值。每 {C:EqSpearBatch.HOLY_IV} 秒开始引导：每 {C:EqSpearBatch.HOLY_ORB_IV} 秒消耗 {C:EqSpearBatch.HOLY_ORB_COST} 点储能，向场上随机一个单位射出光球，储能不足时引导结束。光球命中友方统领或小将时，使其获得 1 点临时等级，持续到本战场结束，并回复 {C:EqSpearBatch.HOLY_ORB_HEAL} 生命值。命中敌方单位时，造成 {C:EqSpearBatch.HOLY_ORB_DMG} 魔法伤害，并为携带者提供 {C:EqSpearBatch.HOLY_ORB_SHIELD} 护盾。"
@@ -9833,3 +9833,30 @@ msgstr "Ally Armor & MR +#"
 
 msgid "敌人护甲和魔抗 −#"
 msgstr "Enemy Armor & MR −#"
+
+msgid "护甲和魔抗 +#"
+msgstr "Armor & MR +#"
+
+msgid "第一块：最大生命值 +#"
+msgstr "Slice 1: Max Health +#"
+
+msgid "第一块：每秒回复 #% 最大生命值"
+msgstr "Slice 1: Regen #% max Health/s"
+
+msgid "第二块：攻击力 +#"
+msgstr "Slice 2: Attack +#"
+
+msgid "第三块：护盾 #"
+msgstr "Slice 3: Shield #"
+
+msgid "第三块：攻击速度 +#%"
+msgstr "Slice 3: Attack Speed +#%"
+
+msgid "第三块：每秒回复 #% 最大生命值"
+msgstr "Slice 3: Regen #% max Health/s"
+
+msgid "距离增伤 #%"
+msgstr "Distance Amp #%"
+
+msgid "冰寒时长 = 龟能 × # 秒"
+msgstr "Chill duration = Energy × # s"

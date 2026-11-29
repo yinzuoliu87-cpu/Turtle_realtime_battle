@@ -37,6 +37,7 @@ BANNED = ['；', '——', '—', '…', '都算', '也算', '算作', '算一�
           '白打', '顺手', '反正', '其实', '攒到', '攒够', '炸开', '打满', '普攻', '不需要手动', '吧。', '呢。', '啦', '嘛', '普通攻击',
           ## ★2026-10-15 反过来学(我们用、LoL 中文 0 次): 改为→转而/变为、等同于→相当于、强化下一次攻击→下次攻击、
           ##   结算(开发用语)、选择本技能/附带被动/打包被动→「被动：」、实时 / 不递减(LoL 不解释「会实时变」「不会递减」)
+          '双抗',   # 11-29 用户「不应该出现双抗这种口语化的东西…都应该改成护甲和魔抗」
           '改为', '等同于', '强化下一次攻击', '结算', '选择本技能', '附带被动', '打包被动', '实时', '不递减', '不会递减',
           ## 10-15 用户「每点攻击力？」: LoL 中文「每点」0 次 —— 换算写「结果（系数 来源）」或「基于…」
           '每点',
@@ -147,7 +148,7 @@ def collect():
         _walk(json.load(io.open(os.path.join(ROOT, f), encoding='utf-8')), '', acc, f)
     ## ★2026-10-13 补 phase2_types.gd(羁绊机制 TYPE_INTRO + 逐档 TIER_DESCS): 原来不扫, 枪羁绊里的「；」「——」「→」一直漏着
     for f in ['scripts/gamedata/minion_codex.gd', 'scripts/gamedata/glossary.gd', 'scripts/gamedata/phase2_types.gd', 'scripts/scenes/TrainerConfigScene.gd',   # 训龟大师技能说明 2026-10-15 补
-              'scripts/gamedata/chest_loot.gd', 'scripts/systems/equip/gremlin_gun.gd',   # 古灵精怪枪说明卡 11-29
+              'scripts/gamedata/chest_loot.gd', 'scripts/systems/equip/gremlin_gun.gd', 'scripts/gamedata/equip_tier_labels.gd',   # 图鉴分星表标签 11-29(「双抗」漏网过)   # 古灵精怪枪说明卡 11-29
               'scripts/scenes/week_reveal.gd',
               ## 2026-11-27 补图鉴召唤物页(龟蛋页写了「开打」「上路、下路和决胜场」没人拦; 用户「你到底有没有吸取过教训啊」)
               'scripts/gamedata/summon_codex.gd', 'scripts/gamedata/summon_codex_equip.gd', 'scripts/gamedata/summon_codex_misc.gd']:   # 宝箱龟战利品说明 2026-10-22 补(原来写「普攻」「×2」「1.0×ATK」没人拦)

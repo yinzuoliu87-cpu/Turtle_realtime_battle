@@ -842,7 +842,7 @@
     "id": "p2eq_071",
     "name": "炼乳罐",
     "cost": 4,
-    "baseStats1": "+治疗与护盾14/26/45%·+双抗10/22/40",
+    "baseStats1": "+治疗与护盾14/26/45%·+护甲10/22/40·+魔抗10/22/40",
     "shopAvailable": 1,
     "emoji": "🥛",
     "effectDesc1": "每个战场开始时，为包括携带者在内的所有友军提供其最大生命值 10/18/25% 的【奶油护盾】，该护盾持续到被打破为止。\n奶油护盾被打破时，对附近的敌人造成 70/100/150 魔法伤害，随后该友军获得 {C:EqFoodBatch.CREAM_RESIST} 护甲、{C:EqFoodBatch.CREAM_RESIST} 魔抗、20/30/40% 攻击速度和 {C:EqFoodBatch.CREAM_RANGE} 射程，持续到本战场结束。\n携带者每累计受到相当于其最大生命值 {C:EqFoodBatch.CREAM_LOSS_STEP%}% 的伤害，再次为全队提供一次奶油护盾，每个战场共 {C:EqFoodBatch.CREAM_TIMES} 次。",
@@ -854,7 +854,7 @@
     "id": "p2eq_072",
     "name": "蛋糕盒",
     "cost": 5,
-    "baseStats1": "+生命200/550/1400·+双抗10/24/55",
+    "baseStats1": "+生命200/550/1400·+护甲10/24/55·+魔抗10/24/55",
     "shopAvailable": 1,
     "emoji": "🎂",
     "effectDesc1": "获得最大生命值 50/80/120% 的【终极护盾】，持续到被打破为止。\n护盾存在时，携带者化为蛋糕礼盒：属性不变，射程变为近战，攻击与技能替换为礼盒效果。\n礼盒嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 护甲和 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 魔抗。攻击造成 {C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力物理伤害。技能召唤蛋糕法阵，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。\n终极护盾破碎时，携带者脱离礼盒。\n携带者阵亡时分裂出两个【蛋糕礼盒】。",
@@ -950,7 +950,7 @@
     "id": "p2eq_080",
     "name": "旋翼机",
     "cost": 5,
-    "baseStats1": "+攻30/90/260·+双抗12/28/60",
+    "baseStats1": "+攻30/90/260·+护甲12/28/60·+魔抗12/28/60",
     "shopAvailable": 1,
     "emoji": "🚁",
     "effectDesc1": "登场时召唤无法被选中且完全免疫的直升机，在战场上空盘旋，拥有独立龟能条。\n每 {C:EqGunBatch.HELI_FIRE_IV} 秒向正下方最近的敌人扫射 3/4/10 发机炮，每发造成 {C:EqGunBatch.HELI_SHOT_COEF%}% 攻击力的物理伤害，每发命中获得 {C:EqGunBatch.HELI_EN_PER_HIT} 龟能，上限 {C:EqGunBatch.HELI_EN_MAX}。\n龟能满时发动【地毯轰炸】：沿覆盖敌人最多的航线飞过，投下 8/10/14 枚炸弹，每枚对落点附近敌人造成 40/70/150% 攻击力的物理伤害与 50/100/120 魔法伤害。\n机炮与炸弹均计入枪羁绊【金弹】计数。\n携带者阵亡后，直升机继续飞行 {C:EqGunBatch.DOOM_SEC} 秒，随后坠向随机敌人并爆炸，对附近敌人造成 200/300/500 物理伤害并施加 {C:EqGunBatch.CRASH_BURN} 层灼烧。",
@@ -965,10 +965,10 @@
     "baseStats1": "+生命50/120/260·+护甲6/13/22",
     "shopAvailable": 1,
     "emoji": "🛡️",
-    "effectDesc1": "每累计受到 40/35/30% 最大生命值的伤害，举盾 2.5/3/3.5 秒，期间获得 60/100/160 护盾与 50/80/140 双抗。",
+    "effectDesc1": "每累计受到 40/35/30% 最大生命值的伤害，举盾 2.5/3/3.5 秒，期间获得 60/100/160 护盾、50/80/140 护甲和 50/80/140 魔抗。",
     "effectDesc3": "",
     "img": "equip/p2eq_081.png",
-    "effectBrief": "每累计受到 40/35/30% 最大生命值的伤害，举盾 2.5/3/3.5 秒，期间获得护盾与双抗。"
+    "effectBrief": "每累计受到 40/35/30% 最大生命值的伤害，举盾 2.5/3/3.5 秒，期间获得护盾、护甲和魔抗。"
   },
   {
     "id": "p2eq_082",
@@ -1479,7 +1479,7 @@
     "id": "p2eq_124",
     "name": "镜像魔典",
     "cost": 4,
-    "baseStats1": "+生命220/460/1050·双抗10/18/30",
+    "baseStats1": "+生命220/460/1050·护甲10/18/30·魔抗10/18/30",
     "shopAvailable": 1,
     "emoji": "📖",
     "effectDesc1": "每个战场第一次释放技能后，立即再释放一次。每次释放技能将消耗的龟能存入充能条，存满 {C:EqMagicBatch.MIRROR_THR} 点后，下一次释放技能后立即再释放一次，充能条从零开始重新积累。再释放的那一次同样触发释放技能时的效果，但不存入充能条。",
@@ -1545,7 +1545,7 @@
     "effectDesc1": "每 {C:EqMaskBatch.FACE_IV} 秒按红、黑、白的顺序换一次脸谱。红脸：攻击额外造成 {C:EqMaskBatch.FACE_RED_TRUE%}% 攻击力的真实伤害。黑脸：每段受到的伤害减少 {C:EqMaskBatch.FACE_BLACK_FLAT} 点，并获得 {C:EqMaskBatch.FACE_BLACK_RES} 护甲和魔抗。白脸：获得 {C:EqMaskBatch.FACE_WHITE_ASPD%}% 攻击速度，攻击偷取目标 {C:EqMaskBatch.FACE_WHITE_EN} 龟能。",
     "effectDesc3": "",
     "img": "equip/p2eq_129.png",
-    "effectBrief": "定时按红、黑、白轮换脸谱：红脸加真伤，黑脸减伤加双抗，白脸加攻速并偷龟能。"
+    "effectBrief": "定时按红、黑、白轮换脸谱：红脸加真伤，黑脸减伤并加护甲和魔抗，白脸加攻速并偷龟能。"
   },
   {
     "id": "p2eq_130",
@@ -1749,7 +1749,7 @@
     "effectDesc1": "每个战场中生命值首次低于 {C:EqSpearBatch.HOLY_GUARD_AT%}% 时，在 {C:EqSpearBatch.HOLY_GUARD_SEC} 秒内每秒获得一层圣枪护盾，共计（{C:EqSpearBatch.HOLY_GUARD_PCT%}% 最大生命值）护盾，圣枪护盾不会衰减。同时获得 {C:EqSpearBatch.HOLY_RESIST} 护甲和魔抗，持续到本战场结束。\n获得任何护盾时，将护盾存入储能，储能上限为携带者最大生命值。每 {C:EqSpearBatch.HOLY_IV} 秒开始引导：每 {C:EqSpearBatch.HOLY_ORB_IV} 秒消耗 {C:EqSpearBatch.HOLY_ORB_COST} 点储能，向场上随机一个单位射出光球，储能不足时引导结束。光球命中友方统领或小将时，使其获得 1 点临时等级，持续到本战场结束，并回复 {C:EqSpearBatch.HOLY_ORB_HEAL} 生命值。命中敌方单位时，造成 {C:EqSpearBatch.HOLY_ORB_DMG} 魔法伤害，并为携带者提供 {C:EqSpearBatch.HOLY_ORB_SHIELD} 护盾。",
     "effectDesc3": "",
     "img": "equip/p2eq_146.png",
-    "effectBrief": "首次半血时获得圣枪护盾与双抗。护盾存入储能，定期引导光球：强化友军或攻击敌人。"
+    "effectBrief": "首次半血时获得圣枪护盾、护甲和魔抗。护盾存入储能，定期引导光球：强化友军或攻击敌人。"
   },
   {
     "id": "p2eq_147",
