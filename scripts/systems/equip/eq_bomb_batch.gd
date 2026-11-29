@@ -704,6 +704,12 @@ func _bind_timer(u: Dictionary, si: int, ck: String = "p2eq_104") -> void:
 	var k := _carry_key(u) + "|" + ck
 	var n: int = int(_timer_stacks.get(k, 0))
 	_timer_stacks[k] = n + 1
+	## 面板「本局」镜像(11-29): 已绑几颗 ⇒「伤害提高 N%」; 叠层真值在 _timer_stacks(跨路保留), 这里只给面板 / 直播读
+	if not (u.get("eq_state") is Dictionary):
+		u["eq_state"] = {}
+	var st104: Dictionary = (u["eq_state"] as Dictionary).get(ck, {})
+	st104["timer_n"] = n + 1
+	u["eq_state"][ck] = st104
 	_timers.append({"tgt": tgt, "t": float(battle._t) + TIMER_FUSE, "src": u, "si": si, "ck": ck, "mult": 1.0 + TIMER_STACK * float(n)})
 	_fx("timer_attach", [tgt, TIMER_FUSE])
 

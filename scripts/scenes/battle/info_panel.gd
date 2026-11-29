@@ -1190,6 +1190,9 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 				out.append(Lang.t("%d 层：获得 %d 最大生命值、%d 攻击力") % [gs, gs * int(EqMaskBatch.GOLD_STK_HP), gs * int(EqMaskBatch.GOLD_STK_ATK)])
 		"gun":
 			out.append(Lang.t("受到伤害 %d") % int(round(float(st.get("lost", 0.0)))))   # 「本局」统一「动作 + 名词 + 数」(同「造成伤害 N」); 把数在装备格右下角
+		"timer":
+			if int(st.get("timer_n", 0)) > 0:
+				out.append(Lang.t("伤害提高 %d%%") % int(round(float(st.get("timer_n", 0)) * EqBombBatch.TIMER_STACK * 100.0)))
 		"pierce":
 			out.append(Lang.t("无视目标 %d%% 护甲") % int(round(float(st.get("pierce", 0.0)) * 100.0)))
 		"cake":
