@@ -5279,8 +5279,8 @@ msgstr "Every {C:EquipSystem.SHOTGUN_IV} seconds, fires 12/14/18 pellets at the 
 msgid "本战场累计造成 {C:HookBombSystem.TRIGGER_DMG} 伤害后，向最近的 1/1/2 名敌人发射钩索炸弹。炸弹附着期间，每秒对该敌人造成相当于其 3/6/6% 最大生命值的物理伤害，直到其死亡。\n携带炸弹的敌人死亡时，向所有敌人发射钩索，眩晕 {C:HookBombSystem.PULL_STUN} 秒后将他们拉到倒下处，随后爆炸，造成（120/250/400 + {C:HookBombSystem.BLAST_MAXHP_PCT%}% 目标最大生命值）物理伤害。"
 msgstr "After dealing {C:HookBombSystem.TRIGGER_DMG} total damage this battle, fires hook bombs at the 1/1/2 nearest enemies. While attached, the bomb deals physical damage equal to 3/6/6% of that enemy's max health every second until it dies.\nWhen an enemy carrying a bomb dies, hooks fly at every enemy unit, stunning them for {C:HookBombSystem.PULL_STUN} seconds and pulling them to where it fell, then an explosion deals (120/250/400 + {C:HookBombSystem.BLAST_MAXHP_PCT%}% of the target's max health) physical damage."
 
-msgid "任何敌人被己方击飞时，为其施加【靶子】标记，该标记不会自行消失。\n携带者每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出 1 枚飞镖，造成（130/190/600 + 150/300/900% 攻击力）物理伤害并施加 {C:EquipSystem.DART_BLEED_COEF%}% 攻击力的流血层数，命中后移除该敌人的靶子。\n此外提供 40/80/150% 攻击速度，且携带者每第 {C:EquipSystem.DART_EVERY} 次攻击命中时将目标击飞 {C:EquipSystem.DART_KNOCKUP_SEC} 秒。"
-msgstr "Whenever your team knocks up an enemy, it gets a [Target] mark that doesn't expire on its own.\nEvery {C:RealtimeBattle3DScene.EQ_TICK} seconds, throws 1 dart at each marked enemy, dealing (130/190/600 + 150/300/900% Attack) physical damage and Bleed stacks equal to {C:EquipSystem.DART_BLEED_COEF%}% of Attack. A hit removes the mark.\nAlso grants 40/80/150% attack speed, and every {C:EquipSystem.DART_EVERY}th attack hit knocks the target up for {C:EquipSystem.DART_KNOCKUP_SEC} seconds."
+msgid "任何敌人被己方击飞时，为其施加【靶子】标记，该标记不会自行消失。\n携带者每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出 1 枚飞镖，造成（130/190/600 + 150/300/900% 攻击力）物理伤害并施加 {C:EquipSystem.DART_BLEED_COEF%}% 攻击力的流血层数，命中后移除该敌人的靶子。\n此外，携带者每第 {C:EquipSystem.DART_EVERY} 次攻击命中时将目标击飞 {C:EquipSystem.DART_KNOCKUP_SEC} 秒。"
+msgstr "Whenever your team knocks up an enemy, it gets a [Target] mark that doesn't expire on its own.\nEvery {C:RealtimeBattle3DScene.EQ_TICK} seconds, throws 1 dart at each marked enemy, dealing (130/190/600 + 150/300/900% Attack) physical damage and Bleed stacks equal to {C:EquipSystem.DART_BLEED_COEF%}% of Attack. A hit removes the mark.\nAlso, every {C:EquipSystem.DART_EVERY}th attack hit knocks the target up for {C:EquipSystem.DART_KNOCKUP_SEC} seconds."
 
 msgid "每 {C:EquipSystem.SNIPER_IV} 秒锁定生命值百分比最低的敌人并蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，随后开枪，对这条直线上的敌人各造成 200/300/700% 攻击力的物理伤害。\n若这一枪造成击杀，则重新选择生命值最低的目标再开一枪，每一枪均需重新蓄力 {C:EquipSystem.SNIPER_WINDUP} 秒，最多连续 {C:EquipSystem.SNIPER_MAX_CHAIN} 次。"
 msgstr "Every {C:EquipSystem.SNIPER_IV} seconds, locks onto the enemy with the lowest health percentage, aims for {C:EquipSystem.SNIPER_WINDUP} seconds, then fires, dealing 200/300/700% Attack as physical damage to each enemy on the line.\nIf the shot kills, it picks the new lowest-health target and fires again, aiming for {C:EquipSystem.SNIPER_WINDUP} seconds each time (up to {C:EquipSystem.SNIPER_MAX_CHAIN} in a row)."
@@ -6407,8 +6407,8 @@ msgstr "+10/15/20 Attack · +15/25/40% Crit ·+10/15/20% Crit Damage"
 msgid "+攻9/15/21·+20龟能"
 msgstr "+9/15/21 Attack · +20 Energy"
 
-msgid "+攻45/90/400"
-msgstr "+45/90/400 Attack"
+msgid "+攻45/90/400·攻速40/80/150%"
+msgstr "+45/90/400 Attack · +40/80/150% Attack Speed"
 
 msgid "+攻18/30/70·护穿10/16/30"
 msgstr "+18/30/70 Attack · +10/16/30 Armor Pen"

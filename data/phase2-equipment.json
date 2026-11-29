@@ -662,10 +662,10 @@
     "id": "p2eq_056",
     "name": "飞镖",
     "cost": 5,
-    "baseStats1": "+攻45/90/400",
+    "baseStats1": "+攻45/90/400·攻速40/80/150%",
     "shopAvailable": 1,
     "emoji": "🎯",
-    "effectDesc1": "任何敌人被己方击飞时，为其施加【靶子】标记，该标记不会自行消失。\n携带者每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出 1 枚飞镖，造成（130/190/600 + 150/300/900% 攻击力）物理伤害并施加 {C:EquipSystem.DART_BLEED_COEF%}% 攻击力的流血层数，命中后移除该敌人的靶子。\n此外提供 40/80/150% 攻击速度，且携带者每第 {C:EquipSystem.DART_EVERY} 次攻击命中时将目标击飞 {C:EquipSystem.DART_KNOCKUP_SEC} 秒。",
+    "effectDesc1": "任何敌人被己方击飞时，为其施加【靶子】标记，该标记不会自行消失。\n携带者每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出 1 枚飞镖，造成（130/190/600 + 150/300/900% 攻击力）物理伤害并施加 {C:EquipSystem.DART_BLEED_COEF%}% 攻击力的流血层数，命中后移除该敌人的靶子。\n此外，携带者每第 {C:EquipSystem.DART_EVERY} 次攻击命中时将目标击飞 {C:EquipSystem.DART_KNOCKUP_SEC} 秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_056.png",
     "effectBrief": "被击飞的敌人获得靶子标记。每 {C:RealtimeBattle3DScene.EQ_TICK} 秒向所有带有靶子的敌人各射出一枚飞镖。"

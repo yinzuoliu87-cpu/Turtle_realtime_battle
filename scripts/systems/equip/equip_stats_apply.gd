@@ -275,10 +275,7 @@ func _eq_apply_flags(u: Dictionary, item_id: String, star: int, ck: String = "")
 			stt["sig_arc_deg"] = 0.0      # 张角从 0 起, 第一次释放变 90°
 			stt["sig_amp_given"] = 0.0
 			stt["sig_aspd_given"] = 0.0
-		"p2eq_056":   # 飞镖(用户2026-07-30 加新效果): 提供 40/80/150% 攻击速度
-			# ★aspd_perm 是本项目的"永久攻速乘子"字段(贝母021 等也用它),
-			#   在主循环算 atk_cd 时除进去 —— 见 RealtimeBattle3DScene 的 atk_cd 那一行。
-			u["aspd_perm"] = float(u.get("aspd_perm", 1.0)) + [0.40, 0.80, 1.50][si]   # ★D16: 乘→加(同上)
+		"p2eq_056":   # 飞镖: 40/80/150% 攻速 11-29 起在属性表 EquipStats.STATS(同一个 aspd_perm 加法通道), 这里只留计数
 			stt["dart_hits"] = 0        # 普攻计数(每 5 下强化一次)
 		"p2eq_016":   # 铁壁盾: 每段非真实伤害固定减 3/6/10 (flat_dr, 叠加多件取和·用户2026-07-19)
 			u["flat_dr"] = float(u.get("flat_dr", 0.0)) + [3.0, 6.0, 10.0][si]
