@@ -113,7 +113,6 @@ const PAGE_ATK := 0.1
 const PAGE_HP := [0.015, 0.02, 0.03]   # 11-29 用户「每张书页碰到敌人还会造成基于自己的最大生命值加成魔法伤害」(肉装: 书页伤害跟携带者血量走)
 const PAGE_SHIELD := [15.0, 30.0, 70.0]
 const PAGE_SHIELD_SEC := 4.0
-const PAGE_SHIELD_CAP := [200.0, 400.0, 1000.0]
 const PAGE_REGEN := [4.0, 3.5, 3.0]
 const PAGE_BLOCK_PCT := 0.06
 const PAGE_BLOCK_MAX := [300.0, 600.0, 1500.0]
@@ -709,7 +708,7 @@ func _wave_hit(src: Dictionary, o: Dictionary, si: int) -> void:
 
 ## 近战: 书页绕携带者转; ★每张书页各自判定碰撞(11-25 用户「你确定是每个书页碰到敌人的时候就触发效果吗？…没有的话就给我重做」):
 ##   每个 sim 步算每张书页此刻的位置, 某张书页「刚碰上」某个敌人(上一步没碰着、这一步碰着)就结算一次 ——
-##   同一张书页一直贴着同一个敌人不重复打, 离开再碰上才再打; 不同书页各算各的。每碰一次给自己一点护盾(本件给的盾封顶)。
+##   同一张书页一直贴着同一个敌人不重复打, 离开再碰上才再打; 不同书页各算各的。每碰一次给自己一层护盾(4 秒到期, 不封顶)。
 func _tick_pages_melee(u: Dictionary, si: int, ck: String, delta: float) -> void:
 	var ang: float = fmod(_acc(u, "pang:" + ck) + PAGE_W * delta, TAU)
 	_set_acc(u, "pang:" + ck, ang)
@@ -728,22 +727,14 @@ func _tick_pages_melee(u: Dictionary, si: int, ck: String, delta: float) -> void
 			_set_acc(u, key, 1.0 if touching else 0.0)
 			if touching:
 				_page_hit(u, o, si, ck, base)
-	## 本件给的盾 4 秒到期 ⇒ 封顶额度跟着回来
-	if _acc(u, "pshexp:" + ck) > 0.0 and float(battle._t) >= _acc(u, "pshexp:" + ck):
-		_set_acc(u, "pshield:" + ck, 0.0)
-		_set_acc(u, "pshexp:" + ck, 0.0)
 
 
 func _page_hit(u: Dictionary, o: Dictionary, si: int, ck: String, base: float) -> void:
 	stat["page_hit"] += 1
 	_magic(u, o, base, false)
 	_fx("page_cut", [o])
-	var got: float = _acc(u, "pshield:" + ck)
-	var add: float = minf(float(PAGE_SHIELD[si]), float(PAGE_SHIELD_CAP[si]) - got)
-	if add > 0.0:
-		_set_acc(u, "pshield:" + ck, got + add)
-		battle._damage._grant_shield(u, add, PAGE_SHIELD_SEC)
-		_set_acc(u, "pshexp:" + ck, float(battle._t) + PAGE_SHIELD_SEC)
+	## 每碰一次给一层盾, 4 秒到期(11-29 用户「护盾上限为什么要有？」⇒ 去掉原 200/400/1000 上限: 到期本身就限住了)
+	battle._damage._grant_shield(u, float(PAGE_SHIELD[si]), PAGE_SHIELD_SEC)
 
 
 static var _uid_next := 0

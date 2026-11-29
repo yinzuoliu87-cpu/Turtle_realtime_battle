@@ -393,7 +393,8 @@ func _ready() -> void:
 	_ok("126 近战: 转一圈 %.1f 秒, 每张书页碰到敌人各结算一次 ⇒ %d 次(按碰撞, 不按定时)" % [TAU / M.PAGE_W, int(M.PAGE_N[2])],
 		nh == int(M.PAGE_N[2]) and _near(_lost(t1), w126 * float(M.PAGE_N[2]), 3.0) and _lost(t2) == 0.0,
 		"%d 次 · %.0f · 远 %.0f" % [nh, _lost(t1), _lost(t2)])
-	## 封顶口径 = 护盾 4 秒到期之内本件最多给 1000(测试台不跑护盾到期 ⇒ 量「任意 4 秒窗口里增加了多少」)
+	## 11-29 去掉书页护盾上限: 每碰一次给一层 PAGE_SHIELD, 不封顶(测试台不跑护盾到期 ⇒ 总增量 = 碰撞次数 × 每层)
+	var hs0: int = int(_ms.stat["page_hit"])
 	var shs: Array = [float(me["shield"])]
 	for i in range(400):
 		_adv(0.05, [me])
@@ -402,8 +403,10 @@ func _ready() -> void:
 	var worst := 0.0
 	for i in range(win, shs.size()):
 		worst = maxf(worst, float(shs[i]) - float(shs[i - win]))
-	_ok("126 近战: 本件给的护盾 %.0f 秒内封顶 %.0f" % [M.PAGE_SHIELD_SEC, float(M.PAGE_SHIELD_CAP[2])],
-		worst <= float(M.PAGE_SHIELD_CAP[2]) + 0.5 and worst > 0.0, "4 秒内最多 +%.0f" % worst)
+	var nhs: int = int(_ms.stat["page_hit"]) - hs0
+	var gain: float = float(shs[shs.size() - 1]) - float(shs[0])
+	_ok("126 近战: 护盾不封顶 ⇒ 20 秒里 %d 次碰撞 × %.0f = %.0f(4 秒窗口最多 +%.0f, 超过原上限 1000 也照给)" % [nhs, float(M.PAGE_SHIELD[2]), gain, worst],
+		nhs > 0 and absf(gain - float(nhs) * float(M.PAGE_SHIELD[2])) < 0.5, "碰撞 %d · 增量 %.0f" % [nhs, gain])
 
 	## ── 126 远程: 书页格挡 ──
 	me = _mk("left", c, ["p2eq_126"])

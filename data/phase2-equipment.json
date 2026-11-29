@@ -1506,7 +1506,7 @@
     "baseStats1": "+生命300/700/2000·攻30/70/300",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "释放技能后获得 {C:EqMagicBatch.TOME_HP} 最大生命值并回复等量生命值，持续（{C:EqMagicBatch.TOME_SEC_PER_EN} × 龟能消耗）秒。\n近战携带：{C:EqMagicBatch.PAGE_N} 张书页环绕携带者，每张书页碰到敌人时对其造成（{C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% 攻击力 + {C:EqMagicBatch.PAGE_HP%}% 最大生命值）魔法伤害，每次碰到获得 {C:EqMagicBatch.PAGE_SHIELD} 护盾，持续 {C:EqMagicBatch.PAGE_SHIELD_SEC} 秒，书页护盾至多 {C:EqMagicBatch.PAGE_SHIELD_CAP}。\n远程携带：身后悬浮至多 {C:EqMagicBatch.PAGE_N} 张书页，每 {C:EqMagicBatch.PAGE_REGEN} 秒补充一张。受到不低于携带者 {C:EqMagicBatch.PAGE_BLOCK_PCT%}% 最大生命值的单次攻击或技能伤害时，消耗一张书页抵挡至多 {C:EqMagicBatch.PAGE_BLOCK_MAX} 伤害。",
+    "effectDesc1": "释放技能后获得 {C:EqMagicBatch.TOME_HP} 最大生命值并回复等量生命值，持续（{C:EqMagicBatch.TOME_SEC_PER_EN} × 龟能消耗）秒。\n近战携带：{C:EqMagicBatch.PAGE_N} 张书页环绕携带者，每张书页碰到敌人时对其造成（{C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% 攻击力 + {C:EqMagicBatch.PAGE_HP%}% 最大生命值）魔法伤害，每次碰到获得 {C:EqMagicBatch.PAGE_SHIELD} 护盾，持续 {C:EqMagicBatch.PAGE_SHIELD_SEC} 秒。\n远程携带：身后悬浮至多 {C:EqMagicBatch.PAGE_N} 张书页，每 {C:EqMagicBatch.PAGE_REGEN} 秒补充一张。受到不低于携带者 {C:EqMagicBatch.PAGE_BLOCK_PCT%}% 最大生命值的单次攻击或技能伤害时，消耗一张书页抵挡至多 {C:EqMagicBatch.PAGE_BLOCK_MAX} 伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_126.png",
     "effectBrief": "释放技能后提高最大生命值。近战时书页环绕伤敌并给护盾，远程时书页替携带者挡下大额伤害。"
