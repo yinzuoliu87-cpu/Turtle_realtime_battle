@@ -8343,8 +8343,8 @@ msgstr "After casting an ability, summons a random [Skeleton Warrior], [Skeleton
 msgid "镜像魔典"
 msgstr "Mirror Grimoire"
 
-msgid "每个战场第一次释放技能和充能条存满后的那次技能，都会再释放一次。"
-msgstr "Your first ability on each battlefield, and the one after the charge bar fills, are cast twice."
+msgid "每个战场第一次释放技能时触发【双重施法】，此后每累计消耗一定龟能再触发一次。"
+msgstr "The first ability cast each battle triggers [Double Cast]; afterwards it triggers again each time enough Energy has been spent."
 
 msgid "禁咒全书"
 msgstr "Forbidden Codex"
@@ -8379,8 +8379,8 @@ msgstr "Spellbooks grant their carriers Damage Amp. Whenever any allied unit (su
 msgid "每件魔法书为携带者提供 +3% 增伤 · 【飞弹】我方单位每释放一次技能，每消耗 {C:MagicbookSynergySystem.PER_ENERGY[0]} 点龟能召唤 1 枚魔法飞弹，至少 1 枚。每枚飞向一名随机敌人，造成（{C:MagicbookSynergySystem.DMG_FLAT[0]}+目标 {C:MagicbookSynergySystem.DMG_MAXHP[0]%}% 最大生命值）魔法伤害"
 msgstr "Each Spellbook grants its carrier +3% Damage Amp · [Magic Missiles] Whenever an allied unit casts an ability, it conjures 1 magic missile per {C:MagicbookSynergySystem.PER_ENERGY[0]} energy spent (at least 1). Each flies at a random enemy and deals ({C:MagicbookSynergySystem.DMG_FLAT[0]} + {C:MagicbookSynergySystem.DMG_MAXHP[0]%}% of the target's maximum Health) magic damage"
 
-msgid "每个战场第一次释放技能后，立即再释放一次。每次释放技能将消耗的龟能存入充能条，存满 {C:EqMagicBatch.MIRROR_THR} 点后，下一次释放技能后立即再释放一次，充能条从零开始重新积累。再释放的那一次同样触发释放技能时的效果，但不存入充能条。"
-msgstr "The first time you cast an ability on each battlefield, cast it again immediately. Each cast stores the energy spent in a charge bar; when it reaches {C:EqMagicBatch.MIRROR_THR}, it empties and your next ability is cast again immediately. The repeated cast also counts as casting an ability, but does not add to the charge bar."
+msgid "每个战场第一次释放技能时触发【双重施法】。释放技能消耗的龟能累计满 {C:EqMagicBatch.MIRROR_THR} 点时，下一次释放技能也触发【双重施法】，随后重新累计。"
+msgstr "The first ability cast each battle triggers [Double Cast]. Whenever Energy spent on abilities totals {C:EqMagicBatch.MIRROR_THR}, the next ability cast also triggers [Double Cast], then the count restarts."
 
 msgid "每件魔法书为携带者提供 +6% 增伤 · 【飞弹】每 {C:MagicbookSynergySystem.PER_ENERGY[1]} 点龟能召唤 1 枚，伤害提高至（{C:MagicbookSynergySystem.DMG_FLAT[1]}+目标 {C:MagicbookSynergySystem.DMG_MAXHP[1]%}% 最大生命值）"
 msgstr "Each Spellbook grants its carrier +6% Damage Amp · [Magic Missiles] now 1 missile per {C:MagicbookSynergySystem.PER_ENERGY[1]} energy, damage increased to ({C:MagicbookSynergySystem.DMG_FLAT[1]} + {C:MagicbookSynergySystem.DMG_MAXHP[1]%}% of the target's maximum Health)"
@@ -9881,3 +9881,12 @@ msgstr "Damage +%d%%"
 
 msgid "血契 %d 道：攻击力 +%s、护甲穿透 +%s"
 msgstr "%d Blood Pacts: +%s Attack, +%s Armor Pen"
+
+msgid "双重施法"
+msgstr "Double Cast"
+
+msgid "释放技能后立即再释放一次。再释放的那一次同样触发释放技能时的效果，消耗的龟能不计入累计。"
+msgstr "Right after casting an ability, cast it again. The second cast also triggers on-cast effects; its Energy does not count toward the total."
+
+msgid "累计龟能 # 点"
+msgstr "Energy spent #"

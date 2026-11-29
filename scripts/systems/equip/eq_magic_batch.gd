@@ -93,7 +93,7 @@ const WAVE_STUN := 1.5
 const WAVE_MR_SHRED := 0.25
 const WAVE_MR_SEC := 4.0
 # ── 124 镜像魔典 ──
-const MIRROR_THR := [400.0, 300.0, 200.0]
+const MIRROR_THR := [350.0, 270.0, 200.0]   # 11-29 逐件审 用户「改成三百五十、二百七和两百」(原 400/300/200)
 const ECHO_DELAY := 0.35   # 「立刻再释放一次」: 隔一个短拍再放, 看得出是两次
 # ── 125 禁咒全书 ──
 const FORB_FLAT := [100.0, 200.0, 600.0]
