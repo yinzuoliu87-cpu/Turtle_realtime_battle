@@ -427,7 +427,7 @@ func volley_shot(u: Dictionary, si: int) -> int:
 			continue
 		line.append({"u": o, "d": along})
 	line.sort_custom(func(a, b): return float(a["d"]) < float(b["d"]))
-	var phys: float = float(u.get("atk", 0.0)) * [0.05, 0.06, 0.08][si]
+	var phys: float = float(u.get("atk", 0.0)) * [0.20, 0.25, 0.30][si]   # 11-29 逐件审 用户「需要加强攻击力加成」5/6/8% → 20/25/30%
 	var tru: float = [9.0, 13.0, 16.0][si]
 	## ★2026-08-12 用户削弱: 每穿一人偷 1/1/2 → 0.5/0.5/1 点龟能
 	var steal: float = [0.5, 0.5, 1.0][si]

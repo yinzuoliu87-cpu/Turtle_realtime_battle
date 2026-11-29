@@ -905,7 +905,7 @@
     "baseStats1": "+攻20/50/115·+吸血6/11/18%·+暴伤15/28/50%",
     "shopAvailable": 1,
     "emoji": "🎯",
-    "effectDesc1": "被动：仅在弓箭羁绊激活时生效，每 {C:EqBowBatch.CORRODE_EVERY} 次攻击对目标施加 1 层【腐蚀】，与弓箭羁绊共用层数。\n主动：释放技能后，每 {C:EqBowBatch.VOLLEY_IV} 秒射出一支箭，这次技能每消耗 {C:EqBowBatch.ENERGY_PER_SHOT} 点龟能射出一支。\n箭沿直线飞行，贯穿沿途敌人，每支造成 5/6/8% 攻击力的物理伤害与 9/13/16 真实伤害。每穿过一个敌人，伤害降低 {C:BowEqVfx.PIERCE_DECAY_DOWN%}%，最低降到原伤害的 {C:BowEqVfx.PIERCE_FLOOR%}%，并从该敌人身上为携带者偷取 0.5/0.5/1 龟能。",
+    "effectDesc1": "被动：仅在弓箭羁绊激活时生效，每 {C:EqBowBatch.CORRODE_EVERY} 次攻击对目标施加 1 层【腐蚀】，与弓箭羁绊共用层数。\n主动：释放技能后，每 {C:EqBowBatch.VOLLEY_IV} 秒射出一支箭，这次技能每消耗 {C:EqBowBatch.ENERGY_PER_SHOT} 点龟能射出一支。\n箭沿直线飞行，贯穿沿途敌人，每支造成 20/25/30% 攻击力的物理伤害与 9/13/16 真实伤害。每穿过一个敌人，伤害降低 {C:BowEqVfx.PIERCE_DECAY_DOWN%}%，最低降到原伤害的 {C:BowEqVfx.PIERCE_FLOOR%}%，并从该敌人身上为携带者偷取 0.5/0.5/1 龟能。",
     "effectDesc3": "",
     "img": "equip/p2eq_076.png",
     "effectBrief": "释放技能后连续射出竹箭贯穿敌人，每穿过一个敌人偷取 0.5/0.5/1 龟能。"

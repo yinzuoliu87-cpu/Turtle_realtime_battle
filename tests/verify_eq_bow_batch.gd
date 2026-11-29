@@ -776,12 +776,12 @@ func _t076_volley() -> void:
 		var pierced: int = _s._equip_sys._bow_sys.volley_shot(c, si)
 		_fly()   # 11-25 飞行物按速度飞到才结算 ⇒ 先把在途的推完
 		_ok("④b si=%d ★分母: 一发箭穿过了 5 个人" % si, pierced == 5, "pierced=%d" % pierced)
-		var base: float = 120.0 * [0.05, 0.06, 0.08][si] + [9.0, 13.0, 16.0][si]
+		var base: float = 120.0 * [0.20, 0.25, 0.30][si] + [9.0, 13.0, 16.0][si]
 		var bad: Array = []
 		for k2 in range(5):
 			var mult: float = maxf(0.25, pow(0.75, float(k2)))
 			## 物理段与真伤段各自取整再相加(实装就是两段分开打的)
-			var want: float = float(maxi(1, int(round(120.0 * [0.05, 0.06, 0.08][si] * mult)))) \
+			var want: float = float(maxi(1, int(round(120.0 * [0.20, 0.25, 0.30][si] * mult)))) \
 				+ float(maxi(1, int(round([9.0, 13.0, 16.0][si] * mult))))
 			var got: float = b4[k2] - float(row[k2]["hp"])
 			if absf(got - want) >= 0.51:
