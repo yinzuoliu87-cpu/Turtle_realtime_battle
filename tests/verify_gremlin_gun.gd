@@ -193,6 +193,14 @@ func _ready() -> void:
 	_ok("★敌人不够时有几个给几个(3★ 只有 1 个敌人 → 给 1 把)",
 		g2 == 1 and int(only1.get("gremlin_guns", 0)) == 1, "给出 %d" % g2)
 
+	## ★11-29 逐件审: 持枪敌人每次攻击的自损真伤要记回发枪的那件 FPGA 板(原来走无来源伤害路, 装备统计一点没有)
+	var tru0: float = float((c2.get("_st_eq", {}) as Dictionary).get("p2eq_040", {}).get("tru", 0.0))
+	var hp0: float = float(only1["hp"])
+	_s._equip_sys._gremlin.on_hit(only1, true)
+	var tru1: float = float((c2.get("_st_eq", {}) as Dictionary).get("p2eq_040", {}).get("tru", 0.0))
+	_ok("★★持枪敌人的自损真伤记进发枪那件 FPGA 板的统计(扣 %.0f, 记 %.0f)" % [hp0 - float(only1["hp"]), tru1 - tru0],
+		hp0 - float(only1["hp"]) > 0.0 and absf((tru1 - tru0) - (hp0 - float(only1["hp"]))) < 1.01, "by=%d" % (only1.get("_gremlin_by", []) as Array).size())
+
 	# ── ⑧ FPGA 原有效果一条没丢(新增不是替换) ──
 	var e40: Dictionary = DataRegistry.phase2_equipment_by_id.get("p2eq_040", {})
 	var d40: String = str(e40.get("effectDesc1", ""))

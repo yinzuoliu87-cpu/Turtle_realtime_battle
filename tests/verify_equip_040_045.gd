@@ -5,7 +5,7 @@ extends Node
 ## ════════════════════════════════════════════════════════════════════════
 ##  ★文案就是规格
 ## ════════════════════════════════════════════════════════════════════════
-## 【040】每 `FPGA_IV`(6) 秒随机抽 `FPGA_PICKS`(1/2/4) 个 2-bit 状态(可重复):
+## 【040】每 `FPGA_IV`(5, 11-29 起; 原 6) 秒随机抽 `FPGA_PICKS`(1/2/4) 个 2-bit 状态(可重复):
 ##   00 = 回复 5% 最大生命 + 累计 +12 双抗; 01 = 累计 +15 攻击力与 +7% 生命偷取;
 ##   10 = `FPGA_BUFF_SEC`(3.5) 秒内增伤 +15%; 11 = 3.5 秒内受伤减免 25%。
 ##   登场还给【对方】随机 1/2/3 个敌人各一把古灵精怪枪。
@@ -102,7 +102,7 @@ func _ready() -> void:
 	_ok("① ★分母: 每 %.0f 秒抽 %s 个状态 / 00 回血 %.0f%%+%d 双抗 / 01 +%d 攻 / buff %.1f 秒"
 		% [ES.FPGA_IV, str(ES.FPGA_PICKS), ES.FPGA_00_HEAL_PCT * 100.0, ES.FPGA_00_RESIST,
 		   ES.FPGA_01_ATK, ES.FPGA_BUFF_SEC],
-		absf(ES.FPGA_IV - 6.0) < 0.01 and ES.FPGA_PICKS == [1, 2, 4]
+		absf(ES.FPGA_IV - 5.0) < 0.01 and ES.FPGA_PICKS == [1, 2, 4]
 			and ES.FPGA_00_RESIST == 12 and ES.FPGA_01_ATK == 15
 			and absf(ES.FPGA_BUFF_SEC - 3.5) < 0.01 and absf(ES.FPGA_00_HEAL_PCT - 0.05) < 0.001)
 	## ★★抽几个状态吃星级 —— 判据落在「一次 tick 之后四项累计量一共动了多少次」。

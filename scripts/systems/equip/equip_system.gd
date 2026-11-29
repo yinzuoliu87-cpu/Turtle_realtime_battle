@@ -734,7 +734,7 @@ const XBOW_LOST_FULL := 0.30     # 已损这么多生命就吃满加伤
 const SHOTGUN_IV := 8.0           # 每几秒一次齐射(主场景 _EQ_CUSTOM_IV 引用本常量)
 const SHOTGUN_COEF := 0.30        # 每颗弹珠 ×ATK 物理(11-28 逐件审: 22% → 30%)
 const SHOTGUN_STUN_HITS := 8      # 同一次齐射被这么多颗及以上命中 → 眩晕
-const FPGA_IV := 6.0             # 每几秒抽一次(真值在主场景 _EQ_CUSTOM_IV, 那里引用本常量)
+const FPGA_IV := 5.0             # 每几秒抽一次(真值在主场景 _EQ_CUSTOM_IV, 那里引用本常量; 11-29 逐件审 用户「改为每五秒抽取」6 → 5)
 ## FPGA板登场塞给敌人的枪数(逐星·用户 2026-08-31「随机1/2/3个敌人」)
 const FPGA_GUNS := [1, 2, 3]
 const FPGA_PICKS := [1, 2, 4]    # 逐星: 每次抽几个 2-bit 状态(可重复)

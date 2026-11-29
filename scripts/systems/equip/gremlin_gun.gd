@@ -85,7 +85,28 @@ func on_hit(src: Dictionary, basic: bool) -> void:
 	##   `is_self=true` 让它记在"自伤"账上而不是算成谁打的。
 	##   ⚠ 我第一版把 `true` 传在第 4 位 —— 那一位是 `src`, 不是 bool。签名是
 	##   `_apply_damage(u, dmg, col, src, bucket, is_self, ...)`。
-	battle._damage._apply_damage(src, maxi(1, int(round(d))), Color("#a06cd5"), null, "tru", true)
+	## ★11-29 逐件审: 自损记回发枪的那一件 FPGA 板(装备统计「本局」)。扣多少血不变 ——
+	##   只有一个发枪来源(常见)时整笔挂它的账; 多件 FPGA 给同一个敌人各塞了枪时, 按把数逐把扣、逐把记。
+	var by: Array = src.get("_gremlin_by", [])
+	var one: bool = by.size() <= 1
+	if not one:
+		one = true
+		for e in by:
+			if not (is_same(e[0], by[0][0]) and str(e[1]) == str(by[0][1])):
+				one = false
+				break
+	if one:
+		var tl: Array = battle._equip_sys.tally.push(by[0][0], str(by[0][1])) if not by.is_empty() else battle._equip_sys.tally.capture()
+		battle._damage._apply_damage(src, maxi(1, int(round(d))), Color("#a06cd5"), null, "tru", true)
+		battle._equip_sys.tally.pop(tl)
+		return
+	var per: float = d / float(maxi(1, int(src.get("gremlin_guns", by.size()))))
+	for e in by:
+		if not src.get("alive", false):
+			break
+		var tl2: Array = battle._equip_sys.tally.push(e[0], str(e[1]))
+		battle._damage._apply_damage(src, maxi(1, int(round(per))), Color("#a06cd5"), null, "tru", true)
+		battle._equip_sys.tally.pop(tl2)
 
 ## FPGA板【登场】的每帧入口: 首帧把枪塞给对方 1/2/3 个敌人(照 058/032 的 pending 模式)。
 ## ★由 `EquipSystem._tick_eq_intervals` 每单位每帧调。2026-09-15 从那边搬过来 ——
@@ -96,7 +117,7 @@ func tick_owner(u: Dictionary) -> void:
 		u["_gremlin_pending"] = false
 		for _c in EquipCk.copies(u, "p2eq_040"):   # 每一件各发一轮, 各自星级(11-13 用户「各自生效」)
 			var _tp: Array = battle._equip_sys.tally.push(u, str(_c[0]))
-			hand_out(u, int(_c[1]) - 1)
+			hand_out(u, int(_c[1]) - 1, str(_c[0]))
 			battle._equip_sys.tally.pop(_tp)
 
 
@@ -110,7 +131,8 @@ func tick_owner(u: Dictionary) -> void:
 ##   (敌人不够时有几个给几个; 返回真给出去的把数, 门禁拿它当分母。)
 ## ★用 `battle._battle_rng` 而不是裸 randi —— 确定性门禁(rng_discipline)守着这条。
 const THROW_SPD := 700.0   # 扔枪的飞行速度(码/秒; 原演出公式里的除数)
-func hand_out(u: Dictionary, si: int) -> int:
+## ck = 发枪的那一件(份号键): 落到敌人身上时记进 `_gremlin_by`, 自损那笔真伤算回这件的「本局」(11-29 逐件审: 原来一点都没记)
+func hand_out(u: Dictionary, si: int, ck: String = "p2eq_040") -> int:
 	var want: int = EquipSystem.FPGA_GUNS[si]
 	var foes: Array = []
 	var my_side: String = str(u.get("side", ""))
@@ -132,6 +154,9 @@ func hand_out(u: Dictionary, si: int) -> int:
 			func(hit: bool) -> void:
 				if hit:
 					give(foe)
+					var by: Array = foe.get("_gremlin_by", [])
+					by.append([u, ck])   # 单位字典只放进数组, 不当键(§4.2)
+					foe["_gremlin_by"] = by
 				FlightItemVfx.throw_item_land(battle, node, foe, "古灵精怪枪", Color("#8ae06a"), hit),
 			func(s: float, _p2: Vector2, to2: Vector2) -> void: FlightItemVfx.throw_item_step(battle, node, from2, to2, s))
 		foes.remove_at(k)          # ★不重复: 挑过就拿掉
