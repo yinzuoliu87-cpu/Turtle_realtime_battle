@@ -721,6 +721,7 @@ func _halberd(u: Dictionary, tg: Dictionary, si: int) -> void:
 	var fdir: Vector2 = _dir_to(u, tg)
 	var rng: float = battle._eff_range(u) + (HALB_MELEE_BONUS if bool(u.get("melee", false)) else 0.0)
 	stat["halb"] += 1
+	var hit_at: Array = []   # 只给演出: 挨打单位的位置拷贝(命中闪按锋扫到的角度逐个出)
 	for o in _enemies(u):
 		var rel: Vector2 = Vector2(o["pos"]) - Vector2(u["pos"])
 		var dd: float = DetMath.vlen(rel)
@@ -729,8 +730,9 @@ func _halberd(u: Dictionary, tg: Dictionary, si: int) -> void:
 		if dd > 1.0 and DetMath.dot(DetMath.norm(rel), fdir) < HALB_ARC:
 			continue
 		stat["halb_hit"] += 1
+		hit_at.append(Vector2(o["pos"]))
 		_phys(u, o, float(HALB_PCT[si]) * float(u.get("atk", 0.0)))
-	_fx("halb_sweep", [u, fdir, rng])
+	_fx("halb_sweep", [u, fdir, rng, hit_at])
 
 
 ## 142 盾矛: 每 8 秒举盾 4 秒; 放盾 ⇒ 存下伤害的一部分转护盾 + 朝前方推冲击波

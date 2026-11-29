@@ -1779,13 +1779,13 @@ func lance_hit(u: Dictionary, t: Dictionary) -> void:
 
 
 # ── 141 长戟 ──
-func halb_sweep(u: Dictionary, fdir: Vector2, rng: float) -> void:
-	var r_m: float = rng * float(battle.WS)
-	var at: Vector2 = Vector2(u["pos"]) + fdir * rng * 0.45
-	var s := _strip(SV + "spear-halb-sweep.png", 7, battle._world_pos(at, 0.0), maxf(1.2, r_m * 1.3), 20.0, false, 7.0 / 20.0, false, null, 0.0)
-	if s != null:
-		s.flip_h = fdir.x < 0.0   # 原画朝右扫
-		s.position.y -= r_m * 0.25
+## 11-29 逐件审重做: 八层分层演出住 HalberdVfx(halberd_vfx.gd); 旧的 7 格贴图条和判定扇形对不上, 不再用
+var halb: HalberdVfx
+
+func halb_sweep(u: Dictionary, fdir: Vector2, rng: float, hits: Array = []) -> void:
+	if halb == null:
+		halb = HalberdVfx.new(battle)
+	halb.play(u, fdir, rng, hits)
 
 
 # ── 142 盾矛 ──
@@ -2204,6 +2204,8 @@ func _tick_browns(delta: float) -> void:
 # ── 帧推进 ──
 func tick(delta: float) -> void:
 	super.tick(delta)
+	if halb != null:
+		halb.tick()
 	_tick_drops(delta)
 	_tick_browns(delta)
 	_tick_ropes()
@@ -2358,6 +2360,8 @@ func tick(delta: float) -> void:
 
 func clear() -> void:
 	super.clear()
+	if halb != null:
+		halb.clear_all()
 	_cent_glows.clear()
 	for k in _holy_ch:
 		_free(_holy_ch[k])
