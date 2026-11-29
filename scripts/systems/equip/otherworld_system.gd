@@ -12,13 +12,14 @@ extends RefCounted
 ##     选目标、范围伤害(_enemies_of)、嘲讽全都自动隔开(全工程敌我判断只有这一个入口, 见 battle_targeting §HOSTILE)。
 ##   · 画面: 主世界视角下里世界的人隐去; 切到里世界视角只看得见里世界的人(battle_render 读 `battle._ow_view`)。
 ##   · 结束(12 秒到 / 一方在里世界里全灭): 所有人原地回到主世界, `_ow` 清掉。
-## 偷属性: 每个千面携带者从它拽进来的那一个身上, 每秒偷 3/5/10% 攻击力、护甲、魔抗(按对方当前底数), 直接改两边的
+## 偷属性: 每个千面携带者从它拽进来的那一个身上, 拽进去那一刻一次偷 20/30/60% 攻击力、护甲、魔抗(按对方当前底数), 直接改两边的
 ##   base_atk / base_def / base_mr ⇒ 一直留到这个战场结束(换路整体重建单位字典, 自然清零)。
+##   11-29 逐件审 用户「不是每秒持续的偷啊…被拉进去的时候直接偷」(原每秒 3/5/10%); 改名【千变世界】(玩家看得到的字; 代码里仍叫 ow)。
 const OW_AT := 8.0
 ## 抓取演出: 第 8 秒被拽的人头上先出面具印记、鬼手抓过去, 0.6 秒后才真的进里世界(参考莫德凯撒 R 先印记后抓, 研究 docs/studies/20261126-参考-莫德凯撒R死亡之境.md)
 const OW_GRAB := 0.6
 const OW_SEC := 12.0
-const OW_STEAL := [0.03, 0.05, 0.10]
+const OW_STEAL := [0.20, 0.30, 0.60]   # 拽进去那一刻一次偷(11-29; 数值待用户看实测再定)
 ## 里世界那块地: 跟主岛一样大(技能射程 / 走位空间都不变), 往远处挪 OW_SHIFT 像素(镜头切过去才看得见)
 const OW_SHIFT := Vector2(0.0, 2600.0)
 
@@ -30,7 +31,7 @@ var members: Array = []       # 单位字典(is_same 比较, 不当键)
 var pairs: Array = []         # {thief, victim, si, acc, ck}
 var _grabs: Array = []        # 抓取中: {thief, victim, si, ck, t_end}
 ## 门禁量
-var stat := {"pull": 0, "open": 0, "close": 0, "steal_ticks": 0}
+var stat := {"pull": 0, "open": 0, "close": 0, "steals": 0}
 var last_close_reason := ""
 
 
@@ -139,22 +140,14 @@ func tick(delta: float) -> void:
 		var p0v := Vector2(v["pos"])
 		_enter(cu)
 		_enter(v)
-		pairs.append({"thief": cu, "victim": v, "si": int(g["si"]), "acc": 0.0, "ck": str(g["ck"])})
+		pairs.append({"thief": cu, "victim": v, "si": int(g["si"]), "ck": str(g["ck"])})
 		stat["pull"] += 1
 		_drop_cross_targets()
 		battle._equip_sys._mask_sys._fx("ow_pull", [cu, v, p0c, p0v])
+		_steal(cu, v, float(OW_STEAL[int(g["si"])]), str(g["ck"]))   # 拽进去那一刻一次偷完
 	_grabs = still
 	if not active:
 		return
-	for P in pairs:
-		var th: Dictionary = P["thief"]
-		var vi: Dictionary = P["victim"]
-		if not th.get("alive", false) or not vi.get("alive", false) or not bool(th.get("_ow", false)) or not bool(vi.get("_ow", false)):
-			continue
-		P["acc"] = float(P["acc"]) + delta
-		while float(P["acc"]) >= 1.0:
-			P["acc"] = float(P["acc"]) - 1.0
-			_steal(th, vi, float(OW_STEAL[int(P["si"])]), str(P.get("ck", "p2eq_136")))
 	## 结束: 12 秒到 / 里世界里只剩一方
 	var sides := {}
 	for m in members:
@@ -185,7 +178,7 @@ func _main_side_out() -> bool:
 
 
 func _steal(th: Dictionary, vi: Dictionary, pct: float, ck: String = "p2eq_136") -> void:
-	stat["steal_ticks"] += 1
+	stat["steals"] += 1
 	## 偷到的量记进这一件千面的装备状态(属性面板「偷取 +X」读它) + 携带者身上的总量(光环大小读它)
 	var es: Dictionary = th.get("eq_state", {})
 	var st: Dictionary = es.get(ck, {}) if es.get(ck, null) is Dictionary else {}

@@ -8562,11 +8562,11 @@ msgstr "The mask rises and fires a golden beam that crashes down after {C:EqMask
 msgid "千面"
 msgstr "Thousand Faces"
 
-msgid "把一名敌人拽进里世界决斗，期间持续偷取它的属性。"
-msgstr "Drags an enemy into the Otherworld for a duel, stealing its stats throughout."
+msgid "把一名敌人拽进千变世界决斗，拽进去时偷取它的属性。"
+msgstr "Drags an enemy into the Shifting Realm for a duel, stealing its stats on entry."
 
-msgid "每个战场开始 {C:OtherworldSystem.OW_AT} 秒后，把一名随机敌人拽进里世界决斗，至多 {C:OtherworldSystem.OW_SEC} 秒。在里世界中每秒偷取敌方 {C:OtherworldSystem.OW_STEAL%}% 攻击力、护甲和魔抗，偷到的属性持续到本战场结束。里世界中一方全部阵亡时决斗提前结束。"
-msgstr "{C:OtherworldSystem.OW_AT} seconds into combat, drags a random enemy into the Otherworld for a duel lasting up to {C:OtherworldSystem.OW_SEC} seconds. In the Otherworld, steals {C:OtherworldSystem.OW_STEAL%}% of the enemy's Attack, Armor and Magic Resist every second. Stolen stats last until the battlefield ends. The duel ends early when either side is defeated."
+msgid "每个战场开始 {C:OtherworldSystem.OW_AT} 秒后，把一名随机敌人拽进千变世界决斗，至多 {C:OtherworldSystem.OW_SEC} 秒。拽进去时立即偷取它 {C:OtherworldSystem.OW_STEAL%}% 攻击力、护甲和魔抗，持续到本战场结束。千变世界中一方全部阵亡时决斗提前结束。"
+msgstr "{C:OtherworldSystem.OW_AT} seconds into combat, drags a random enemy into the Shifting Realm for a duel lasting up to {C:OtherworldSystem.OW_SEC} seconds. On entry, instantly steals {C:OtherworldSystem.OW_STEAL%}% of its Attack, Armor and Magic Resist until the battlefield ends. The duel ends early when either side is defeated."
 
 msgid "竹矛"
 msgstr "Bamboo Spear"
@@ -9899,3 +9899,6 @@ msgstr "+300/550/1000 Health · 4/6/10% Damage Reduction · +20/35/60 Magic Resi
 
 msgid "+生命200/420/1000·攻20/38/90·生命偷取8/12/20%"
 msgstr "+200/420/1000 Health · +20/38/90 Attack · +8/12/20% Lifesteal"
+
+msgid "千变世界偷取：+%d 攻击力、+%d 护甲、+%d 魔抗"
+msgstr "Shifting Realm steal: +%d Attack, +%d Armor, +%d Magic Resist"

@@ -1145,7 +1145,7 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 			var d: int = int(round(float(st.get("ow_base_def", 0.0))))
 			var m: int = int(round(float(st.get("ow_base_mr", 0.0))))
 			if a + d + m > 0:
-				out.append(Lang.t("里世界偷取：+%d 攻击力、+%d 护甲、+%d 魔抗") % [a, d, m])
+				out.append(Lang.t("千变世界偷取：+%d 攻击力、+%d 护甲、+%d 魔抗") % [a, d, m])
 		"paper":
 			if int(st.get("phys", 0)) > 0:
 				out.append(Lang.t("物理护盾剩余 %d") % int(st.get("phys", 0)))

@@ -9,7 +9,7 @@ extends Node
 ##   F 132 鬼面     降到 50% ⇒ 潜行(不可选中) · 潜行期间回血 · 攻击现形 · 每路一次
 ##   G 133 防毒面具 灼烧 / 中毒 / 流血不上层 · 损失 50% 生命 ⇒ 移速 +50%, 回满血 ⇒ 还原
 ##   H 134 威尼斯面具 致命一击后不死 · 倒地期间不可选中 · 2.5 秒后血量 = 30% · 第二次致命照死
-##   J 136 千面     第 8 秒拽人进里世界 · 两个世界互不敌对 · 每秒偷 3% · 12 秒或一方全灭回来 · 多个千面共用一个里世界
+##   J 136 千面     第 8 秒拽人进千变世界 · 两个世界互不敌对 · 拽进去一次偷 20% · 12 秒或一方全灭回来 · 多个千面共用一个千变世界
 ##   I 135 黄金面具 1 秒延时才落地 · 每秒真伤递增 · 一直钉到死 · 打死出 1 枚深海币 + 这件 +1 层(+20 生命 +2 攻击) · 冷却 8 秒再找下一个
 const RB := preload("res://scripts/scenes/RealtimeBattle3DScene.gd")
 const MB := preload("res://scripts/systems/equip/eq_mask_batch.gd")
@@ -420,17 +420,20 @@ func _ready() -> void:
 	_ok("J 主世界的敌人不再把它当敌人(选不到、范围伤害也打不到) · 里世界里两人互为敌人",
 		not _s._is_hostile(others[0], me) and not _s._is_hostile(me, others[0]) and _s._is_hostile(me, vic) and _s._is_hostile(vic, me)
 		and not _s._targeting._enemies_of(others[0]).has(me))
+	## 11-29: 拽进去那一刻一次偷完(一星 20%), 之后不再偷 —— 用进去前的攻击力反推(进去时已经偷过了)
 	var a_me0 := float(me["base_atk"])
-	var a_v0 := float((vic as Dictionary)["base_atk"])
-	var d_v0 := float((vic as Dictionary)["base_def"])
+	var a_vi_now := float((vic as Dictionary)["base_atk"])
+	var a_v0 := a_vi_now / 0.8
+	var a_me_pre := a_me0 - a_v0 * 0.2
 	_adv(1.0)
-	_ok("J 每秒偷对方 3%% 攻击力(一星): 我 +%.1f · 对方 -%.1f" % [float(me["base_atk"]) - a_me0, a_v0 - float((vic as Dictionary)["base_atk"])],
-		absf(float(me["base_atk"]) - a_me0 - a_v0 * 0.03) < 1e-3 and absf(a_v0 - float((vic as Dictionary)["base_atk"]) - a_v0 * 0.03) < 1e-3)
+	_ok("J 拽进去那一刻一次偷对方 20%% 攻击力(一星), 之后 1 秒内不再偷: 进去时 +%.1f · 1 秒后又多 %.1f · 偷了 %d 次" % [a_v0 * 0.2, float(me["base_atk"]) - a_me0, int(ow.stat["steals"])],
+		int(ow.stat["steals"]) == 1 and absf(float(me["base_atk"]) - a_me0) < 1e-3 and absf(float((vic as Dictionary)["base_atk"]) - a_vi_now) < 1e-3
+		and a_me_pre > 0.0)
 	_adv(11.2)
 	var after_atk := float(me["base_atk"])
-	_ok("J 12 秒到 ⇒ 两人回主世界(偷到的留着: 攻击力仍比进去前高 %.1f)" % (after_atk - a_me0),
+	_ok("J 12 秒到 ⇒ 两人回主世界(偷到的留着: 攻击力仍比进去前高 %.1f)" % (after_atk - a_me_pre),
 		not bool(ow.active) and not bool(me.get("_ow", false)) and not bool((vic as Dictionary).get("_ow", false)) and ow.last_close_reason == "time"
-		and after_atk > a_me0 + a_v0 * 0.25 and _s._is_hostile(others[0], me), "原因 %s" % ow.last_close_reason)
+		and after_atk > a_me_pre + a_v0 * 0.19 and _s._is_hostile(others[0], me), "原因 %s" % ow.last_close_reason)
 	## 两边各带一件 + 一方在里面全灭 ⇒ 提前结束
 	me = _mk("left", ["p2eq_136"])
 	var fo := _mk("right", ["p2eq_136"])

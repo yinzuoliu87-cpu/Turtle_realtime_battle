@@ -1626,10 +1626,10 @@
     "baseStats1": "+生命300/700/2000·攻30/70/300",
     "shopAvailable": 1,
     "emoji": "🎭",
-    "effectDesc1": "每个战场开始 {C:OtherworldSystem.OW_AT} 秒后，把一名随机敌人拽进里世界决斗，至多 {C:OtherworldSystem.OW_SEC} 秒。在里世界中每秒偷取敌方 {C:OtherworldSystem.OW_STEAL%}% 攻击力、护甲和魔抗，偷到的属性持续到本战场结束。里世界中一方全部阵亡时决斗提前结束。",
+    "effectDesc1": "每个战场开始 {C:OtherworldSystem.OW_AT} 秒后，把一名随机敌人拽进千变世界决斗，至多 {C:OtherworldSystem.OW_SEC} 秒。拽进去时立即偷取它 {C:OtherworldSystem.OW_STEAL%}% 攻击力、护甲和魔抗，持续到本战场结束。千变世界中一方全部阵亡时决斗提前结束。",
     "effectDesc3": "",
     "img": "equip/p2eq_136.png",
-    "effectBrief": "把一名敌人拽进里世界决斗，期间持续偷取它的属性。"
+    "effectBrief": "把一名敌人拽进千变世界决斗，拽进去时偷取它的属性。"
   },
   {
     "id": "p2eq_137",

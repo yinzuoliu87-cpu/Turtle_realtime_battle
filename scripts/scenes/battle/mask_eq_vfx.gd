@@ -204,7 +204,7 @@ func _ow_toggle() -> void:
 func _ow_refresh() -> void:
 	var on := bool(battle._equip_sys._mask_sys.ow_view)
 	if _ow_btn != null and is_instance_valid(_ow_btn):
-		_ow_btn.tooltip_text = "回到主世界" if on else "观看里世界"
+		_ow_btn.tooltip_text = "回到主世界" if on else "观看千变世界"
 		if _ow_btn_ic != null and is_instance_valid(_ow_btn_ic):
 			var ip: String = OW_ICON_BACK if on else OW_ICON_IN
 			_ow_btn_ic.texture = load(ip) if ResourceLoader.exists(ip) else null
