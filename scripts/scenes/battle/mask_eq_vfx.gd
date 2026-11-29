@@ -74,7 +74,7 @@ func _free(n) -> void:
 ## 参考莫德凯撒 R(研究 docs/studies/20261126-参考-莫德凯撒R死亡之境.md, 用户 11-26 看过「可以参考」):
 ##   抓取 0.6 秒  被拽的人头上出紫色面具印记(逐帧明灭); 携带者身前伸出紫色鬼手, 0.6 秒里飞过去攥拳抓住
 ##   进入        两人原地炸开紫雾, 消失; 站过的地方各留一道紫色裂隙(逐帧)+ 倒计时数字; 里世界平台上两人落点各炸一团紫雾
-##   偷属性(每秒) 三颗紫色魂火从被偷的人飞向携带者; 携带者头上飘「+攻 +甲 +抗」; 被偷的人身体越来越灰(battle_render 读 _ow_drained)
+##   偷属性(拽进去那一刻一次) 11-29 起见 ow_realm_vfx.gd(三色光点抽魂 → 吸收 → 身上三层); 携带者头上飘「+攻 +甲 +抗」; 被偷的人身体发灰(battle_render 读 _ow_drained)
 ##   携带者      脚下一圈紫色鬼火光环(逐帧), 偷得越多越大, 留到这一路结束
 ##   回来        主世界裂隙收掉; 回来的人各落一道紫色光柱
 ## 镜头切换按钮: 图标(进: 箭头 + 漩涡面具 / 回: 回头箭头 + 小岛), 用户 11-26「不要以文字形式，以图标形式」。
@@ -92,6 +92,15 @@ var _ow_rifts: Array = []     # {node, label}
 var _ow_auras: Array = []     # {u, node}
 var _ow_flies: Array = []     # 魂火 {node, from_u, to_u, t, dur} / 回落光柱 {node, drop, t, dur}
 var _ow_hands: Array = []     # {node, from, fh, to_u, t, dur}
+## ow-aura.png(96 像素高)里那圈环的环心离图底 23 像素 = 0.24 倍图高
+const OW_AURA_RING := 0.24
+var _ow_fx: OwRealmVfx = null   # 11-29 重做: 拉进去 / 偷属性 / 携带者身上 / 出来 的二十层(ow_realm_vfx.gd)
+
+
+func _owv() -> OwRealmVfx:
+	if _ow_fx == null:
+		_ow_fx = OwRealmVfx.new(battle)
+	return _ow_fx
 
 
 func _ow_ui_parent():
@@ -102,21 +111,15 @@ func _ow_ui_parent():
 func ow_grab(cu: Dictionary, v: Dictionary, sec: float) -> void:
 	if not _ok():
 		return
-	## 11-26 自查: 印记 0.9 米 / 鬼手 1.5 米在默认镜头下几乎看不见 ⇒ 1.5 / 2.6 米
-	var hv: float = body_h(v) * 2.0 + 0.6
-	_strip(OWV + "ow-sigil.png", 4, battle._world_pos(Vector2(v["pos"]), hv), 1.5, 8.0, true, sec + 0.15, false, v, hv)
-	var hand := _strip(OWV + "ow-hand.png", 9, battle._world_pos(Vector2(cu["pos"]), body_h(cu)), 2.6, 9.0 / sec, false, sec + 0.05)
-	if hand != null:
-		hand.flip_h = float(Vector2(v["pos"]).x) < float(Vector2(cu["pos"]).x)
-		hand.offset = Vector2.ZERO
-		_ow_hands.append({"node": hand, "from": Vector2(cu["pos"]), "fh": body_h(cu), "to_u": v, "t": 0.0, "dur": sec})
+	## 11-29 重做(原: 面具印记 + 鬼手序列帧): 锁定圈 / 面具印记 / 魂索 / 魂火裹身
+	_owv().grab(cu, v, sec)
 
 
 func ow_pull(cu: Dictionary, v: Dictionary, p0c: Vector2, p0v: Vector2) -> void:
 	if not _ok():
 		return
+	_owv().pull(cu, v, p0c, p0v)   # 11-29 重做(原: 两团紫雾): 吞没碎浆 / 收口 / 黑紫烟柱 / 千变世界落点
 	for p in [p0c, p0v]:
-		_strip(OWV + "ow-mist.png", 9, battle._world_pos(p, 0.0), 2.6, 15.0, false, 0.6)
 		var r := _strip(OWV + "ow-rift.png", 4, battle._world_pos(p, 0.03), 2.2, 6.0, true, 0.0, true)
 		var lb := Label3D.new()
 		lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -129,17 +132,12 @@ func ow_pull(cu: Dictionary, v: Dictionary, p0c: Vector2, p0v: Vector2) -> void:
 		lb.position = battle._world_pos(p, 1.2)
 		battle._world.add_child(lb)
 		_ow_rifts.append({"node": r, "label": lb})
-	for u in [cu, v]:
-		_strip(OWV + "ow-mist.png", 9, battle._world_pos(Vector2(u["pos"]), 0.0), 2.6, 15.0, false, 0.6)
 
 
 func ow_steal(th: Dictionary, vi: Dictionary, got: Dictionary) -> void:
 	if not _ok():
 		return
-	for k in range(3):
-		var w := _strip(OWV + "ow-wisp.png", 4, battle._world_pos(Vector2(vi["pos"]), body_h(vi)), 0.95, 10.0, true, 0.0)
-		if w != null:
-			_ow_flies.append({"node": w, "from_u": vi, "to_u": th, "t": -0.12 * float(k), "dur": 0.45})
+	_owv().steal(th, vi)   # 11-29 重做(原: 三颗魂火): 三色光点抽魂 → 吸收 → 胸前魂旋 / 三色魂珠 / 升腾鬼影
 	## 飘字只在观众正看着里世界时出(飘字是屏幕层, 镜头不在那边时会投到画面角落 —— 11-26 自查); 0 的那项不写
 	if bool(battle._equip_sys._mask_sys.ow_view) and battle.get("_vfx") != null and battle._vfx.has_method("_float_text"):
 		var parts: Array = []
@@ -154,10 +152,14 @@ func ow_steal(th: Dictionary, vi: Dictionary, got: Dictionary) -> void:
 		if is_same(a["u"], th):
 			has = true
 	if not has:
-		var n := _strip(OWV + "ow-aura.png", 8, battle._world_pos(Vector2(th["pos"]), 0.0), 2.4, 9.0, true, 0.0, false, th, 0.0)
+		## ⑮ 脚下暗环: 11-29 起只做底(主体是身上那几层), 缩小压暗
+		## 11-29 用户「底部的环儿是不是角色的脚底呀？这位置对不对呀？」: 不对 —— 这张图是立着的(环在图下部 1/4, 上面是鬼火),
+		##   原来按底边贴地 ⇒ 环心离地 0.43 米、套在小腿到腰上。现在整张往下挪 OW_AURA_RING 倍高, 环心正落在脚底; 位置由 _tick_ow 每帧按缩放算
+		var n := _strip(OWV + "ow-aura.png", 8, battle._world_pos(Vector2(th["pos"]), -OW_AURA_RING * 1.8), 1.8, 9.0, true, 0.0, false, null, 0.0)
 		if n != null:
 			n.render_priority = 8
 			n.no_depth_test = false
+			n.modulate = Color(0.8, 0.7, 1.0, 0.55)
 			_ow_auras.append({"u": th, "node": n})
 
 
@@ -286,13 +288,7 @@ func ow_close(_reason: String, returned: Array = []) -> void:
 		_free(r["node"])
 		_free(r["label"])
 	_ow_rifts.clear()
-	for u in returned:
-		if u is Dictionary and (u as Dictionary).get("alive", false):
-			var pl := _strip(OWV + "ow-pillar2.png", 6, battle._world_pos(Vector2((u as Dictionary)["pos"]), 0.0), 7.0, 14.0, true, 0.7)
-			if pl != null:
-				pl.scale = Vector3(1.0, 0.05, 1.0)
-				_ow_flies.append({"node": pl, "drop": true, "t": 0.0, "dur": 0.15})
-			_strip(OWV + "ow-mist.png", 9, battle._world_pos(Vector2((u as Dictionary)["pos"]), 0.0), 2.0, 15.0, false, 0.6)
+	_owv().exit(returned)   # 11-29 重做(原: 回落光柱 + 紫雾): 面具门碎裂 / 砸落光柱 / 着地碎浆 + 冲击环 / 强闪
 
 
 ## 看直播 / 录像(播放端不跑 sim, ow_open / ow_close 都不会被调): 每个渲染步之后由 stream_player 调。
@@ -321,6 +317,8 @@ func stream_sync(units: Array) -> void:
 
 func _tick_ow(delta: float) -> void:
 	_ow_btn_tick(delta)
+	if _ow_fx != null:
+		_ow_fx.tick()
 	if _ow_stage != null:
 		_ow_stage.tick(delta)
 	## 倒计时数字
@@ -384,6 +382,7 @@ func _tick_ow(delta: float) -> void:
 			continue
 		var sc: float = 0.9 + minf(0.7, float(u.get("_ow_stolen", 0.0)) / 120.0)
 		(n3 as Sprite3D).scale = Vector3(sc, sc, sc)
+		(n3 as Sprite3D).position = battle._world_pos(Vector2(u["pos"]), -OW_AURA_RING * 1.8 * sc)   # 环心贴脚底(随缩放)
 		keep_a.append(a2)
 	_ow_auras = keep_a
 
@@ -411,6 +410,8 @@ func clear() -> void:
 	_ow_auras.clear()
 	_ow_flies.clear()
 	_ow_hands.clear()
+	if _ow_fx != null:
+		_ow_fx.clear_all()
 	if _ow_stage != null:
 		_ow_stage.free_stage()
 	if battle.get("_cam_world_off") != null and battle._cam_world_off != Vector3.ZERO:

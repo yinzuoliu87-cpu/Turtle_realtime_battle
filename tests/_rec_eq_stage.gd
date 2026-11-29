@@ -550,13 +550,16 @@ func _process(d: float) -> void:
 	if bool(ms.ow.active) != bool(_seen.get("ow", false)):
 		print("[EV] %.2f ow_active %s" % [_el, str(ms.ow.active)])
 		_seen["ow"] = bool(ms.ow.active)
-	## 千面演示: 里世界开着时自动点一次「观看里世界」, 隔 5 秒再点回主世界(看按钮切视角)
+	## 千面演示: 千变世界开着时自动点一次「观看千变世界」, 过一会再点回主世界(看按钮切视角)
+	##   OW_V1 / OW_V2 = 开后第几秒切过去 / 切回来(默认 1.5 / 6.5; 11-29 录「偷属性」那一段用 OW_V1=0 —— 进去那一刻就偷)
 	if OS.get_environment("REC_CASE") == "mk_ow" and ms.ow.active:
 		var ot: float = float(_b._t) - float(ms.ow.t0)
-		if ot > 1.5 and not bool(_seen.get("ow_v1", false)):
+		var v1: float = float(OS.get_environment("OW_V1")) if OS.has_environment("OW_V1") else 1.5
+		var v2: float = float(OS.get_environment("OW_V2")) if OS.has_environment("OW_V2") else 6.5
+		if ot >= v1 and not bool(_seen.get("ow_v1", false)):
 			_seen["ow_v1"] = true
 			ms.vfx._ow_toggle()
-		if ot > 6.5 and not bool(_seen.get("ow_v2", false)):
+		if ot > v2 and not bool(_seen.get("ow_v2", false)):
 			_seen["ow_v2"] = true
 			ms.vfx._ow_toggle()
 	if _el > _max:

@@ -739,8 +739,8 @@ func _update_world_transforms() -> void:
 			contact.modulate.a = 0.0   # 隐藏接触核影(用户"只留影子")
 		if is_instance_valid(ring):
 			ring.position = battle._world_pos(_rpos, 0.015)
-		if int(u.get("_ow_drained", 0)) > 0:   # 136 千面: 在里世界被偷过属性 ⇒ 身体发灰(偷得越多越灰, 封顶 45%; 一路有效)
-			spr.modulate = spr.modulate.lerp(Color(0.52, 0.48, 0.62, spr.modulate.a), minf(0.45, 0.05 * float(u["_ow_drained"])))
+		if int(u.get("_ow_drained", 0)) > 0:   # 136 千面: 在千变世界被偷过属性 ⇒ 身体发灰(11-29 起拽进去只偷一次 ⇒ 一次就灰 35%, 被两件千面偷封顶 45%; 一路有效)
+			spr.modulate = spr.modulate.lerp(Color(0.52, 0.48, 0.62, spr.modulate.a), minf(0.45, 0.35 * float(u["_ow_drained"])))
 		if u.has("_ven_until") or u.has("_downed_pose"):
 			AttackRhythm.downed_pose(battle, u)   # 倒地复活: 身体倒下 → 趴着 → 起身(11-27)
 		if battle._t < float(u.get("_ven_until", -1.0)):   # 134 威尼斯 / 棕色筹码复活: 倒下时身体灰白, 2.5 秒里随血量回色
