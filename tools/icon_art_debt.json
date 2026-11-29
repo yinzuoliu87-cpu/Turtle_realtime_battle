@@ -11,37 +11,6 @@
  "assets/sprites/equip/brass-pistol.png": [
   "edge"
  ],
- "assets/sprites/equip/chest-t-bloodblade.png": [
-  "edge"
- ],
- "assets/sprites/equip/chest-t-chain.png": [
-  "edge",
-  "hi"
- ],
- "assets/sprites/equip/chest-t-dagger.png": [
-  "colors",
-  "edge",
-  "hi"
- ],
- "assets/sprites/equip/chest-t-gem_armor.png": [
-  "edge"
- ],
- "assets/sprites/equip/chest-t-long_sword.png": [
-  "edge",
-  "hi"
- ],
- "assets/sprites/equip/chest-t-phoenix_statue.png": [
-  "edge"
- ],
- "assets/sprites/equip/chest-t-rum.png": [
-  "edge"
- ],
- "assets/sprites/equip/chest-t-stone.png": [
-  "edge"
- ],
- "assets/sprites/equip/chest-t-thunder.png": [
-  "edge"
- ],
  "assets/sprites/equip/conch-shotgun.png": [
   "hi"
  ],
