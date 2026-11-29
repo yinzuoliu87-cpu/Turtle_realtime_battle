@@ -23,10 +23,14 @@ extends Node
 ##
 ## ★★我在这一件上连烤废四版, 每一版的病都写进 tools/assetgen/blender_truefire.py 头注:
 ##   ①实心橙板 ②细树枝 ③**一丛橙色的草**(它真进了游戏, 实拍才看出来) ④光滑面条+水洼。
-##   ⇒ 判据落在**能把这四版判红**的量上: 分档、填充率、宽高比、循环, 不是「有没有贴图」。
+## ★★11-29 逐件审重做(第五版): 那张实心火团压在立绘上把人整个盖住 ⇒ 改成分层(TrueFireVfx):
+##   脚下焦痕火圈(锚点) + 身体轮廓边 / 头顶一簇簇半透明火舌 + 淡暖光 + 火星 + 黑烟。
+##   参考: docs/studies/20261129-布兰德炽热之焰-参考研究.md · 设计表: docs/studies/20261129-燃烧瓶真火-分层设计表.md
+##   ⇒ ④~⑦ 换成量新做法的: 锚点贴地齐脚 / 人看得见(火舌不压躯干正中、半透明) / 一直在冒 / 到点熄 / 贴图逐帧不同。
 const RB := preload("res://scripts/scenes/RealtimeBattle3DScene.gd")
 const ES := preload("res://scripts/systems/equip/equip_system.gd")
-const TEX := "res://assets/sprites/vfx/true-fire.png"
+const BV := preload("res://scripts/scenes/battle/battle_vfx.gd")
+const TONGUE_TEX := "res://assets/sprites/vfx/truefirefx/tongue.png"
 
 ## 实测常数(染色法量的): 台子镜头下 1 屏幕像素 = 多少米
 const M_PER_SCREEN_PX := 0.0426
@@ -102,129 +106,120 @@ func _ready() -> void:
 		"follow_vfx %d(应 %d) / 还留着 _truefire_spr: %s" % [
 			_s._follow_vfx.size(), n0, str(u.has("_truefire_spr"))])
 
-	# ── ④ ★★尺寸照实测(火把目标整个吞掉) ──────────────────────────
-	var tex: Texture2D = load(TEX)
-	_ok("④ ★分母: 贴图载得到(换了 png 没 --import 会返回 null)", tex != null)
-	if tex == null:
-		_done(); return
-	var cell: int = int(tex.get_width()) / maxi(1, int(spr.hframes))
-	## ★★量的必须是**露出地面的火**, 不是【贴图格子有多高】。
-	##   第一版量 cell × pixel_size = 3.41 m 恒定 —— 贴图整个沉到地下它也一样绿。
-	##   实际就出过这个事: TRUEFIRE_H 拍成 1.30 ⇒ 火底在脚下 -0.404 m,
-	##   露出地面的只有 1.33~1.42 龟高(低于参考 1.5~1.7), 而这条判据全程绿。
-	##   现在从**真实 Sprite3D 的 AABB** 取底/顶, 底被地面切掉的部分不算数。
-	var _ab: AABB = spr.get_aabb()
+	# ── ④ ★锚点(脚下焦痕火圈)贴地齐脚 ───────────────────────────────
+	## 11-29 重做: 锚点从「一整团立着的火」换成贴地火圈(其余层由 TrueFireVfx 推进)。
+	##   旧版的病: 火团中心高度拍错就埋进地里 / 飘在空中 —— 现在锚点是贴地片, 量它离脚多高、是不是平躺。
 	var _foot: float = _s._world_pos(u["pos"] as Vector2, 0.0).y
-	var _bot: float = spr.position.y + _ab.position.y - _foot
-	var _top: float = _bot + _ab.size.y
-	var _vis: float = _top - maxf(_bot, 0.0)
-	_ok("④ ★★火底齐脚: 离脚 %+.3f m(容差 ±0.06)" % _bot, absf(_bot) <= 0.06,
-		"负数=埋进地里(黑场台子上看不出来, 真实地图/被击飞时会穿地)")
-	## ★AABB 是**整个贴图方片**(3.41 m), 不是画到的火 —— 拿它报「火多高」是虚的。
-	##   用贴图里**真的画到的行**把方片顶往下切, 才是火本身。
-	var _img0: Image = tex.get_image()
-	var _rowtop: int = 1 << 30
-	var _rowbot: int = -1
-	for _y in range(_img0.get_height()):
-		for _x in range(_img0.get_width()):
-			if _img0.get_pixel(_x, _y).a >= 0.5:
-				_rowtop = mini(_rowtop, _y); _rowbot = maxi(_rowbot, _y); break
-	var _ftop: float = _top - float(_rowtop) * spr.pixel_size
-	var _fbot: float = _top - float(_rowbot + 1) * spr.pixel_size
-	var _fvis: float = _ftop - maxf(_fbot, 0.0)
-	_ok("④ ★★露出地面的火 = %.2f 龟高(参考实测 1.5~1.7)" % (_fvis / TURTLE_H),
-		_fvis / TURTLE_H >= 1.45 and _fvis / TURTLE_H <= 1.80,
-		"火 %.2f~%.2f m(露出 %.2f m) / 龟高 %.1f m —— 沉下去多少这条就掉多少" % [_fbot, _ftop, _fvis, TURTLE_H])
-	_ok("④ 1 texel : 1 屏幕像素(像素画不许非整数缩放)",
-		absf(spr.pixel_size - M_PER_SCREEN_PX) < 0.004,
-		"pixel_size %.4f / 应 %.4f" % [spr.pixel_size, M_PER_SCREEN_PX])
-	_ok("④ 像素画用 NEAREST(LINEAR 会糊)",
-		spr.texture_filter == BaseMaterial3D.TEXTURE_FILTER_NEAREST)
+	_ok("④ ★锚点是贴地片(axis Y, 不是公告板)", spr.axis == Vector3.AXIS_Y and spr.billboard == BaseMaterial3D.BILLBOARD_DISABLED)
+	_ok("④ 锚点离地 %.3f m(应 ≈ %.2f)" % [spr.position.y - _foot, BV.TRUEFIRE_H], absf(spr.position.y - _foot - BV.TRUEFIRE_H) <= 0.02)
+	_ok("④ 跟随表里标了 ground(被击飞时火圈留在地上)", bool(f.get("ground", false)))
 
-	# ── ⑤ ★★素材本身: 分档 + 形状 ────────────────────────────────
-	var img: Image = tex.get_image()
-	var cnt: Dictionary = {}
-	var opaque := 0
+	# ── ⑤ ★★看得见被烧的人: 火舌只在轮廓边 / 头顶冒、半透明 ─────────────
+	## 审时记下的问题原话: 「一张实心浅橙火团，压在立绘上把敌人整个盖住」。
+	## ⇒ 判据: 推 1.2 秒游戏钟后, (a) 真的冒出了一批火舌(分母) (b) 没有一条火舌的身子落在躯干正中
+	##   (c) 每条都半透明 (d) 身上那层暖光很淡。
+	var fx = _s._vfx.fire22
+	var u_live: Dictionary = {
+		"pos": Vector2(500.0, 300.0), "alive": true, "hp": 500.0, "maxHp": 1000.0,
+		"height": 0.0, "eq_state": {}, "equips": [],
+	}
+	u_live["true_fire_until"] = _s._t + ES.EMBER_TRUEFIRE_SEC
+	_s._vfx.true_fire_aura(u_live)
+	var bx: Dictionary = fx.body_box(u_live)
+	var seen := 0
+	var center_hits := 0
+	var max_a := 0.0
+	var frames_seen: Dictionary = {}
+	var t_start: float = _s._t
+	for _k in range(36):                       # 36 × 1/30 秒 = 1.2 秒
+		_s._t += 1.0 / 30.0
+		fx.tick()
+		for e in fx._fx:
+			if str(e["kind"]) != "tongue" or not is_instance_valid(e["node"]):
+				continue
+			if not is_same(e["u"], u_live):
+				continue
+			seen += 1
+			var xo: float = absf(float(e["xo"]))
+			var yo: float = float(e["yo"]) - float(bx["foot"])
+			## 躯干正中 = 横向离中线 < 28% 身宽、且离脚 8%~60% 身高(脚前那排小火贴地, 不算)
+			if xo < float(bx["w"]) * 0.28 and yo > float(bx["h"]) * 0.08 and yo < float(bx["h"]) * 0.6:
+				center_hits += 1
+			max_a = maxf(max_a, (e["node"] as Sprite3D).modulate.a)
+			frames_seen[(e["node"] as Sprite3D).frame] = true
+	_ok("⑤ ★分母: 1.2 秒里火舌样本 %d 个(≥ 60)" % seen, seen >= 60)
+	_ok("⑤ ★★没有一条火舌的身子压在躯干正中(实得 %d)" % center_hits, seen > 0 and center_hits == 0)
+	_ok("⑤ ★★火舌半透明: 最大不透明度 %.2f ≤ 0.9" % max_a, max_a > 0.3 and max_a <= 0.9)
+	var gl_a := 1.0
+	for bn in fx._burns:
+		if is_same(bn["u"], u_live) and is_instance_valid(bn["glow"]):
+			gl_a = ((bn["glow"] as Sprite3D).material_override as StandardMaterial3D).albedo_color.a
+	_ok("⑤ 身上暖光很淡(叠加, 不透明度 %.2f ≤ 0.3)" % gl_a, gl_a <= 0.3)
+
+	# ── ⑥ ★★会动、而且一直在烧(不是放一遍就完) ─────────────────────
+	_ok("⑥ ★火舌在逐帧换(1.2 秒里见到 %d 种帧号, ≥ 6)" % frames_seen.size(), frames_seen.size() >= 6)
+	_ok("⑥ 火星在飘(%d 颗)" % fx.live_count("ember"), fx.live_count("ember") >= 3)
+	_ok("⑥ 头顶在冒黑烟(%d 团)" % fx.live_count("smoke"), fx.live_count("smoke") >= 2)
+	## 推到第 4 秒: 还在冒新的火舌(持续状态) —— 统计 3.5~4.0 秒之间新出生的
+	var born_late := 0
+	while _s._t < t_start + 4.0:
+		_s._t += 1.0 / 30.0
+		fx.tick()
+		for e in fx._fx:
+			if str(e["kind"]) == "tongue" and is_same(e["u"], u_live) and float(e["t0"]) > t_start + 3.5:
+				born_late += 1
+	_ok("⑥ ★★第 3.5~4 秒还在冒新火舌(样本 %d)" % born_late, born_late > 0)
+	## 到期: 推过 true_fire_until ⇒ 这一只不再冒新火舌, 并冒收尾烟
+	_s._t = float(u_live["true_fire_until"]) + 0.01
+	_s._render._tick_follow_vfx()
+	fx.tick()
+	_ok("⑥ ★到点熄火(TrueFireVfx 里不再有这一只)", not fx.burning(u_live))
+	var born_after := 0
+	for _k in range(10):
+		_s._t += 1.0 / 30.0
+		fx.tick()
+		for e in fx._fx:
+			if str(e["kind"]) == "tongue" and is_same(e["u"], u_live) and float(e["t0"]) > float(u_live["true_fire_until"]):
+				born_after += 1
+	_ok("⑥ 熄火后不再出生新火舌(实得 %d)" % born_after, born_after == 0)
+
+	# ── ⑦ 贴图本身: 火舌 8 帧 × 2 种, 逐帧不同; 半透明柔边; 主色不洗白 ──────
+	var tt: Texture2D = load(TONGUE_TEX)
+	_ok("⑦ ★分母: 火舌贴图载得到", tt != null)
+	if tt == null:
+		_done(); return
+	var img: Image = tt.get_image()
+	if img.is_compressed():
+		img.decompress()
+	var cw: int = img.get_width() / TrueFireVfx.TONGUE_N
+	var ch: int = img.get_height() / 2
+	_ok("⑦ 火舌贴图 %d×%d = 8 帧 × 2 行" % [img.get_width(), img.get_height()], cw * TrueFireVfx.TONGUE_N == img.get_width() and ch * 2 == img.get_height())
+	var dmin: int = 1 << 30
+	for row in range(2):
+		for fi in range(TrueFireVfx.TONGUE_N - 1):
+			var d := 0
+			for y in range(0, ch, 2):
+				for x in range(0, cw, 2):
+					var a1: bool = img.get_pixel(fi * cw + x, row * ch + y).a >= 0.3
+					var a2: bool = img.get_pixel((fi + 1) * cw + x, row * ch + y).a >= 0.3
+					if a1 != a2:
+						d += 1
+			dmin = mini(dmin, d)
+	_ok("⑦ ★每一帧都和下一帧不同(最小帧间差 %d 个采样点)" % dmin, dmin > 10)
 	var semi := 0
+	var opaque := 0
+	var lum_sum := 0.0
 	for y in range(img.get_height()):
 		for x in range(img.get_width()):
 			var c: Color = img.get_pixel(x, y)
-			if c.a > 0.02 and c.a < 0.98:
+			if c.a > 0.05 and c.a < 0.95:
 				semi += 1
-			if c.a < 0.5:
-				continue
-			opaque += 1
-			var k := "%d_%d_%d" % [int(round(c.r8)), int(round(c.g8)), int(round(c.b8))]
-			cnt[k] = int(cnt.get(k, 0)) + 1
-	_ok("⑤ ★分母: 贴图里有不透明像素(实得 %d)" % opaque, opaque > 2000)
-	_ok("⑤ 硬边: 没有半透明羽化像素(实得 %d)" % semi, semi == 0)
-	## ★★分档: 第 3 版(那丛草)与量化前的第 4 版都只有 1~2 档 ⇒ 实拍是一张纯色剪影。
-	_ok("⑤ ★★横截面分档 ≥3 档(实得 %d) —— 外焰/火体/亮芯" % cnt.size(), cnt.size() >= 3)
-	## ★★主色不许太亮: 台子泛光会把亮色洗白(memory [[fb-vfx-defect-families]])。
-	##   实拍验过两轮: 主色亮度 205 洗成奶白、166 还是奶油色、**119 才读成橙火**。
-	var top_k := ""
-	var top_v := 0
-	for k in cnt.keys():
-		if int(cnt[k]) > top_v:
-			top_v = int(cnt[k]); top_k = str(k)
-	var parts: PackedStringArray = top_k.split("_")
-	var tl: float = 0.299 * float(parts[0]) + 0.587 * float(parts[1]) + 0.114 * float(parts[2])
-	_ok("⑤ ★★主色亮度 %.0f ≤ 175(再亮就被泛光洗成奶白)" % tl, tl <= 175.0,
-		"主色 (%s,%s,%s) 占 %.0f%%" % [parts[0], parts[1], parts[2], 100.0 * top_v / maxi(1, opaque)])
-
-	# ── ⑥ ★★形状: 填充率与宽高比照实测 ──────────────────────────
-	## 参考: 填充率 0.44 · 火宽/火高 ≈ 1.05~1.15。
-	## 第 1 版(实心橙板)填充率接近 1.0、第 2 版(细树枝)只有 0.2 ⇒ 这一条把两头都拦住。
-	var cw: int = cell
-	var fill_sum := 0.0
-	var ratio_sum := 0.0
-	var frames: int = int(spr.hframes)
-	for fi in range(frames):
-		var x0 := 1 << 30
-		var x1 := -1
-		var y0 := 1 << 30
-		var y1 := -1
-		var solid := 0
-		for y in range(img.get_height()):
-			for x in range(fi * cw, (fi + 1) * cw):
-				if img.get_pixel(x, y).a < 0.5:
-					continue
-				solid += 1
-				x0 = mini(x0, x - fi * cw); x1 = maxi(x1, x - fi * cw)
-				y0 = mini(y0, y); y1 = maxi(y1, y)
-		if x1 < 0:
-			continue
-		fill_sum += float(solid) / float(maxi(1, (x1 - x0 + 1) * (y1 - y0 + 1)))
-		ratio_sum += float(x1 - x0 + 1) / float(maxi(1, y1 - y0 + 1))
-	var fill: float = fill_sum / float(maxi(1, frames))
-	var ratio: float = ratio_sum / float(maxi(1, frames))
-	_ok("⑥ ★★填充率 %.2f ≈ 参考 0.44(±0.14)" % fill, absf(fill - 0.44) <= 0.14,
-		"实心板会到 ~1.0, 细树枝只有 ~0.2 —— 这一条把两头都拦住")
-	_ok("⑥ ★宽/高 %.2f(参考 火宽1.6~2.1 / 火高1.5~1.7 ⇒ 1.0~1.3)" % ratio,
-		ratio >= 0.80 and ratio <= 1.40)
-
-	# ── ⑦ ★★逐帧都在动, 而且第 8 帧接得回第 1 帧(它是循环) ────────
-	var diffs: Array = []
-	for fi in range(frames):
-		var nx: int = (fi + 1) % frames
-		var d := 0
-		for y in range(img.get_height()):
-			for x in range(cw):
-				var a1: bool = img.get_pixel(fi * cw + x, y).a >= 0.5
-				var a2: bool = img.get_pixel(nx * cw + x, y).a >= 0.5
-				if a1 != a2:
-					d += 1
-		diffs.append(d)
-	var dmin: int = 1 << 30
-	var dsum := 0
-	for d in diffs:
-		dmin = mini(dmin, int(d)); dsum += int(d)
-	var davg: float = float(dsum) / float(maxi(1, diffs.size()))
-	_ok("⑦ ★分母: 每一帧都和下一帧不同(最小帧间差 %d px)" % dmin, dmin > 100)
-	## 收尾那一帧(第 8 → 第 1)的跳变不许明显大于平均 ⇒ 循环无缝
-	var dlast: int = int(diffs[diffs.size() - 1])
-	_ok("⑦ ★★循环无缝: 末帧→首帧的跳变 %d ≤ 平均 %.0f × 1.8" % [dlast, davg],
-		float(dlast) <= davg * 1.8)
+			if c.a >= 0.5:
+				opaque += 1
+				lum_sum += 0.299 * c.r8 + 0.587 * c.g8 + 0.114 * c.b8
+	_ok("⑦ ★柔边半透明像素 %d(> 不透明像素的 20%%: %d)" % [semi, opaque], semi > opaque / 5)
+	var lum: float = lum_sum / float(maxi(1, opaque))
+	_ok("⑦ ★主体平均亮度 %.0f ≤ 190(再亮就被明亮地图洗成奶白)" % lum, lum <= 190.0 and lum >= 90.0)
 
 	# ── ⑧ 已经在烧就不重复挂(续时间由 true_fire_until 自己管) ──────
 	var u2: Dictionary = {
@@ -271,8 +266,8 @@ func _done() -> void:
 	await get_tree().process_frame
 	print("")
 	print("  分母: 共 %d 条断言" % _n)
-	if _n < 24:
-		print("  [FAIL] ★断言只有 %d 条(<24) —— 有用例中途中止了" % _n)
+	if _n < 29:
+		print("  [FAIL] ★断言只有 %d 条(<29) —— 有用例中途中止了" % _n)
 		_fail += 1
 	print("ALL PASS — 022 真火" if _fail == 0 else "FAIL x%d" % _fail)
 	get_tree().quit(1 if _fail > 0 else 0)

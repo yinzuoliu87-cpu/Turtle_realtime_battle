@@ -19,9 +19,13 @@ const ShellSystem = preload("res://scripts/systems/skills/shell_system.gd")
 
 
 var shot53: ShotgunVfx   # 053 喇叭枪九层演出(shotgun_vfx.gd, 11-28)
+var fire22: TrueFireVfx   # 022 真火分层(true_fire_vfx.gd, 11-29)
+var necro32: NecroBurstVfx   # 032 骨哨尸爆分层(necro_burst_vfx.gd, 11-29)
 
 func _init(b) -> void:
 	shot53 = ShotgunVfx.new(b)
+	fire22 = TrueFireVfx.new(b)
+	necro32 = NecroBurstVfx.new(b)
 	battle = b
 	_syn = SynergyVfx.new(b)
 
@@ -514,6 +518,8 @@ func _play_anim_vfx(path: String, pos2d: Vector2, size_px: float, fps: float = 1
 
 # 每帧衰减各单位 juice 计时 (hit-stop 冻结期不调 → 冲击姿势保持)
 func _juice_decay(delta: float) -> void:
+	fire22.tick()    # 022 真火 / 032 尸爆的分层演出按游戏钟推进(渲染步每步都经过这里; 顿帧时同其余 juice 一起停)
+	necro32.tick()
 	var ts_on: bool = not battle._timestop._ts_active.is_empty()
 	for u in battle._units:
 		if not u["alive"]:
@@ -2137,19 +2143,10 @@ func baton_strike(tgt: Dictionary) -> void:
 	})
 
 
-const TRUEFIRE_TEX := "res://assets/sprites/vfx/true-fire.png"
-const TRUEFIRE_FRAMES := 8
-const TRUEFIRE_FPS := 12.0        # 8 帧 / 12fps = 0.67 秒一轮, 5 秒烧 7.5 轮
-const TRUEFIRE_YARDS := 142.0     # 80 texel × 0.0426 m ÷ WS = 3.41 m ≈ 1.7 龟高
-## ★★贴图中心高度 = **半格**(80 texel / 2 × 0.0426 = 1.704) ⇒ 火底正好齐脚。
-##   原值 1.30 是我拍的, 探针读真实 AABB 量出来**火底在脚下 -0.404 m** ——
-##   黑场台子上看不出来(地面是纯黑), 但到真实地图、或单位被击飞抬高时火根会穿地。
-##   ★连带的真缺陷: 沉下去 0.40 m 之后**露出地面的火只有 1.33~1.42 龟高**,
-##     低于参考实测的 1.5~1.7 —— 而门禁 ④ 量的是【贴图高】不是【露出地面的高】,
-##     所以它一直绿着(判据量的不是需求, memory [[fb-judge-must-fit-the-shape]])。
-##   素材画到了格子最底行, 所以「格底齐脚」= 「火底齐脚」。
-const TRUEFIRE_H := 1.704
-var _truefire_tex: Texture2D = null
+## ★★022【真火】11-29 逐件审重做: 原来一张实心浅橙火团压在立绘上, 把敌人整个盖住 ⇒ 改成分层(TrueFireVfx, true_fire_vfx.gd):
+##   锚点 = ② 脚下焦痕火圈(贴地、循环帧), 照旧走 `_follow_vfx` 的 loop + until_key ⇒ 「状态还在就烧、到点自己撤」这条不变;
+##   火舌 / 暖光 / 火星 / 黑烟 / 点燃闪 / 熄灭烟由 TrueFireVfx 按游戏钟推进(tick 在 `_juice_decay` 里)。
+const TRUEFIRE_H := 0.03          # 锚点(贴地火圈)离地高度(米)
 
 
 ## 给 `u` 挂上真火(持续到 `u["true_fire_until"]`)。已经挂着就不重复挂, 只续时间。
@@ -2158,32 +2155,19 @@ func true_fire_aura(u: Dictionary) -> void:
 		return
 	if is_instance_valid(u.get("_truefire_spr", null)):
 		return                              # 已在烧 ⇒ 续时间由 true_fire_until 自己管
-	if _truefire_tex == null:
-		_truefire_tex = load(TRUEFIRE_TEX)
-	if _truefire_tex == null:
+	var sp := fire22.make_anchor()
+	if sp == null:
 		return                              # 素材没 import 就静默跳过, 不崩战斗
-	var cell: int = maxi(1, int(_truefire_tex.get_width()) / TRUEFIRE_FRAMES)
-	var sp := Sprite3D.new()
-	sp.texture = _truefire_tex
-	sp.hframes = TRUEFIRE_FRAMES
-	sp.frame = 0
-	sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	sp.shaded = false
-	sp.transparent = true
-	sp.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	sp.no_depth_test = true          # 火要压在立绘上, 被挡住就读不出「这只在烧」
-	sp.render_priority = 6
-	sp.pixel_size = (TRUEFIRE_YARDS * battle.WS) / float(cell)
-	sp.position = battle._world_pos(u["pos"] as Vector2, float(u.get("height", 0.0)) + TRUEFIRE_H)
-	battle._world.add_child(sp)
+	sp.position = battle._world_pos(u["pos"] as Vector2, TRUEFIRE_H)
 	u["_truefire_spr"] = sp
-	## 跟着单位走 + 按【游戏钟】循环切帧, 到期自销(不用 tween: tween 走未钳制 delta = 第二条钟)
+	## 跟着单位走(贴地: 被击飞时火圈留在地上) + 按【游戏钟】循环切帧, 到期自销(不用 tween: tween 走未钳制 delta = 第二条钟)
 	battle._follow_vfx.append({
-		"spr": sp, "unit": u, "h": TRUEFIRE_H,
-		"loop_fps": TRUEFIRE_FPS, "loop_n": TRUEFIRE_FRAMES,
+		"spr": sp, "unit": u, "h": TRUEFIRE_H, "ground": true,
+		"loop_fps": TrueFireVfx.SCORCH_FPS, "loop_n": TrueFireVfx.SCORCH_N,
 		"loop_t0": battle._t, "until_key": "true_fire_until",
 		"clear_key": "_truefire_spr",
 	})
+	fire22.attach(u, sp)
 
 ## 竹叶生命球落点的爆散(从主文件搬来 —— 纯演出, CLAUDE.md §5 该住这儿)
 func bamboo_burst(pos2d: Vector2) -> void:

@@ -9,6 +9,7 @@ extends Node
 ##   对周围 **200 码**内敌人造成 **8/13/20% 其最大生命值的真实伤害**)。」
 ##
 ## ★这一件**原来既没有台子也没有门禁** —— 从没被逐件体检过。
+## ★11-29 逐件审重做尸爆画面(NecroBurstVfx): ④ 量它在结算那一步起了没有、尸气环外沿是不是正好等于判定半径。
 ## ★结算层查下来是健康的: 召唤是同步的(`_spawn_summon`), 到期自灭走 `summon_life` 每帧递减,
 ##   爆炸挂在死亡路径上, 全在 sim 时钟上 —— **不在** 024~029 那条「延时挂 tween」的病上。
 ##   tween 只用在骷髅立绘的出场缩放(纯观感)。
@@ -151,6 +152,31 @@ func _ready() -> void:
 			absf(do_) < 0.01)
 		_ok("③ %d 星爆炸之后骷髅已不在场" % [si + 1], _skel_of(c3).is_empty(),
 			"到期要自灭, 不是一直站着")
+		## ④ 画面(11-29 逐件审重做: 原来只有程序绿圈 + 几粒骨渣): 同一步起了尸爆分层演出 NecroBurstVfx,
+		##   而且「范围多大」读得准 —— 尸气环外沿 = 判定半径、圆心 = 尸体位置(不另存一份半径)
+		var nf = _s._vfx.necro32
+		var kinds := {}
+		var wv = null
+		for e in nf._fx:
+			if is_instance_valid(e["node"]):
+				kinds[str(e["kind"])] = int(kinds.get(str(e["kind"]), 0)) + 1
+				if str(e["kind"]) == "wave":
+					wv = e
+		var miss: Array = []
+		for k in ["flash", "burst", "bone", "gas", "skull", "stain", "wave"]:
+			if not kinds.has(k):
+				miss.append(k)
+		_ok("④ ★%d 星爆炸同一步起了尸爆七层(缺: %s)" % [si + 1, str(miss)], miss.is_empty(), str(kinds))
+		_ok("④ 骨片外溅 %d 片(≥ 10)" % int(kinds.get("bone", 0)), int(kinds.get("bone", 0)) >= 10)
+		if wv != null:
+			var spw: Sprite3D = wv["node"]
+			var rim_m: float = float(spw.texture.get_height()) * spw.pixel_size * 0.5 * NecroBurstVfx.WAVE_RIM
+			var want_m: float = float(sk3.get("boom_radius", 200.0)) * float(_s.WS)
+			_ok("④ ★★尸气环外沿 %.2f m = 判定半径 %.2f m" % [rim_m, want_m], absf(rim_m - want_m) < 0.05)
+			var cp: Vector3 = _s._world_pos(Vector2(sk3["pos"]), 0.0)
+			var dxz: float = Vector2(spw.position.x - cp.x, spw.position.z - cp.z).length()
+			_ok("④ 尸气环圆心在尸体位置(偏 %.3f m)" % dxz, dxz < 0.05)
+		nf.clear_all()
 
 	_done()
 

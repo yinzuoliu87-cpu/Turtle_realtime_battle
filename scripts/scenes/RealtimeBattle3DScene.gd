@@ -3218,27 +3218,9 @@ func _update_turret_line(tr) -> void:   # 058: 炮台↔当前锁定目标的细
 	if (b - a).length() < 0.01: return
 	im.mesh = VfxTex.gen_line(a, b, col, col, im.material_override)   # 每步新建一份(原地重画录流看不见·逐帧直播 S3)
 
-func _necro_burst(pos2d: Vector2, radius: float) -> void:
-	_skill_ring(pos2d, Color(0.4, 1.0, 0.55, 0.7), radius * 0.55)
+func _necro_burst(pos2d: Vector2, radius: float) -> void:   # 032 尸爆: 分层演出住 NecroBurstVfx(necro_burst_vfx.gd, 11-29 逐件审重做)
 	_shake(0.08)
-	var glow := VfxTex._make_fire_glow_tex()
-	var fl := Sprite3D.new()
-	fl.texture = glow
-	fl.modulate = Color(0.45, 1.0, 0.55, 0.8)
-	fl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	fl.shaded = false
-	fl.transparent = true
-	fl.pixel_size = (50.0 * WS) / float(maxi(1, glow.get_width()))
-	fl.position = _world_pos(pos2d, 0.8)
-	_world.add_child(fl)
-	var tw := _reg_tween()
-	tw.set_parallel(true)
-	tw.tween_property(fl, "pixel_size", (radius * 1.3 * WS) / float(maxi(1, glow.get_width())), 0.32)
-	tw.tween_property(fl, "modulate:a", 0.0, 0.32)
-	tw.chain().tween_callback(fl.queue_free)
-	for k in range(7):
-		var a := k * TAU / 7.0
-		_bone_speck(pos2d + Vector2(DetMath.dcos(a), DetMath.dsin(a)) * randf_range(25.0, radius * 0.5))
+	_vfx.necro32.burst(pos2d, radius)
 
 func _bone_speck(pos2d: Vector2) -> void:
 	var tex := VfxTex._make_fire_glow_tex()
