@@ -139,7 +139,7 @@ func _ready() -> void:
 		% [SW.ASPD_FLAT * 100.0, SW.ASPD_PER_STACK * 100.0, SW.MAX_STACKS, SW.EVERY,
 		   SW.WAVE_STUN, SW.ARC_STEP_DEG, SW.ARC_MAX_DEG],
 		SW.MAX_STACKS == 20 and SW.EVERY == 5 and absf(SW.ARC_STEP_DEG - 90.0) < 0.01
-			and absf(SW.ARC_MAX_DEG - 360.0) < 0.01 and absf(SW.WAVE_STUN - 2.5) < 0.01)
+			and absf(SW.ARC_MAX_DEG - 360.0) < 0.01 and absf(SW.WAVE_STUN - 1.5) < 0.01)   # 11-29 逐件审 2.5 → 1.5
 	_s._units.clear()
 	var c4: Dictionary = _mk(500.0, 400.0, "left")
 	var t4: Dictionary = _mk(700.0, 400.0, "right")

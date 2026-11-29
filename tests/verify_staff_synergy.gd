@@ -306,7 +306,7 @@ func _ready() -> void:
 			## ★2026-08-25 第二次: 026 那 15.0 也抽成了 EquipSystem.THUNDER_MANA_PER_HIT。
 			##   同上 —— 查【调用 add_mana】+ 值对不对, 不查源码里的字面量。
 			and src_eq2.find("battle._staff_syn.add_mana(src, THUNDER_MANA_PER_HIT)") >= 0
-			and is_equal_approx(EquipSystem.THUNDER_MANA_PER_HIT, 15.0)
+			and is_equal_approx(EquipSystem.THUNDER_MANA_PER_HIT, 25.0)   # 11-29 逐件审 15 → 25
 			and src_eq2.find('_eq_charge(stt, "fire_mana"') < 0
 			and src_eq2.find('_eq_charge(stt, "thunder"') < 0)
 	var src_hud: String = FileAccess.get_file_as_string("res://scripts/scenes/battle/battle_hud.gd")

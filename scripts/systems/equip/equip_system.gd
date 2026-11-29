@@ -1753,7 +1753,7 @@ func _eq_chain_lightning(u: Dictionary, si: int) -> void:
 const LASER_ARC_DEG := 120.0
 const LASER_HALF_DEG := LASER_ARC_DEG / 2.0
 ## 【026 雷电法杖】每段伤害给【法器法力条】充多少(用户 2026-08-12 削弱: 原 25)。
-const THUNDER_MANA_PER_HIT := 15.0
+const THUNDER_MANA_PER_HIT := 25.0   # 11-29 逐件审 用户「每次攻击命中回二十五点法力吧」15 → 25
 ## 【026 雷电法杖】连锁闪电(用户 2026-10-22「每条伤害改为25/40/70+0.1ATK，共7/10/15跳」; 原 40/60/90 魔法伤害、4/5/6 跳)。
 const CHAIN_HOPS := [7, 10, 15]          # 共命中几次(1/2/3 星)
 const CHAIN_DMG := [50, 65, 70]          # 每跳基础魔法伤害(1/2/3 星; 11-29 逐件审「雷电法杖肯定是要加强」25/40 → 50/65, ★3 不动, 法力回复不动)
