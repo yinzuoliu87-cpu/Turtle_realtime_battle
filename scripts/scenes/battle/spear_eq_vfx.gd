@@ -1841,8 +1841,18 @@ func ftj_charge(_u: Dictionary, _frac: float) -> void:
 	pass   # 挨打攒战意没有单独的画面(信息面板里有读数); 攒满那一下由 ftj_wind 起演出
 
 
-func ftj_wind(u: Dictionary, wind: float, _air: float) -> void:
-	_strip(SV + "spear-ftj-charge.png", 6, battle._world_pos(Vector2(u["pos"]), 0.0), 1.7, 14.0, true, wind + 0.1, false, u, 0.0)
+## 11-29 逐件审重做: 跃起砸地的分层演出住 FtjSlamVfx(ftj_slam_vfx.gd); 原来脚下那簇蓄力火换成它的 ②③
+var ftj: FtjSlamVfx
+
+func _ftj() -> FtjSlamVfx:
+	if ftj == null:
+		ftj = FtjSlamVfx.new(battle)
+	return ftj
+
+
+func ftj_wind(u: Dictionary, wind: float, air: float) -> void:
+	_ftj().start(u, wind, air)
+	_leaps.append({"u": u, "t": 0.0, "air": wind, "crouch": true})   # 蓄力: 往下压(11-29 用户「蓄力…时间短了」)
 
 
 func ftj_leap(u: Dictionary, air: float) -> void:
@@ -1853,7 +1863,8 @@ func ftj_slam(u: Dictionary, r: float, buff: float) -> void:
 	var d_m: float = r * 2.0 * float(battle.WS) * CRATER_FILL * 0.85   # 裂坑的碎石圈 ≈ 结算半径; 满尺寸不透明时铺满半个画面(11-26 夜录像)
 	var cr := _strip(SV + "spear-ftj-crater.png", 9, battle._world_pos(Vector2(u["pos"]), 0.06), d_m, 14.0, false, 9.0 / 14.0, true, null, 0.0)
 	if cr != null:
-		cr.modulate = Color(1.0, 1.0, 1.0, 0.8)
+		cr.modulate = Color(1.0, 0.82, 0.7, 0.4)   # ⑪ 余韵: 原有地裂碎石贴图压在最下, 压暗压透(第一版它抢了砸地那一下, 整体偏土黄)
+	_ftj().slam(u)
 	battle._shake(battle.JUICE_SHAKE_HEAVY)
 	var s := _strip(SV + "spear-ftj-charge.png", 6, battle._world_pos(Vector2(u["pos"]), 0.0), 1.1, 12.0, true, buff, false, u, 0.0)
 	if s != null:
@@ -1867,9 +1878,25 @@ func _tick_leaps(delta: float) -> void:
 		l["t"] = float(l["t"]) + delta
 		var k: float = clampf(float(l["t"]) / maxf(0.05, float(l["air"])), 0.0, 1.0)
 		if not u.get("alive", false) or k >= 1.0:
-			u["_slam_voff"] = Vector3.ZERO
+			if not bool(l.get("crouch", false)):
+				u["_slam_voff"] = Vector3.ZERO
 			continue
-		u["_slam_voff"] = Vector3(0.0, 4.0 * 3.0 * k * (1.0 - k), 0.0)   # 抛物线, 顶点 3 米
+		if bool(l.get("crouch", false)):
+			## 蓄力: 先慢慢压低 0.25 米, 最后 15% 弹起一点准备起跳
+			var c: float = -0.25 * (k / 0.85 if k < 0.85 else 1.0 - (k - 0.85) / 0.15)
+			u["_slam_voff"] = Vector3(0.0, c * (1.0 - k * 0.0), 0.0)
+		else:
+			## 11-29 用户「高度也不行」: 顶点 3 → 4.5 米(6 米时人被顶部血条挡住); 前 45% 减速冲上去、中间 15% 悬停、最后 40% 加速砸下(不再是对称抛物线)
+			var y: float
+			if k < 0.45:
+				var a: float = k / 0.45
+				y = 1.0 - (1.0 - a) * (1.0 - a)
+			elif k < 0.6:
+				y = 1.0
+			else:
+				var a2: float = (k - 0.6) / 0.4
+				y = 1.0 - a2 * a2 * a2
+			u["_slam_voff"] = Vector3(0.0, 4.5 * y, 0.0)
 		keep.append(l)
 	_leaps = keep
 
@@ -2211,6 +2238,8 @@ func tick(delta: float) -> void:
 	_tick_ropes()
 	_tick_shields(delta)
 	_tick_leaps(delta)
+	if ftj != null:
+		ftj.tick()
 	_tick_fall(delta)
 	_tick_aegis(delta)
 	_tick_shocks(delta)
@@ -2359,6 +2388,8 @@ func tick(delta: float) -> void:
 
 
 func clear() -> void:
+	if ftj != null:
+		ftj.clear_all()
 	super.clear()
 	if halb != null:
 		halb.clear_all()
