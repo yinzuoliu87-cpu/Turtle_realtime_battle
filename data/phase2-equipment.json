@@ -1878,9 +1878,9 @@
     "baseStats1": "+攻1·+生命1·攻速1%",
     "shopAvailable": 0,
     "emoji": "🔫",
-    "effectDesc1": "攻击时对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害。",
+    "effectDesc1": "攻击时对自身造成（{C:GremlinGun.SELF_TRUE_PCT%}% 最大生命值）真实伤害。",
     "effectDesc3": "",
     "img": "vfx/gremlin-gun.png",
-    "effectBrief": "攻击时对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害。"
+    "effectBrief": "攻击时对自身造成（{C:GremlinGun.SELF_TRUE_PCT%}% 最大生命值）真实伤害。"
   }
 ]
