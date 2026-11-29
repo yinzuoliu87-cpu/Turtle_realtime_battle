@@ -449,7 +449,7 @@
     "baseStats1": "+生命80/140/200",
     "shopAvailable": 1,
     "emoji": "📡",
-    "effectDesc1": "提供 {C:SignalWaveSystem.ASPD_FLAT%}% 攻击速度。\n每次攻击获得 1 层放大，每层使携带者获得 1/2/5% 增伤和 {C:SignalWaveSystem.ASPD_PER_STACK%}% 攻击速度，最多叠加 {C:SignalWaveSystem.MAX_STACKS} 层。\n每获得 {C:SignalWaveSystem.EVERY} 层，由携带者中心朝目标爆发一道张角 {C:SignalWaveSystem.ARC_STEP_DEG} 度、缓慢移动的弧形电磁波，对命中的敌人造成 125/250/500 魔法伤害并眩晕 {C:SignalWaveSystem.WAVE_STUN} 秒。\n每释放一次，电磁波张角增加 {C:SignalWaveSystem.ARC_STEP_DEG} 度，最多 {C:SignalWaveSystem.ARC_MAX_DEG} 度，，并使携带者永久获得 5/7/10 魔法穿透。",
+    "effectDesc1": "提供 {C:SignalWaveSystem.ASPD_FLAT%}% 攻击速度。\n每次攻击获得 1 层放大，每层使携带者获得 1/2/5% 增伤和 {C:SignalWaveSystem.ASPD_PER_STACK%}% 攻击速度，最多叠加 {C:SignalWaveSystem.MAX_STACKS} 层。\n每获得 {C:SignalWaveSystem.EVERY} 层，由携带者中心朝目标爆发一道张角 {C:SignalWaveSystem.ARC_STEP_DEG} 度、缓慢移动的弧形电磁波，对命中的敌人造成 125/250/500 魔法伤害并眩晕 {C:SignalWaveSystem.WAVE_STUN} 秒。\n每释放一次，电磁波张角增加 {C:SignalWaveSystem.ARC_STEP_DEG} 度，最多 {C:SignalWaveSystem.ARC_MAX_DEG} 度，携带者获得 5/7/10 魔法穿透，持续到本战场结束。",
     "effectDesc3": "",
     "img": "equip/p2eq_038.png",
     "effectBrief": "攻击叠加放大层数，每层提供 1/2/5% 增伤。每 {C:SignalWaveSystem.EVERY} 层爆发一道弧形电磁波。"

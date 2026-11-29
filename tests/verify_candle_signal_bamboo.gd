@@ -157,7 +157,7 @@ func _ready() -> void:
 	_ok("④ ★★★每放一次 +%.0f 点魔抗穿透(★3), 实测 %.0f → %.0f"
 		% [SW.MR_PEN[2], pen0, float(c4.get("magic_pen", 0.0))],
 		absf(float(c4.get("magic_pen", 0.0)) - pen0 - SW.MR_PEN[2]) < 0.01,
-		"文案: 永久获得 5/7/10 点魔抗穿透")
+		"文案: 获得 5/7/10 魔法穿透，持续到本战场结束(11-29)")
 	_ok("④ ★★张角第一次是 %.0f°(应 %.0f°)" % [float(st4.get("sig_arc_deg", -1.0)), SW.ARC_STEP_DEG],
 		absf(float(st4.get("sig_arc_deg", -1.0)) - SW.ARC_STEP_DEG) < 0.01)
 	## 再喂 EVERY 次 ⇒ 第二次波, 张角 +90°
