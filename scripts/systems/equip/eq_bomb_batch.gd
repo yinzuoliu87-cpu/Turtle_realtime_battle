@@ -78,7 +78,7 @@ const BARREL_PCT := [0.3, 0.45, 0.8]
 # ── 104 定时炸弹 ──
 const TIMER_IV := 8.0
 const TIMER_FUSE := 4.0
-const TIMER_FLAT := [200.0, 380.0, 900.0]
+const TIMER_FLAT := [200.0, 325.0, 900.0]   # 11-29 逐件审 用户「改325吧」★2 380 → 325
 const TIMER_ATK := 1.0
 const TIMER_R := 120.0
 const TIMER_STACK := 0.10
