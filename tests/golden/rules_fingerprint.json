@@ -1,7 +1,7 @@
 {
  "_note": "verify_rules_fingerprint 的金标；只用 python tools/rules_fingerprint.py --update 写（它核对 RULES_VER）",
  "cases": 10,
- "fingerprint": "9c1b75ad966e64e4a7b1db0ab90971c9c7e8ada0cc69a256d9de62037eb34204",
+ "fingerprint": "dcce24762e7d1bc06e226103789319cc4df5de61e05963f0197ad58eeea7ff1c",
  "per_case": [
   {
    "def": "31683cf9fcd99331",
@@ -50,7 +50,7 @@
   },
   {
    "def": "static-tables",
-   "hash": "edd28b6447af41f12f97bbd6384c9fde3f340d86e960a32aa5275f878bbfc97f",
+   "hash": "6892a908a0ca1a3a7ec2049f5ee9fae513247e7c4b33f62b0f5cf4a90a239e90",
    "tag": "数值表 EquipStats / TurtleStats / 小将 / 技能常量"
   }
  ],
