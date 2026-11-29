@@ -40,7 +40,7 @@ func _ready() -> void:
 	_ok("★龙蛋旧属性 300 攻已消失", not st.contains('"atk": 300, "magicPen": 50'))
 
 	# ── 暴君之牙 毒牙 1/1.8/4 ──
-	_ok("★暴君毒牙 = 60/120/250 + 1/1.5/2.5×ATK(11-29)", src.contains('const FANG_FLAT := [60.0, 120.0, 250.0]') and src.contains('const FANG_ATK := [1.0, 1.5, 2.5]') and src.contains('float(FANG_FLAT[si]) + float(FANG_ATK[si]) * float(u.get("atk", 0.0))'))
+	_ok("★暴君毒牙 = 80/150/250 + 1/1.5/2.5×ATK(11-29)", src.contains('const FANG_FLAT := [80.0, 150.0, 250.0]') and src.contains('const FANG_ATK := [1.0, 1.5, 2.5]') and src.contains('float(FANG_FLAT[si]) + float(FANG_ATK[si]) * float(u.get("atk", 0.0))'))
 	_ok("★暴君毒牙旧值 2/3/7 已消失", not src.contains("[2.0, 3.0, 7.0][si] * float(u.get"))
 
 	# ── 暴君之牙 斩杀线 4/6/12% × (1+暴击) ──
@@ -53,7 +53,7 @@ func _ready() -> void:
 	## 11-28 起公式里的加号两边带空格(全装备统一)
 	_ok("★龙蛋文案含 30/55/85 + 40/55/70% 攻击力", eq.contains("（30/55/85 + 40/55/70% 攻击力）魔法伤害"))
 	_ok("★龙蛋 baseStats1 镜像已同步", eq.contains("+攻20/45/70·魔穿8/15/27·+20初始龟能"))   # 10-16: 这 20 是开局龟能, 不是上限
-	_ok("★暴君文案含（60/120/250 + 100/150/250% 攻击力）", eq.contains("（60/120/250 + 100/150/250% 攻击力）魔法伤害"))   # 2026-10-08 技能/装备文案按 LoL 体例整体改写(copy_lol_style_lint)后, 句式变了、数值与归属没变
+	_ok("★暴君文案含（80/150/250 + 100/150/250% 攻击力）", eq.contains("（80/150/250 + 100/150/250% 攻击力）魔法伤害"))   # 2026-10-08 技能/装备文案按 LoL 体例整体改写(copy_lol_style_lint)后, 句式变了、数值与归属没变
 	## ★2026-10-01 改: 原来钉的是「4/6/12%最大生命值×（1+暴击率）」。那句话**没说是谁的生命值**,
 	##   而代码是 `tgt["hp"] < tgt["maxHp"] * line`(equip_system.gd:1560) —— 读起来像自己的血量, 是反的。
 	##   文案已改成「目标最大生命值 4/6/12%×（1+暴击率）」, 这条跟着钉**新**契约, 而且比原来严:

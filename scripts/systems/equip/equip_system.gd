@@ -599,9 +599,9 @@ const CANDLE_HEAL_R := 250.0   # 微弱阶段: 友军回血光圈半径(码)
 const CANDLE_ALLY_HALF := 0.5  # 圈内友军按【半数】回复
 const CANDLE_BURN_R := 500.0   # 燃烧阶段: 爆燃半径(码)
 ## 【004 暴君之牙】斩杀线随暴击率抬高; 处决后按有没有龟能给不同奖励。
-const FANG_FLAT := [60.0, 120.0, 250.0]   # 毒牙固定伤害(11-29 逐件审: 用户「固定伤害加上攻击加成」)
+const FANG_FLAT := [80.0, 150.0, 250.0]   # 毒牙固定伤害(11-29 逐件审: 先改「固定 + 攻击加成」60/120/250, 同日用户「暴君之牙得加强」→ 80/150, ★3 不动)
 const FANG_ATK := [1.0, 1.5, 2.5]          # 毒牙攻击力加成(原纯 1/1.8/4×ATK)
-const FANG_IV := 6.0            # 每几秒射一颗毒牙(主场景 _EQ_CUSTOM_IV 引用本常量)
+const FANG_IV := 4.0            # 每几秒射一颗毒牙(主场景 _EQ_CUSTOM_IV 引用本常量; 11-29 逐件审「暴君之牙得加强」6 → 4)
 const FANG_LIFESTEAL := 1.00    # 毒牙回复 = 造成伤害 ×
 const FANG_EXEC_ENERGY := 20.0  # 处决后回龟能(有龟能系统的单位)
 const FANG_EXEC_HEAL := 40.0    # 没有龟能系统的改回血
