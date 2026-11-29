@@ -5312,8 +5312,8 @@ msgstr "The first time health drops below {C:EqSpiritBatch.GHOST_HP_LINE%}%, gai
 msgid "每次攻击后获得 {C:EqPotionBatch.LIVER_ENERGY} 龟能与 3/5/7% 攻击速度。攻击速度加成可无限叠加，换路时重置。"
 msgstr "After each attack, gains {C:EqPotionBatch.LIVER_ENERGY} Energy and 3/5/7% attack speed. The attack speed bonus stacks infinitely and resets when switching lanes."
 
-msgid "登场第 {C:EqPotionBatch.BREW_AT} 秒饮用药水：免疫控制，并获得生命偷取 8/13/20%、最大生命值 100/200/400、护甲与魔抗 12/17/25、攻击速度 10/17/25%、暴击率 10/17/25%、暴击伤害 7/13/18%、龟能充能 5/7/10%、攻击力 13/18/25、护甲穿透与魔法穿透 4/7/10，体型增大 {C:EqPotionBatch.BREW_SIZE_UP%}%，持续到本战场结束。"
-msgstr "At {C:EqPotionBatch.BREW_AT} seconds after spawning, drinks the potion: becomes immune to crowd control and gains 8/13/20% Lifesteal, 100/200/400 Max Health, 12/17/25 Armor and Magic Resist, 10/17/25% attack speed, 10/17/25% Crit Chance, 7/13/18% Crit Damage, 5/7/10% Energy Charge, 13/18/25 Attack, 4/7/10 Armor Pen and Magic Pen, and grows {C:EqPotionBatch.BREW_SIZE_UP%}% larger until the battlefield ends."
+msgid "登场第 {C:EqPotionBatch.BREW_AT} 秒饮用药水：免疫控制，并获得 100/200/400 最大生命值、13/18/25 攻击力、12/17/25 护甲、12/17/25 魔抗、10/17/25% 攻击速度、10/17/25% 暴击率、7/13/18% 暴击伤害、8/13/20% 生命偷取、5/7/10% 龟能充能、4/7/10 护甲穿透、4/7/10 魔法穿透，体型增大 {C:EqPotionBatch.BREW_SIZE_UP%}%，持续到本战场结束。"
+msgstr "At {C:EqPotionBatch.BREW_AT} seconds after spawning, drinks the potion: becomes immune to crowd control and gains 100/200/400 Max Health, 13/18/25 Attack, 12/17/25 Armor, 12/17/25 Magic Resist, 10/17/25% attack speed, 10/17/25% Crit Chance, 7/13/18% Crit Damage, 8/13/20% Lifesteal, 5/7/10% Energy Charge, 4/7/10 Armor Pen, 4/7/10 Magic Pen, and grows {C:EqPotionBatch.BREW_SIZE_UP%}% larger until the battlefield ends."
 
 msgid "每 {C:EquipSystem.VIAL_IV} 秒向敌人最密集处投掷一个药瓶，对落点附近的敌人施加 40/70/110 层中毒。攻击额外施加 {C:VenomDroneSystem.POISON_STACKS} 层中毒。\n携带者存活时，对中毒的敌人施加 {C:EqPotionBatch.VIAL_CUT%}% 治疗削减和护盾削减。"
 msgstr "Every {C:EquipSystem.VIAL_IV} seconds, throws a vial at the densest group of enemies, applying 40/70/110 Poison to enemies near where it lands. Attacks also apply {C:VenomDroneSystem.POISON_STACKS} Poison.\nWhile the holder is alive, poisoned enemies have {C:EqPotionBatch.VIAL_CUT%}% Grievous Wounds and shield reduction."
@@ -9860,3 +9860,18 @@ msgstr "Distance Amp #%"
 
 msgid "冰寒时长 = 龟能 × # 秒"
 msgstr "Chill duration = Energy × # s"
+
+msgid "生命偷取 +#%"
+msgstr "Lifesteal +#%"
+
+msgid "护甲穿透 +#"
+msgstr "Armor Pen +#"
+
+msgid "魔法穿透 +#"
+msgstr "Magic Pen +#"
+
+msgid "护甲 +#"
+msgstr "Armor +#"
+
+msgid "魔抗 +#"
+msgstr "Magic Resist +#"
