@@ -1383,7 +1383,7 @@
     "id": "p2eq_116",
     "name": "黑曜石匕首",
     "cost": 5,
-    "baseStats1": "+攻40/90/400·暴击15/25/50%",
+    "baseStats1": "+攻40/90/400·暴击25/40/75%",
     "shopAvailable": 1,
     "emoji": "🗡️",
     "effectDesc1": "造成暴击时，在目标身上插入一把黑曜石匕首，匕首不会自行拔出。目标身上全部匕首一起拔出的伤害足以击杀目标时，立即全部拔出：每把造成（{C:EqDaggerBatch.OBS_FLAT} + {C:EqDaggerBatch.OBS_ATK%}% 攻击力 + {C:EqDaggerBatch.OBS_MAXHP%}% 目标最大生命值）物理伤害，并为携带者回复 {C:EqDaggerBatch.OBS_HEAL} 生命值。",
