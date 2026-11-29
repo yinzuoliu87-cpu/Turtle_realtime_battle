@@ -222,7 +222,7 @@ func _ready() -> void:
 		_s._damage._apply_damage_from(a1, me, 100, Color.WHITE)
 	var started := int(_b.stat["ftj"])
 	var ha2 := float(a2["hp"])
-	_adv(0.9, [me])
+	_adv(EqSpearBatch.FTJ_WIND + EqSpearBatch.FTJ_AIR - 0.1, [me])   # 11-29 蓄力 / 空中都拉长: 读常量
 	var early := ha2 - float(a2["hp"])
 	_adv(0.2, [me])
 	var slam := ha2 - float(a2["hp"])
