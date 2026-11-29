@@ -46,8 +46,8 @@ const FANG_POISON_ATK := [0.3, 0.5, 0.8]
 # ── 112 三棱刺 ──
 const PIERCE_PCT := [0.2, 0.3, 0.45]
 # ── 113 弯匕 ──
-const KRIS_ASPD := [0.6, 0.9, 1.5]
-const KRIS_SEC := 3.0
+const KRIS_ASPD := [0.8, 1.2, 1.5]   # 11-29 逐件审「肯定得加强」60/90/150% → 80/120/150%
+const KRIS_SEC := 5.0   # 11-29 逐件审 3 → 5 秒
 # ── 114 仪式匕首 + 专属羁绊「仪式」──
 const RITUAL_EXEC := 0.10
 const RITUAL_CAP := 150
