@@ -8219,7 +8219,7 @@ func _refresh_panel_equips(u: Dictionary) -> void:
 func _make_panel_equip_slot(u: Dictionary, eid: String) -> Control:   # 头像下装备格: 图标(稀有度描边)+充能条/层数徽章
 	var edef: Dictionary = DataRegistry.phase2_equipment_by_id.get(eid, {})
 	if eid == "gremlin_gun":   # 虚拟格: 它不在 phase2-equipment.json 里(不是背包里的装备)
-		edef = {"img": "vfx/gremlin-gun.png", "cost": 1, "emoji": "🔫"}
+		edef = GremlinGun.card_def()   # 0 深海币(敌方送的; 11-29 与对局小卡同一份定义)
 	var slot := VBoxContainer.new()
 	slot.add_theme_constant_override("separation", 1)
 	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE

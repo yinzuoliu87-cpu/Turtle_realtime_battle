@@ -32,7 +32,7 @@ const CARD_DESC := "攻击时对自身造成最大生命值 {C:GremlinGun.SELF_T
 const CARD_STATS := {"atk": ATK_PER_GUN, "hp": HP_PER_GUN, "_aspdPct": ASPD_PCT_PER_GUN * 100.0}
 
 static func card_def() -> Dictionary:
-	return {"id": "gremlin_gun", "name": "古灵精怪枪", "img": "vfx/gremlin-gun.png", "cost": 1, "effectDesc1": CARD_DESC}
+	return {"id": "gremlin_gun", "name": "古灵精怪枪", "img": "vfx/gremlin-gun.png", "cost": 0, "effectDesc1": CARD_DESC}   # 敌方送的, 0 深海币(11-29)
 
 var battle = null
 

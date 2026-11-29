@@ -9813,8 +9813,8 @@ msgstr "Ignores %d%% of target Armor"
 msgid "攻击时对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害。"
 msgstr "Attacks deal true damage to the holder equal to {C:GremlinGun.SELF_TRUE_PCT%}% of its max health."
 
-msgid "因枪受到 %d 真实伤害"
-msgstr "Took %d true damage from guns"
+msgid "受到伤害 %d"
+msgstr "Damage taken %d"
 
-msgid "持有 %d 把"
-msgstr "Holding %d"
+msgid "%d 把"
+msgstr "x%d"
