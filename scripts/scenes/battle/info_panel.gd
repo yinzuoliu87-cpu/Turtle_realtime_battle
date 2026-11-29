@@ -1217,8 +1217,8 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 			else:
 				out.append(Lang.t("%d 秒后举盾") % maxi(0, int(st.get("next", 0))))
 		"halberd_ftj":
-			if int(st.get("buff", 0)) > 0:
-				out.append(Lang.t("横扫状态：%d 秒") % int(st.get("buff", 0)))
+			if int(st.get("sw", 0)) > 0:
+				out.append(Lang.t("横扫剩余 %d 次") % int(st.get("sw", 0)))
 			else:
 				out.append(Lang.t("积攒进度 %d%%") % mini(100, int(st.get("pct", 0))))   # 11-27 文案「战意」被判风味词, 改「层数」; 面板跟着改
 		"eternal_spear":

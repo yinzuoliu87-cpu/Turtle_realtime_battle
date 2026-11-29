@@ -211,7 +211,7 @@ func _ready() -> void:
 		raised == 1 and absf(blocked - 85.0) < 1.0 and absf(sh_got - 30.0) < 1.5 and absf(hf0 - float(front["hp"]) - 50.0) < 1.5,
 		"举 %d · 掉 %.0f · 盾 %.0f · 波 %.0f" % [raised, blocked, sh_got, hf0 - float(front["hp"])])
 
-	## 143 方天画戟: 受到最大生命 30% 的伤害攒满 ⇒ 1 秒后(蓄力 + 跃起)砸地: 半径内吃 100% 物理并击飞; 之后 4 秒攻击带一圈横扫并回血
+	## 143 方天画戟: 受到最大生命 30% 的伤害攒满 ⇒ 1 秒后(蓄力 + 跃起)砸地: 半径内吃 100% 物理并击飞; 之后 4 次攻击带一圈横扫(11-29 起; 原 4 秒)并回血
 	me = _mk("left", ["p2eq_143"])
 	var a1 := _mk("right", [], 0.0, 0.0)
 	var a2 := _mk("right", [], 0.0, 0.0)
@@ -227,14 +227,21 @@ func _ready() -> void:
 	_adv(0.2, [me])
 	var slam := ha2 - float(a2["hp"])
 	var air: bool = bool(a2.get("airborne", false))
-	me["hp"] = 2000.0
-	var meh0 := float(me["hp"])
+	## 11-29 改: 砸地后 FTJ_SWEEPS(4) 次攻击带横扫, 每扫一刀扣一段(装备格条 100 → 75 → …); 每刀固定回血去掉(改给生命偷取)
 	var ha1 := float(a1["hp"])
+	var es: Dictionary = (me.get("eq_state", {}) as Dictionary)
 	_s._basic_attack(me, a1)
 	var spin_extra := ha1 - float(a1["hp"]) - float(me["atk"])
-	_ok("143 方天画戟: 挨满 1500 才起跳, 落地前不结算, 落地 200 码外那只吃 100% 并被击飞; 之后攻击多一圈 30% 横扫 + 回 30 生命",
-		started == 1 and early == 0.0 and absf(slam - float(me["atk"])) < 1.5 and air and absf(spin_extra - 0.3 * float(me["atk"])) < 2.0 and float(me["hp"]) - meh0 >= 29.0,
-		"起跳 %d · 落地前 %.0f · 砸 %.0f · 击飞 %s · 横扫 %.0f · 回 %.0f" % [started, early, slam, str(air), spin_extra, float(me["hp"]) - meh0])
+	for _k in range(EqSpearBatch.FTJ_SWEEPS - 1):
+		_s._basic_attack(me, a1)
+	var spins_used := int(_b.stat["ftj_spin"])
+	var ha1b := float(a1["hp"])
+	_s._basic_attack(me, a1)
+	var after := ha1b - float(a1["hp"]) - float(me["atk"])
+	_ok("143 方天画戟: 挨满 1500 才起跳, 落地前不结算, 落地 200 码外那只吃 160% 并被击飞; 之后正好 4 次攻击各多一圈 30% 横扫, 第 5 次没有",
+		started == 1 and early == 0.0 and absf(slam - 1.6 * float(me["atk"])) < 2.0 and air and absf(spin_extra - 0.3 * float(me["atk"])) < 2.0
+			and spins_used == EqSpearBatch.FTJ_SWEEPS and absf(after) < 1.5,
+		"起跳 %d · 落地前 %.0f · 砸 %.0f · 击飞 %s · 横扫 %.0f · 扫了 %d 次 · 第 5 次多出 %.0f" % [started, early, slam, str(air), spin_extra, spins_used, after])
 
 	## 144 投矛器: 第 10 秒朝最密集的那只周围落 8 根矛(落点全在 180 码内); 落地前不结算, 落地才中
 	_s._battle_rng.seed = 4321
