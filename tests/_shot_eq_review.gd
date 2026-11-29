@@ -69,8 +69,12 @@ func _ready() -> void:
 	## ENEMY_DX: 敌人整体往右挪多少码(11-28 140 骑枪: 默认摆位携带者只走 200 码就贴上, 攒不满 400 码冲势)
 	var edx := float(OS.get_environment("ENEMY_DX")) if OS.has_environment("ENEMY_DX") else 0.0
 	var spots := [Vector2(40 + edx, 0), Vector2(110 + edx, -80), Vector2(110 + edx, 80)]
+	## ENEMY_LINE=1: 三个敌人排成一条直线(正对携带者), 量「直线上各打一次」类装备的上限(11-29 057 狙击枪)
+	if OS.get_environment("ENEMY_LINE") == "1":
+		spots = [Vector2(40 + edx, 0), Vector2(110 + edx, 0), Vector2(180 + edx, 0)]
+	var line_idle: bool = OS.get_environment("ENEMY_LINE") == "1"   # 直线模式敌人原地不动(不然开打就围上来, 直线散掉)
 	for sp in spots:
-		units.append(_u("__minion__", "right", sp, {"minion": true, "role": "front", "level": 3, "plain": true, "hp": float(OS.get_environment("ENEMY_HP")) if OS.has_environment("ENEMY_HP") else 20000.0, "ai": true, "atk": float(OS.get_environment("ENEMY_ATK")) if OS.has_environment("ENEMY_ATK") else 40.0}))
+		units.append(_u("__minion__", "right", sp, {"minion": true, "role": "front", "level": 3, "plain": true, "idle": line_idle, "hp": float(OS.get_environment("ENEMY_HP")) if OS.has_environment("ENEMY_HP") else 20000.0, "ai": true, "atk": float(OS.get_environment("ENEMY_ATK")) if OS.has_environment("ENEMY_ATK") else 40.0}))
 	GameState.test_mode = true
 	var f := FileAccess.open("user://debug_setup.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify({"units": units, "loadouts": {}, "theme": BattleDebugArena.DEV_THEME}))
