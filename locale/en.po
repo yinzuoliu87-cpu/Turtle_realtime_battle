@@ -6923,7 +6923,6 @@ msgstr "Fireball Targets #"
 msgid "火球伤害 #% 目标最大生命值"
 msgstr "Fireball Damage #% target Max Health"
 
-
 msgid "攻击力 #% 最大生命值"
 msgstr "Attack #% Max Health"
 
@@ -8736,11 +8735,11 @@ msgstr "{C:EqChipBatch.GOLD_AT} seconds into combat, covers all allies in a gold
 msgid "灰色筹码"
 msgstr "Grey Chip"
 
-msgid "攻击或受到攻击时叠层，每层提升攻击力、护甲、魔抗与生命值。"
-msgstr "Gains stacks when attacking or being attacked. Each stack grants Attack, Armor, Magic Resist and health."
+msgid "攻击或受到攻击时叠加攻击力、护甲、魔抗与生命值。"
+msgstr "Attacking or being attacked stacks up Attack, Armor, Magic Resist and health."
 
-msgid "每次攻击或受到攻击获得 1 层，至多 {C:EqChipBatch.GREY_CAP} 层。每层提供 {C:EqChipBatch.GREY_ATK} 攻击力、{C:EqChipBatch.GREY_RES} 护甲和魔抗、{C:EqChipBatch.GREY_HP} 最大生命值。层数达到上限后额外获得 {C:EqChipBatch.GREY_FULL_AMP%}% 增伤与 {C:EqChipBatch.GREY_FULL_DR%}% 减伤。\n<span style=\"color:#8a93a0\">一场对局后消失。</span>"
-msgstr "Gains 1 stack each time it attacks or is attacked, up to {C:EqChipBatch.GREY_CAP} stacks. Each stack grants {C:EqChipBatch.GREY_ATK} Attack, {C:EqChipBatch.GREY_RES} Armor and Magic Resist, and {C:EqChipBatch.GREY_HP} max health. At max stacks, also gains {C:EqChipBatch.GREY_FULL_AMP%}% Damage Amp and {C:EqChipBatch.GREY_FULL_DR%}% Damage Reduction.\n<span style=\"color:#8a93a0\">Disappears after one match.</span>"
+msgid "每次攻击或受到攻击获得 {C:EqChipBatch.GREY_ATK} 攻击力、{C:EqChipBatch.GREY_RES} 护甲和魔抗、{C:EqChipBatch.GREY_HP} 最大生命值，最多叠加 {C:EqChipBatch.GREY_CAP} 次。叠满时额外获得 {C:EqChipBatch.GREY_FULL_AMP%}% 增伤与 {C:EqChipBatch.GREY_FULL_DR%}% 减伤。\n<span style=\"color:#8a93a0\">一场对局后消失。</span>"
+msgstr "Each time it attacks or is attacked, gains {C:EqChipBatch.GREY_ATK} Attack, {C:EqChipBatch.GREY_RES} Armor and Magic Resist, and {C:EqChipBatch.GREY_HP} max health, stacking up to {C:EqChipBatch.GREY_CAP} times. At full stacks, also gains {C:EqChipBatch.GREY_FULL_AMP%}% Damage Amp and {C:EqChipBatch.GREY_FULL_DR%}% Damage Reduction.\n<span style=\"color:#8a93a0\">Disappears after one match.</span>"
 
 msgid "魔法护盾"
 msgstr "Magic Shield"
@@ -9923,3 +9922,12 @@ msgstr "Spreads a cake field that follows the Cake Box for {C:EqFoodBatch.BOX_FI
 
 msgid "吸收伤害 %d"
 msgstr "Damage absorbed %d"
+
+msgid "累计获得 %d 最大生命值、%d 攻击力"
+msgstr "Total gained: %d max health, %d Attack"
+
+msgid "累计获得 %d 攻击力、%d 护甲和魔抗、%d 最大生命值"
+msgstr "Total gained: %d Attack, %d Armor and Magic Resist, %d max health"
+
+msgid "叠满：额外获得 %d%% 增伤与 %d%% 减伤"
+msgstr "Full stacks: +%d%% Damage Amp and +%d%% Damage Reduction"

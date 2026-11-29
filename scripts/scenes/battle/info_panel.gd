@@ -1202,7 +1202,7 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 		"gold_mask":
 			var gs: int = int(st.get("stk", 0))
 			if gs > 0:
-				out.append(Lang.t("%d 层：获得 %d 最大生命值、%d 攻击力") % [gs, gs * int(EqMaskBatch.GOLD_STK_HP), gs * int(EqMaskBatch.GOLD_STK_ATK)])
+				out.append(Lang.t("累计获得 %d 最大生命值、%d 攻击力") % [gs * int(EqMaskBatch.GOLD_STK_HP), gs * int(EqMaskBatch.GOLD_STK_ATK)])   # 11-29 不写没名字的「层」
 		"gun":
 			out.append(Lang.t("受到伤害 %d") % int(round(float(st.get("lost", 0.0)))))   # 「本局」统一「动作 + 名词 + 数」(同「造成伤害 N」); 把数在装备格右下角
 		"ritual":
@@ -1249,9 +1249,9 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 		"chip_grey":
 			var gn: int = int(st.get("stk", 0))
 			if gn > 0:
-				out.append(Lang.t("%d 层：获得 %d 攻击力、%d 护甲和魔抗、%d 最大生命值") % [gn, gn * int(EqChipBatch.GREY_ATK), gn * int(EqChipBatch.GREY_RES), gn * int(EqChipBatch.GREY_HP)])
+				out.append(Lang.t("累计获得 %d 攻击力、%d 护甲和魔抗、%d 最大生命值") % [gn * int(EqChipBatch.GREY_ATK), gn * int(EqChipBatch.GREY_RES), gn * int(EqChipBatch.GREY_HP)])   # 11-29 不写没名字的「层」
 				if gn >= int(EqChipBatch.GREY_CAP):
-					out.append(Lang.t("已叠满：额外获得增伤与减伤"))
+					out.append(Lang.t("叠满：额外获得 %d%% 增伤与 %d%% 减伤") % [roundi(EqChipBatch.GREY_FULL_AMP * 100.0), roundi(EqChipBatch.GREY_FULL_DR * 100.0)])
 		"tide":
 			if bool(st.get("tide_on", false)):
 				out.append(Lang.t("涨潮中：获得 %d 最大生命值、%d 攻击力") % [int(round(float(st.get("tide_hp", 0.0)))), int(round(float(st.get("tide_atk", 0.0))))])
