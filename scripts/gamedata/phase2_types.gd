@@ -336,8 +336,8 @@ const TIER_TABLE := {
 		"rows": [
 			"每件 +{STAT:dodgePct}% 闪避，{C:SpiritSynergySystem.TENTACLES[0]} 根触手，召唤亡魂",
 			"每件 +{STAT:dodgePct}% 闪避，{C:SpiritSynergySystem.TENTACLES[1]} 根触手，闪避蓄能，亡魂继承更多属性，阵亡后可再化为亡魂",
-			"每件 +{STAT:dodgePct}% 闪避，{C:SpiritSynergySystem.TENTACLES[2]} 根触手，拍击伤害变为原来的 {C:SpiritSynergySystem.HIT_MULT[2]%}%，亡魂继承更多属性，可多次再化为亡魂",
-			"每件 +{STAT:dodgePct}% 闪避，{C:SpiritSynergySystem.TENTACLES[3]} 根触手，拍击伤害变为原来的 {C:SpiritSynergySystem.HIT_MULT[3]%}%，亡魂继承阵亡单位全部的生命值与攻击力",
+			"每件 +{STAT:dodgePct}% 闪避，{C:SpiritSynergySystem.TENTACLES[2]} 根触手，拍击伤害调整为原来的 {C:SpiritSynergySystem.HIT_MULT[2]%}%，亡魂继承更多属性，可多次再化为亡魂",
+			"每件 +{STAT:dodgePct}% 闪避，{C:SpiritSynergySystem.TENTACLES[3]} 根触手，拍击伤害调整为原来的 {C:SpiritSynergySystem.HIT_MULT[3]%}%，亡魂继承阵亡单位全部的生命值与攻击力",
 		],
 		"note": "",
 	},
@@ -526,8 +526,8 @@ const TIER_DESCS := {
 	"灵物": [
 		"每件灵物为携带者提供 +5% 闪避 · 【触手】召唤 {C:SpiritSynergySystem.TENTACLES[0]} 根无法被击杀的触手。触手每 {C:SpiritSynergySystem.SLAP_PERIOD} 秒获得 1 层拍击，无上限。射程内有敌人时消耗 1 层，朝最近的敌人拍下，对沿途敌人造成 {C:SpiritSynergySystem.HIT_FLAT} 外加 {C:SpiritSynergySystem.HIT_HP_PCT%}% 目标最大生命值的物理伤害 · 【亡灵】友方单位阵亡时原地召唤 1 只【亡魂】，自动攻击最近的敌人",
 		"每件灵物为携带者提供 +9% 闪避 · 【触手】增加至 {C:SpiritSynergySystem.TENTACLES[1]} 根 · 【闪避蓄能】我方任一单位闪避成功时，每根触手获得 1 层拍击 · 【亡灵】亡魂继承更多属性，阵亡后可再化为亡魂",
-		"每件灵物为携带者提供 +13% 闪避 · 【触手】拍击伤害变为原来的 {C:SpiritSynergySystem.HIT_MULT[2]%}% · 【亡灵】亡魂继承更多属性，可多次再化为亡魂",
-		"每件灵物为携带者提供 +18% 闪避 · 【触手】拍击伤害变为原来的 {C:SpiritSynergySystem.HIT_MULT[3]%}% · 【亡灵】亡魂继承阵亡单位全部的生命值与攻击力",
+		"每件灵物为携带者提供 +13% 闪避 · 【触手】拍击伤害调整为原来的 {C:SpiritSynergySystem.HIT_MULT[2]%}% · 【亡灵】亡魂继承更多属性，可多次再化为亡魂",
+		"每件灵物为携带者提供 +18% 闪避 · 【触手】拍击伤害调整为原来的 {C:SpiritSynergySystem.HIT_MULT[3]%}% · 【亡灵】亡魂继承阵亡单位全部的生命值与攻击力",
 	],
 	"香火": [
 		"【刻痕】携带者每造成 {C:IncenseStoneSystem.PER_MARK} 点伤害，刻下 1 道刻痕，至多 {C:IncenseStoneSystem.MARK_CAP} 道，跨对局保留，赛季重置。多件香火石共用同一份刻痕 · 每道刻痕使携带者获得 {C:IncenseStoneSystem.ITEM_AMP%}% 增伤与 {C:IncenseStoneSystem.ITEM_DR%}% 减伤，全队获得 {C:IncenseStoneSystem.TEAM_AMP%}% 增伤与 {C:IncenseStoneSystem.TEAM_DR%}% 减伤",

@@ -829,8 +829,8 @@
         "power": 0,
         "pierce": 0,
         "cd": 999,
-        "brief": "财神龟蓄力后逐枚投出全部金币，每枚造成 {N:ATK*FortuneSystem.ALLIN_COIN_COEF} 物理伤害和 {T:ATK*FortuneSystem.ALLIN_COIN_COEF} 真实伤害。目标阵亡时改投最近的敌人，投币期间免疫控制。\n首次释放时获得等于金币数的护盾，持续 {C:FortuneSystem.ALLIN_SHIELD_SEC} 秒。\n<span style=\"color:#8a93a0\">每个战场只能投一次。此后本技能变为：消耗 {C:FortuneSystem.GOLD_SHIELD_COST} 龟能，获得金币数 ×{C:FortuneSystem.GOLD_SHIELD_MULT} 的护盾，持续 {C:FortuneSystem.GOLD_SHIELD_SEC} 秒，不消耗金币，没有金币时不释放。持有该护盾期间龟能停止充能。</span>",
-        "detail": "财神龟蓄力后逐枚投出全部金币，每枚造成（{C:FortuneSystem.ALLIN_COIN_COEF%}%×攻击力({ATK}) = {N:ATK*FortuneSystem.ALLIN_COIN_COEF}）物理伤害和（{C:FortuneSystem.ALLIN_COIN_COEF%}%×攻击力({ATK}) = {T:ATK*FortuneSystem.ALLIN_COIN_COEF}）真实伤害。目标阵亡时改投最近的敌人，投币期间免疫控制。\n首次释放时获得等于金币数的护盾，持续 {C:FortuneSystem.ALLIN_SHIELD_SEC} 秒。\n<span style=\"color:#8a93a0\">每个战场只能投一次。此后本技能变为：消耗 {C:FortuneSystem.GOLD_SHIELD_COST} 龟能，获得金币数 ×{C:FortuneSystem.GOLD_SHIELD_MULT} 的护盾，持续 {C:FortuneSystem.GOLD_SHIELD_SEC} 秒，不消耗金币，没有金币时不释放。持有该护盾期间龟能停止充能。</span>"
+        "brief": "财神龟蓄力后逐枚投出全部金币，每枚造成 {N:ATK*FortuneSystem.ALLIN_COIN_COEF} 物理伤害和 {T:ATK*FortuneSystem.ALLIN_COIN_COEF} 真实伤害。目标阵亡时改投最近的敌人，投币期间免疫控制。\n首次释放时获得等于金币数的护盾，持续 {C:FortuneSystem.ALLIN_SHIELD_SEC} 秒。\n<span style=\"color:#8a93a0\">每个战场只能投一次。此后本技能替换为：消耗 {C:FortuneSystem.GOLD_SHIELD_COST} 龟能，获得金币数 ×{C:FortuneSystem.GOLD_SHIELD_MULT} 的护盾，持续 {C:FortuneSystem.GOLD_SHIELD_SEC} 秒，不消耗金币，没有金币时不释放。持有该护盾期间龟能停止充能。</span>",
+        "detail": "财神龟蓄力后逐枚投出全部金币，每枚造成（{C:FortuneSystem.ALLIN_COIN_COEF%}%×攻击力({ATK}) = {N:ATK*FortuneSystem.ALLIN_COIN_COEF}）物理伤害和（{C:FortuneSystem.ALLIN_COIN_COEF%}%×攻击力({ATK}) = {T:ATK*FortuneSystem.ALLIN_COIN_COEF}）真实伤害。目标阵亡时改投最近的敌人，投币期间免疫控制。\n首次释放时获得等于金币数的护盾，持续 {C:FortuneSystem.ALLIN_SHIELD_SEC} 秒。\n<span style=\"color:#8a93a0\">每个战场只能投一次。此后本技能替换为：消耗 {C:FortuneSystem.GOLD_SHIELD_COST} 龟能，获得金币数 ×{C:FortuneSystem.GOLD_SHIELD_MULT} 的护盾，持续 {C:FortuneSystem.GOLD_SHIELD_SEC} 秒，不消耗金币，没有金币时不释放。持有该护盾期间龟能停止充能。</span>"
       },
       {
         "name": "招财进宝",
@@ -841,8 +841,8 @@
         "pierce": 0,
         "cd": 0,
         "selfCast": true,
-        "brief": "财神龟首次释放时随机获得 1 件 1~3 费的 1★ 临时装备，龟能消耗随之变为 {C:FortuneSystem.BUY_COST}。\n之后每次释放使该装备提升 1 星，升至 {C:FortuneSystem.BUY_MAX_STAR}★ 后龟能消耗降至 {C:FortuneSystem.BUY_COST_MAXED}，此后每次释放回复 {E:ATK*FortuneSystem.BUY_FULL_HEAL_COEF} 生命值。\n<span style=\"color:#8a93a0\">临时装备不占背包栏位，战斗结束后消失。</span>",
-        "detail": "财神龟首次释放时随机获得 1 件 1~3 费的 1★ 临时装备，龟能消耗随之变为 {C:FortuneSystem.BUY_COST}。\n之后每次释放使该装备提升 1 星，升至 {C:FortuneSystem.BUY_MAX_STAR}★ 后龟能消耗降至 {C:FortuneSystem.BUY_COST_MAXED}，此后每次释放回复（{C:FortuneSystem.BUY_FULL_HEAL_COEF%}%×攻击力({ATK}) = {E:ATK*FortuneSystem.BUY_FULL_HEAL_COEF}）生命值。\n<span style=\"color:#8a93a0\">临时装备不占背包栏位，战斗结束后消失。</span>"
+        "brief": "财神龟首次释放时随机获得 1 件 1~3 费的 1★ 临时装备，龟能消耗随之调整为 {C:FortuneSystem.BUY_COST}。\n之后每次释放使该装备提升 1 星，升至 {C:FortuneSystem.BUY_MAX_STAR}★ 后龟能消耗降至 {C:FortuneSystem.BUY_COST_MAXED}，此后每次释放回复 {E:ATK*FortuneSystem.BUY_FULL_HEAL_COEF} 生命值。\n<span style=\"color:#8a93a0\">临时装备不占背包栏位，战斗结束后消失。</span>",
+        "detail": "财神龟首次释放时随机获得 1 件 1~3 费的 1★ 临时装备，龟能消耗随之调整为 {C:FortuneSystem.BUY_COST}。\n之后每次释放使该装备提升 1 星，升至 {C:FortuneSystem.BUY_MAX_STAR}★ 后龟能消耗降至 {C:FortuneSystem.BUY_COST_MAXED}，此后每次释放回复（{C:FortuneSystem.BUY_FULL_HEAL_COEF%}%×攻击力({ATK}) = {E:ATK*FortuneSystem.BUY_FULL_HEAL_COEF}）生命值。\n<span style=\"color:#8a93a0\">临时装备不占背包栏位，战斗结束后消失。</span>"
       }
     ],
     "defaultSkills": [
@@ -1020,7 +1020,7 @@
       "name": "多重打击",
       "dmgScale": 0.5,
       "brief": "赌神龟每次攻击后有 {C:GamblerSystem.MULTI_BASE%}% 概率很快再攻击一次。连续触发时，每次触发概率乘以 {C:GamblerSystem.MULTI_DECAY%}%（{C:GamblerSystem.MULTI_BASE%}% → {C:GamblerSystem.MULTI_CHAIN2%}% → {C:GamblerSystem.MULTI_CHAIN3%}%，以此类推），未触发时重置。",
-      "desc": "赌神龟每次攻击后有 {C:GamblerSystem.MULTI_BASE%}% 概率很快再攻击一次。连续触发时，每次触发概率乘以 {C:GamblerSystem.MULTI_DECAY%}%（{C:GamblerSystem.MULTI_BASE%}% → {C:GamblerSystem.MULTI_CHAIN2%}% → {C:GamblerSystem.MULTI_CHAIN3%}%，以此类推），未触发时重置。\n<span style=\"color:#8a93a0\">多重打击追加的攻击以 {C:GamblerSystem.MULTI_FX%}% 效果触发攻击时与命中时的装备效果（【剑士】除外）。\n若选择【命运之轮】，基础概率变为 {C:GamblerSystem.MULTI_WHEEL%}%。若选择【赌注】，释放后 {C:GamblerSystem.BET_BONUS_SEC} 秒内概率额外提升 {C:GamblerSystem.MULTI_BET_BONUS%}%。</span>"
+      "desc": "赌神龟每次攻击后有 {C:GamblerSystem.MULTI_BASE%}% 概率很快再攻击一次。连续触发时，每次触发概率乘以 {C:GamblerSystem.MULTI_DECAY%}%（{C:GamblerSystem.MULTI_BASE%}% → {C:GamblerSystem.MULTI_CHAIN2%}% → {C:GamblerSystem.MULTI_CHAIN3%}%，以此类推），未触发时重置。\n<span style=\"color:#8a93a0\">多重打击追加的攻击以 {C:GamblerSystem.MULTI_FX%}% 效果触发攻击时与命中时的装备效果（【剑士】除外）。\n若选择【命运之轮】，基础概率调整为 {C:GamblerSystem.MULTI_WHEEL%}%。若选择【赌注】，释放后 {C:GamblerSystem.BET_BONUS_SEC} 秒内概率额外提升 {C:GamblerSystem.MULTI_BET_BONUS%}%。</span>"
     },
     "skillPool": [
       {
@@ -1638,7 +1638,7 @@
       "transformMrScale": 0.2,
       "transformDuration": 15,
       "brief": "熔岩龟将造成伤害的 {C:LavaSystem.RAGE_GAIN_PCT%}% 与承受伤害的 {C:LavaSystem.RAGE_GAIN_PCT%}% 转化为怒气。\n怒气满 {rageMax} 时变身为火山龟，持续 {transformDuration} 秒：转为近战，属性提升，技能替换为火山技能，并在变身时砸地击飞敌人。",
-      "desc": "熔岩龟将造成伤害的 {C:LavaSystem.RAGE_GAIN_PCT%}% 与承受伤害的 {C:LavaSystem.RAGE_GAIN_PCT%}% 转化为怒气。\n怒气满 {rageMax} 时变身为火山龟，持续 {transformDuration} 秒，变身期间获得：\n最大生命值 +（{transformHpScale*100}%×攻击力({ATK}) = {E:ATK*transformHpScale}），攻击力 +（{transformAtkScale*100}%×攻击力({ATK}) = {E:ATK*transformAtkScale}），护甲 +（{transformDefScale*100}%×攻击力({ATK}) = {E:ATK*transformDefScale}），魔抗 +（{transformMrScale*100}%×攻击力({ATK}) = {E:ATK*transformMrScale}）。\n火山龟为近战，射程 {C:LavaSystem.VOLCANO_RANGE}，移动速度变为基础移动速度的 {C:LavaSystem.VOLCANO_SPD_MULT} 倍，技能替换为火山技能。\n变身时熔岩龟跃向敌人最密集处并砸地，将范围内的敌人击飞 {C:LavaSystem.SLAM_KNOCK_SEC} 秒，造成（{C:LavaSystem.SLAM_ATK_COEF%}%×攻击力({ATK}) = {M:LavaSystem.SLAM_ATK_COEF*ATK}）魔法伤害并施加（{C:LavaSystem.SLAM_BURN_COEF%}%×攻击力({ATK}) = {E:LavaSystem.SLAM_BURN_COEF*ATK}）层灼烧。每命中一名敌人，熔岩龟回复该敌人已损失生命值的 {C:LavaSystem.ERUPT_HEAL_PCT%}%。\n<span style=\"color:#8a93a0\">被控制时不会变身，控制结束后立即变身。</span>"
+      "desc": "熔岩龟将造成伤害的 {C:LavaSystem.RAGE_GAIN_PCT%}% 与承受伤害的 {C:LavaSystem.RAGE_GAIN_PCT%}% 转化为怒气。\n怒气满 {rageMax} 时变身为火山龟，持续 {transformDuration} 秒，变身期间获得：\n最大生命值 +（{transformHpScale*100}%×攻击力({ATK}) = {E:ATK*transformHpScale}），攻击力 +（{transformAtkScale*100}%×攻击力({ATK}) = {E:ATK*transformAtkScale}），护甲 +（{transformDefScale*100}%×攻击力({ATK}) = {E:ATK*transformDefScale}），魔抗 +（{transformMrScale*100}%×攻击力({ATK}) = {E:ATK*transformMrScale}）。\n火山龟为近战，射程 {C:LavaSystem.VOLCANO_RANGE}，移动速度调整为基础移动速度的 {C:LavaSystem.VOLCANO_SPD_MULT} 倍，技能替换为火山技能。\n变身时熔岩龟跃向敌人最密集处并砸地，将范围内的敌人击飞 {C:LavaSystem.SLAM_KNOCK_SEC} 秒，造成（{C:LavaSystem.SLAM_ATK_COEF%}%×攻击力({ATK}) = {M:LavaSystem.SLAM_ATK_COEF*ATK}）魔法伤害并施加（{C:LavaSystem.SLAM_BURN_COEF%}%×攻击力({ATK}) = {E:LavaSystem.SLAM_BURN_COEF*ATK}）层灼烧。每命中一名敌人，熔岩龟回复该敌人已损失生命值的 {C:LavaSystem.ERUPT_HEAL_PCT%}%。\n<span style=\"color:#8a93a0\">被控制时不会变身，控制结束后立即变身。</span>"
     },
     "skillPool": [
       {
@@ -1701,8 +1701,8 @@
         "name": "熔岩弹（火山形态）",
         "icon": "skills/lava-0.png",
         "type": "lavaBolt",
-        "brief": "火山形态下攻击变为烈焰重击：造成 {M:LavaSystem.MELEE_MAGIC*ATK} + {C:LavaSystem.MELEE_SELF_HP%}%自身最大生命值的魔法伤害，并施加（{C:LavaSystem.BOLT_BURN_COEF%}% 攻击力）层灼烧。\n射程缩短为 {C:LavaSystem.VOLCANO_RANGE} 码，转为近战。",
-        "detail": "火山形态下攻击变为烈焰重击，即单段近战重锤：造成（{C:LavaSystem.MELEE_MAGIC%}%×攻击力({ATK}) = {M:LavaSystem.MELEE_MAGIC*ATK}）+ {C:LavaSystem.MELEE_SELF_HP%}%熔岩龟自身最大生命值的魔法伤害，并施加（{C:LavaSystem.BOLT_BURN_COEF%}%×攻击力({ATK}) = {E:LavaSystem.BOLT_BURN_COEF*ATK}）层灼烧。\n变身后转为近战形态，射程 {C:LavaSystem.VOLCANO_RANGE} 码，移动速度为基础的 {C:LavaSystem.VOLCANO_SPD_MULT} 倍。"
+        "brief": "火山形态下攻击转而施放烈焰重击：造成 {M:LavaSystem.MELEE_MAGIC*ATK} + {C:LavaSystem.MELEE_SELF_HP%}%自身最大生命值的魔法伤害，并施加（{C:LavaSystem.BOLT_BURN_COEF%}% 攻击力）层灼烧。\n射程缩短为 {C:LavaSystem.VOLCANO_RANGE} 码，转为近战。",
+        "detail": "火山形态下攻击转而施放烈焰重击，即单段近战重锤：造成（{C:LavaSystem.MELEE_MAGIC%}%×攻击力({ATK}) = {M:LavaSystem.MELEE_MAGIC*ATK}）+ {C:LavaSystem.MELEE_SELF_HP%}%熔岩龟自身最大生命值的魔法伤害，并施加（{C:LavaSystem.BOLT_BURN_COEF%}%×攻击力({ATK}) = {E:LavaSystem.BOLT_BURN_COEF*ATK}）层灼烧。\n变身后转为近战形态，射程 {C:LavaSystem.VOLCANO_RANGE} 码，移动速度为基础的 {C:LavaSystem.VOLCANO_SPD_MULT} 倍。"
       },
       {
         "name": "火山爆发",
@@ -2238,8 +2238,8 @@
         "power": 0,
         "pierce": 0,
         "cd": 0,
-        "brief": "被动：龟壳 {C:ShellSystem.STEALTH_IDLE_SEC} 秒内未受到伤害时进入潜影，变为不可选中。龟壳攻击或释放技能时解除潜影，范围伤害不会解除潜影。\n解除潜影后的首次攻击额外造成 {M:ShellSystem.STEALTH_BREAK_MAGIC*ATK} 魔法伤害，施加 {E:ShellSystem.STEALTH_POISON_MULT*ATK} 层中毒与 {C:ShellSystem.STEALTH_HEALCUT_PCT%}% 治疗削减，持续 {C:ShellSystem.STEALTH_HEALCUT_SEC} 秒。\n\n主动：龟壳朝目标方向飞行，对途经的敌人造成 {M:ShellSystem.DIVE_MAGIC*ATK} 魔法伤害并将其击退。\n龟壳沿途留下一条暗影火道，持续 {C:ShellSystem.BURN_LIFE} 秒，每 {C:ShellSystem.BURN_TICK_SEC} 秒对火道内的敌人施加 {E:ShellSystem.BURN_ATK_MULT*ATK} 层灼烧并施加冰寒，移动速度降低 {C:ShellSystem.BURN_SLOW_PCT%}%、攻击速度降低 {C:ShellSystem.BURN_CHILL_ASPD%}%。龟壳落地后进入潜影。",
-        "detail": "被动：龟壳 {C:ShellSystem.STEALTH_IDLE_SEC} 秒内未受到伤害时进入潜影，变为不可选中。龟壳攻击或释放技能时解除潜影，范围伤害不会解除潜影。\n解除潜影后的首次攻击额外造成（{C:ShellSystem.STEALTH_BREAK_MAGIC%}%×攻击力({ATK}) = {M:ShellSystem.STEALTH_BREAK_MAGIC*ATK}）魔法伤害，施加（{C:ShellSystem.STEALTH_POISON_MULT%}%×攻击力({ATK}) = {E:ShellSystem.STEALTH_POISON_MULT*ATK}）层中毒与 {C:ShellSystem.STEALTH_HEALCUT_PCT%}% 治疗削减，持续 {C:ShellSystem.STEALTH_HEALCUT_SEC} 秒。\n\n主动：龟壳朝目标方向飞行，对途经的敌人造成（{C:ShellSystem.DIVE_MAGIC%}%×攻击力({ATK}) = {M:ShellSystem.DIVE_MAGIC*ATK}）魔法伤害并将其击退。\n龟壳沿途留下一条暗影火道，持续 {C:ShellSystem.BURN_LIFE} 秒，每 {C:ShellSystem.BURN_TICK_SEC} 秒对火道内的敌人施加（{C:ShellSystem.BURN_ATK_MULT%}%×攻击力({ATK}) = {E:ShellSystem.BURN_ATK_MULT*ATK}）层灼烧并施加冰寒，移动速度降低 {C:ShellSystem.BURN_SLOW_PCT%}%、攻击速度降低 {C:ShellSystem.BURN_CHILL_ASPD%}%。龟壳落地后进入潜影。",
+        "brief": "被动：龟壳 {C:ShellSystem.STEALTH_IDLE_SEC} 秒内未受到伤害时进入潜影，无法被选中。龟壳攻击或释放技能时解除潜影，范围伤害不会解除潜影。\n解除潜影后的首次攻击额外造成 {M:ShellSystem.STEALTH_BREAK_MAGIC*ATK} 魔法伤害，施加 {E:ShellSystem.STEALTH_POISON_MULT*ATK} 层中毒与 {C:ShellSystem.STEALTH_HEALCUT_PCT%}% 治疗削减，持续 {C:ShellSystem.STEALTH_HEALCUT_SEC} 秒。\n\n主动：龟壳朝目标方向飞行，对途经的敌人造成 {M:ShellSystem.DIVE_MAGIC*ATK} 魔法伤害并将其击退。\n龟壳沿途留下一条暗影火道，持续 {C:ShellSystem.BURN_LIFE} 秒，每 {C:ShellSystem.BURN_TICK_SEC} 秒对火道内的敌人施加 {E:ShellSystem.BURN_ATK_MULT*ATK} 层灼烧并施加冰寒，移动速度降低 {C:ShellSystem.BURN_SLOW_PCT%}%、攻击速度降低 {C:ShellSystem.BURN_CHILL_ASPD%}%。龟壳落地后进入潜影。",
+        "detail": "被动：龟壳 {C:ShellSystem.STEALTH_IDLE_SEC} 秒内未受到伤害时进入潜影，无法被选中。龟壳攻击或释放技能时解除潜影，范围伤害不会解除潜影。\n解除潜影后的首次攻击额外造成（{C:ShellSystem.STEALTH_BREAK_MAGIC%}%×攻击力({ATK}) = {M:ShellSystem.STEALTH_BREAK_MAGIC*ATK}）魔法伤害，施加（{C:ShellSystem.STEALTH_POISON_MULT%}%×攻击力({ATK}) = {E:ShellSystem.STEALTH_POISON_MULT*ATK}）层中毒与 {C:ShellSystem.STEALTH_HEALCUT_PCT%}% 治疗削减，持续 {C:ShellSystem.STEALTH_HEALCUT_SEC} 秒。\n\n主动：龟壳朝目标方向飞行，对途经的敌人造成（{C:ShellSystem.DIVE_MAGIC%}%×攻击力({ATK}) = {M:ShellSystem.DIVE_MAGIC*ATK}）魔法伤害并将其击退。\n龟壳沿途留下一条暗影火道，持续 {C:ShellSystem.BURN_LIFE} 秒，每 {C:ShellSystem.BURN_TICK_SEC} 秒对火道内的敌人施加（{C:ShellSystem.BURN_ATK_MULT%}%×攻击力({ATK}) = {E:ShellSystem.BURN_ATK_MULT*ATK}）层灼烧并施加冰寒，移动速度降低 {C:ShellSystem.BURN_SLOW_PCT%}%、攻击速度降低 {C:ShellSystem.BURN_CHILL_ASPD%}%。龟壳落地后进入潜影。",
         "energyCost": 130
       }
     ],

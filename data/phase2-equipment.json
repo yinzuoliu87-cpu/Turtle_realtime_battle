@@ -392,7 +392,7 @@
     "emoji": "🐌",
     "effectDesc1": "所有复活机会用尽、彻底阵亡时，在原位变形为一只【海螺虫】。海螺虫诞生时随机携带 3 件 1/2/3 星的 {C:EquipSystem.CONCH_COST_MIN} 费或 {C:EquipSystem.CONCH_COST_MAX} 费装备。",
     "img": "equip/p2eq_033.png",
-    "effectBrief": "彻底阵亡时在原位变为一只【海螺虫】继续战斗，并随机携带 3 件装备。"
+    "effectBrief": "彻底阵亡时在原位化为一只【海螺虫】继续战斗，并随机携带 3 件装备。"
   },
   {
     "id": "p2eq_034",
@@ -701,7 +701,7 @@
     "baseStats1": "+生命100/210/1000·龟能充能+10%",
     "shopAvailable": 1,
     "emoji": "⏳",
-    "effectDesc1": "登场第 {C:TimestopSystem.TS_START_T} 秒开始蓄力，{C:TimestopSystem.TS_CHARGE} 秒后释放【时间停止】：全场其他单位、弹道与特效全部定格，持续 4/7/20 秒。\n此期间只有携带全场最高星级沙漏的龟可以自由攻击、施法与移动，敌我均适用，同星级的沙漏可并存，伤害立即生效，龟能充能速度变为 1.5/2/3 倍，且在时间停止开始时立即获得 40/150/300 龟能。\n若场上存在更高星级的沙漏，低星级的沙漏在本战场不会生效。\n每个战场一次。",
+    "effectDesc1": "登场第 {C:TimestopSystem.TS_START_T} 秒开始蓄力，{C:TimestopSystem.TS_CHARGE} 秒后释放【时间停止】：全场其他单位、弹道与特效全部定格，持续 4/7/20 秒。\n此期间只有携带全场最高星级沙漏的龟可以自由攻击、施法与移动，敌我均适用，同星级的沙漏可并存，伤害立即生效，龟能充能速度提升至 1.5/2/3 倍，且在时间停止开始时立即获得 40/150/300 龟能。\n若场上存在更高星级的沙漏，低星级的沙漏在本战场不会生效。\n每个战场一次。",
     "effectDesc3": "",
     "img": "equip/p2eq_059.png",
     "effectBrief": "登场第 {C:TimestopSystem.TS_START_T} 秒发动时间停止，全场定格 4/7/20 秒，每个战场各一次。"
@@ -857,7 +857,7 @@
     "baseStats1": "+生命200/550/1400·+护甲10/24/55·+魔抗10/24/55",
     "shopAvailable": 1,
     "emoji": "🎂",
-    "effectDesc1": "获得（50/80/120% 最大生命值）【终极护盾】，持续到被打破为止。\n礼盒形态：终极护盾存在时，携带者化为蛋糕礼盒，射程变为近战，并嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 护甲和 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 魔抗。攻击造成（{C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力）物理伤害。技能替换为蛋糕法阵，龟能满 {C:EqFoodBatch.BOX_FIELD_EN} 时召唤，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。终极护盾破碎时，礼盒形态结束。\n携带者阵亡时分裂出两个【蛋糕礼盒】。",
+    "effectDesc1": "获得（50/80/120% 最大生命值）【终极护盾】，持续到被打破为止。\n礼盒形态：终极护盾存在时，携带者化为蛋糕礼盒，获得近战攻击并嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 护甲和 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 魔抗。攻击造成（{C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力）物理伤害。技能替换为蛋糕法阵，龟能满 {C:EqFoodBatch.BOX_FIELD_EN} 时召唤，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。终极护盾破碎时，礼盒形态结束。\n携带者阵亡时分裂出两个【蛋糕礼盒】。",
     "effectDesc3": "",
     "img": "equip/p2eq_072.png",
     "effectBrief": "获得携带者最大生命值 50/80/120% 的终极护盾，护盾存在期间化身蛋糕礼盒并嘲讽敌人。"
@@ -1001,10 +1001,10 @@
     "baseStats1": "+攻速10/18/30%·+移速7/13/22%",
     "shopAvailable": 1,
     "emoji": "🗡️",
-    "effectDesc1": "效果随携带者为近战或远程而改变。\n近战携带：射程变为 {C:EqBladeBatch.HH_MELEE_RANGE} 码，并获得 {C:EqBladeBatch.HH_MELEE_AMP%}% 增伤。技能替换为消耗 {C:EqBladeBatch.HH_ENERGY} 龟能的【十字斩】：横斩扫过，造成（40/70/130 + 60/90/140% 攻击力）物理伤害，横波再造成（25/45/85 + 40/60/90% 攻击力）物理伤害。随后竖斩造成（50/85/160 + 70/110/170% 攻击力）物理伤害，竖波再造成（30/55/100 + 50/70/110% 攻击力）物理伤害。\n远程携带：射程固定为 {C:EqBladeBatch.HH_RANGED_RANGE} 码，获得 {C:EqBladeBatch.HH_RANGED_DR%}% 减伤。另获得 {C:EqBladeBatch.HH_RANGED_HP} 最大生命值、相当于登场时攻击力 10/15/20% 的额外攻击力，以及 10/12.5/15% 生命偷取。每转化 {C:EqBladeBatch.HH_CONV_PER} 码射程，这三项属性再提升 {C:EqBladeBatch.HH_CONV_BONUS%}%。主动技能不替换。",
+    "effectDesc1": "效果随携带者为近战或远程而改变。\n近战携带：射程提升至 {C:EqBladeBatch.HH_MELEE_RANGE} 码，并获得 {C:EqBladeBatch.HH_MELEE_AMP%}% 增伤。技能替换为消耗 {C:EqBladeBatch.HH_ENERGY} 龟能的【十字斩】：横斩扫过，造成（40/70/130 + 60/90/140% 攻击力）物理伤害，横波再造成（25/45/85 + 40/60/90% 攻击力）物理伤害。随后竖斩造成（50/85/160 + 70/110/170% 攻击力）物理伤害，竖波再造成（30/55/100 + 50/70/110% 攻击力）物理伤害。\n远程携带：射程固定为 {C:EqBladeBatch.HH_RANGED_RANGE} 码，获得 {C:EqBladeBatch.HH_RANGED_DR%}% 减伤。另获得 {C:EqBladeBatch.HH_RANGED_HP} 最大生命值、相当于登场时攻击力 10/15/20% 的额外攻击力，以及 10/12.5/15% 生命偷取。每转化 {C:EqBladeBatch.HH_CONV_PER} 码射程，这三项属性再提升 {C:EqBladeBatch.HH_CONV_BONUS%}%。主动技能不替换。",
     "effectDesc3": "",
     "img": "equip/p2eq_084.png",
-    "effectBrief": "近战携带：技能替换为十字斩，射程变为 {C:EqBladeBatch.HH_MELEE_RANGE}，并获得增伤。远程携带：射程转化为生命值、攻击力与生命偷取，并获得减伤。"
+    "effectBrief": "近战携带：技能替换为十字斩，射程提升至 {C:EqBladeBatch.HH_MELEE_RANGE}，并获得增伤。远程携带：射程转化为生命值、攻击力与生命偷取，并获得减伤。"
   },
   {
     "id": "p2eq_085",
@@ -1146,10 +1146,10 @@
     "shopAvailable": 1,
     "emoji": "🪓",
     "effectDesc1": "登场时召唤【斧头】。\n只能持有 1 把小木斧，无法升星。小木斧通过【砍伐经验】进化：每次购买小木斧获得 {C:AxeEvolution.EXP_ON_BUY} 点，持有时每场对局结束后获得 {C:AxeEvolution.EXP_ON_MATCH} 点。【斧头】击杀目标，或目标阵亡前 {C:AxeEvolution.ASSIST_WINDOW} 秒内被【斧头】命中过，获得 {C:AxeEvolution.EXP_ON_KILL} 点。\n获得 {C:AxeEvolution.STAGE_NEEDS[0]} 点【砍伐经验】后进化为【石斧】，之后再获得 {C:AxeEvolution.STAGE_NEEDS[1]}、{C:AxeEvolution.STAGE_NEEDS[2]}、{C:AxeEvolution.STAGE_NEEDS[3]} 点，依次进化为【铁斧】、【金斧】、【钻石斧】。成为【钻石斧】后再获得 {C:AxeEvolution.FINAL_NEED} 点，可以在商店中选择一个最终造物，选定后本大轮内不可更改。每个大轮开始时，砍伐经验与进化全部重置。",
-    "effectDesc3": "【亡灵之斧】：额外获得 {C:AxeFinalStats.UNDEAD_HP} 最大生命值、{C:AxeFinalStats.UNDEAD_ATK} 攻击力、{C:AxeFinalStats.UNDEAD_DEF} 护甲和 {C:AxeFinalStats.UNDEAD_DEF} 魔抗。附近的敌人每秒受到（{C:AxeFinalStats.UNDEAD_RING_MAXHP_PCT%}% 目标最大生命值）魔法伤害。附近每有一个敌人，【斧头】每秒回复自身 {C:AxeFinalStats.UNDEAD_LEECH_PCT%}% 最大生命值。【斧头】阵亡 {C:AxeFinalStats.UNDEAD_REVIVE_DELAY} 秒后以自身 {C:AxeFinalStats.UNDEAD_REVIVE_HP_PCT%}% 最大生命值复活，每个战场一次。\n【炽天使】：额外获得 {C:AxeFinalStats.SERAPH_HP} 最大生命值、{C:AxeFinalStats.SERAPH_ATK} 攻击力、{C:AxeFinalStats.SERAPH_DEF} 护甲和 {C:AxeFinalStats.SERAPH_DEF} 魔抗，射程变为 {C:AxeFinalStats.SERAPH_RANGE} 码。攻击施加 {C:AxeFinalStats.SERAPH_BURN_ON_HIT} 层灼烧。【蓄力猛砸】替换为在 {C:AxeFinalStats.SERAPH_CAST_TIME} 秒内投出 {C:AxeFinalStats.SERAPH_BOOMERANGS} 把回旋镖，期间不获得减伤。回旋镖飞出后返回，命中时造成（{C:AxeFinalStats.SERAPH_BOOM_ATK%}% 攻击力）魔法伤害，并施加 {C:AxeFinalStats.SERAPH_BOOM_BURN} 层灼烧。\n【全息斧】：额外获得 {C:AxeFinalStats.HOLO_HP} 最大生命值、{C:AxeFinalStats.HOLO_ATK} 攻击力、{C:AxeFinalStats.HOLO_DEF} 护甲、{C:AxeFinalStats.HOLO_DEF} 魔抗和 {C:AxeFinalStats.HOLO_ENERGY_RATE%}% 龟能充能。攻击为生命值百分比最低的友军提供 {C:AxeFinalStats.HOLO_ONHIT_SHIELD} 护盾和 {C:AxeFinalStats.HOLO_ONHIT_ENERGY} 龟能。【蓄力猛砸】替换为插地 {C:AxeFinalStats.HOLO_PLANT_TIME} 秒，期间获得 {C:AxeFinalStats.HOLO_PLANT_DR%}% 减伤，附近的友军每 {C:AxeFinalStats.HOLO_AURA_TICK} 秒回复 {C:AxeFinalStats.HOLO_AURA_HEAL} 生命值和 {C:AxeFinalStats.HOLO_AURA_ENERGY} 龟能，并获得 {C:AxeFinalStats.HOLO_AURA_ASPD%}% 攻击速度。\n【余烬】：额外获得 {C:AxeFinalStats.EMBER_HP} 最大生命值、{C:AxeFinalStats.EMBER_ATK} 攻击力、{C:AxeFinalStats.EMBER_ASPD%}% 攻击速度和 {C:AxeFinalStats.EMBER_MOVE%}% 移动速度。攻击命中时，对目标施加 {C:AxeFinalStats.EMBER_SEED_PER_HIT} 层【余烬种子】，并处决生命值低于斩杀线的目标。每层【余烬种子】使该目标的斩杀线提高目标最大生命值的 {C:AxeFinalStats.EMBER_SEED_EXEC_PCT%}%，无上限。每处决一个单位获得 {C:AxeFinalStats.EMBER_EXEC_ENERGY} 龟能。【蓄力猛砸】替换为【余烬之光】：{C:AxeFinalStats.EMBER_LIGHT_TIME} 秒内获得 {C:AxeFinalStats.EMBER_LIGHT_LIFESTEAL%}% 生命偷取、{C:AxeFinalStats.EMBER_LIGHT_DR%}% 减伤和 {C:AxeFinalStats.EMBER_LIGHT_ASPD%}% 攻击速度，并免疫控制效果。期间仍会积累龟能，再次释放时效果独立叠加。",
+    "effectDesc3": "【亡灵之斧】：额外获得 {C:AxeFinalStats.UNDEAD_HP} 最大生命值、{C:AxeFinalStats.UNDEAD_ATK} 攻击力、{C:AxeFinalStats.UNDEAD_DEF} 护甲和 {C:AxeFinalStats.UNDEAD_DEF} 魔抗。附近的敌人每秒受到（{C:AxeFinalStats.UNDEAD_RING_MAXHP_PCT%}% 目标最大生命值）魔法伤害。附近每有一个敌人，【斧头】每秒回复自身 {C:AxeFinalStats.UNDEAD_LEECH_PCT%}% 最大生命值。【斧头】阵亡 {C:AxeFinalStats.UNDEAD_REVIVE_DELAY} 秒后以自身 {C:AxeFinalStats.UNDEAD_REVIVE_HP_PCT%}% 最大生命值复活，每个战场一次。\n【炽天使】：额外获得 {C:AxeFinalStats.SERAPH_HP} 最大生命值、{C:AxeFinalStats.SERAPH_ATK} 攻击力、{C:AxeFinalStats.SERAPH_DEF} 护甲和 {C:AxeFinalStats.SERAPH_DEF} 魔抗，射程提升至 {C:AxeFinalStats.SERAPH_RANGE} 码。攻击施加 {C:AxeFinalStats.SERAPH_BURN_ON_HIT} 层灼烧。【蓄力猛砸】替换为在 {C:AxeFinalStats.SERAPH_CAST_TIME} 秒内投出 {C:AxeFinalStats.SERAPH_BOOMERANGS} 把回旋镖，期间不获得减伤。回旋镖飞出后返回，命中时造成（{C:AxeFinalStats.SERAPH_BOOM_ATK%}% 攻击力）魔法伤害，并施加 {C:AxeFinalStats.SERAPH_BOOM_BURN} 层灼烧。\n【全息斧】：额外获得 {C:AxeFinalStats.HOLO_HP} 最大生命值、{C:AxeFinalStats.HOLO_ATK} 攻击力、{C:AxeFinalStats.HOLO_DEF} 护甲、{C:AxeFinalStats.HOLO_DEF} 魔抗和 {C:AxeFinalStats.HOLO_ENERGY_RATE%}% 龟能充能。攻击为生命值百分比最低的友军提供 {C:AxeFinalStats.HOLO_ONHIT_SHIELD} 护盾和 {C:AxeFinalStats.HOLO_ONHIT_ENERGY} 龟能。【蓄力猛砸】替换为插地 {C:AxeFinalStats.HOLO_PLANT_TIME} 秒，期间获得 {C:AxeFinalStats.HOLO_PLANT_DR%}% 减伤，附近的友军每 {C:AxeFinalStats.HOLO_AURA_TICK} 秒回复 {C:AxeFinalStats.HOLO_AURA_HEAL} 生命值和 {C:AxeFinalStats.HOLO_AURA_ENERGY} 龟能，并获得 {C:AxeFinalStats.HOLO_AURA_ASPD%}% 攻击速度。\n【余烬】：额外获得 {C:AxeFinalStats.EMBER_HP} 最大生命值、{C:AxeFinalStats.EMBER_ATK} 攻击力、{C:AxeFinalStats.EMBER_ASPD%}% 攻击速度和 {C:AxeFinalStats.EMBER_MOVE%}% 移动速度。攻击命中时，对目标施加 {C:AxeFinalStats.EMBER_SEED_PER_HIT} 层【余烬种子】，并处决生命值低于斩杀线的目标。每层【余烬种子】使该目标的斩杀线提高目标最大生命值的 {C:AxeFinalStats.EMBER_SEED_EXEC_PCT%}%，无上限。每处决一个单位获得 {C:AxeFinalStats.EMBER_EXEC_ENERGY} 龟能。【蓄力猛砸】替换为【余烬之光】：{C:AxeFinalStats.EMBER_LIGHT_TIME} 秒内获得 {C:AxeFinalStats.EMBER_LIGHT_LIFESTEAL%}% 生命偷取、{C:AxeFinalStats.EMBER_LIGHT_DR%}% 减伤和 {C:AxeFinalStats.EMBER_LIGHT_ASPD%}% 攻击速度，并免疫控制效果。期间仍会积累龟能，再次释放时效果独立叠加。",
     "img": "equip/axe-wood.png",
     "effectBrief": "登场时召唤【斧头】。小木斧会随【砍伐经验】进化。",
-    "effectDesc2": "小木斧每次进化，售价提高 1 费，【斧头】额外获得 {C:AxeEvolution.PASSIVE_HP} 最大生命值、{C:AxeEvolution.PASSIVE_ATK} 攻击力、{C:AxeEvolution.PASSIVE_DEF} 护甲和 {C:AxeEvolution.PASSIVE_MR} 魔抗。\n【石斧】：每 {C:AxeEvolution.SMASH_IV} 秒，【斧头】的下一次攻击额外造成（{C:AxeEvolution.SMASH_ATK%}% 攻击力）物理伤害，并将目标击飞和短暂击退。\n【铁斧】：【斧头】每第 2 次攻击变为竖劈，额外造成目标 {C:AxeEvolution.CLEAVE_MAXHP_PCT%}% 最大生命值的真实伤害，并施加 {C:AxeEvolution.CLEAVE_BLEED} 层流血。\n【金斧】：【斧头】的攻击在 {C:AxeEvolution.SWEEP_ARC_DEG}° 横扫和竖劈之间交替，横扫命中前方所有敌人。每次攻击命中获得 1 层【效率】，持续 {C:AxeEvolution.EFF_DUR} 秒，可无限叠加，叠加时刷新持续时间。每层【效率】提供 {C:AxeEvolution.EFF_ASPD%}% 攻击速度和 {C:AxeEvolution.EFF_MOVE%}% 移动速度。\n【钻石斧】：龟能达到 {C:AxeEvolution.ACTIVE_ENERGY} 时，【斧头】还会开始【蓄力猛砸】，蓄力 {C:AxeEvolution.CHARGE_TIME} 秒，期间获得 {C:AxeEvolution.CHARGE_DR%}% 减伤。蓄力结束时砸下，对前方区域内的每个敌人造成（{C:AxeEvolution.SLAM_ATK%}% 攻击力）物理伤害，将其击飞并眩晕 {C:AxeEvolution.SLAM_STUN} 秒。"
+    "effectDesc2": "小木斧每次进化，售价提高 1 费，【斧头】额外获得 {C:AxeEvolution.PASSIVE_HP} 最大生命值、{C:AxeEvolution.PASSIVE_ATK} 攻击力、{C:AxeEvolution.PASSIVE_DEF} 护甲和 {C:AxeEvolution.PASSIVE_MR} 魔抗。\n【石斧】：每 {C:AxeEvolution.SMASH_IV} 秒，【斧头】的下一次攻击额外造成（{C:AxeEvolution.SMASH_ATK%}% 攻击力）物理伤害，并将目标击飞和短暂击退。\n【铁斧】：【斧头】每第 2 次攻击转而施放竖劈，额外造成目标 {C:AxeEvolution.CLEAVE_MAXHP_PCT%}% 最大生命值的真实伤害，并施加 {C:AxeEvolution.CLEAVE_BLEED} 层流血。\n【金斧】：【斧头】的攻击在 {C:AxeEvolution.SWEEP_ARC_DEG}° 横扫和竖劈之间交替，横扫命中前方所有敌人。每次攻击命中获得 1 层【效率】，持续 {C:AxeEvolution.EFF_DUR} 秒，可无限叠加，叠加时刷新持续时间。每层【效率】提供 {C:AxeEvolution.EFF_ASPD%}% 攻击速度和 {C:AxeEvolution.EFF_MOVE%}% 移动速度。\n【钻石斧】：龟能达到 {C:AxeEvolution.ACTIVE_ENERGY} 时，【斧头】还会开始【蓄力猛砸】，蓄力 {C:AxeEvolution.CHARGE_TIME} 秒，期间获得 {C:AxeEvolution.CHARGE_DR%}% 减伤。蓄力结束时砸下，对前方区域内的每个敌人造成（{C:AxeEvolution.SLAM_ATK%}% 攻击力）物理伤害，将其击飞并眩晕 {C:AxeEvolution.SLAM_STUN} 秒。"
   },
   {
     "id": "p2eq_097",
@@ -1494,10 +1494,10 @@
     "baseStats1": "+攻40/90/400·增伤10/15/25%",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "技能的龟能消耗减少 {C:EqMagicBatch.FORB_CUT} 点。释放技能后，下一次攻击变为禁咒弹，造成（{C:EqMagicBatch.FORB_FLAT} + {C:EqMagicBatch.FORB_ATK%}% 攻击力 + {C:EqMagicBatch.FORB_MAXHP%}% 目标最大生命值）魔法伤害，并对目标周围的敌人造成其 {C:EqMagicBatch.FORB_SPLASH%}% 的伤害。",
+    "effectDesc1": "技能的龟能消耗减少 {C:EqMagicBatch.FORB_CUT} 点。释放技能后，下一次攻击转而发射禁咒弹，造成（{C:EqMagicBatch.FORB_FLAT} + {C:EqMagicBatch.FORB_ATK%}% 攻击力 + {C:EqMagicBatch.FORB_MAXHP%}% 目标最大生命值）魔法伤害，并对目标周围的敌人造成其 {C:EqMagicBatch.FORB_SPLASH%}% 的伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_125.png",
-    "effectBrief": "技能更快就绪，释放技能后的下一次攻击变为禁咒弹。"
+    "effectBrief": "技能更快就绪，释放技能后的下一次攻击转而发射禁咒弹。"
   },
   {
     "id": "p2eq_126",

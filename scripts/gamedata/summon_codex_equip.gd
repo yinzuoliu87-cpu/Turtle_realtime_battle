@@ -192,7 +192,7 @@ static func _axe(ci: int) -> Dictionary:
 		"ember": hp += F.EMBER_HP; atk += F.EMBER_ATK; aspd *= 1.0 + F.EMBER_ASPD; move *= 1.0 + F.EMBER_MOVE
 	var basic: String = SC.basic_line("斧头") + Lang.t("每次攻击窃取目标 {C:AxeEvolution.SHIELD_STEAL_PCT%}% 的护盾，转为自身的护盾。")
 	if stage == 2:
-		basic += Lang.t("每第 2 次攻击变为竖劈，额外造成目标 {C:AxeEvolution.CLEAVE_MAXHP_PCT%}% 最大生命值的真实伤害，并施加 {C:AxeEvolution.CLEAVE_BLEED} 层流血。")
+		basic += Lang.t("每第 2 次攻击转而施放竖劈，额外造成目标 {C:AxeEvolution.CLEAVE_MAXHP_PCT%}% 最大生命值的真实伤害，并施加 {C:AxeEvolution.CLEAVE_BLEED} 层流血。")
 	elif stage >= 3:
 		basic += Lang.t("攻击在横扫和竖劈之间交替。横扫对前方 {C:AxeEvolution.SWEEP_ARC_DEG}° 内的所有敌人造成伤害，竖劈额外造成目标 {C:AxeEvolution.CLEAVE_MAXHP_PCT%}% 最大生命值的真实伤害，并施加 {C:AxeEvolution.CLEAVE_BLEED} 层流血。")
 	if fin == "seraph":

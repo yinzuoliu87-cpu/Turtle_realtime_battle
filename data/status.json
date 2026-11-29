@@ -4,21 +4,21 @@
     "name": "灼烧",
     "iconKey": "status-burn",
     "category": "dot",
-    "desc": "每秒受到魔法伤害：每层 1 点 + 自身最大生命值的 {C:CombatMath.STACK_DOT_MAXHP_PCT%}%。每秒造成伤害后层数变为 {C:CombatMath.STACK_DECAY%}%（向下取整），降到 0 层时消失。"
+    "desc": "每秒受到魔法伤害：每层 1 点 + 自身最大生命值的 {C:CombatMath.STACK_DOT_MAXHP_PCT%}%。每秒造成伤害后层数衰减至 {C:CombatMath.STACK_DECAY%}%（向下取整），降到 0 层时消失。"
   },
   {
     "id": "poison",
     "name": "中毒",
     "iconKey": "status-poison",
     "category": "dot",
-    "desc": "每秒受到魔法伤害：每层 1 点。每秒造成伤害后层数变为 {C:CombatMath.STACK_DECAY%}%（向下取整），降到 0 层时消失。"
+    "desc": "每秒受到魔法伤害：每层 1 点。每秒造成伤害后层数衰减至 {C:CombatMath.STACK_DECAY%}%（向下取整），降到 0 层时消失。"
   },
   {
     "id": "bleed",
     "name": "流血",
     "iconKey": "status-bleed",
     "category": "dot",
-    "desc": "每秒受到物理伤害：每层 1 点。每秒造成伤害后层数变为 {C:CombatMath.STACK_DECAY%}%（向下取整），降到 0 层时消失。"
+    "desc": "每秒受到物理伤害：每层 1 点。每秒造成伤害后层数衰减至 {C:CombatMath.STACK_DECAY%}%（向下取整），降到 0 层时消失。"
   },
   {
     "id": "curse",
