@@ -155,7 +155,8 @@ def collect():
         s = io.open(os.path.join(ROOT, f), encoding='utf-8').read()
         for m in re.finditer(r'"((?:[^"\\\n]|\\.)*[\u4e00-\u9fff](?:[^"\\\n]|\\.)*)"', s):
             ls = s.rfind('\n', 0, m.start()) + 1
-            if s[ls:m.start()].lstrip().startswith('#') or len(m.group(1)) < 8:
+            ## 图鉴分星表标签本来就短(「双抗 +#」5 个字): 这个文件不按长度跳过(11-29 变异测出漏网)
+            if s[ls:m.start()].lstrip().startswith('#') or (len(m.group(1)) < 8 and not f.endswith('equip_tier_labels.gd')):
                 continue
             acc.append((f, 'L%d' % (s.count('\n', 0, m.start()) + 1), m.group(1)))
     return acc
