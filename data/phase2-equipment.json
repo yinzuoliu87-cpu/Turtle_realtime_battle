@@ -1025,7 +1025,7 @@
     "baseStats1": "+攻30/90/260·+充能12/22/38%",
     "shopAvailable": 1,
     "emoji": "🧭",
-    "effectDesc1": "登场后每 {C:EqGadgetBatch.SEXT_GEN_IV} 秒生成一个环绕携带者的浮游炮，最多 {C:EqGadgetBatch.SEXT_CAP} 个。\n浮游炮每 {C:EqGadgetBatch.SEXT_FIRE_IV} 秒攻击一次随机敌人，造成（30/40/50% 攻击力）物理伤害。\n每个浮游炮为携带者提供 10/15/20 魔抗。\n所有浮游炮累计发射 40/30/20 次攻击后，全部散开至战场随机位置，并向随机目标齐射贯穿的终极射线，每条对直线上的敌人各造成（130/260/500 + {C:EqGadgetBatch.SEXT_RAY_ATK_COEF%}% 攻击力）魔法伤害。",
+    "effectDesc1": "登场后每 {C:EqGadgetBatch.SEXT_GEN_IV} 秒生成一个环绕携带者的浮游炮，最多 {C:EqGadgetBatch.SEXT_CAP} 个。\n浮游炮每 {C:EqGadgetBatch.SEXT_FIRE_IV} 秒攻击一次随机敌人，造成（30/40/50% 攻击力）物理伤害。\n每个浮游炮为携带者提供 10/15/20 魔抗。\n所有浮游炮累计发射 40/30/20 次攻击后，全部散开至战场随机位置，并向随机目标齐射贯穿的终极射线，每条对直线上的敌人各造成（130/260/500 + {C:EqGadgetBatch.SEXT_RAY_ATK_COEF%}% 攻击力）魔法伤害。\n浮游炮与累计攻击次数在本局各战场之间保留。",
     "effectDesc3": "",
     "img": "equip/p2eq_086.png",
     "effectBrief": "每 {C:EqGadgetBatch.SEXT_GEN_IV} 秒生成一个浮游炮，最多 {C:EqGadgetBatch.SEXT_CAP} 个，累计攻击次数达到后齐射终极射线。"
