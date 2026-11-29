@@ -8250,7 +8250,7 @@ msgstr "Ritual Dagger"
 msgid "斩杀低血量的敌人，每次击杀刻下血契，整个大轮持续变强。"
 msgstr "Executes low-health enemies. Every kill carves a Blood Pact that keeps growing across the whole round."
 
-msgid "攻击和技能直接击杀生命值低于其 {C:EqDaggerBatch.RITUAL_EXEC%}% 最大生命值的敌人。每击杀一名敌人刻下 1 道【血契】，整个大轮累计，至多 {C:EqDaggerBatch.RITUAL_CAP} 道。每道血契使携带者攻击力提高 {C:EqDaggerBatch.RITUAL_ATK}、护甲穿透提高 {C:EqDaggerBatch.RITUAL_PEN}。"
+msgid "攻击和技能直接击杀生命值低于其 {C:EqDaggerBatch.RITUAL_EXEC%}% 最大生命值的敌人。每击杀一名敌人刻下 1 道【血契】，整个大轮累计，至多 {C:EqDaggerBatch.RITUAL_CAP} 道。每道血契使携带者获得 {C:EqDaggerBatch.RITUAL_ATK} 攻击力和 {C:EqDaggerBatch.RITUAL_PEN} 护甲穿透。"
 msgstr "Attacks and abilities execute enemies below {C:EqDaggerBatch.RITUAL_EXEC%}% of their max health. Each kill carves 1 [Blood Pact], accumulating across the whole round, up to {C:EqDaggerBatch.RITUAL_CAP}. Each Blood Pact grants the carrier {C:EqDaggerBatch.RITUAL_ATK} Attack and {C:EqDaggerBatch.RITUAL_PEN} Armor Pen."
 
 msgid "暗影匕首"
@@ -9878,3 +9878,6 @@ msgstr "Magic Resist +#"
 
 msgid "伤害提高 %d%%"
 msgstr "Damage +%d%%"
+
+msgid "血契 %d 道：攻击力 +%s、护甲穿透 +%s"
+msgstr "%d Blood Pacts: +%s Attack, +%s Armor Pen"

@@ -464,6 +464,23 @@ func _ritual_spawn(u: Dictionary, si: int) -> void:
 		u["base_atk"] = float(u.get("base_atk", 0.0)) + float(RITUAL_ATK[si]) * float(n)
 		u["armor_pen"] = float(u.get("armor_pen", 0.0)) + float(RITUAL_PEN[si]) * float(n)
 		battle._recalc_stats(u)
+	_mirror_marks(u)
+
+
+## 面板「本局」镜像(11-29): 血契道数 + 每件的星级 ⇒「血契 N 道：攻击力 +X、护甲穿透 +Y」; 道数真值在 _marks(跨对局存档)
+func _mirror_marks(u: Dictionary) -> void:
+	var n := marks_of(_side_of(u))
+	for e in u.get("equips", []):
+		if e is Dictionary and str((e as Dictionary).get("id", "")) == "p2eq_114":
+			var ck := EquipCk.ck_of(u, e)
+			if ck == "":
+				ck = "p2eq_114"
+			if not (u.get("eq_state") is Dictionary):
+				u["eq_state"] = {}
+			var st: Dictionary = (u["eq_state"] as Dictionary).get(ck, {})
+			st["marks"] = n
+			st["si"] = clampi(int((e as Dictionary).get("star", 1)), 1, 3) - 1
+			u["eq_state"][ck] = st
 
 
 func _ritual_execute(src: Dictionary, tgt: Dictionary) -> void:
@@ -505,6 +522,7 @@ func _ritual_mark(killer: Dictionary, victim: Dictionary) -> void:
 				o["base_atk"] = float(o.get("base_atk", 0.0)) + float(RITUAL_ATK[si])
 				o["armor_pen"] = float(o.get("armor_pen", 0.0)) + float(RITUAL_PEN[si])
 				battle._recalc_stats(o)
+		_mirror_marks(o)
 	_fx("ritual_mark", [killer, marks_of(side), Vector2(victim.get("pos", killer["pos"]))])
 
 

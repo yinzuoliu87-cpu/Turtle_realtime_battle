@@ -1362,7 +1362,7 @@
     "baseStats1": "+生命200/420/1000·攻15/30/70",
     "shopAvailable": 1,
     "emoji": "🗡️",
-    "effectDesc1": "攻击和技能直接击杀生命值低于其 {C:EqDaggerBatch.RITUAL_EXEC%}% 最大生命值的敌人。每击杀一名敌人刻下 1 道【血契】，整个大轮累计，至多 {C:EqDaggerBatch.RITUAL_CAP} 道。每道血契使携带者攻击力提高 {C:EqDaggerBatch.RITUAL_ATK}、护甲穿透提高 {C:EqDaggerBatch.RITUAL_PEN}。",
+    "effectDesc1": "攻击和技能直接击杀生命值低于其 {C:EqDaggerBatch.RITUAL_EXEC%}% 最大生命值的敌人。每击杀一名敌人刻下 1 道【血契】，整个大轮累计，至多 {C:EqDaggerBatch.RITUAL_CAP} 道。每道血契使携带者获得 {C:EqDaggerBatch.RITUAL_ATK} 攻击力和 {C:EqDaggerBatch.RITUAL_PEN} 护甲穿透。",
     "effectDesc3": "",
     "img": "equip/p2eq_114.png",
     "effectBrief": "斩杀低血量的敌人，每次击杀刻下血契，整个大轮持续变强。"
