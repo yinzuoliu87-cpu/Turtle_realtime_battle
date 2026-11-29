@@ -55,6 +55,16 @@ func key_of(u, iid: String) -> String:
 
 
 ## 当前份号上下文正是 (u, iid) 的某一件 ⇒ 那一件的星级下标(0~2); 否则 -1(调用方按原口径取)。
+## 上下文外也能用: 这只龟身上份号 ck 那一件的星级 - 1; 找不到(已销毁 / 不是这只龟的) ⇒ -1。
+static func star_si_of(u, ck: String) -> int:
+	if not (u is Dictionary) or ck == "":
+		return -1
+	for c in EquipCk.copies(u, EquipCk.base_id(ck)):
+		if str(c[0]) == ck:
+			return int(c[1]) - 1
+	return -1
+
+
 func copy_si(u, iid: String) -> int:
 	if _k == "" or not is_same(u, _u) or EquipCk.base_id(_k) != iid:
 		return -1

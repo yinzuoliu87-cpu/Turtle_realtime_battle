@@ -63,6 +63,23 @@ func _ready() -> void:
 		if str(k) == "skeleton":
 			_ok("④ 骷髅被动格合了两条(不朽之骨、尸爆)", es.size() == 3 and str(es[0].get("name", "")).contains("不朽之骨") and str(es[0].get("name", "")).contains("尸爆"), str(es[0].get("name", "")) if not es.is_empty() else "")
 			_ok("④ 骷髅技能格「无」(压暗)", es.size() == 3 and bool(es[2].get("none", false)), str(es[2] if es.size() == 3 else ""))
+	## ⑤ 11-29: 小卡按召它那件装备的星级取图鉴那一列(原来面板在装备上下文外调 copy_si 一律 -1 ⇒ 全按 ★1)
+	##   106 遥控炸弹 ★1 每秒掉 4%、引爆 150 物理; ★2 掉 2%、引爆 280。装备之后被销毁(034 那种)也照样按召出时的星级
+	for st in [1, 2]:
+		var bo: Dictionary = s._spawn._make_unit("basic", "left", c, {})
+		bo["equips"] = [{"id": "p2eq_106", "star": st}]
+		s._units.append(bo)
+		var tp: Array = s._equip_sys.tally.push(bo, "p2eq_106")
+		var rb = s._spawn._spawn_summon(bo, "remote_bomb", 100.0, 0.0, {"label": "遥控炸弹"})
+		s._equip_sys.tally.pop(tp)
+		bo["equips"] = []
+		var txt := ""
+		for e in s._info_sys._skill_bar_entries(rb):
+			txt += str(e.get("desc", ""))
+		var want_decay := "每秒损失 4%" if st == 1 else "每秒损失 2%"
+		var want_flat := "150 " if st == 1 else "280 "
+		_ok("⑤ ★%d 遥控炸弹小卡按 ★%d 取数(%s / 引爆 %s物理), 装备销毁后不变" % [st, st, want_decay, want_flat],
+			txt.contains(want_decay) and txt.contains(want_flat), txt.substr(0, 160))
 	_ok("★分母: 真生出了 %d 种召唤物" % tried, tried >= 20)
 	_ok("★★① 每种召唤物都恰好三格 被动 / 攻击 / 技能", bad3.is_empty(), str(bad3))
 	_ok("★★② 说明里不剩「未知」(对局写真数)", badu.is_empty(), str(badu))

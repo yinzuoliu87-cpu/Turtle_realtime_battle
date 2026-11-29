@@ -857,7 +857,7 @@
     "baseStats1": "+生命200/550/1400·+护甲10/24/55·+魔抗10/24/55",
     "shopAvailable": 1,
     "emoji": "🎂",
-    "effectDesc1": "获得（50/80/120% 最大生命值）【终极护盾】，持续到被打破为止。\n护盾存在时，携带者化为蛋糕礼盒：属性不变，射程变为近战，攻击与技能替换为礼盒效果。\n礼盒嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 护甲和 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 魔抗。攻击造成 {C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力物理伤害。技能召唤蛋糕法阵，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。\n终极护盾破碎时，携带者脱离礼盒。\n携带者阵亡时分裂出两个【蛋糕礼盒】。",
+    "effectDesc1": "获得（50/80/120% 最大生命值）【终极护盾】，持续到被打破为止。\n护盾存在时，携带者化为蛋糕礼盒：属性不变，射程变为近战，攻击与技能替换为礼盒效果。\n礼盒嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 护甲和 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 魔抗。攻击造成（{C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力）物理伤害。技能召唤蛋糕法阵，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。\n终极护盾破碎时，携带者脱离礼盒。\n携带者阵亡时分裂出两个【蛋糕礼盒】。",
     "effectDesc3": "",
     "img": "equip/p2eq_072.png",
     "effectBrief": "获得携带者最大生命值 50/80/120% 的终极护盾，护盾存在期间化身蛋糕礼盒并嘲讽敌人。"
@@ -953,7 +953,7 @@
     "baseStats1": "+攻30/90/260·+护甲12/28/60·+魔抗12/28/60",
     "shopAvailable": 1,
     "emoji": "🚁",
-    "effectDesc1": "登场时召唤无法被选中且完全免疫的直升机，在战场上空盘旋，拥有独立龟能条。\n每 {C:EqGunBatch.HELI_FIRE_IV} 秒向正下方最近的敌人扫射 3/4/10 发机炮，每发造成 {C:EqGunBatch.HELI_SHOT_COEF%}% 攻击力的物理伤害，每发命中获得 {C:EqGunBatch.HELI_EN_PER_HIT} 龟能，上限 {C:EqGunBatch.HELI_EN_MAX}。\n龟能满时发动【地毯轰炸】：沿覆盖敌人最多的航线飞过，投下 8/10/14 枚炸弹，每枚对落点附近敌人造成 40/70/150% 攻击力的物理伤害与 50/100/120 魔法伤害。\n机炮与炸弹均计入枪羁绊【金弹】计数。\n携带者阵亡后，直升机继续飞行 {C:EqGunBatch.DOOM_SEC} 秒，随后坠向随机敌人并爆炸，对附近敌人造成 200/300/500 物理伤害并施加 {C:EqGunBatch.CRASH_BURN} 层灼烧。",
+    "effectDesc1": "登场时召唤无法被选中且完全免疫的直升机，在战场上空盘旋，拥有独立龟能条。\n每 {C:EqGunBatch.HELI_FIRE_IV} 秒向正下方最近的敌人扫射 3/4/10 发机炮，每发造成（{C:EqGunBatch.HELI_SHOT_COEF%}% 攻击力）物理伤害，每发命中获得 {C:EqGunBatch.HELI_EN_PER_HIT} 龟能，上限 {C:EqGunBatch.HELI_EN_MAX}。\n龟能满时发动【地毯轰炸】：沿覆盖敌人最多的航线飞过，投下 8/10/14 枚炸弹，每枚对落点附近敌人造成（40/70/150% 攻击力）物理伤害与 50/100/120 魔法伤害。\n机炮与炸弹均计入枪羁绊【金弹】计数。\n携带者阵亡后，直升机继续飞行 {C:EqGunBatch.DOOM_SEC} 秒，随后坠向随机敌人并爆炸，对附近敌人造成 200/300/500 物理伤害并施加 {C:EqGunBatch.CRASH_BURN} 层灼烧。",
     "effectDesc3": "",
     "img": "equip/p2eq_080.png",
     "effectBrief": "登场时召唤一架直升机进行扫射。直升机龟能满时沿航线发动地毯轰炸。"
@@ -1025,7 +1025,7 @@
     "baseStats1": "+攻30/90/260·+充能12/22/38%",
     "shopAvailable": 1,
     "emoji": "🧭",
-    "effectDesc1": "登场后每 {C:EqGadgetBatch.SEXT_GEN_IV} 秒生成一个环绕携带者的浮游炮，最多 {C:EqGadgetBatch.SEXT_CAP} 个。\n浮游炮每 {C:EqGadgetBatch.SEXT_FIRE_IV} 秒攻击一次随机敌人，造成携带者 30/40/50% 攻击力的物理伤害。\n每个浮游炮为携带者提供 10/15/20 魔抗。\n所有浮游炮累计发射 40/30/20 次攻击后，全部散开至战场随机位置，并向随机目标齐射贯穿的终极射线，每条对直线上的敌人各造成（130/260/500 + {C:EqGadgetBatch.SEXT_RAY_ATK_COEF%}% 攻击力）魔法伤害。",
+    "effectDesc1": "登场后每 {C:EqGadgetBatch.SEXT_GEN_IV} 秒生成一个环绕携带者的浮游炮，最多 {C:EqGadgetBatch.SEXT_CAP} 个。\n浮游炮每 {C:EqGadgetBatch.SEXT_FIRE_IV} 秒攻击一次随机敌人，造成（30/40/50% 攻击力）物理伤害。\n每个浮游炮为携带者提供 10/15/20 魔抗。\n所有浮游炮累计发射 40/30/20 次攻击后，全部散开至战场随机位置，并向随机目标齐射贯穿的终极射线，每条对直线上的敌人各造成（130/260/500 + {C:EqGadgetBatch.SEXT_RAY_ATK_COEF%}% 攻击力）魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_086.png",
     "effectBrief": "每 {C:EqGadgetBatch.SEXT_GEN_IV} 秒生成一个浮游炮，最多 {C:EqGadgetBatch.SEXT_CAP} 个，累计攻击次数达到后齐射终极射线。"
@@ -1506,7 +1506,7 @@
     "baseStats1": "+生命300/700/2000·攻30/70/300",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "释放技能后获得 {C:EqMagicBatch.TOME_HP} 最大生命值并回复等量生命值，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.TOME_SEC_PER_EN} 秒。近战单位携带时，{C:EqMagicBatch.PAGE_N} 张书页环绕携带者，每张书页碰到敌人时对其造成（{C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% 攻击力）魔法伤害，每次碰到获得 {C:EqMagicBatch.PAGE_SHIELD} 护盾，持续 {C:EqMagicBatch.PAGE_SHIELD_SEC} 秒，书页护盾至多 {C:EqMagicBatch.PAGE_SHIELD_CAP}。远程单位携带时，身后悬浮至多 {C:EqMagicBatch.PAGE_N} 张书页，每 {C:EqMagicBatch.PAGE_REGEN} 秒补充一张。受到不低于携带者 {C:EqMagicBatch.PAGE_BLOCK_PCT%}% 最大生命值的单次攻击或技能伤害时，消耗一张书页抵挡至多 {C:EqMagicBatch.PAGE_BLOCK_MAX} 伤害。",
+    "effectDesc1": "释放技能后获得 {C:EqMagicBatch.TOME_HP} 最大生命值并回复等量生命值，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.TOME_SEC_PER_EN} 秒。\n近战携带：{C:EqMagicBatch.PAGE_N} 张书页环绕携带者，每张书页碰到敌人时对其造成（{C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% 攻击力）魔法伤害，每次碰到获得 {C:EqMagicBatch.PAGE_SHIELD} 护盾，持续 {C:EqMagicBatch.PAGE_SHIELD_SEC} 秒，书页护盾至多 {C:EqMagicBatch.PAGE_SHIELD_CAP}。\n远程携带：身后悬浮至多 {C:EqMagicBatch.PAGE_N} 张书页，每 {C:EqMagicBatch.PAGE_REGEN} 秒补充一张。受到不低于携带者 {C:EqMagicBatch.PAGE_BLOCK_PCT%}% 最大生命值的单次攻击或技能伤害时，消耗一张书页抵挡至多 {C:EqMagicBatch.PAGE_BLOCK_MAX} 伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_126.png",
     "effectBrief": "释放技能后提高最大生命值。近战时书页环绕伤敌并给护盾，远程时书页替携带者挡下大额伤害。"

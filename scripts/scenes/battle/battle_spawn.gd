@@ -1002,6 +1002,8 @@ func _spawn_summon(owner: Dictionary, kind: String, hp: float, atk: float, behav
 		"summon_kind": kind, "summon_owner": owner, "hp_w": hp_w,
 		## 召唤它的那件装备(份号): 面板按它的星级取图鉴那一列(11-28 summon_panel_entries); 装备统计上下文里才有
 		"_src_ck": str(battle._equip_sys.tally._iid) if is_same(battle._equip_sys.tally._owner, owner) else "",
+		## 召出那一刻那件装备的星级 - 1(11-29): 面板取列用; 装备之后销毁(034 玩偶小熊)也还在
+		"_src_si": EquipCopies.star_si_of(owner, str(battle._equip_sys.tally._iid)) if is_same(battle._equip_sys.tally._owner, owner) else -1,
 		"no_basic": bool(behavior.get("no_basic", false)),
 		"no_move": bool(behavior.get("no_move", false)),
 		"summon_special": str(behavior.get("special", "")),

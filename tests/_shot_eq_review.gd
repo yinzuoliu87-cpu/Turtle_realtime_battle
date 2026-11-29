@@ -179,8 +179,8 @@ func _finish() -> void:
 	print("[REVIEW] 场上单位:")
 	for x in _b._units:
 		if x is Dictionary:
-			print("   %s side=%s minion=%s summon_of=%s hp=%d/%d  造成=%d 承受=%d 治疗=%d 护盾=%d" % [str(x.get("id", "")), str(x.get("side", "")),
-				str(x.get("minion", false)), str(x.get("_summon_kind", x.get("summon_kind", ""))), int(x.get("hp", 0)), int(x.get("maxHp", 0)),
+			print("   %s side=%s minion=%s summon_of=%s eq_src=%s hp=%d/%d  造成=%d 承受=%d 治疗=%d 护盾=%d" % [str(x.get("id", "")), str(x.get("side", "")),
+				str(x.get("minion", false)), str(x.get("_summon_kind", x.get("summon_kind", ""))), str(x.get("_eq_src", "")), int(x.get("hp", 0)), int(x.get("maxHp", 0)),
 				DmgStatsPanel.val(x, "dealt"), DmgStatsPanel.val(x, "taken"), DmgStatsPanel.val(x, "heal"), DmgStatsPanel.val(x, "shield")])
 	if u.is_empty():
 		print("[REVIEW] 找不到携带者")
