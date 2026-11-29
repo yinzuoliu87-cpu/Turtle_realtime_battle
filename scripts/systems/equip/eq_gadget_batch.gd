@@ -554,6 +554,8 @@ func _tick_dive(u: Dictionary, delta: float, si: int) -> void:
 		p -= DIVE_PUMP_IV
 		dive_pump(u)
 	st["pump_t"] = p
+	## 面板「本局 吸收伤害」(11-29): 压载舱吃掉的伤害 = 已抽出的 + 舱里现有的水(满血时抽出转生命值不算治疗, 只有这个数看得出它挡了多少)
+	st["absorbed"] = float(u.get("_dive_pumped_total", 0.0)) + dive_water(u)
 	_dive_sync_stacks(u, si)
 	var _w: float = dive_water(u)
 	var _cap: float = float(st.get("cap", 0.0))

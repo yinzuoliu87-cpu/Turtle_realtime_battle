@@ -1151,6 +1151,10 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 			if n > 0 and amp > 0:
 				out.append(Lang.t("获得 %d%% 增伤") % amp)
 				out.append(Lang.t("%s%%×连击层数(%d) = %d%%") % [_num(float(st.get("amp_coef", 0.0)) * 100.0), n, amp])
+		"dive":
+			var ab: int = int(round(float(st.get("absorbed", 0.0))))
+			if ab > 0:
+				out.append(Lang.t("吸收伤害 %d") % ab)
 		"otherworld":
 			var a: int = int(round(float(st.get("ow_base_atk", 0.0))))
 			var d: int = int(round(float(st.get("ow_base_def", 0.0))))
