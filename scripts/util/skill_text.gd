@@ -969,6 +969,7 @@ static func live_formula_bb(t: String, vars: Dictionary, font_px: int = 0, carri
 	var en_rows: Array = []   # 龟能换算的拆解行排在伤害行后面(与正文先伤害后灼烧的顺序一致, 11-28 119)
 	t = _live_energy_mult(t, vars, en_rows, ipx)   # 11-28 118 羊皮咒卷「消耗龟能 X 倍」 / 119 烈焰法典「龟能的 X% 层灼烧」
 	t = _live_atk_range(t, vars, rows, ipx)    # 11-28 049 手弩「A~B% 攻击力的物理伤害」
+	t = _live_cap(t, vars, rows, ipx)          # 11-29 068「上限为（E）」/ 087「吸收（E）的伤害」「相当于 E 的水」
 	t = _live_formula_more(t, vars, rows, ipx, false, carrier_ctx)   # 11-28: 先换掉原换算不认的几种句式(见函数头), 剩下的照原来那条走
 	var out := ""
 	var last := 0
@@ -1018,6 +1019,30 @@ static var _en_mult_re: RegEx = null
 static var _en_pct_re: RegEx = null
 static var _en_sec_re: RegEx = null
 
+
+## 「上限为（E）」(068 氧气瓶) / 「吸收（E）的伤害」「相当于 E 的水」(087 潜水钟): 括号后面没有原换算认的名词 ⇒ 对局小卡还写着「30% 最大生命值」。
+##   → 「上限为 360」/「吸收 720 伤害」/「120 水」+ 拆解行「上限: 360 = 30% [图标]」(11-29 verify_eq_live_formula ⑩ 全量扫出)。E 必须全是携带者自己的属性。
+static var _cap_re: RegEx = null
+static func _live_cap(t: String, vars: Dictionary, rows: Array, ipx: int) -> String:
+	if _cap_re == null:
+		var num := "%s?\\d+(?:\\.\\d+)?%s?" % [char(0xE000), char(0xE001)]
+		var e := "%s\\s*%%\\s*最大生命值" % num
+		_cap_re = RegEx.create_from_string("(?<v>上限为|吸收)\\s*[（(]\\s*(?<e>%s)\\s*[）)](?<dn>的伤害)?|相当于\\s*(?<w>%s)\\s*的水|不低于(?:携带者)?\\s*(?<g>%s)" % [e, e, e])
+	var out := ""
+	var last := 0
+	for m in _cap_re.search_all(t):
+		var water: bool = m.get_string("w") != ""
+		var gate: bool = m.get_string("g") != ""   # 126 远程书页「受到不低于携带者 6% 最大生命值的单次…伤害」
+		var calc := _live_eval(m.get_string("w") if water else (m.get_string("g") if gate else m.get_string("e")), vars)
+		if calc.is_empty() or str(calc[2]) != "":
+			continue
+		var v: String = "水" if water else ("门槛" if gate else m.get_string("v"))
+		var n := str(roundi(float(calc[0])))
+		var shown: String = ("%s 水" % n) if water else (("不低于 %s" % n) if gate else ("%s %s%s" % [v, n, " 伤害" if m.get_string("dn") != "" else ""]))
+		out += t.substr(last, m.get_start() - last) + shown
+		rows.append([html_to_bbcode("%s: %s = %s" % ["上限" if v == "上限为" else v, n, str(calc[1])], ipx), ""])
+		last = m.get_end()
+	return out + t.substr(last)
 
 ## 「A~B% 攻击力的X伤害」(049 手弩, 按目标已损生命在区间里取) → 「a~b X伤害」+ 公式行「X伤害: a~b = A~B% [攻击力图标]」。
 ##   原来只有后半「B% 攻击力」被通用换算认走 ⇒ 卡上写成「80~ 72 物理伤害」(11-28 逐件审查出)。
@@ -1082,16 +1107,18 @@ static func _live_energy_mult(t: String, vars: Dictionary, rows: Array, ipx: int
 		rows.append([html_to_bbcode("%s层数: %s%%×龟能消耗(%d) = %d" % [m.get_string("n"), ps, roundi(cost), n], ipx), ""])
 		last = m.get_end()
 	t = out + t.substr(last)
-	## 「持续时间等于这次技能消耗的龟能 × X 秒」(120 霜语魔典) → 「持续 N 秒」+ 拆解行「持续时间: 龟能消耗(C)×X = N 秒」(11-28 同 119)
+	## 「持续（X × 龟能消耗）秒」/「存在（…）秒」(120 霜语魔典等五件) → 「持续 N 秒」+ 拆解行「持续时间: 龟能消耗(C)×X = N 秒」(11-28 同 119;
+	##   11-29 用户「这消耗的龟能不用公式吗？」原句「持续时间等于这次技能消耗的龟能 × X 秒」改成公式写法)
 	if _en_sec_re == null:
-		_en_sec_re = RegEx.create_from_string("持续时间等于这次技能消耗的?龟能\\s*×\\s*(?<x>%s?\\d+(?:\\.\\d+)?%s?)\\s*秒" % [char(0xE000), char(0xE001)])
+		_en_sec_re = RegEx.create_from_string("(?<v>持续|存在)（\\s*(?<x>%s?\\d+(?:\\.\\d+)?%s?)\\s*×\\s*龟能消耗\\s*）秒" % [char(0xE000), char(0xE001)])
 	out = ""
 	last = 0
 	for m in _en_sec_re.search_all(t):
 		var xs2: String = m.get_string("x").replace(char(0xE000), "").replace(char(0xE001), "")
 		var sec: float = snappedf(cost * float(xs2), 0.1)
-		out += t.substr(last, m.get_start() - last) + "持续 %s 秒" % _num_s(sec)
-		rows.append([html_to_bbcode("持续时间: 龟能消耗(%d)×%s = %s 秒" % [roundi(cost), xs2, _num_s(sec)], ipx), ""])
+		var vb: String = m.get_string("v")
+		out += t.substr(last, m.get_start() - last) + "%s %s 秒" % [vb, _num_s(sec)]
+		rows.append([html_to_bbcode("%s时间: 龟能消耗(%d)×%s = %s 秒" % [vb, roundi(cost), xs2, _num_s(sec)], ipx), ""])
 		last = m.get_end()
 	return out + t.substr(last)
 

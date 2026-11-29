@@ -5303,7 +5303,7 @@ msgstr "Each attack hit deals bonus magic damage equal to 2/2.5/3% of the target
 msgid "释放技能后，下次攻击额外造成（60/90/140% 攻击力 + 3/5/9% 目标最大生命值）物理伤害，并回复此伤害 {C:EqSpiritBatch.MANTIS_LEECH%}% 的生命值。\n本次技能每消耗 1 龟能，此伤害提高 {C:EqSpiritBatch.MANTIS_PER_ENERGY%}%。"
 msgstr "After casting an ability, the next attack deals (60/90/140% Attack + 3/5/9% of the target's max health) bonus physical damage and heals for {C:EqSpiritBatch.MANTIS_LEECH%}% of it.\nThis damage increases by {C:EqSpiritBatch.MANTIS_PER_ENERGY%}% for each Energy that ability cost."
 
-msgid "释放技能后获得 30/60/100% 攻击速度，持续时间等于这次技能消耗的龟能 × {C:EqSpiritBatch.RING_SEC_PER_ENERGY} 秒。\n携带者的攻击会对敌人施加一层【灵火】，在 3 层时引爆，对该敌人造成（15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% 攻击力 + 2.5/4/6% 目标最大生命值）真实伤害。"
+msgid "释放技能后获得 30/60/100% 攻击速度，持续（{C:EqSpiritBatch.RING_SEC_PER_ENERGY} × 龟能消耗）秒。\n携带者的攻击会对敌人施加一层【灵火】，在 3 层时引爆，对该敌人造成（15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% 攻击力 + 2.5/4/6% 目标最大生命值）真实伤害。"
 msgstr "After casting an ability, gains 30/60/100% attack speed for (Energy that ability cost × {C:EqSpiritBatch.RING_SEC_PER_ENERGY}) seconds.\nAttacks apply a [Spirit Flame] stack to enemies. At 3 stacks it detonates, dealing (15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% Attack + 2.5/4/6% of that enemy's max health) true damage."
 
 msgid "生命值首次降至 {C:EqSpiritBatch.GHOST_HP_LINE%}% 以下时，获得（50/80/160% 最大生命值）【幽灵护盾】，在 {C:EqSpiritBatch.GHOST_DECAY} 秒内逐渐衰减。\n持有该护盾期间获得 {C:EqSpiritBatch.GHOST_DODGE%}% 闪避、30/60/120 护甲和 30/60/120 魔抗。\n该护盾被击破或自然衰减耗尽时会爆炸，使附近的敌人陷入 {C:EqSpiritBatch.GHOST_CURSE_SEC} 秒【诅咒】。\n每个战场一次。"
@@ -8307,7 +8307,7 @@ msgstr "Casting an ability hurls a fireball at the nearest enemy, applying Burn 
 msgid "霜语魔典"
 msgstr "Frostwhisper Grimoire"
 
-msgid "释放技能时对周围的敌人释放冰霜新星，造成（{C:EqMagicBatch.FROST_FLAT} + {C:EqMagicBatch.FROST_ATK%}% 攻击力）魔法伤害并施加冰寒，使其移动速度降低 {C:EqMagicBatch.FROST_MOVE_DOWN%}%、攻击速度降低 {C:EqMagicBatch.FROST_ASPD_DOWN%}%，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.FROST_SEC_PER_EN} 秒。"
+msgid "释放技能时对周围的敌人释放冰霜新星，造成（{C:EqMagicBatch.FROST_FLAT} + {C:EqMagicBatch.FROST_ATK%}% 攻击力）魔法伤害并施加冰寒，使其移动速度降低 {C:EqMagicBatch.FROST_MOVE_DOWN%}%、攻击速度降低 {C:EqMagicBatch.FROST_ASPD_DOWN%}%，持续（{C:EqMagicBatch.FROST_SEC_PER_EN} × 龟能消耗）秒。"
 msgstr "Casting an ability releases a frost nova around you, dealing ({C:EqMagicBatch.FROST_FLAT} + {C:EqMagicBatch.FROST_ATK%}% Attack) magic damage and applying Chill, reducing Move Speed by {C:EqMagicBatch.FROST_MOVE_DOWN%}% and Attack Speed by {C:EqMagicBatch.FROST_ASPD_DOWN%}% for (energy spent on that ability × {C:EqMagicBatch.FROST_SEC_PER_EN}) seconds."
 
 msgid "释放技能时冻住周围的敌人，冰寒持续时间基于消耗的龟能。"
@@ -8325,7 +8325,7 @@ msgstr "Periodically calls lightning down on random enemies."
 msgid "治愈圣典"
 msgstr "Codex of Mending"
 
-msgid "释放技能时为生命值百分比最低的友军施加持续回复，每秒回复（{C:EqMagicBatch.HOLY_FLAT} + {C:EqMagicBatch.HOLY_ATK%}% 攻击力）生命值，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.HOLY_SEC_PER_EN} 秒。"
+msgid "释放技能时为生命值百分比最低的友军施加持续回复，每秒回复（{C:EqMagicBatch.HOLY_FLAT} + {C:EqMagicBatch.HOLY_ATK%}% 攻击力）生命值，持续（{C:EqMagicBatch.HOLY_SEC_PER_EN} × 龟能消耗）秒。"
 msgstr "Casting an ability grants the ally with the lowest Health percentage a heal over time that restores ({C:EqMagicBatch.HOLY_FLAT} + {C:EqMagicBatch.HOLY_ATK%}% Attack) Health per second for (energy spent on that ability × {C:EqMagicBatch.HOLY_SEC_PER_EN}) seconds."
 
 msgid "释放技能时为生命值百分比最低的友军持续回复生命值。"
@@ -8334,7 +8334,7 @@ msgstr "Casting an ability heals the ally with the lowest Health percentage over
 msgid "亡者之书"
 msgstr "Book of the Dead"
 
-msgid "释放技能后随机召唤一具【骷髅战士】、【骷髅法师】或【骷髅祭司】，存在时间等于这次消耗的龟能 × {C:EqMagicBatch.SKEL_SEC_PER_EN} 秒。"
+msgid "释放技能后随机召唤一具【骷髅战士】、【骷髅法师】或【骷髅祭司】，存在（{C:EqMagicBatch.SKEL_SEC_PER_EN} × 龟能消耗）秒。"
 msgstr "After casting an ability, summons a random [Skeleton Warrior], [Skeleton Mage] or [Skeleton Priest] that lasts for the Energy spent × {C:EqMagicBatch.SKEL_SEC_PER_EN} seconds."
 
 msgid "释放技能后召唤一具随机的【骷髅战士】、【骷髅法师】或【骷髅祭司】。"
@@ -8352,7 +8352,7 @@ msgstr "Forbidden Codex"
 msgid "浮空魔典"
 msgstr "Floating Tome"
 
-msgid "释放技能后获得 {C:EqMagicBatch.TOME_HP} 最大生命值并回复等量生命值，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.TOME_SEC_PER_EN} 秒。\n近战携带：{C:EqMagicBatch.PAGE_N} 张书页环绕携带者，每张书页碰到敌人时对其造成（{C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% 攻击力）魔法伤害，每次碰到获得 {C:EqMagicBatch.PAGE_SHIELD} 护盾，持续 {C:EqMagicBatch.PAGE_SHIELD_SEC} 秒，书页护盾至多 {C:EqMagicBatch.PAGE_SHIELD_CAP}。\n远程携带：身后悬浮至多 {C:EqMagicBatch.PAGE_N} 张书页，每 {C:EqMagicBatch.PAGE_REGEN} 秒补充一张。受到不低于携带者 {C:EqMagicBatch.PAGE_BLOCK_PCT%}% 最大生命值的单次攻击或技能伤害时，消耗一张书页抵挡至多 {C:EqMagicBatch.PAGE_BLOCK_MAX} 伤害。"
+msgid "释放技能后获得 {C:EqMagicBatch.TOME_HP} 最大生命值并回复等量生命值，持续（{C:EqMagicBatch.TOME_SEC_PER_EN} × 龟能消耗）秒。\n近战携带：{C:EqMagicBatch.PAGE_N} 张书页环绕携带者，每张书页碰到敌人时对其造成（{C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% 攻击力）魔法伤害，每次碰到获得 {C:EqMagicBatch.PAGE_SHIELD} 护盾，持续 {C:EqMagicBatch.PAGE_SHIELD_SEC} 秒，书页护盾至多 {C:EqMagicBatch.PAGE_SHIELD_CAP}。\n远程携带：身后悬浮至多 {C:EqMagicBatch.PAGE_N} 张书页，每 {C:EqMagicBatch.PAGE_REGEN} 秒补充一张。受到不低于携带者 {C:EqMagicBatch.PAGE_BLOCK_PCT%}% 最大生命值的单次攻击或技能伤害时，消耗一张书页抵挡至多 {C:EqMagicBatch.PAGE_BLOCK_MAX} 伤害。"
 msgstr "Casting an ability grants {C:EqMagicBatch.TOME_HP} maximum Health and restores the same amount of Health for (energy spent on that ability × {C:EqMagicBatch.TOME_SEC_PER_EN}) seconds. On a melee carrier, {C:EqMagicBatch.PAGE_N} pages orbit you, each page dealing ({C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% Attack) magic damage to an enemy it touches and granting a {C:EqMagicBatch.PAGE_SHIELD} Shield for {C:EqMagicBatch.PAGE_SHIELD_SEC} seconds per touch, up to {C:EqMagicBatch.PAGE_SHIELD_CAP}. On a ranged carrier, up to {C:EqMagicBatch.PAGE_N} pages float behind you, regrowing one every {C:EqMagicBatch.PAGE_REGEN} seconds. When a single attack or ability deals damage of at least {C:EqMagicBatch.PAGE_BLOCK_PCT%}% of your maximum Health, a page blocks up to {C:EqMagicBatch.PAGE_BLOCK_MAX} of it."
 
 msgid "释放技能后提高最大生命值。近战时书页环绕伤敌并给护盾，远程时书页替携带者挡下大额伤害。"

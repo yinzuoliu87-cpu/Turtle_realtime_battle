@@ -749,7 +749,7 @@
     "baseStats1": "+攻速8/15/25%·+暴击10/18/30%",
     "shopAvailable": 1,
     "emoji": "🌀",
-    "effectDesc1": "释放技能后获得 30/60/100% 攻击速度，持续时间等于这次技能消耗的龟能 × {C:EqSpiritBatch.RING_SEC_PER_ENERGY} 秒。\n携带者的攻击会对敌人施加一层【灵火】，在 3 层时引爆，对该敌人造成（15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% 攻击力 + 2.5/4/6% 目标最大生命值）真实伤害。",
+    "effectDesc1": "释放技能后获得 30/60/100% 攻击速度，持续（{C:EqSpiritBatch.RING_SEC_PER_ENERGY} × 龟能消耗）秒。\n携带者的攻击会对敌人施加一层【灵火】，在 3 层时引爆，对该敌人造成（15/30/50 + {C:EqSpiritBatch.RING_ATK_COEF%}% 攻击力 + 2.5/4/6% 目标最大生命值）真实伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_063.png",
     "effectBrief": "释放技能后获得攻击速度。攻击对敌人施加一层【灵火】，可叠加 3 层，满层时引爆，造成基于目标最大生命值的真实伤害。"
@@ -1434,7 +1434,7 @@
     "baseStats1": "+生命100/200/380·护甲8/15/25",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "释放技能时对周围的敌人释放冰霜新星，造成（{C:EqMagicBatch.FROST_FLAT} + {C:EqMagicBatch.FROST_ATK%}% 攻击力）魔法伤害并施加冰寒，使其移动速度降低 {C:EqMagicBatch.FROST_MOVE_DOWN%}%、攻击速度降低 {C:EqMagicBatch.FROST_ASPD_DOWN%}%，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.FROST_SEC_PER_EN} 秒。",
+    "effectDesc1": "释放技能时对周围的敌人释放冰霜新星，造成（{C:EqMagicBatch.FROST_FLAT} + {C:EqMagicBatch.FROST_ATK%}% 攻击力）魔法伤害并施加冰寒，使其移动速度降低 {C:EqMagicBatch.FROST_MOVE_DOWN%}%、攻击速度降低 {C:EqMagicBatch.FROST_ASPD_DOWN%}%，持续（{C:EqMagicBatch.FROST_SEC_PER_EN} × 龟能消耗）秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_120.png",
     "effectBrief": "释放技能时冻住周围的敌人，冰寒持续时间基于消耗的龟能。"
@@ -1458,7 +1458,7 @@
     "baseStats1": "+生命120/240/450·治疗增幅6/10/15%",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "释放技能时为生命值百分比最低的友军施加持续回复，每秒回复（{C:EqMagicBatch.HOLY_FLAT} + {C:EqMagicBatch.HOLY_ATK%}% 攻击力）生命值，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.HOLY_SEC_PER_EN} 秒。",
+    "effectDesc1": "释放技能时为生命值百分比最低的友军施加持续回复，每秒回复（{C:EqMagicBatch.HOLY_FLAT} + {C:EqMagicBatch.HOLY_ATK%}% 攻击力）生命值，持续（{C:EqMagicBatch.HOLY_SEC_PER_EN} × 龟能消耗）秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_122.png",
     "effectBrief": "释放技能时为生命值百分比最低的友军持续回复生命值。"
@@ -1470,7 +1470,7 @@
     "baseStats1": "+生命200/420/1000·攻20/38/90·生命偷取8/12/20%",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "释放技能后随机召唤一具【骷髅战士】、【骷髅法师】或【骷髅祭司】，存在时间等于这次消耗的龟能 × {C:EqMagicBatch.SKEL_SEC_PER_EN} 秒。",
+    "effectDesc1": "释放技能后随机召唤一具【骷髅战士】、【骷髅法师】或【骷髅祭司】，存在（{C:EqMagicBatch.SKEL_SEC_PER_EN} × 龟能消耗）秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_123.png",
     "effectBrief": "释放技能后召唤一具随机的【骷髅战士】、【骷髅法师】或【骷髅祭司】。"
@@ -1506,7 +1506,7 @@
     "baseStats1": "+生命300/700/2000·攻30/70/300",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "释放技能后获得 {C:EqMagicBatch.TOME_HP} 最大生命值并回复等量生命值，持续时间等于这次技能消耗的龟能 × {C:EqMagicBatch.TOME_SEC_PER_EN} 秒。\n近战携带：{C:EqMagicBatch.PAGE_N} 张书页环绕携带者，每张书页碰到敌人时对其造成（{C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% 攻击力）魔法伤害，每次碰到获得 {C:EqMagicBatch.PAGE_SHIELD} 护盾，持续 {C:EqMagicBatch.PAGE_SHIELD_SEC} 秒，书页护盾至多 {C:EqMagicBatch.PAGE_SHIELD_CAP}。\n远程携带：身后悬浮至多 {C:EqMagicBatch.PAGE_N} 张书页，每 {C:EqMagicBatch.PAGE_REGEN} 秒补充一张。受到不低于携带者 {C:EqMagicBatch.PAGE_BLOCK_PCT%}% 最大生命值的单次攻击或技能伤害时，消耗一张书页抵挡至多 {C:EqMagicBatch.PAGE_BLOCK_MAX} 伤害。",
+    "effectDesc1": "释放技能后获得 {C:EqMagicBatch.TOME_HP} 最大生命值并回复等量生命值，持续（{C:EqMagicBatch.TOME_SEC_PER_EN} × 龟能消耗）秒。\n近战携带：{C:EqMagicBatch.PAGE_N} 张书页环绕携带者，每张书页碰到敌人时对其造成（{C:EqMagicBatch.PAGE_FLAT} + {C:EqMagicBatch.PAGE_ATK%}% 攻击力）魔法伤害，每次碰到获得 {C:EqMagicBatch.PAGE_SHIELD} 护盾，持续 {C:EqMagicBatch.PAGE_SHIELD_SEC} 秒，书页护盾至多 {C:EqMagicBatch.PAGE_SHIELD_CAP}。\n远程携带：身后悬浮至多 {C:EqMagicBatch.PAGE_N} 张书页，每 {C:EqMagicBatch.PAGE_REGEN} 秒补充一张。受到不低于携带者 {C:EqMagicBatch.PAGE_BLOCK_PCT%}% 最大生命值的单次攻击或技能伤害时，消耗一张书页抵挡至多 {C:EqMagicBatch.PAGE_BLOCK_MAX} 伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_126.png",
     "effectBrief": "释放技能后提高最大生命值。近战时书页环绕伤敌并给护盾，远程时书页替携带者挡下大额伤害。"

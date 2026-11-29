@@ -38,7 +38,7 @@ func _live(eid: String) -> Dictionary:
 ##   LEFT_LEDGER = 11-28 当时还没改的件(装备逐件审到哪件改哪件), **只许减不许增**: 名单外的件漏一处就红; 名单里的件改好了也红(提醒删名单)。
 ##   公式里混着别人的属性(017 / 028 / 062 / 063 的目标最大生命值)按 ⑧ 部分换算, 不进名单。
 const LEFT_LEDGER := ["p2eq_031", "p2eq_092", "p2eq_112",
-	"p2eq_126", "p2eq_136", "p2eq_145"]   # 11-29 自审: 134 / 146 / 154 改成「（N% 最大生命值）生命值 / 护盾」句式后划掉
+	"p2eq_136", "p2eq_145"]   # 11-29 126 门槛「不低于携带者 6% 最大生命值」换算后划掉;   # 11-29 自审: 134 / 146 / 154 改成「（N% 最大生命值）生命值 / 护盾」句式后划掉
 
 
 func _full_sweep() -> void:
@@ -114,6 +114,25 @@ func _ready() -> void:
 	var r49: Dictionary = _live("p2eq_049")
 	_ok("★⑫ 049 对局小卡写区间结果「46~75 物理伤害」", r49["body"].contains("46~75 物理伤害") and not r49["body"].contains("~ "), r49["body"])
 	_ok("★⑫ 049 拆解行「物理伤害: 46~75 = 80~130%」", " | ".join(r49["rows"]).contains("物理伤害: 46~75 = 80~130%"), " | ".join(r49["rows"]))
+	## ⑬ 「持续（X × 龟能消耗）秒」(11-29 用户「这消耗的龟能不用公式吗？」: 五件魔法书 / 指环原写「持续时间等于这次技能消耗的龟能 × X 秒」)
+	##   有当前招的龟能花费(100) ⇒ 对局小卡写「持续 6 秒」+ 拆解行; 没有主动技 ⇒ 照留公式
+	var e126: Dictionary = DataRegistry.phase2_equipment_by_id.get("p2eq_126", {})
+	_ok("⑬ 126 图鉴文案是公式写法「持续（0.06 × 龟能消耗）秒」", str(e126.get("effectDesc1", "")).contains("持续（{C:EqMagicBatch.TOME_SEC_PER_EN} × 龟能消耗）秒"), str(e126.get("effectDesc1", "")))
+	var v100: Dictionary = V.duplicate()
+	v100["EN_COST"] = 100.0
+	var r126: Dictionary = SkillText.equip_live_bb(e126, 1, v100, 14)
+	var b126: String = _plain(str(r126["body"]))
+	var rw126: Array = []
+	for x in (r126["rows"] as Array):
+		rw126.append(_plain(str(x[0])))
+	var sec126: float = snappedf(100.0 * EqMagicBatch.TOME_SEC_PER_EN, 0.1)
+	var s126: String = str(int(sec126)) if absf(sec126 - roundf(sec126)) < 0.001 else str(sec126)
+	_ok("★⑬ 126 对局小卡写结果「持续 %s 秒」" % s126, b126.contains("持续 %s 秒" % s126) and not b126.contains("龟能消耗）"), b126)
+	_ok("★⑬ 126 拆解行「持续时间: 龟能消耗(100)×…」", " | ".join(rw126).contains("持续时间: 龟能消耗(100)×"), " | ".join(rw126))
+	var e123: Dictionary = DataRegistry.phase2_equipment_by_id.get("p2eq_123", {})
+	var b123: String = _plain(str(SkillText.equip_live_bb(e123, 1, v100, 14)["body"]))
+	_ok("★⑬ 123 骷髅「存在 N 秒」也换算", b123.contains("存在 ") and not b123.contains("龟能消耗）"), b123)
+	_ok("⑬ 126 没有主动技 ⇒ 照留公式", _plain(str(SkillText.equip_live_bb(e126, 1, V, 14)["body"])).contains("龟能消耗）秒"), "")
 	_full_sweep()
 	print("")
 	print("  (共 %d 条断言)" % _n)
