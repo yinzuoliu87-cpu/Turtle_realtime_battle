@@ -62,6 +62,11 @@ func _full_sweep() -> void:
 
 func _ready() -> void:
 	print("=== 对局装备小卡按结果写 ===")
+	## ⓪ 新开进程第一张卡就是 068(11-29: _live_cap 比共用正则初始化先跑 ⇒ 对局里第一次开卡 _live_eval 拿到 null 报错, 门禁因为前面别的件先初始化过而没抓到)
+	var r0 := _live("p2eq_068")
+	_ok("⓪ 第一张卡就换算 068「上限为 N」(不依赖前面先跑过别的件)", " | ".join(r0["rows"]).contains("上限: ") and not r0["body"].contains("% 最大生命值"), r0["body"])
+	var r0b := _live("p2eq_087")
+	_ok("⓪ 087「吸收 N 伤害」「N 水」都换算", " | ".join(r0b["rows"]).contains("吸收: ") and " | ".join(r0b["rows"]).contains("水: "), " | ".join(r0b["rows"]))
 	_ok("★分母: 装备数据已载入", DataRegistry.phase2_equipment.size() >= 150, str(DataRegistry.phase2_equipment.size()))
 	## ① 001 木制长剑 60% 攻击力 + 40×暴击率 = 34.8 + 4 = 39
 	var a := _live("p2eq_001")

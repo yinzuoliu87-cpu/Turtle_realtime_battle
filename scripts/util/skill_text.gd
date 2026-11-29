@@ -1124,18 +1124,24 @@ static func _live_energy_mult(t: String, vars: Dictionary, rows: Array, ipx: int
 
 
 ## formula_only = 图鉴用: 不算结果, 只把公式整理成「数 + 数% [图标]」(图鉴规矩 10-15), 不出拆解行。
+## 两条共用正则的初始化(11-29 拆出: _live_cap 比 _live_formula_more 先跑, 新开一局第一张卡 _live_eval 拿到 null 报错)
+static func _live_re_init() -> void:
+	if _live_more_re != null and _live_term_re != null:
+		return
+	var num := "%s?\\d+(?:\\.\\d+)?%s?" % [char(0xE000), char(0xE001)]
+	var stat := "(?:攻击力|最大生命值|护甲与魔抗之和|护甲|魔抗)"
+	## 别人的属性项(目标 / 该敌人最大生命值)也认进公式, 但不算: 能算的先算掉, 它照写在结果后面(「66 + 3% 目标最大生命值」, LoL 同写法)
+	var term := "%s(?:\\s*%%\\s*%s|\\s*×\\s*暴击率|\\s*%%\\s*(?:目标|该敌人)最大生命值)?" % [num, stat]
+	var e := "(?:携带者\\s*)?%s(?:\\s*\\+\\s*%s)*" % [term, term]
+	_live_more_re = RegEx.create_from_string(
+		"[（(]\\s*(?<p>%s)\\s*[）)]\\s*(?<pn>物理伤害|魔法伤害|真实伤害|层灼烧|层流血|层中毒|生命值|护盾|【[^】]{1,6}护盾】)" % e
+		+ "|(?<eq>相当于\\s*)?(?<d>%s)\\s*的?\\s*(?<dn>物理伤害|魔法伤害|真实伤害|伤害|流血层数|灼烧层数|中毒层数|魔法护盾|物理护盾|护盾|生命值|攻击力)" % e   # 「的」可省: 051「150% 攻击力物理伤害」
+		+ "|回复\\s*(?<h>(?:携带者\\s*|自身\\s*)?%s\\s*%%\\s*最大生命值)(?![的\\d])" % num)
+	_live_term_re = RegEx.create_from_string("^(%s)(?:\\s*(%%)\\s*(%s)|\\s*(×)\\s*暴击率|\\s*%%\\s*((?:目标|该敌人)最大生命值))?$" % [num, stat])
+
+
 static func _live_formula_more(t: String, vars: Dictionary, rows: Array, ipx: int, formula_only: bool = false, carrier_ctx: bool = false) -> String:
-	if _live_more_re == null:
-		var num := "%s?\\d+(?:\\.\\d+)?%s?" % [char(0xE000), char(0xE001)]
-		var stat := "(?:攻击力|最大生命值|护甲与魔抗之和|护甲|魔抗)"
-		## 别人的属性项(目标 / 该敌人最大生命值)也认进公式, 但不算: 能算的先算掉, 它照写在结果后面(「66 + 3% 目标最大生命值」, LoL 同写法)
-		var term := "%s(?:\\s*%%\\s*%s|\\s*×\\s*暴击率|\\s*%%\\s*(?:目标|该敌人)最大生命值)?" % [num, stat]
-		var e := "(?:携带者\\s*)?%s(?:\\s*\\+\\s*%s)*" % [term, term]
-		_live_more_re = RegEx.create_from_string(
-			"[（(]\\s*(?<p>%s)\\s*[）)]\\s*(?<pn>物理伤害|魔法伤害|真实伤害|层灼烧|层流血|层中毒|生命值|护盾|【[^】]{1,6}护盾】)" % e
-			+ "|(?<eq>相当于\\s*)?(?<d>%s)\\s*的?\\s*(?<dn>物理伤害|魔法伤害|真实伤害|伤害|流血层数|灼烧层数|中毒层数|魔法护盾|物理护盾|护盾|生命值|攻击力)" % e   # 「的」可省: 051「150% 攻击力物理伤害」
-			+ "|回复\\s*(?<h>(?:携带者\\s*|自身\\s*)?%s\\s*%%\\s*最大生命值)(?![的\\d])" % num)
-		_live_term_re = RegEx.create_from_string("^(%s)(?:\\s*(%%)\\s*(%s)|\\s*(×)\\s*暴击率|\\s*%%\\s*((?:目标|该敌人)最大生命值))?$" % [num, stat])
+	_live_re_init()
 	var out := ""
 	var last := 0
 	for m in _live_more_re.search_all(t):
@@ -1191,6 +1197,7 @@ static func _live_formula_more(t: String, vars: Dictionary, rows: Array, ipx: in
 ## 公式 E → [结果, 公式字(自身属性只留图标), 别人的属性项原文(没有 = "")]; 有一项认不出 / 一项自身属性都没有 ⇒ []。
 ## keep_marks: 公式字里的数保留当前档高亮记号(图鉴用)。
 static func _live_eval(expr: String, vars: Dictionary, keep_marks: bool = false) -> Array:
+	_live_re_init()
 	var x := 0.0
 	var parts: PackedStringArray = []
 	var other: PackedStringArray = []
