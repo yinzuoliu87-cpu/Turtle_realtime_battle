@@ -1482,10 +1482,10 @@
     "baseStats1": "+生命220/460/1050·护甲10/18/30·魔抗10/18/30",
     "shopAvailable": 1,
     "emoji": "📖",
-    "effectDesc1": "每个战场第一次释放技能时触发【双重施法】。释放技能消耗的龟能累计满 {C:EqMagicBatch.MIRROR_THR} 点时，下一次释放技能也触发【双重施法】，随后重新累计。",
+    "effectDesc1": "每个战场开始时获得【双重施法】。释放技能时生成相当于消耗龟能的镜像值，满 {C:EqMagicBatch.MIRROR_THR} 镜像值时再次获得【双重施法】。",
     "effectDesc3": "",
     "img": "equip/p2eq_124.png",
-    "effectBrief": "每个战场第一次释放技能时触发【双重施法】，此后每累计消耗一定龟能再触发一次。"
+    "effectBrief": "每个战场开始时获得【双重施法】，镜像值满时再次获得。"
   },
   {
     "id": "p2eq_125",
