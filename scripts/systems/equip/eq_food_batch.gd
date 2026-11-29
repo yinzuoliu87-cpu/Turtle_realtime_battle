@@ -511,8 +511,10 @@ const BOX_FIELD_HEAL := [50.0, 70.0, 120.0]      # 蛋糕领域: 每秒回生命
 const BOX_FIELD_ENERGY := [2.0, 4.0, 6.0]        # 蛋糕领域: 每秒给龟能
 const BOX_HIT_COEF := 1.0                        # 礼盒攻击 × 攻击力 物理
 const BOX_SPLIT_HP_PCT := [0.20, 0.40, 1.00]     # 携带者阵亡分裂出的礼盒: 携带者最大生命 ×
-const BOX_SPLIT_FIELD_IV := 8.0                  # 分裂礼盒每隔几秒放一次蛋糕领域
-const BOX_SPLIT_FIELD_FIRST := 4.0               # 分裂礼盒第一次放领域在第几秒
+## 蛋糕法阵 = 礼盒的技能, 固定 BOX_FIELD_EN 龟能(携带者礼盒形态与分裂出的蛋糕礼盒相同; 龟能按召唤物 / 龟共用规矩充)。
+## 11-29 用户「这个礼盒形态的龟能不是固定的吗？不是和这个蛋糕礼盒的龟能是一样的吗？」(原: 携带者按自己技能冷却、分裂盒每 8 秒)
+const BOX_FIELD_EN := 80.0
+const _SummonEnergy := preload("res://scripts/gamedata/summon_energy.gd")
 
 
 func _box_tick(u: Dictionary, si: int, stt: Dictionary, delta: float) -> void:
@@ -577,12 +579,7 @@ func _box_enter(u: Dictionary, si: int, stt: Dictionary) -> void:
 	#   两者都由本文件的礼盒专属实现接管(_box_basic / _box_field)。
 	u["no_basic"] = true
 	u["active_skills"] = []
-	# 礼盒技能的节奏【沿用携带者自己的技能冷却】—— 不凭空发明一个数(规格里没给这个数)
-	var iv := 8.0
-	for s in (u["_cake_o_skills"] as Array):
-		iv = maxf(iv, float(battle._skill_cd(u, str(s))))
-	stt["field_iv"] = iv
-	stt["field_t"] = iv * 0.5   # 开局半个周期后放第一次(不在开场瞬间白送)
+	stt["box_en"] = 0.0   # 礼盒技能(蛋糕法阵)的龟能从 0 开始充
 	_vfx.box_close_fx(u)
 
 
@@ -612,11 +609,15 @@ func _box_form_tick(u: Dictionary, si: int, stt: Dictionary, delta: float) -> vo
 	_vfx.taunt_ring_update(u, lockers)
 	# ── 礼盒专属普攻: 本体普攻已关, 这里按自己的攻击节奏打 1 倍攻击力物理 ──
 	_box_basic_tick(u, delta)
-	# ── 礼盒专属技能: 蛋糕法阵 ──
-	stt["field_t"] = float(stt.get("field_t", 0.0)) + delta
-	if float(stt["field_t"]) >= float(stt.get("field_iv", 8.0)):
-		stt["field_t"] = 0.0
+	# ── 礼盒专属技能: 蛋糕法阵(固定 BOX_FIELD_EN 龟能) ──
+	var en: float = float(stt.get("box_en", 0.0)) + _SummonEnergy.gain(u, float(battle._t), delta)
+	if en >= BOX_FIELD_EN:
+		en = 0.0
 		_box_field(u, si)
+	stt["box_en"] = en
+	if u.get("_cake_is_box", false):
+		u["maxEnergy"] = BOX_FIELD_EN   # 分裂出的蛋糕礼盒: 头顶龟能条(同其它召唤物)
+		u["energy"] = en
 	_box_field_tick(u, si, stt, delta)
 
 
@@ -793,7 +794,7 @@ func _eq_cake_split(u: Dictionary, si: int, star: int) -> void:
 			if is_instance_valid(_bspr):
 				_bspr.modulate = Color(1, 1, 1, 1)
 		b["equips"] = [{"id": "p2eq_072", "star": star}]   # ★挂条目只为吃到每帧 _eq_tick(不跑属性管线)
-		b["eq_state"] = {"p2eq_072": {"opened": true, "field_iv": BOX_SPLIT_FIELD_IV, "field_t": BOX_SPLIT_FIELD_FIRST}}
+		b["eq_state"] = {"p2eq_072": {"opened": true, "box_en": 0.0}}
 		b["_cake_is_box"] = true
 		b["_cake_si"] = si
 		b["_food_eq"] = true                              # 常驻守卫: 让 _eq_tick 把它交给本文件

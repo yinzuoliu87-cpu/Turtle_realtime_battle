@@ -34,14 +34,14 @@ func _ready() -> void:
 	s._units.append(u)
 	u["_cake_box"] = true
 	u["_cake_si"] = 0
-	u["eq_state"] = {"p2eq_072": {"field_iv": 8.0}}
+	u["eq_state"] = {"p2eq_072": {"box_en": 0.0}}
 	var tex: Texture2D = s._hud.unit_portrait(u)
 	_ok("① 礼盒形态头像 = 礼盒贴图", tex != null and str(tex.resource_path) == EqFoodBatch.BOX_FORM_TEX, str(tex.resource_path) if tex != null else "null")
 	var es: Array = s._info_sys._skill_bar_entries(u)
 	var names: Array = []
 	for e in es:
 		names.append(str(e.get("name", "")))
-	_ok("① 技能格 = 嘲讽 · 蛋糕法阵 / 礼盒攻击 / 无", es.size() == 3 and names[0].contains("嘲讽") and names[1].contains("礼盒攻击") and bool(es[2].get("none", false)), str(names))
+	_ok("① 技能格 = 嘲讽 / 礼盒攻击 / 蛋糕法阵(80 龟能)", es.size() == 3 and names[0].contains("嘲讽") and names[1].contains("礼盒攻击") and names[2] == "蛋糕法阵" and int(es[2].get("cost", 0)) == 80, str(names))
 	_ok("① 说明里没有没展开的占位符", not str(es[0].get("desc", "")).contains("{") and not str(es[1].get("desc", "")).contains("{"), str(es[1].get("desc", "")).substr(0, 60))
 	u["_cake_box"] = false
 	var tex2: Texture2D = s._hud.unit_portrait(u)

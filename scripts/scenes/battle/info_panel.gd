@@ -2498,24 +2498,17 @@ func _open_equip_card(u: Dictionary, eid: String, star: int, anchor: Control, ck
 
 
 ## 072 蛋糕盒: 携带者化为礼盒期间, 技能格换成礼盒的(11-29 用户「头像和…技能面板都应该是礼盒的」)。
-##   本体技能被清空、普攻被礼盒撞击接管, 蛋糕法阵按携带者原技能冷却定时放 ⇒ 时间触发算被动(召唤物页规矩), 技能格「无」。
+##   被动 = 嘲讽(每个锁定者 +护甲魔抗); 攻击 = 礼盒攻击; 技能 = 蛋糕法阵(固定 EqFoodBatch.BOX_FIELD_EN 龟能, 与分裂出的蛋糕礼盒相同)。
 func _cake_box_entries(u: Dictionary) -> Array:
 	var si: int = clampi(int(u.get("_cake_si", 0)), 0, 2)
-	var F := EqFoodBatch
-	var stt: Dictionary = {}
-	if u.get("eq_state") is Dictionary:
-		for k in (u["eq_state"] as Dictionary).keys():
-			if str(k).begins_with("p2eq_072") and (u["eq_state"][k] is Dictionary):
-				stt = u["eq_state"][k]
-	var iv: float = float(stt.get("field_iv", 8.0))
 	var lure := Lang.t("嘲讽附近所有敌人。每有一个敌人以礼盒为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER[%d]} 护甲和魔抗。") % si
-	var field := Lang.t("每 %s 秒在身边展开蛋糕法阵，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中的友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL[%d]} 生命值和 {C:EqFoodBatch.BOX_FIELD_ENERGY[%d]} 龟能。") % [str(snappedf(iv, 0.1)), si, si]
-	var ptpl := lure + "\n" + field
+	var field := Lang.t("在身边展开蛋糕法阵，法阵跟随蛋糕礼盒，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中的友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL[%d]} 生命值和 {C:EqFoodBatch.BOX_FIELD_ENERGY[%d]} 龟能。") % [si, si]
 	var btpl := Lang.t("礼盒的攻击造成（{C:EqFoodBatch.BOX_HIT_COEF%}%×攻击力({ATK}) = {N:EqFoodBatch.BOX_HIT_COEF*ATK}）物理伤害。")
 	var out: Array = []
-	out.append({"name": "嘲讽 · 蛋糕法阵", "role": "被动", "cost": -1.0, "icon": "res://assets/sprites/passive/summon-cake-lure-icon.png",
-		"desc": battle._render._render_skill_text(ptpl, u, {}), "tpl": ptpl, "sk": {}, "stype": "summon"})
+	out.append({"name": "嘲讽", "role": "被动", "cost": -1.0, "icon": "res://assets/sprites/passive/summon-cake-lure-icon.png",
+		"desc": battle._render._render_skill_text(lure, u, {}), "tpl": lure, "sk": {}, "stype": "summon"})
 	out.append({"name": "礼盒攻击 (普攻)", "role": "攻击", "cost": -1.0, "icon": "res://assets/sprites/skills/summon-cake-bump.png",
 		"desc": battle._render._render_skill_text(btpl, u, {}), "tpl": btpl, "sk": {}, "stype": "summon"})
-	out.append({"name": "无", "role": "技能", "cost": -1.0, "icon": "", "none": true, "desc": "", "tpl": "", "sk": {}})
+	out.append({"name": "蛋糕法阵", "role": "技能", "cost": EqFoodBatch.BOX_FIELD_EN, "icon": "res://assets/sprites/passive/summon-cake-field-icon.png",
+		"desc": battle._render._render_skill_text(field, u, {}), "tpl": field, "sk": {}, "stype": "summon"})
 	return out
