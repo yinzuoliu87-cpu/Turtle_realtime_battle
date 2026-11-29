@@ -1126,7 +1126,7 @@ func _close_slits(slits: Array) -> void:
 			(sl2 as Node).queue_free()
 
 func _eq_sword_storm(u: Dictionary, si: int) -> void:   # 千刃风暴(用户改造): 蓄力→身后召一排剑→剑阵前移穿过全体敌
-	var flat: int = [70, 100, 400][si]
+	var flat: int = [90, 140, 400][si]   # 11-29 逐件审「千刃风暴也要稍微加强」70/100 → 90/140(★3 不动)
 	var sc: float = [0.8, 1.3, 4.0][si]
 	var t = battle._targeting._nearest_enemy(u)
 	var dir: Vector2 = (DetMath.norm((t["pos"] - u["pos"])) if t != null else Vector2.RIGHT)
@@ -1756,7 +1756,7 @@ const LASER_HALF_DEG := LASER_ARC_DEG / 2.0
 const THUNDER_MANA_PER_HIT := 15.0
 ## 【026 雷电法杖】连锁闪电(用户 2026-10-22「每条伤害改为25/40/70+0.1ATK，共7/10/15跳」; 原 40/60/90 魔法伤害、4/5/6 跳)。
 const CHAIN_HOPS := [7, 10, 15]          # 共命中几次(1/2/3 星)
-const CHAIN_DMG := [25, 40, 70]          # 每跳基础魔法伤害(1/2/3 星)
+const CHAIN_DMG := [50, 65, 70]          # 每跳基础魔法伤害(1/2/3 星; 11-29 逐件审「雷电法杖肯定是要加强」25/40 → 50/65, ★3 不动, 法力回复不动)
 const CHAIN_ATK_COEF := 0.20             # 每跳另加 20% 攻击力(11-29 逐件审: 10% → 20%, 用户定「改为百分之二十」; 法力回复不动)
 const LASER_MELEE_BONUS := 250.0   # 激光长刃 010: 近战携带者额外 +250 码半径(用户 2026-08-01)
 

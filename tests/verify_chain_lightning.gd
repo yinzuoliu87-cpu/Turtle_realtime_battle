@@ -67,8 +67,8 @@ func _ready() -> void:
 
 	# ── ① ★★跳数吃星级: 7/10/15; 每一跳排进去的伤害 = 基础 + 10% 攻击力 ──────────
 	## 数它**自己排进队列的跳**, 不量世界净血量(025 那轮量净血量把普攻算进去了)
-	_ok("① 常量 = 用户定的数(7/10/15 跳 · 25/40/70 + 20%% 攻击力, 11-29)",
-		ES.CHAIN_HOPS == [7, 10, 15] and ES.CHAIN_DMG == [25, 40, 70] and absf(ES.CHAIN_ATK_COEF - 0.20) < 1e-9)
+	_ok("① 常量 = 用户定的数(7/10/15 跳 · 50/65/70 + 20%% 攻击力, 11-29)",
+		ES.CHAIN_HOPS == [7, 10, 15] and ES.CHAIN_DMG == [50, 65, 70] and absf(ES.CHAIN_ATK_COEF - 0.20) < 1e-9)
 	for star_i in [0, 1, 2]:
 		var want: int = ES.CHAIN_HOPS[star_i]
 		_s._units.clear()
