@@ -125,7 +125,7 @@ func _ready() -> void:
 ##   ⑥ 词条名【腐蚀·穿透】→【穿透】、【腐蚀叠层】→【腐蚀】
 ##   ⑦ 高档不重复写已解锁且没变的效果: 高档里每个 {C:类.常量[k]} 的值必须 ≠ 上一档 [k-1]
 ##      (值没变还写出来 = 重复; 判的是【渲染出来的值】, 不是字面量)
-##   ⑧ 灵物触手高档写「变为原来的 X%」, X 读 SpiritSynergySystem.HIT_MULT
+##   ⑧ 灵物触手高档写「调整为原来的 X%」(11-29 全库去掉「变为」, a625aa96e), X 读 SpiritSynergySystem.HIT_MULT
 ##   ⑨ 枪【金弹】逐档的发数与真伤比例读 GunSynergySystem.GOLD_EVERY / GOLD_TRUE_PCT, 不写字面量
 func _wording_1020() -> void:
 	var all_txt: Array = []
@@ -183,11 +183,11 @@ func _wording_1020() -> void:
 	for i in [2, 3]:
 		if i < spirit.size():
 			var s: String = str(spirit[i])
-			mult_ok = mult_ok and s.contains("变为原来的 {C:SpiritSynergySystem.HIT_MULT[%d]%%}%%" % i)
-	_ok("⑧ 灵物 3/4 档触手写「变为原来的 {C:HIT_MULT[i]%}%」", mult_ok)
-	_ok("⑧ 渲染出来是「变为原来的 150%」(第 3 档)",
+			mult_ok = mult_ok and s.contains("调整为原来的 {C:SpiritSynergySystem.HIT_MULT[%d]%%}%%" % i)
+	_ok("⑧ 灵物 3/4 档触手写「调整为原来的 {C:HIT_MULT[i]%}%」", mult_ok)
+	_ok("⑧ 渲染出来是「调整为原来的 150%」(第 3 档)",
 		SkillText.render_consts(str(spirit[2]) if spirit.size() > 2 else "").contains(
-			"变为原来的 %s%%" % SkillText.const_of("SpiritSynergySystem.HIT_MULT[2]%")))
+			"调整为原来的 %s%%" % SkillText.const_of("SpiritSynergySystem.HIT_MULT[2]%")))
 
 	var gun: Array = Phase2Types.TIER_DESCS.get("枪", [])
 	var gold_ok := gun.size() == 3

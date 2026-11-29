@@ -25,6 +25,13 @@ func _ready() -> void:
 	if gs != null:
 		gs.test_mode = true
 	print("=== 图鉴换条目时详情区回到顶部 ===")
+	## 11-29 逐件审把长文案收短后, 装备页可能一条都不超出一屏 ⇒ 临时给小木斧全文补 40 行探针行(只改内存, 结尾还原), 装备页先试它
+	var axe_def: Dictionary = DataRegistry.phase2_equipment_by_id.get("p2eq_096", {})
+	var axe_desc0: String = str(axe_def.get("effectDesc1", ""))
+	var pad := PackedStringArray()
+	for k in range(40):
+		pad.append("滚动探针第 %d 行" % k)
+	axe_def["effectDesc1"] = axe_desc0 + "\n" + "\n".join(pad)
 	var cs = (load("res://scenes/Codex.tscn") as PackedScene).instantiate()
 	add_child(cs)
 	for _i in range(6):
@@ -37,7 +44,13 @@ func _ready() -> void:
 		var sc: ScrollContainer = cs.get("_detail_scroll")
 		## 找一条内容超出一屏的当「上一条」
 		var src := -1
-		for i in range(mini(items.size(), 30)):
+		var order: Array = range(mini(items.size(), 30))
+		if tab == "equips":
+			for i in range(items.size()):
+				if str(items[i]).find("p2eq_096") >= 0:
+					order.push_front(i)
+					break
+		for i in order:
 			cs.call("_select", i)
 			for _j in range(4):
 				await get_tree().process_frame
@@ -55,6 +68,7 @@ func _ready() -> void:
 		for _j in range(6):
 			await get_tree().process_frame
 		_ok("%s ★换条目后详情区回到顶部" % tab, sc.scroll_vertical == 0, "scroll_vertical=%d" % sc.scroll_vertical)
+	axe_def["effectDesc1"] = axe_desc0
 	print("分母: %d 条断言" % _n)
 	if _fail == 0:
 		print("ALL PASS — 图鉴换条目时详情区回到顶部 (%d/%d)" % [_n, _n])
