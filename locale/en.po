@@ -9902,3 +9902,9 @@ msgstr "+200/420/1000 Health · +20/38/90 Attack · +8/12/20% Lifesteal"
 
 msgid "千变世界偷取：+%d 攻击力、+%d 护甲、+%d 魔抗"
 msgstr "Shifting Realm steal: +%d Attack, +%d Armor, +%d Magic Resist"
+
+msgid "潮涌啃咬"
+msgstr "Surging Bite"
+
+msgid "海螺虫强化下一次攻击，额外造成（{C:EquipSystem.WORM_EMP_COEF%}%×攻击力({ATK}) = {N:EquipSystem.WORM_EMP_COEF*ATK}）魔法伤害。"
+msgstr "The Conch Worm empowers its next attack to deal an extra ({C:EquipSystem.WORM_EMP_COEF%}%×Attack({ATK}) = {N:EquipSystem.WORM_EMP_COEF*ATK}) magic damage."

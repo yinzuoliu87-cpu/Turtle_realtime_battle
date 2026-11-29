@@ -916,7 +916,8 @@ func _info_equip_slots(vb: VBoxContainer, u: Dictionary) -> void:
 	##   这正是"写进去了没人读"的反面: 建了节点却没接上消费者。
 	_info_eq_readouts.clear()
 	## ★召唤物带不了装备(2026-10-22): 原来照龟的样子画三个空装备格, 点斧头看到的就是三个黑框。
-	if u.get("is_summon", false):
+	## 11-29: 例外是真带着装备的召唤物(033 海螺虫诞生时带 3 件) —— 用户「点它的面板…右边是正常显示它带的装备」
+	if u.get("is_summon", false) and (u.get("equips", []) as Array).is_empty():
 		return
 	var equips: Array = (u.get("equips", []) as Array).duplicate()
 	## ★古灵精怪枪(敌方 FPGA板 扔来的)不在 equips 里: 补一格虚拟的, 点开看枪的说明(用户 11-29)

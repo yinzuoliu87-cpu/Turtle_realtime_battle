@@ -80,7 +80,10 @@ static func _worm(si: int) -> Dictionary:
 		"desc": Lang.t("海螺虫诞生时随机携带 3 件 %d 星的 {C:EquipSystem.CONCH_COST_MIN} 费或 {C:EquipSystem.CONCH_COST_MAX} 费装备。") % (si + 1)}]
 	return _page("海螺虫", ["worm"], "worm", {"img": "pets/conch-worm.png"}, "p2eq_033", ["近战斗士"],
 		SC.stats(E.WORM_HP[si], E.WORM_ATK[si], 0, 0, BattleSpawn.SUMMON_DEFAULT_SPD, E.WORM_ASPD, BattleSpawn.SUMMON_DEFAULT_RANGE),
-		{"name": "啃咬", "icon": "skills/summon-worm-bite.png", "desc": SC.basic_line("海螺虫")}, {}, ps)
+		{"name": "啃咬", "icon": "skills/summon-worm-bite.png", "desc": SC.basic_line("海螺虫")},
+		## 11-29 用户设计的主动技能(名字是我起的; 图标临时由普攻图标脚本改色, tools/assetgen/worm_surge_icon.py)
+		{"name": "潮涌啃咬", "icon": "skills/summon-worm-surge.png", "energy": int(E.WORM_EN_MAX),
+			"desc": Lang.t("海螺虫强化下一次攻击，额外造成（{C:EquipSystem.WORM_EMP_COEF%}%×攻击力({ATK}) = {N:EquipSystem.WORM_EMP_COEF*ATK}）魔法伤害。")}, ps)
 
 
 # ─── 034 玩偶小熊 · 大熊 ───

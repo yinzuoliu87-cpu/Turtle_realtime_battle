@@ -8,6 +8,7 @@ var battle
 ## nopass=有人调 on-hit 却没传 crit(将来新代码忘了传就会被抓)
 var _eq_crit_gap := 0
 var _eq_crit_nopass := 0
+var _conch_worm = null   # 033 海螺虫主动技能(11-29 · conch_worm.gd)
 var _sigwave: SignalWaveSystem   # 信号放大器038 的弧形电磁波(2026-07-31 重做·单独成文件: 上帝文件已卡在 arch_budget 8600)
 var _stats: EquipStatsApply   # 被动属性/flag 应用子系统(2026-07-26 从本文件分出·spawn期·区别于主动效果)
 var _spirit_sys: EqSpiritBatch   # 灵物 5 件(060~064)用户重做版(2026-08-05·效果本体在 eq_spirit_batch.gd)
@@ -56,6 +57,7 @@ func _init(b) -> void:
 	battle = b
 	_stats = EquipStatsApply.new(b)
 	_sigwave = SignalWaveSystem.new(b)
+	_conch_worm = preload("res://scripts/systems/equip/conch_worm.gd").new(b)
 	_spirit_sys = EqSpiritBatch.new(b)
 	_potion_sys = EqPotionBatch.new(b)
 	_food_sys = EqFoodBatch.new(b, self)
@@ -175,6 +177,7 @@ func _b4_on_damaged_equip(u: Dictionary, src, dmg: int) -> void:
 func _eq_on_basic_attack(u: Dictionary, tgt = null) -> void:   # 每普攻(不算多段): 008珊瑚刺计数 / 017不沉之锚普攻消耗充能锚击
 	_dagger_sys.on_any_basic(u, tgt); _magic_sys.on_any_basic(u, tgt); _mask_sys.on_any_basic(u, tgt); battle._spear_syn.on_any_basic(u, tgt)   # 匕首批(11-25): 115 暗影忍者的普攻刀光 · 魔法书批: 骷髅战士狂怒期的额外物理伤害(召唤物, 身上没装备)
 	_spear_sys.on_any_basic(u, tgt)   # 长矛批(11-26 夜): 143 方天画戟砸地后 4 秒每次攻击绕身横扫
+	_conch_worm.on_any_basic(u, tgt)   # 033 海螺虫(召唤物): 强化的那一下额外魔法伤害
 	_bomb_sys.on_any_basic(u, tgt)   # 炸弹批(11-24): 不论有没有装备都过 —— 100 烟雾弹潜行的是友军、107 武士刀小将(召唤物, 身上没装备)靠普攻攒龟能
 	if u.get("equips", []).is_empty(): return
 	u["_basic_serial"] = int(u.get("_basic_serial", 0)) + 1   # 这一次攻击的序号: 同龟多件同名装备共用一份状态的, 靠它认「同一次」(093)
@@ -1437,6 +1440,8 @@ const WORM_ASPD := 0.65           # 小虫攻速(次/秒) ⇒ atk_interval = 1 /
 ##   文案用 {C:EquipSystem.WORM_HP} 引用, 数只存这一份。
 const WORM_HP := [1500.0, 3000.0, 10000.0]
 const WORM_ATK := [50.0, 80.0, 200.0]         # 海螺虫攻击力(用户 2026-07-30)
+const WORM_EN_MAX := 80.0         # 海螺虫主动技能龟能(用户 11-29 设计): 满了强化下一次攻击
+const WORM_EMP_COEF := 0.5        # 强化的那一下额外造成 攻击力 × 它 的魔法伤害
 const DART_EVERY := 5              # 每 5 下普攻强化一次
 const DART_BLEED_COEF := 0.1       # 飞镖命中施加的流血层数 = ×ATK
 ## 【003 锋利鲨齿】每段伤害命中后向目标周围溅射。
@@ -2542,6 +2547,7 @@ func _eq_on_death(u: Dictionary, _killer) -> void:
 						wtw.tween_property(worm["sprite"], "scale", wsc, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 					worm["eq_state"] = {}; worm["equips"] = []
 					_conch_grant_equips(worm, si)   # ★用户 2026-07-30: 小虫诞生时带 3 件随机装备
+					_conch_worm.add(worm)   # 11-29 用户设计的主动技能: 80 龟能 ⇒ 强化下一次攻击
 					## 3★ 分裂 2026-11-27 删(用户「我们三星不再分裂，把这个给删了」; 之后会给海螺虫加主动技能, 见路线图待办)
 			"p2eq_035":   # 黄铜齿轮: 死亡不销毁不结算(产币走 _tick_gear 每6秒实时到账, 与死亡无关)
 				pass
@@ -2632,6 +2638,7 @@ func _eq_check_hp_threshold(u: Dictionary) -> void:
 ##   现在由主循环每帧直接调一次, 不再需要帧号去重(那个闸本来就是为了抵消"每单位调一次")。
 func tick_global(delta: float) -> void:
 	_sigwave.tick(delta)
+	_conch_worm.tick(delta)   # 033 海螺虫: 龟能满 ⇒ 强化下一次攻击
 	_bow_sys.tick(delta)   # 弓箭 4 件: 箭雨/连射的在途表 + 演出层
 	# 批④(2026-08-06) 六个系统: 小手枪/医疗炮台/直升机/浮游炮群/潮汐碑/符纸/墓碑 的自走与结算
 	for _b4s in _b4_all():
