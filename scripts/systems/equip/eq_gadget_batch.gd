@@ -524,7 +524,7 @@ func _sext_apply_mr(u: Dictionary, n: int, per: float) -> void:
 const DIVE_PUMP_IV := 2.0       ## 每 2 秒抽一次
 const DIVE_PUMP_FRAC := 0.10    ## 每次抽舱内的 10%
 const DIVE_STACK_FRAC := 0.10   ## 每 10% 最大生命的水 = 1 层
-const DIVE_STACK_CAP := 15      ## 最多 15 层
+const DIVE_STACK_CAP := 15      ## 保险上限: 舱容量 ≤ 150% 最大生命值 ⇒ 天然 ≤ 6/9/15 层, 碰不到(11-29 文案去掉「最多 15 层」)
 const DIVE_MOVE_PER := 0.03     ## 每层 +3% 移速
 const DIVE_DEF_PER := 3.0       ## 每层 +3 护甲
 
