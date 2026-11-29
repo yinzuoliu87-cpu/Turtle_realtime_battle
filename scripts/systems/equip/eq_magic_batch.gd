@@ -110,6 +110,7 @@ const PAGE_W := 1.4          # 环绕角速度(弧度/秒; 11-25 用户「转速
 const PAGE_HIT_R := 45.0     # 书页碰到敌人的判定半径(书页半宽 + 余量; 再加敌人自己的碰撞半径)
 const PAGE_FLAT := [10.0, 20.0, 50.0]
 const PAGE_ATK := 0.1
+const PAGE_HP := [0.015, 0.02, 0.03]   # 11-29 用户「每张书页碰到敌人还会造成基于自己的最大生命值加成魔法伤害」(肉装: 书页伤害跟携带者血量走)
 const PAGE_SHIELD := [15.0, 30.0, 70.0]
 const PAGE_SHIELD_SEC := 4.0
 const PAGE_SHIELD_CAP := [200.0, 400.0, 1000.0]
@@ -714,7 +715,7 @@ func _tick_pages_melee(u: Dictionary, si: int, ck: String, delta: float) -> void
 	_set_acc(u, "pang:" + ck, ang)
 	var n: int = int(PAGE_N[si])
 	var c := Vector2(u["pos"])
-	var base: float = float(PAGE_FLAT[si]) + PAGE_ATK * float(u.get("atk", 0.0))
+	var base: float = float(PAGE_FLAT[si]) + PAGE_ATK * float(u.get("atk", 0.0)) + float(PAGE_HP[si]) * float(u.get("maxHp", 0.0))
 	for i in range(n):
 		var th: float = ang + TAU * float(i) / float(n)
 		var p: Vector2 = c + Vector2(DetMath.dcos(th), DetMath.dsin(th)) * PAGE_R

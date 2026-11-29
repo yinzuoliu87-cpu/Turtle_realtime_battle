@@ -381,7 +381,7 @@ func _ready() -> void:
 	_place([me, t1, t2])
 	_ms.on_spawn(me, "p2eq_126", 2)
 	_adv(0.2, [me])   # 第 0 张书页开打就在 t1 身上; 0.2 秒内下一张还没转到
-	var w126: float = float(M.PAGE_FLAT[2]) + M.PAGE_ATK * 100.0
+	var w126: float = float(M.PAGE_FLAT[2]) + M.PAGE_ATK * 100.0 + float(M.PAGE_HP[2]) * float(me["maxHp"])   # 11-29 加最大生命值项
 	_ok("126 近战: 书页碰到环上的敌人 ⇒ 挨 %.0f 魔法、自己得 %.0f 护盾; 一直贴着不重复打; 远处不挨" % [w126, float(M.PAGE_SHIELD[2])],
 		_near(_lost(t1), w126) and _near(float(me["shield"]), float(M.PAGE_SHIELD[2])) and _lost(t2) == 0.0,
 		"%.0f / 盾 %.0f / 远 %.0f" % [_lost(t1), float(me["shield"]), _lost(t2)])
