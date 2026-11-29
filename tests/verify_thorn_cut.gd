@@ -17,7 +17,7 @@ const EquipStats := preload("res://scripts/gamedata/equip_stats.gd")
 
 const WANT_SEC := 3.0
 const WANT_CUT := 0.5
-const WANT_HP := [180, 350, 1000]
+const WANT_HP := [300, 550, 1300]   # 11-29 逐件审
 
 var _n := 0
 var _fail := 0
@@ -128,7 +128,7 @@ func _g1_stats() -> void:
 	_ok("★分母: STATS 里 015 有三档", rows.size() == 3, str(rows.size()))
 	for i in range(mini(3, rows.size())):
 		_ok("%d★ hp == %d" % [i + 1, WANT_HP[i]], int(rows[i].get("hp", -1)) == WANT_HP[i], str(rows[i]))
-	_ok("展示镜像 baseStats1 写 180/350/1000", str(_edef().get("baseStats1", "")).find("180/350/1000") >= 0, str(_edef().get("baseStats1", "")))
+	_ok("展示镜像 baseStats1 写 300/550/1300", str(_edef().get("baseStats1", "")).find("300/550/1300") >= 0, str(_edef().get("baseStats1", "")))
 
 
 func _edef() -> Dictionary:
@@ -262,6 +262,6 @@ func _g6_panel_and_text() -> void:
 	var full: String = SkillText.equip_full(_edef())
 	var brief: String = SkillText.equip_brief(_edef())
 	_ok("★文案: 详细写出「施加 50% 治疗削减和护盾削减，持续 3 秒」", full.find("施加 50% 治疗削减和护盾削减，持续 3 秒") >= 0, full)
-	_ok("★文案: 旧效果仍写着(累计反伤 → 护盾 + 流血)", full.find("300/270/230") >= 0 and full.find("30/50/90 层流血") >= 0, full)
+	_ok("★文案: 旧效果仍写着(累计反伤 → 护盾 + 流血)", full.find("250/200/150") >= 0 and full.find("30/50/90 层流血") >= 0, full)
 	_ok("★文案: 简述写出「施加 50% 治疗削减和护盾削减，持续 3 秒」", brief.find("施加 50% 治疗削减和护盾削减，持续 3 秒") >= 0, brief)
 	_ok("★文案: 没有残留占位符", full.find("{C:") < 0 and brief.find("{C:") < 0)

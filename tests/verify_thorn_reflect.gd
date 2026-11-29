@@ -20,7 +20,7 @@ func _ok(name: String, cond: bool, detail: String = "") -> void:
 	if not cond: _fail += 1
 	print("  [%s] %s%s" % ["PASS" if cond else "FAIL", name, ("  " + detail) if detail != "" else ""])
 
-const WANT_THORN_PCT := [0.12, 0.25, 0.40]   # 需求字面值(不引用被测常量, 否则恒真式)
+const WANT_THORN_PCT := [0.20, 0.30, 0.50]   # 11-29 逐件审   # 需求字面值(不引用被测常量, 否则恒真式)
 const WANT_URCHIN_PCT := [0.08, 0.11, 0.15]  # p2eq_013 海胆壳: 走通用钩, 不该被误伤
 const HIT := 1000
 

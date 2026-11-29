@@ -4547,8 +4547,8 @@ msgstr "Gains 1 Harden stack whenever hit by an attack or ability. Each stack gr
 msgid "每次被攻击或技能命中时叠加 1 层硬化，每层提供 {C:EquipTickSystem.FORTRESS_HARDEN_INC} 护甲和魔抗。达到 {C:EquipTickSystem.FORTRESS_CAP} 层后，每 {C:EquipTickSystem.FORTRESS_IV} 秒对全体敌人汲取生命。"
 msgstr "Gains 1 Harden stack whenever hit by an attack or ability, each granting {C:EquipTickSystem.FORTRESS_HARDEN_INC} Armor and Magic Resist. At {C:EquipTickSystem.FORTRESS_CAP} stacks, drains health from all enemies every {C:EquipTickSystem.FORTRESS_IV} seconds."
 
-msgid "每反伤 300/270/230 点获得护盾，并使下次攻击施加 30/50/90 层流血。反伤命中时，对目标施加 {C:ThornCut.AMP_CUT%}% 治疗削减和护盾削减，持续 {C:ThornCut.CUT_SEC} 秒。"
-msgstr "For every 300/270/230 damage reflected, gains a shield and the next attack applies 30/50/90 Bleed. Reflected hits apply {C:ThornCut.AMP_CUT%}% Grievous Wounds and shield reduction for {C:ThornCut.CUT_SEC} seconds."
+msgid "每反伤 250/200/150 点获得护盾，并使下次攻击施加 30/50/90 层流血。反伤命中时，对目标施加 {C:ThornCut.AMP_CUT%}% 治疗削减和护盾削减，持续 {C:ThornCut.CUT_SEC} 秒。"
+msgstr "For every 250/200/150 damage reflected, gains a shield and the next attack applies 30/50/90 Bleed. Reflected hits apply {C:ThornCut.AMP_CUT%}% Grievous Wounds and shield reduction for {C:ThornCut.CUT_SEC} seconds."
 
 msgid "受到的非真实伤害每段减少 3/6/10 点。每 {C:EquipTickSystem.IRONWALL_IV} 秒生成一份护盾，由全队分摊。"
 msgstr "Reduces each instance of non-true damage taken by 3/6/10. Every {C:EquipTickSystem.IRONWALL_IV} seconds, creates a shield split across the team."
@@ -5153,8 +5153,8 @@ msgstr "Gains 1 Harden stack whenever hit by an attack or ability. Each stack gr
 msgid "每次被攻击或技能命中时获得 1 层硬化，每层提供 {C:EquipTickSystem.FORTRESS_HARDEN_INC} 护甲和魔抗，最多叠加 {C:EquipTickSystem.FORTRESS_CAP} 层。\n硬化层数达到上限时立即汲取一次，此后每 {C:EquipTickSystem.FORTRESS_IV} 秒对全体敌人汲取生命，每名敌人受到相当于 80/100/250% 护甲与魔抗之和的魔法伤害。每汲取 1 名敌人，回复 50/100/250 生命值，外加相当于携带者已损失生命值 {C:EquipTickSystem.FORTRESS_HEAL_LOST%}% 的生命值。"
 msgstr "Gains 1 Harden stack whenever hit by an attack or ability, each granting {C:EquipTickSystem.FORTRESS_HARDEN_INC} Armor and Magic Resist (max {C:EquipTickSystem.FORTRESS_CAP} stacks).\nAt max stacks, drains immediately, then drains health from all enemies every {C:EquipTickSystem.FORTRESS_IV} seconds. Each enemy takes magic damage equal to 80/100/250% of the holder's combined Armor and Magic Resist. For each enemy drained, heals 50/100/250 plus {C:EquipTickSystem.FORTRESS_HEAL_LOST%}% of own missing health."
 
-msgid "每累计反伤 300/270/230 伤害，便获得 50/70/200 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并使下次攻击命中时对目标施加 30/50/90 层流血。\n反伤命中时，对目标施加 {C:ThornCut.AMP_CUT%}% 治疗削减和护盾削减，持续 {C:ThornCut.CUT_SEC} 秒。"
-msgstr "For every 300/270/230 damage reflected, gains a 50/70/200 shield for {C:BattleDamage.COMMON_SHIELD_SEC} seconds, and the next attack hit applies 30/50/90 Bleed.\nReflected hits apply {C:ThornCut.AMP_CUT%}% Grievous Wounds and shield reduction for {C:ThornCut.CUT_SEC} seconds."
+msgid "每累计反伤 250/200/150 伤害，便获得 50/70/200 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并使下次攻击命中时对目标施加 30/50/90 层流血。\n反伤命中时，对目标施加 {C:ThornCut.AMP_CUT%}% 治疗削减和护盾削减，持续 {C:ThornCut.CUT_SEC} 秒。"
+msgstr "For every 250/200/150 damage reflected, gains a 50/70/200 shield for {C:BattleDamage.COMMON_SHIELD_SEC} seconds, and the next attack hit applies 30/50/90 Bleed.\nReflected hits apply {C:ThornCut.AMP_CUT%}% Grievous Wounds and shield reduction for {C:ThornCut.CUT_SEC} seconds."
 
 msgid "每段受到的非真实伤害减少 3/6/10 点。\n每 {C:EquipTickSystem.IRONWALL_IV} 秒生成总量为（100/250/400 + {C:EquipTickSystem.IRONWALL_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，由包括携带者在内的全队平均分摊。"
 msgstr "Reduces each instance of non-true damage taken by 3/6/10.\nEvery {C:EquipTickSystem.IRONWALL_IV} seconds, creates a shield totaling 100/250/400 + {C:EquipTickSystem.IRONWALL_MAXHP_PCT%}% of max health for {C:BattleDamage.COMMON_SHIELD_SEC} seconds, split evenly across the whole team including the holder."
@@ -6278,8 +6278,8 @@ msgstr "+60/110/200 Health · +8/11/15% Thorns"
 msgid "+生命80/160/600·护甲&魔抗14/25/50"
 msgstr "+80/160/600 Health · +14/25/50 Armor & MR"
 
-msgid "+生命180/350/1000·反伤12/25/40%"
-msgstr "+180/350/1000 Health · +12/25/40% Thorns"
+msgid "+生命300/550/1300·反伤20/30/50%"
+msgstr "+300/550/1300 Health · +20/30/50% Thorns"
 
 msgid "+护甲6/13/21·魔抗6/13/21"
 msgstr "+6/13/21 Armor · +6/13/21 MR"
