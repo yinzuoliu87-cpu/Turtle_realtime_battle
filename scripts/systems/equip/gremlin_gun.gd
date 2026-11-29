@@ -25,6 +25,13 @@ const ASPD_PCT_PER_GUN := 0.01          # +1%(不是 +1 次/秒)
 ## 携带者每次普攻的自伤 = 自己最大生命 × 这个比例, 真实伤害
 const SELF_TRUE_PCT := 0.01
 
+## 持枪单位面板里那一格「枪」的说明卡(用户 11-29「对面拿到装备的时候，对面的显示面板里面点这个装备会去显示」)。
+##   它不是背包装备(不在 phase2-equipment.json), 卡片用这份虚拟定义; 文案进 copy_lol_style_lint 扫描名单。
+const CARD_DESC := "敌方 FPGA板扔来的枪，每多一把效果叠加一次。持枪者获得 {C:GremlinGun.ATK_PER_GUN} 攻击力、{C:GremlinGun.HP_PER_GUN} 最大生命值和 {C:GremlinGun.ASPD_PCT_PER_GUN%}% 攻击速度，但每次攻击对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害，可致死。这份伤害由扔枪的敌人造成。"
+
+static func card_def() -> Dictionary:
+	return {"id": "gremlin_gun", "name": "古灵精怪枪", "img": "vfx/gremlin-gun.png", "cost": 1, "effectDesc1": CARD_DESC}
+
 var battle = null
 
 
@@ -85,7 +92,9 @@ func on_hit(src: Dictionary, basic: bool) -> void:
 	##   `is_self=true` 让它记在"自伤"账上而不是算成谁打的。
 	##   ⚠ 我第一版把 `true` 传在第 4 位 —— 那一位是 `src`, 不是 bool。签名是
 	##   `_apply_damage(u, dmg, col, src, bucket, is_self, ...)`。
-	## ★11-29 逐件审: 自损记回发枪的那一件 FPGA 板(装备统计「本局」)。扣多少血不变 ——
+	## ★11-29 逐件审(用户「这些都是属于 FPGA 板造成的真实伤害呀，以及这个携带者造成真实伤害」):
+	##   来源 = 发枪的那只单位 ⇒ 算它「造成伤害」(战报)、记进那件 FPGA 板的统计、枪伤打死算它的击杀。
+	##   is_self 仍为 true ⇒ 不吃减伤 / 增伤乘区, 扣多少血不变 ——
 	##   只有一个发枪来源(常见)时整笔挂它的账; 多件 FPGA 给同一个敌人各塞了枪时, 按把数逐把扣、逐把记。
 	var by: Array = src.get("_gremlin_by", [])
 	var one: bool = by.size() <= 1
@@ -97,16 +106,25 @@ func on_hit(src: Dictionary, basic: bool) -> void:
 				break
 	if one:
 		var tl: Array = battle._equip_sys.tally.push(by[0][0], str(by[0][1])) if not by.is_empty() else battle._equip_sys.tally.capture()
-		battle._damage._apply_damage(src, maxi(1, int(round(d))), Color("#a06cd5"), null, "tru", true)
+		battle._damage._apply_damage(src, maxi(1, int(round(d))), Color("#a06cd5"), by[0][0] if not by.is_empty() else null, "tru", true)
 		battle._equip_sys.tally.pop(tl)
+		_note_lost(src, float(maxi(1, int(round(d)))))
 		return
 	var per: float = d / float(maxi(1, int(src.get("gremlin_guns", by.size()))))
 	for e in by:
 		if not src.get("alive", false):
 			break
 		var tl2: Array = battle._equip_sys.tally.push(e[0], str(e[1]))
-		battle._damage._apply_damage(src, maxi(1, int(round(per))), Color("#a06cd5"), null, "tru", true)
+		battle._damage._apply_damage(src, maxi(1, int(round(per))), Color("#a06cd5"), e[0], "tru", true)
 		battle._equip_sys.tally.pop(tl2)
+		_note_lost(src, float(maxi(1, int(round(per)))))
+
+
+## 持枪面板「本局」: 因枪累计受到的真实伤害(与记进 FPGA 板「造成伤害」的同一个数; eq_state 随直播下发 ⇒ 观战 / 回放一致)
+func _note_lost(src: Dictionary, amt: float) -> void:
+	var st: Dictionary = (src.get("eq_state", {}) as Dictionary).get("gremlin_gun", {})
+	st["lost"] = float(st.get("lost", 0.0)) + amt
+	src["eq_state"]["gremlin_gun"] = st
 
 ## FPGA板【登场】的每帧入口: 首帧把枪塞给对方 1/2/3 个敌人(照 058/032 的 pending 模式)。
 ## ★由 `EquipSystem._tick_eq_intervals` 每单位每帧调。2026-09-15 从那边搬过来 ——

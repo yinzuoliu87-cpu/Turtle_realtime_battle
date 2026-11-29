@@ -196,16 +196,19 @@ func _ready() -> void:
 	## ★11-29 逐件审: 持枪敌人每次攻击的自损真伤要记回发枪的那件 FPGA 板(原来走无来源伤害路, 装备统计一点没有)
 	var tru0: float = float((c2.get("_st_eq", {}) as Dictionary).get("p2eq_040", {}).get("tru", 0.0))
 	var hp0: float = float(only1["hp"])
+	var dealt0: int = int(c2.get("_st_dealt", 0))
 	_s._equip_sys._gremlin.on_hit(only1, true)
 	var tru1: float = float((c2.get("_st_eq", {}) as Dictionary).get("p2eq_040", {}).get("tru", 0.0))
 	_ok("★★持枪敌人的自损真伤记进发枪那件 FPGA 板的统计(扣 %.0f, 记 %.0f)" % [hp0 - float(only1["hp"]), tru1 - tru0],
 		hp0 - float(only1["hp"]) > 0.0 and absf((tru1 - tru0) - (hp0 - float(only1["hp"]))) < 1.01, "by=%d" % (only1.get("_gremlin_by", []) as Array).size())
+	_ok("★★这笔自损也算发枪那只「造成伤害」(战报 _st_dealt +%d)" % (int(c2.get("_st_dealt", 0)) - dealt0),
+		int(c2.get("_st_dealt", 0)) - dealt0 == int(round(hp0 - float(only1["hp"]))))
 
 	# ── ⑧ FPGA 原有效果一条没丢(新增不是替换) ──
 	var e40: Dictionary = DataRegistry.phase2_equipment_by_id.get("p2eq_040", {})
 	var d40: String = str(e40.get("effectDesc1", ""))
 	_ok("★FPGA 原有的 2-bit 四态一条没丢(新增不是替换)",
-		d40.find("00=") >= 0 and d40.find("01=") >= 0 and d40.find("10=") >= 0 and d40.find("11=") >= 0,
+		d40.find("00：") >= 0 and d40.find("01：") >= 0 and d40.find("10：") >= 0 and d40.find("11：") >= 0,   # 11-29 一个状态一行「00：」
 		"len=%d" % d40.length())
 
 	# ── ⑨ ★★「**扔**」这个动作真的演出来了 ──

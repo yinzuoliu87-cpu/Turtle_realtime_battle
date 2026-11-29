@@ -473,7 +473,7 @@
     "baseStats1": "+生命100/200/500",
     "shopAvailable": 1,
     "emoji": "🔧",
-    "effectDesc1": "每 {C:EquipSystem.FPGA_IV} 秒随机抽取 {C:EquipSystem.FPGA_PICKS} 个可重复的 2-bit 状态：00=回复携带者最大生命值 {C:EquipSystem.FPGA_00_HEAL_PCT%}%，累计提升 {C:EquipSystem.FPGA_00_RESIST} 双抗。\n01=累计提升 {C:EquipSystem.FPGA_01_ATK} 攻击力与 {C:EquipSystem.FPGA_01_LIFESTEAL%}% 生命偷取。\n10={C:EquipSystem.FPGA_BUFF_SEC} 秒内增伤 {C:EquipSystem.FPGA_10_AMP%}%。11={C:EquipSystem.FPGA_BUFF_SEC} 秒内减伤 {C:EquipSystem.FPGA_11_DR%}%（真实伤害除外）。\n00、01 的加成持续到本战场结束。\n登场时给随机 1/2/3 名敌人各一把【古灵精怪枪】：持枪者获得 {C:GremlinGun.ATK_PER_GUN} 攻击力、{C:GremlinGun.HP_PER_GUN} 最大生命值和 {C:GremlinGun.ASPD_PCT_PER_GUN%}% 攻击速度，但每次攻击对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害，可致死。",
+    "effectDesc1": "每 {C:EquipSystem.FPGA_IV} 秒随机抽取 {C:EquipSystem.FPGA_PICKS} 个可重复的 2-bit 状态：\n00：回复携带者最大生命值 {C:EquipSystem.FPGA_00_HEAL_PCT%}%，累计提升 {C:EquipSystem.FPGA_00_RESIST} 护甲与魔抗。\n01：累计提升 {C:EquipSystem.FPGA_01_ATK} 攻击力与 {C:EquipSystem.FPGA_01_LIFESTEAL%}% 生命偷取。\n10：{C:EquipSystem.FPGA_BUFF_SEC} 秒内增伤 {C:EquipSystem.FPGA_10_AMP%}%。\n11：{C:EquipSystem.FPGA_BUFF_SEC} 秒内减伤 {C:EquipSystem.FPGA_11_DR%}%，真实伤害除外。\n00、01 的加成持续到本战场结束。\n登场时给随机 1/2/3 名敌人各一把【古灵精怪枪】：持枪者获得 {C:GremlinGun.ATK_PER_GUN} 攻击力、{C:GremlinGun.HP_PER_GUN} 最大生命值和 {C:GremlinGun.ASPD_PCT_PER_GUN%}% 攻击速度，但每次攻击对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害，可致死。",
     "effectDesc3": "",
     "img": "equip/dungeon-fpga.png",
     "effectBrief": "登场时给予 1/2/3 名敌人各一把古灵精怪枪。之后每 {C:EquipSystem.FPGA_IV} 秒随机抽取 1/2/4 个状态。"

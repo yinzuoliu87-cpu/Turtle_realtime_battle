@@ -196,6 +196,15 @@ func _finish() -> void:
 	_b._info_sys._open_equip_card(u, _eid, star, _b._info_panel, _eid)
 	await _shot("panel")
 	print("[REVIEW] 本局统计: ", _b._info_sys.eq_stats_text_live(u, _eid))
+	## 040 FPGA板: 对面持枪单位的面板 + 点开「枪」那一格的小卡(11-29 用户「对面的显示面板里面点这个装备会去显示」)
+	for x in _b._units:
+		if x is Dictionary and x.get("alive", false) and int(x.get("gremlin_guns", 0)) > 0:
+			_b._hud._show_unit_info_panel(x)
+			_b._info_sys._refresh_info_panel()
+			_b._info_sys._open_equip_card(x, "gremlin_gun", 1, _b._info_panel, "gremlin_gun")
+			await _shot("gun_panel")
+			print("[REVIEW] 持枪单位本局: ", _b._info_sys.eq_stats_text_live(x, "gremlin_gun"))
+			break
 	# ② 伤害统计
 	_b._on_dmg_stats_toggle()
 	await _shot("stats")

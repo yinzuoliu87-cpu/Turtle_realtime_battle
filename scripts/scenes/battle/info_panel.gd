@@ -918,7 +918,10 @@ func _info_equip_slots(vb: VBoxContainer, u: Dictionary) -> void:
 	## ★召唤物带不了装备(2026-10-22): 原来照龟的样子画三个空装备格, 点斧头看到的就是三个黑框。
 	if u.get("is_summon", false):
 		return
-	var equips: Array = u.get("equips", [])
+	var equips: Array = (u.get("equips", []) as Array).duplicate()
+	## ★古灵精怪枪(敌方 FPGA板 扔来的)不在 equips 里: 补一格虚拟的, 点开看枪的说明(用户 11-29)
+	if int(u.get("gremlin_guns", 0)) > 0:
+		equips.append({"id": "gremlin_gun", "star": 1})
 	var cap: int = maxi(3, equips.size())
 	## 一排放不下 cap 格就同一行缩格(见 EQ_GAP_TIGHT): 总宽始终 = 3 格 + 2 个格距 = 面板内容宽。
 	var eq_gap: float = SLOT_GAP if cap <= 3 else EQ_GAP_TIGHT
@@ -970,7 +973,7 @@ func _info_equip_slots(vb: VBoxContainer, u: Dictionary) -> void:
 		var ck := EquipCk.ck_of(u, it)
 		if ck == "":
 			ck = eid
-		var edef: Dictionary = DataRegistry.phase2_equipment_by_id.get(eid, {})
+		var edef: Dictionary = GremlinGun.card_def() if eid == "gremlin_gun" else DataRegistry.phase2_equipment_by_id.get(eid, {})
 		var inner = Control.new()
 		inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		slot.add_child(inner)
@@ -1185,6 +1188,8 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 			var gs: int = int(st.get("stk", 0))
 			if gs > 0:
 				out.append(Lang.t("%d 层：获得 %d 最大生命值、%d 攻击力") % [gs, gs * int(EqMaskBatch.GOLD_STK_HP), gs * int(EqMaskBatch.GOLD_STK_ATK)])
+		"gun":
+			out.append(Lang.t("持有 %d 把，因枪受到 %d 真实伤害") % [int(st.get("n", 0)), int(round(float(st.get("lost", 0.0))))])
 		"pierce":
 			out.append(Lang.t("无视目标 %d%% 护甲") % int(round(float(st.get("pierce", 0.0)) * 100.0)))
 		"cake":
@@ -2434,7 +2439,7 @@ const _EQ_STAT_ICON := InspectCard.EQ_STAT_ICON
 func _open_equip_card(u: Dictionary, eid: String, star: int, anchor: Control, ck: String = "") -> void:
 	if ck == "":
 		ck = eid
-	var edef: Dictionary = DataRegistry.phase2_equipment_by_id.get(eid, {})
+	var edef: Dictionary = GremlinGun.card_def() if eid == "gremlin_gun" else DataRegistry.phase2_equipment_by_id.get(eid, {})
 	var img := str(edef.get("img", ""))
 	var stats: Array = []
 	for kv in _EquipStatsT.stat_lines(eid, star):
@@ -2457,7 +2462,8 @@ func _open_equip_card(u: Dictionary, eid: String, star: int, anchor: Control, ck
 		"frame_col": battle._equip_cost_color(int(edef.get("cost", 1))),
 		"title_col": battle._equip_cost_color(int(edef.get("cost", 1))),
 		## 11-28 标签与背包 / 商店卡同一种写法「★  1 费  ·  羁绊」(原来只写星)
-		"tag_bb": "[color=#ffd93d]%s[/color]  %s%s" % ["★".repeat(clampi(star, 1, 3)), CostTag.mark(int(edef.get("cost", 1))),
+		## 古灵精怪枪不是背包装备: 没有星级 / 费用 / 羁绊, 标签写「持有 N 把」(11-29)
+		"tag_bb": (Lang.t("持有 %d 把") % int(u.get("gremlin_guns", 0))) if eid == "gremlin_gun" else "[color=#ffd93d]%s[/color]  %s%s" % ["★".repeat(clampi(star, 1, 3)), CostTag.mark(int(edef.get("cost", 1))),
 			("  ·  " + _P2TypesT.types_label(eid)) if _P2TypesT.types_label(eid) != "" else ""], "tag_col": Color("#e8dcc4"),
 		"stats": stats,
 		"body": str(live["body"]),
