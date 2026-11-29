@@ -593,7 +593,7 @@
     "baseStats1": "+攻20/50/120·护穿5/11/18",
     "shopAvailable": 1,
     "emoji": "🐚",
-    "effectDesc1": "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发随机分布的子弹，每发对命中的敌人造成 10/12/14% 攻击力的物理伤害，并使其永久失去 1/2/3 护甲，对单一目标累计最多降低 15/25/40 护甲。",
+    "effectDesc1": "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发随机分布的子弹，每发对命中的敌人造成 10/12/14% 攻击力的物理伤害，并使其失去 1/2/3 护甲，持续到本战场结束，对单一目标累计最多降低 15/25/40 护甲。",
     "effectDesc3": "",
     "img": "equip/ghost-gatling.png",
     "effectBrief": "每 {C:EquipSystem.GATLING_IV} 秒打出 20/30/60 发子弹，命中的目标永久失去 1/2/3 护甲。"
@@ -761,7 +761,7 @@
     "baseStats1": "+生命100/260/600·+充能10/18/30%",
     "shopAvailable": 1,
     "emoji": "🎈",
-    "effectDesc1": "生命值首次降至 {C:EqSpiritBatch.GHOST_HP_LINE%}% 以下时，获得携带者最大生命值 50/80/160% 的【幽灵护盾】，在 {C:EqSpiritBatch.GHOST_DECAY} 秒内逐渐衰减。\n持有该护盾期间获得 {C:EqSpiritBatch.GHOST_DODGE%}% 闪避与 30/60/120 双抗。\n该护盾被击破或自然衰减耗尽时会爆炸，使附近的敌人陷入 {C:EqSpiritBatch.GHOST_CURSE_SEC} 秒【诅咒】。\n每个战场一次。",
+    "effectDesc1": "生命值首次降至 {C:EqSpiritBatch.GHOST_HP_LINE%}% 以下时，获得携带者最大生命值 50/80/160% 的【幽灵护盾】，在 {C:EqSpiritBatch.GHOST_DECAY} 秒内逐渐衰减。\n持有该护盾期间获得 {C:EqSpiritBatch.GHOST_DODGE%}% 闪避、30/60/120 护甲和 30/60/120 魔抗。\n该护盾被击破或自然衰减耗尽时会爆炸，使附近的敌人陷入 {C:EqSpiritBatch.GHOST_CURSE_SEC} 秒【诅咒】。\n每个战场一次。",
     "effectDesc3": "",
     "img": "equip/p2eq_064.png",
     "effectBrief": "生命值首次低于 {C:EqSpiritBatch.GHOST_HP_LINE%}% 时获得 50/80/160% 最大生命值的幽灵护盾，破碎时诅咒敌人。"
@@ -845,7 +845,7 @@
     "baseStats1": "+治疗与护盾14/26/45%·+双抗10/22/40",
     "shopAvailable": 1,
     "emoji": "🥛",
-    "effectDesc1": "每个战场开始时，为包括携带者在内的所有友军提供其最大生命值 10/18/25% 的【奶油护盾】，该护盾持续到被打破为止。\n奶油护盾被打破时，对附近的敌人造成 70/100/150 魔法伤害，随后该友军获得 {C:EqFoodBatch.CREAM_RESIST} 双抗、20/30/40% 攻击速度和 {C:EqFoodBatch.CREAM_RANGE} 射程，持续到本战场结束。\n携带者每累计受到相当于其最大生命值 {C:EqFoodBatch.CREAM_LOSS_STEP%}% 的伤害，再次为全队提供一次奶油护盾，每个战场共 {C:EqFoodBatch.CREAM_TIMES} 次。",
+    "effectDesc1": "每个战场开始时，为包括携带者在内的所有友军提供其最大生命值 10/18/25% 的【奶油护盾】，该护盾持续到被打破为止。\n奶油护盾被打破时，对附近的敌人造成 70/100/150 魔法伤害，随后该友军获得 {C:EqFoodBatch.CREAM_RESIST} 护甲、{C:EqFoodBatch.CREAM_RESIST} 魔抗、20/30/40% 攻击速度和 {C:EqFoodBatch.CREAM_RANGE} 射程，持续到本战场结束。\n携带者每累计受到相当于其最大生命值 {C:EqFoodBatch.CREAM_LOSS_STEP%}% 的伤害，再次为全队提供一次奶油护盾，每个战场共 {C:EqFoodBatch.CREAM_TIMES} 次。",
     "effectDesc3": "",
     "img": "equip/p2eq_071.png",
     "effectBrief": "每个战场开始时为全队提供各自最大生命值 10/18/25% 的奶油护盾，护盾破碎时对周围敌人造成伤害。"
@@ -857,7 +857,7 @@
     "baseStats1": "+生命200/550/1400·+双抗10/24/55",
     "shopAvailable": 1,
     "emoji": "🎂",
-    "effectDesc1": "获得最大生命值 50/80/120% 的永久【终极护盾】。\n护盾存在时，携带者化为蛋糕礼盒：属性不变，射程变为近战，攻击与技能替换为礼盒效果。\n礼盒嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 双抗。攻击造成 {C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力物理伤害。技能召唤蛋糕法阵，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。\n终极护盾破碎时，携带者脱离礼盒。\n携带者阵亡时分裂出两个【蛋糕礼盒】。",
+    "effectDesc1": "获得最大生命值 50/80/120% 的【终极护盾】，持续到被打破为止。\n护盾存在时，携带者化为蛋糕礼盒：属性不变，射程变为近战，攻击与技能替换为礼盒效果。\n礼盒嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 护甲和 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 魔抗。攻击造成 {C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力物理伤害。技能召唤蛋糕法阵，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。\n终极护盾破碎时，携带者脱离礼盒。\n携带者阵亡时分裂出两个【蛋糕礼盒】。",
     "effectDesc3": "",
     "img": "equip/p2eq_072.png",
     "effectBrief": "获得携带者最大生命值 50/80/120% 的终极护盾，护盾存在期间化身蛋糕礼盒并嘲讽敌人。"
@@ -1121,7 +1121,7 @@
     "baseStats1": "+攻25/62/140·+破甲6/13/22·+生命120/300/700·+移速5/9/14",
     "shopAvailable": 1,
     "emoji": "🗿",
-    "effectDesc1": "阵亡时在原地立起一座不可选中的墓碑，持续到本战场结束。\n墓碑为全体友军提供 12/22/35% 增伤与 18/32/50 双抗，并每 {C:EqRelicBatch.STELE_BOLT_IV} 秒向最近的敌人砸下一道石雷，造成 130/260/500 魔法伤害。",
+    "effectDesc1": "阵亡时在原地立起一座不可选中的墓碑，持续到本战场结束。\n墓碑为全体友军提供 12/22/35% 增伤、18/32/50 护甲和 18/32/50 魔抗，并每 {C:EqRelicBatch.STELE_BOLT_IV} 秒向最近的敌人砸下一道石雷，造成 130/260/500 魔法伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_094.png",
     "effectBrief": "阵亡时立起墓碑：全队获得 12/22/35% 增伤，并每 {C:EqRelicBatch.STELE_BOLT_IV} 秒砸下石雷。"
