@@ -143,8 +143,8 @@ func _check_battle_panel_matches(loot: Array, tag: String) -> void:
 				first_lit.gui_input.emit(ev)
 				await _frames(3)
 				var ov: Node = s._info_panel.get_node_or_null("DetailOverlay")
-				_ok("⑫ ★点亮格 ⇒ 打开战利品浮层(key = chest_loot)", ov != null and (ov as CanvasItem).visible
-					and str(ov.get_meta("key", "")) == "chest_loot", str(ov.get_meta("key", "")) if ov else "无浮层")
+				_ok("⑫ ★点亮格 ⇒ 打开这一件的战利品浮层(key = chest_loot:<tid>)", ov != null and (ov as CanvasItem).visible
+					and str(ov.get_meta("key", "")).begins_with("chest_loot:"), str(ov.get_meta("key", "")) if ov else "无浮层")   # 11-29 只开点的那一件: key = chest_loot:<tid>
 	s._units.clear()
 	s.set_process(false)
 	s.queue_free()

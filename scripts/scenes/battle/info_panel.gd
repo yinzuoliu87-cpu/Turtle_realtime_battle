@@ -1091,8 +1091,9 @@ func _info_loot_slots(vb: VBoxContainer, u: Dictionary) -> void:
 		slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		slot.gui_input.connect(func(ev: InputEvent) -> void:
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-				_show_detail(battle._info_panel, "chest_loot", Lang.t("战利品 %d/%d") % [ids.size(), n],
-					battle._chest_sys.loot_detail_text(owned), {}, u))
+				## 11-29: 只开点的那一件(原来点任一格都把 5 件全列出来), 按对局规矩写结果
+				_show_detail(battle._info_panel, "chest_loot:" + tid, str(ChestLoot.NAME.get(tid, tid)),
+					battle._chest_sys.loot_detail_text(owned, u, tid), {}, u))
 
 
 ## 装备本局统计文字(数据源 `u["_st_eq"][eid]`, 由 EquipTally 记账)。口径与结算页同一套词:

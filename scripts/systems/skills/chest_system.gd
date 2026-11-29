@@ -353,21 +353,34 @@ func _chest_greed_apply(u: Dictionary, n: int) -> void:        # 贪婪(技三�
 	u["hp"] = float(u["hp"]) + hb
 	battle._recalc_stats(u)
 
-## 战利品浮层的正文(BBCode): 每件「图标 + 名字」一行, 下面一行效果 —— 面板的「战利品」入口条点开后显示。
+## 战利品浮层的正文(BBCode): 每件「图标 + 名字」一行, 下面一行效果 —— 面板的「战利品」格点开后显示。
 ##   用户 2026-10-22「然后在哪里有显示获得的装备？图标？」: 原来只有名字和效果两行纯文本, 看不到图标。
 ##   名字 / 说明 / 图标都取 ChestLoot(与背包宝箱龟卡的「藏宝图」同一份); 说明走装备说明同一条上色管线。
+## 11-29(用户「对局内能不能点开…把这些全部处理好」): `only` = 只写点的那一件(第一行换成品级标签, 名字在浮层标题上);
+##   `u` = 穿戴者 ⇒ 按对局规矩写结果、公式放下一行(同装备对局小卡 SkillText.live_formula_bb), 不给 ⇒ 照图鉴写公式。
 const LOOT_POPUP_ICON := 28
-func loot_detail_text(owned: Dictionary) -> String:
+func loot_detail_text(owned: Dictionary, u = null, only: String = "") -> String:
 	if owned == null or owned.is_empty():
 		return ""                      # 标题「战利品 0/5」已经说明了(用户 2026-10-22: 不许自编「还没开出」这类话)
 	var out: PackedStringArray = []
 	for tid in owned.keys():
 		var k := str(tid)
+		if only != "" and k != only:
+			continue
+		var g: String = ChestLoot.pool_of(k)
 		var head := "[color=#ffd93d]%s[/color]" % str(ChestLoot.NAME.get(k, k))
+		if only != "":
+			head = "[color=%s]%s[/color]" % [str(CodexDetail.LOOT_COL.get(g, "#ffd93d")), Lang.t("宝箱龟战利品 · %s") % Lang.t(str(ChestLoot.POOL_NAME.get(g, g)))]
 		var ip := ChestLoot.icon_path(k)
 		if ResourceLoader.exists(ip):
 			head = "[img=%dx%d]%s[/img] %s" % [LOOT_POPUP_ICON, LOOT_POPUP_ICON, ip, head]
-		out.append(head + "\n" + ChestLoot.desc_bb(k, 13))
+		var body := ChestLoot.desc_bb(k, 13)
+		if u is Dictionary:
+			var live: Dictionary = SkillText.live_formula_bb(ChestLoot.desc_plain(k), SkillText.build_vars(u, {}), 13, true)
+			body = str(live["body"])
+			for r in (live["rows"] as Array):
+				body += "\n" + str(r[0])
+		out.append(head + "\n" + body)
 	return "\n\n".join(out)
 
 # 技能条目 [{name, desc}]: 取该龟已选的主动技 (走 _chosen_skill_types) + 普攻名 (skillPool[0]).

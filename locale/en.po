@@ -7418,7 +7418,7 @@ msgstr "Gain {C:ChestSystem.DAGGER_ATK%}% attack damage."
 msgid "获得 {C:ChestSystem.WOOD_RES%}% 护甲与魔抗。"
 msgstr "Gain {C:ChestSystem.WOOD_RES%}% Armor and Magic Resist."
 
-msgid "每秒回复自身 {C:ChestSystem.RUM_HEAL_PCT%}% 最大生命值。"
+msgid "每秒回复 {C:ChestSystem.RUM_HEAL_PCT%}% 最大生命值。"
 msgstr "Heal {C:ChestSystem.RUM_HEAL_PCT%}% of max health per second."
 
 msgid "获得 {C:ChestSystem.DICE_CRIT%}% 暴击率。"
@@ -7442,7 +7442,7 @@ msgstr "Attack and ability hits apply ({C:ChestSystem.FLINT_BURN_COEF%}% Attack)
 msgid "获得 {C:ChestSystem.GEM_HP} 最大生命值、{C:ChestSystem.GEM_RES%}% 护甲与魔抗。"
 msgstr "Gain {C:ChestSystem.GEM_HP} Max Health and {C:ChestSystem.GEM_RES%}% Armor and Magic Resist."
 
-msgid "攻击和技能命中时，施加（{C:ChestSystem.POISON_STACK_COEF%}% 攻击力）层中毒，并施加 {C:ChestSystem.POISON_CUT%}% 治疗削减，持续 {C:ChestSystem.POISON_SEC} 秒。"
+msgid "攻击和技能命中时，施加（{C:ChestSystem.POISON_STACK_COEF%}% 攻击力）层中毒与持续 {C:ChestSystem.POISON_SEC} 秒的 {C:ChestSystem.POISON_CUT%}% 治疗削减。"
 msgstr "Attack and ability hits apply ({C:ChestSystem.POISON_STACK_COEF%}% Attack) Poison stacks and {C:ChestSystem.POISON_CUT%}% Grievous Wounds for {C:ChestSystem.POISON_SEC} seconds."
 
 msgid "首次死亡时以自身 {C:AngelSystem.REVIVE_HP_PCT%}% 最大生命值复活一次。"

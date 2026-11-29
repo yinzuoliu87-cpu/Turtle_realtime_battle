@@ -220,7 +220,7 @@ func _ready() -> void:
 	## SHOT_CARD=sk0|sk1|eq0|eq1|st3 …: 2026-10-06 新的左侧小卡 —— 走真点击(向槽发 gui_input), 不直接调建卡函数。
 	if OS.has_environment("SHOT_CARD"):
 		var want := OS.get_environment("SHOT_CARD")
-		var row_name: String = str({"sk": "AbilityRow", "eq": "EquipRow", "st": "StatGrid"}.get(want.substr(0, 2), ""))
+		var row_name: String = str({"sk": "AbilityRow", "eq": "EquipRow", "st": "StatGrid", "lo": "LootRow"}.get(want.substr(0, 2), ""))   # lo = 宝箱龟战利品格(11-29)
 		var row: Node = s._info_panel.find_child(row_name, true, false)
 		var idx := int(want.substr(2))
 		var tgt: Control = null

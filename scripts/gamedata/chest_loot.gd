@@ -40,7 +40,7 @@ const NAME := {
 const DESC := {
 	"dagger": "获得 {C:ChestSystem.DAGGER_ATK%}% 攻击力。",
 	"wood_shield": "获得 {C:ChestSystem.WOOD_RES%}% 护甲与魔抗。",
-	"rum": "每秒回复自身 {C:ChestSystem.RUM_HEAL_PCT%}% 最大生命值。",
+	"rum": "每秒回复 {C:ChestSystem.RUM_HEAL_PCT%}% 最大生命值。",
 	"blood_dice": "获得 {C:ChestSystem.DICE_CRIT%}% 暴击率。",
 	"chain": "【宝箱砸击】的范围提高 {C:ChestSystem.CHAIN_AOE_UP%}%。",
 	"stone": "【宝箱砸击】额外造成（{C:ChestSystem.STONE_RES_COEF%}% 护甲与魔抗之和）物理伤害。",
@@ -48,7 +48,7 @@ const DESC := {
 	"bloodblade": "获得 {C:ChestSystem.BLADE_LS%}% 生命偷取。",
 	"flint": "攻击和技能命中时，施加（{C:ChestSystem.FLINT_BURN_COEF%}% 攻击力）层灼烧。",
 	"gem_armor": "获得 {C:ChestSystem.GEM_HP} 最大生命值、{C:ChestSystem.GEM_RES%}% 护甲与魔抗。",
-	"poison": "攻击和技能命中时，施加（{C:ChestSystem.POISON_STACK_COEF%}% 攻击力）层中毒，并施加 {C:ChestSystem.POISON_CUT%}% 治疗削减，持续 {C:ChestSystem.POISON_SEC} 秒。",
+	"poison": "攻击和技能命中时，施加（{C:ChestSystem.POISON_STACK_COEF%}% 攻击力）层中毒与持续 {C:ChestSystem.POISON_SEC} 秒的 {C:ChestSystem.POISON_CUT%}% 治疗削减。",
 	"phoenix_statue": "首次死亡时以自身 {C:AngelSystem.REVIVE_HP_PCT%}% 最大生命值复活一次。",
 	"crown": "获得 {C:ChestSystem.CROWN_ATK%}% 攻击力、{C:ChestSystem.CROWN_CRIT%}% 暴击率、{C:ChestSystem.CROWN_CRIT_DMG%}% 暴击伤害与 {C:ChestSystem.CROWN_LS%}% 生命偷取。",
 	"thunder": "攻击和技能命中时为目标叠加 1 层金色闪电。在 {C:ChestSystem.THUNDER_STACKS} 层时，金色闪电会引爆，造成（{C:ChestSystem.THUNDER_ATK_COEF%}% 攻击力）真实伤害。",
