@@ -1165,6 +1165,19 @@ const STAT_EQUIP_COL := Color("#7fe39a")   # 装备加的那部分(与「选了�
 ## 点龟卡 = 这只的六项基础属性(用户 2026-10-22「点击龟得有龟的属性显示吧，基本的就好，生命值，攻击力，护甲魔抗，暴击和暴击伤害」;
 ##   「因为是被装备施加了属性的」⇒ 大字 = 本体 + 身上装备, 后面绿字 = 其中装备加的)。取数走 UnitStatPreview, 与战斗同一套。
 ## ★这张卡顶替了原来右栏那条「卸下装备」操作条: 卸装备 = 点卡上那一件(说明小卡里的「卸下」), 或拖回背包。
+## 宝箱龟战利品的属性行「[图标] +25% 攻击力」(同装备属性行; 11-29)。图标表用 InspectCard.EQ_STAT_ICON(本场景已在用, 不新增依赖)。
+func _loot_stats_bb(kvs: Array) -> String:
+	var ps: PackedStringArray = []
+	for kv in kvs:
+		var ik := str(InspectCard.EQ_STAT_ICON.get(str(kv[0]), ""))
+		var ip := "res://assets/sprites/stats/%s-icon.png" % ik
+		var seg := ""
+		if ik != "" and ResourceLoader.exists(ip):
+			seg = "[img width=%d color=#%s]%s[/img] " % [MIN_FONT_PX + 2, SkillText.stat_icon_color_of(ip).to_html(false), ip]
+		ps.append(seg + "%s %s" % [str(kv[1]), Lang.t(str(kv[0]))])
+	return "    ".join(ps)
+
+
 func _open_unit_card() -> void:
 	if _sel_bench >= 0 or not _sel_worn.is_empty() or _sel_jar:
 		return
@@ -1441,7 +1454,7 @@ func _treasure_map_section(vb: VBoxContainer) -> void:
 		var _kv: Array = ChestLoot.stat_lines(tid)
 		var _parts: PackedStringArray = []
 		if not _kv.is_empty():
-			_parts.append(CodexDetail.stat_kvs_bb(_kv, MIN_FONT_PX))
+			_parts.append(_loot_stats_bb(_kv))
 		if ChestLoot.desc_plain(tid).strip_edges() != "":
 			_parts.append(ChestLoot.desc_bb(tid, MIN_FONT_PX))
 		dl.text = "\n".join(_parts)

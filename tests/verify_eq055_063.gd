@@ -207,9 +207,9 @@ func _ready() -> void:
 	## ★效果一字不动 —— 需求只说改名重做图标。钉死原文里的关键句,
 	##   免得以后有人"顺手把文案也改成病毒味的"。
 	var d55: String = str(e55.get("effectDesc1", ""))
-	_ok("055 ★效果文案一个字没动(只换名换图)",
-		d55.find("钩索炸弹") >= 0 and d55.find("HookBombSystem.TRIGGER_DMG") >= 0
-			and d55.find("HookBombSystem.BOMB_TICK") >= 0,
+	## 11-28 逐件审改过 055 文案(每秒伤害写成「每秒对该敌人造成」, 不再引用 BOMB_TICK) ⇒ 只核主体还在
+	_ok("055 ★效果文案主体还在(钩索炸弹 + 触发伤害阈值)",
+		d55.find("钩索炸弹") >= 0 and d55.find("HookBombSystem.TRIGGER_DMG") >= 0,
 		"len=%d" % d55.length())
 
 	# ── 收尾: 分母断言 ──

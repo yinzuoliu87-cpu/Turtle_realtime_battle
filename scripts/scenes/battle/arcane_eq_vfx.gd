@@ -767,47 +767,6 @@ func talisman_transfer(from2d: Vector2, to2d: Vector2) -> Node3D:
 #  §090 镇海杵
 # ══════════════════════════════════════════════════════════════════
 
-## 起跳 → 滞空 → 砸落的**节奏读数**(存活 = 起跳到砸落的时长)。
-##
-## ★2026-08-07 重做。原来是一根**从头到尾不动**的白光柱: 起跳、滞空、下落三段在画面上
-##   完全一样, 玩家只看到"地上多了一根白条", 节奏一点都读不出来(用户原话
-##   「跳起来那一段读不出」)。现在三样各管一件事, **全部跟着携带者的真实滞空高度走**:
-##     · **水柱**: 高度 ≡ `u["height"]`(主循环 airborne 积分出来的那个数, 不是另跑一条曲线)
-##       ⇒ 柱子长 = 它跳了多高, 上升/悬停/下落一眼分得出
-##     · **地面影子**: 按 `leap_shadow_scale` 收缩 —— "东西在多高"的经典读数
-##     · **落点预告环**: 半径从 1.18× 收到 1.0×(`telegraph_radius`), **收满即砸落**
-##       ⇒ 提前告诉玩家"这一下要砸多大、什么时候砸"; 用的是 088 那张**硬边**网格,
-##         因为它要表达的确实是一条边界。
-## 雷电预警圈的**一批**电弧(圆周分 WARN_ARCS 段, 每段一道分形电弧 + 白热芯 + 偶尔一根内指分叉)。
-## ★半径就是**真实砸落半径**, 不缩不涨 —— 用户:「预警环我不想要缩的, 要实际范围的」。
-##   旧版收拢到 `LEAP_WINDUP_PX = 110` 码, 而真正挨砸的当时是 1000 码, **差九倍**。
-##   (今天 `SLAM_R_PX = PESTLE_RADIUS = 500` ⇒ 仍差约 4.5 倍, 结论不变。)
-func _warn_batch(root: Node3D, center: Vector2, radius_px: float, col: Color) -> void:
-	var rng: RandomNumberGenerator = battle._juice_rng
-	var sheet: Texture2D = _arc_sheet()
-	for i in range(WARN_ARCS):
-		var a0: float = TAU * float(i) / float(WARN_ARCS)
-		var a1: float = TAU * float(i + 1) / float(WARN_ARCS)
-		## ★★把电弧摆在【真实生效边界】= 伤害圆 ∩ 战场, 而不是数学上的圆周。
-		##   为什么: 当时是 1000 码半径 ⇒ 直径 2000 码, 而战场只有 1596×728 码 —— **圈比战场还大**。
-		##   ★2026-08-09 半径已改 500(直径 1000): 横向进得了 1596, **纵向仍超出 728**
-		##     ⇒ 圆照样会被上下切平, 这段裁边逻辑仍然必要。
-		##   画在数学圆周上, 电弧全部落在场外: 能看清龟的取景里圈在画面外, 能看到圈的取景里
-		##   龟只剩几个像素(2026-08-09 实拍确认)。而"画一个玩家永远看不全的圈"本身就是假消息,
-		##   与旧版"元数据写 1000、实际画 110"是同一种谎, 只是方向相反。
-		##   ⇒ 沿射线取"圆周点"与"战场边界点"里**更近的那个**: 范围没被缩小,
-		##     只是把边界画在它真正起作用的地方。
-		var p0: Vector2 = _warn_edge(center, a0, radius_px)
-		var p1: Vector2 = _warn_edge(center, a1, radius_px)
-		if sheet != null:
-			## ★★精灵表电弧: 每段**各自随机起始帧** —— 整批同相位会读成"一圈在齐步闪",
-			##   那是旧版随机折线换汤不换药。相位错开才像一圈各自噼啪的电。
-			_arc_sprite(root, (p0 + p1) * 0.5, center, col, sheet, rng.randi() % ARC_SHEET_FRAMES)
-		else:
-			_arc_seg(root, p0, p1, col, WARN_W_PX, WARN_CORE_W_PX, rng)   # 素材缺失时的兜底
-	## 圈内雷雾 —— 见 MIST_* 的头注: 这里**不再**画线段, 由 `_mist_particles` 出真粒子。
-	## (电弧只沿圆周排一圈; 圈内的"有电感"完全交给粒子。)
-
 
 ## ══ 生成素材(PixelLab · 2026-08-09 · 用户「要像素风格就好, 不要对齐」) ══
 ## ★为什么用精灵表而不是继续拼几何: 电弧的精髓是**逐帧变形**(锯齿重排 + 爆闪出现/消失),
@@ -834,42 +793,20 @@ const CREST_FPS := 20.0
 
 var _tex_arc_sheet: Texture2D = null
 var _tex_arc_tried := false
-func _arc_sheet() -> Texture2D:
-	if not _tex_arc_tried:
-		_tex_arc_tried = true
-		if ResourceLoader.exists(ARC_SHEET_PATH):
-			_tex_arc_sheet = load(ARC_SHEET_PATH)
-	return _tex_arc_sheet
 
 
 var _tex_crest_sheet: Texture2D = null
 var _tex_crest_tried := false
-func _crest_sheet() -> Texture2D:
-	if not _tex_crest_tried:
-		_tex_crest_tried = true
-		if ResourceLoader.exists(CREST_SHEET_PATH):
-			_tex_crest_sheet = load(CREST_SHEET_PATH)
-	return _tex_crest_sheet
 
 
 var _tex_splash_sheet: Texture2D = null
 var _tex_splash_tried := false
-func _splash_sheet() -> Texture2D:
-	if not _tex_splash_tried:
-		_tex_splash_tried = true
-		if ResourceLoader.exists(SPLASH_SHEET_PATH):
-			_tex_splash_sheet = load(SPLASH_SHEET_PATH)
-	return _tex_splash_sheet
 
 
 ## 单颗雾的贴图。★没有它, `QuadMesh` 就是一个**实心方片** —— 2026-08-09 实拍
 ##   满屏蓝方块就是这么来的(我照抄 `_impact_particles` 时漏了"它那颗只有 0.16 米所以看不出是方的")。
 ## 做法: 16×16 径向衰减 + **量化成 5 档**(像素风要的是台阶不是高斯糊) + NEAREST。
 var _tex_mist: ImageTexture = null
-func _mist_tex() -> ImageTexture:
-	if _tex_mist == null:
-		_tex_mist = gen_mist_tex()
-	return _tex_mist
 
 
 ## 雾粒贴图的画图本体(纯函数; 录流出处键 gen_mist_tex, 手机按它现生成)。
@@ -886,162 +823,6 @@ static func gen_mist_tex() -> ImageTexture:
 			a = floor(a * 5.0) / 5.0
 			img.set_pixel(x, y, Color(1.0, 1.0, 1.0, a))
 	return VfxTex.tag(ImageTexture.create_from_image(img), "gen_mist_tex", [], SRC)
-
-
-## 预警范围内的**雷雾粒子**。整个圆盘都在冒, 不是一圈边。
-## ★半径直接吃传进来的 `radius_px` —— 与伤害半径同一个数, 不另设参数(旧版差九倍就是这么来的)。
-func _mist_particles(center: Vector2, radius_px: float, col: Color) -> GPUParticles3D:
-	var ps := GPUParticles3D.new()
-	ps.amount = MIST_PARTICLES
-	ps.lifetime = MIST_LIFE
-	ps.one_shot = false
-	ps.explosiveness = 0.0
-	ps.randomness = 1.0
-	ps.local_coords = false
-	ps.fixed_fps = 30
-	var pm := ParticleProcessMaterial.new()
-	## 发射体 = **实心圆盘**(RING 内径 0) ⇒ 雾铺满整个预警范围, 不是只在边上
-	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_RING
-	pm.emission_ring_axis = Vector3(0, 1, 0)
-	pm.emission_ring_radius = radius_px * float(battle.WS)
-	pm.emission_ring_inner_radius = 0.0
-	pm.emission_ring_height = 0.25
-	pm.direction = Vector3(0, 1, 0)
-	pm.spread = 22.0
-	pm.initial_velocity_min = MIST_RISE * 0.4
-	pm.initial_velocity_max = MIST_RISE
-	pm.gravity = Vector3(0, -0.35, 0)          # 轻微回落 ⇒ 翻涌而不是升天
-	pm.turbulence_enabled = true
-	pm.turbulence_noise_strength = MIST_TURB
-	pm.turbulence_noise_scale = 2.2
-	pm.angle_min = -180.0
-	pm.angle_max = 180.0
-	pm.angular_velocity_min = -40.0
-	pm.angular_velocity_max = 40.0
-	pm.scale_min = 0.55
-	pm.scale_max = 1.35
-	## 尺寸曲线: 生出来小 → 涨到满 → 收掉(避免"凭空出现又凭空消失")
-	var cv := Curve.new()
-	cv.add_point(Vector2(0.0, 0.15))
-	cv.add_point(Vector2(0.35, 1.0))
-	cv.add_point(Vector2(1.0, 0.0))
-	var ct := CurveTexture.new()
-	ct.curve = cv
-	pm.scale_curve = ct
-	## 颜色渐变: 暗 → 亮 → 透(按阵营色)
-	var gr := Gradient.new()
-	gr.set_color(0, Color(col.r * 0.35, col.g * 0.35, col.b * 0.35, 0.0))
-	gr.set_color(1, Color(col.r, col.g, col.b, 0.0))
-	gr.add_point(0.25, Color(col.r, col.g, col.b, 0.20))
-	gr.add_point(0.70, Color(col.r, col.g, col.b, 0.13))
-	var gt := GradientTexture1D.new()
-	gt.gradient = gr
-	pm.color_ramp = gt
-	ps.process_material = pm
-	var dm := StandardMaterial3D.new()
-	dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	dm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	dm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	dm.vertex_color_use_as_albedo = true
-	dm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	dm.albedo_color = col
-	dm.albedo_texture = _mist_tex()
-	dm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	var qm := QuadMesh.new()
-	qm.size = Vector2(MIST_SZ_PX * float(battle.WS), MIST_SZ_PX * float(battle.WS))
-	qm.material = dm
-	ps.draw_pass_1 = qm
-	ps.position = battle._world_pos(center, 0.10)
-	ps.emitting = true
-	return ps
-
-
-## 从 `center` 沿 `ang` 出发, 取"伤害半径"与"战场边界"里先到的那个交点。
-## ★纯几何, 门禁直接调(不建节点)。半径 ≤ 战场时结果就是圆周本身 —— 不改变小范围的行为。
-static func warn_edge_dist(center: Vector2, ang: float, radius_px: float, arena: Rect2) -> float:
-	var d := Vector2(cos(ang), sin(ang))
-	var lim: float = radius_px
-	if absf(d.x) > 1e-6:
-		var tx: float = ((arena.end.x if d.x > 0.0 else arena.position.x) - center.x) / d.x
-		if tx > 0.0:
-			lim = minf(lim, tx)
-	if absf(d.y) > 1e-6:
-		var ty: float = ((arena.end.y if d.y > 0.0 else arena.position.y) - center.y) / d.y
-		if ty > 0.0:
-			lim = minf(lim, ty)
-	return maxf(lim, 1.0)
-
-
-func _warn_edge(center: Vector2, ang: float, radius_px: float) -> Vector2:
-	var r: float = warn_edge_dist(center, ang, radius_px, battle.ARENA)
-	return center + Vector2(cos(ang), sin(ang)) * r
-
-
-## 一段【精灵表】电弧: 竖立在圈上、正对镜头, 逐帧播放。
-## ⚠ 站立而不是躺平 —— `axis = AXIS_Y` **本身就是平铺**, 再 rotation.x=-90 会抵消
-##   (memory [[fb-axis-y-plus-rotation-cancels]]: 两圈"贴地印记"因此一直立着)。
-##   这里要的就是立着, 所以直接用 Sprite3D 的默认 billboard, 不碰 axis。
-func _arc_sprite(root: Node3D, at: Vector2, center: Vector2, col: Color, sheet: Texture2D, frame0: int) -> void:
-	var sp := Sprite3D.new()
-	sp.texture = sheet
-	sp.hframes = ARC_SHEET_FRAMES
-	sp.frame = frame0 % ARC_SHEET_FRAMES
-	sp.set_meta("f0", frame0 % ARC_SHEET_FRAMES)
-	sp.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	sp.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	sp.shaded = false
-	sp.transparent = true
-	## ⚠ 不能用 ALPHA_CUT_DISCARD: 它按 0.5 阈值丢像素, 而下面 tick 里把整段
-	##   `modulate.a` 压到 0.45(刚起跳时) ⇒ **整条电弧被丢光**, 实拍完全看不见。
-	##   (2026-08-09 踩到; 表现是"精灵表接好了、编译也过了, 就是没有画面"。)
-	sp.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
-	sp.modulate = Color(col.r, col.g, col.b, 1.0)
-	sp.pixel_size = ARC_PX_SIZE
-	sp.render_priority = 6
-	## ⚠ 相对量要按**圆心**算, 不能按 `root.position` —— 传进来的 root 是 `warn` 节点,
-	##   它的 `.position` 是局部的 0, 而它挂在已经位移到单位处的 leap root 下
-	##   ⇒ 用 root.position 会把偏移加两次, 电弧被甩到世界角落(2026-08-09 实拍全黑就是它)。
-	sp.position = battle._world_pos(at, ARC_H_M) - battle._world_pos(center, 0.0)
-	root.add_child(sp)
-
-
-## 一段分形电弧(身 + 白热芯), 挂到 root 下。★与 078 电鳗同一条做法。
-func _arc_seg(root: Node3D, a: Vector2, b: Vector2, col: Color,
-		w_px: float, core_px: float, rng: RandomNumberGenerator) -> void:
-	var pts: Array = [a, b]
-	var span: float = (b - a).length()
-	var dir: Vector2 = (b - a).normalized() if span > 0.001 else Vector2.RIGHT
-	var perp: Vector2 = Vector2(-dir.y, dir.x)
-	for lv in range(WARN_DEPTH):
-		var sig: float = span * WARN_ROUGH * pow(2.0, -0.5 * float(lv + 1))
-		var out: Array = [pts[0]]
-		for k in range(pts.size() - 1):
-			var mid: Vector2 = (Vector2(pts[k]) + Vector2(pts[k + 1])) * 0.5
-			out.append(mid + perp * sig * (rng.randf() * 2.0 - 1.0))
-			out.append(Vector2(pts[k + 1]))
-		pts = out
-	for k2 in range(pts.size() - 1):
-		_warn_band(root, pts[k2], pts[k2 + 1], w_px, Color(col.r, col.g, col.b, col.a * 0.85))
-		_warn_band(root, pts[k2], pts[k2 + 1], core_px, Color(1.0, 1.0, 1.0, col.a))
-
-
-## 一条贴地的细带(世界坐标顶点直接建 ⇒ 朝向由几何决定, 不靠 billboard)。
-func _warn_band(root: Node3D, a: Vector2, b: Vector2, half_w_px: float, col: Color) -> void:
-	var d: Vector2 = b - a
-	if d.length() < 0.001:
-		return
-	var p: Vector2 = Vector2(-d.y, d.x).normalized() * half_w_px * 0.5
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var v: Array = [battle._world_pos(a + p, WARN_Y), battle._world_pos(b + p, WARN_Y),
-		battle._world_pos(b - p, WARN_Y), battle._world_pos(a - p, WARN_Y)]
-	for idx in [0, 1, 2, 0, 2, 3]:
-		st.add_vertex(v[idx])
-	var mi := MeshInstance3D.new()
-	## 建一次、6 个顶点 ⇒ 拍下来当出处键(录流时才干活)
-	mi.mesh = VfxTex.snap(st.commit())
-	mi.material_override = _mat(col, 11)
-	root.add_child(mi)
 
 
 ## `dest`: 这一跳的**落点**。预警圈钉在它上面(用户 2026-08-13:「需要正确的显示预警区,

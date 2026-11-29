@@ -138,10 +138,10 @@
     "baseStats1": "+生命90/180/300·魔抗7/16/23",
     "shopAvailable": 1,
     "emoji": "🌱",
-    "effectDesc1": "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾，该护盾只吸收魔法伤害。\n每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。",
+    "effectDesc1": "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾，该护盾只吸收魔法伤害。\n每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 携带者最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。",
     "effectDesc3": "",
     "img": "equip/eq012-icon.png",
-    "effectBrief": "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾。每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
+    "effectBrief": "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾。每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 携带者最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
   },
   {
     "id": "p2eq_013",
@@ -953,8 +953,8 @@
     "baseStats1": "+攻30/90/260·+护甲12/28/60·+魔抗12/28/60",
     "shopAvailable": 1,
     "emoji": "🚁",
-    "effectDesc1": "直升机：登场时召唤无法被选中且完全免疫的直升机，在战场上空盘旋，拥有独立龟能条。\n机炮扫射：每 {C:EqGunBatch.HELI_FIRE_IV} 秒向正下方最近的敌人扫射 3/4/10 发机炮，每发造成（{C:EqGunBatch.HELI_SHOT_COEF%}% 攻击力）物理伤害，每发命中获得 {C:EqGunBatch.HELI_EN_PER_HIT} 龟能，龟能上限 {C:EqGunBatch.HELI_EN_MAX}。\n地毯轰炸：龟能满时沿覆盖敌人最多的航线飞过，投下 8/10/14 枚炸弹，每枚对落点附近敌人造成（40/70/150% 攻击力）物理伤害与 50/100/120 魔法伤害。\n坠机：携带者阵亡后，直升机继续飞行 {C:EqGunBatch.DOOM_SEC} 秒，随后坠向随机敌人并爆炸，对附近敌人造成 200/300/500 物理伤害并施加 {C:EqGunBatch.CRASH_BURN} 层灼烧。\n机炮与炸弹均计入枪羁绊【金弹】计数。",
-    "effectDesc3": "",
+    "effectDesc1": "登场时召唤一架无法被选中且完全免疫的直升机，在战场上空盘旋，拥有独立龟能条。\n每 {C:EqGunBatch.HELI_FIRE_IV} 秒向正下方最近的敌人扫射 3/4/10 发机炮，每发造成（{C:EqGunBatch.HELI_SHOT_COEF%}% 攻击力）物理伤害，命中获得 {C:EqGunBatch.HELI_EN_PER_HIT} 龟能。\n龟能满 {C:EqGunBatch.HELI_EN_MAX} 时发动【地毯轰炸】，沿覆盖敌人最多的航线投下 8/10/14 枚炸弹，每枚对落点附近敌人造成（40/70/150% 攻击力）物理伤害与 50/100/120 魔法伤害。\n携带者阵亡后，直升机继续飞行 {C:EqGunBatch.DOOM_SEC} 秒，随后坠向随机敌人爆炸，对附近敌人造成 200/300/500 物理伤害并施加 {C:EqGunBatch.CRASH_BURN} 层灼烧。",
+    "effectDesc3": "机炮与炸弹均计入枪羁绊【金弹】计数。",
     "img": "equip/p2eq_080.png",
     "effectBrief": "登场时召唤一架直升机进行扫射。直升机龟能满时沿航线发动地毯轰炸。"
   },
@@ -1347,7 +1347,7 @@
     "id": "p2eq_113",
     "name": "弯匕",
     "cost": 4,
-    "baseStats1": "+生命200/420/1000·攻20/38/90·生命偷取8/12/20%",
+    "baseStats1": "+生命200/420/1000·攻20/38/90",
     "shopAvailable": 1,
     "emoji": "🗡️",
     "effectDesc1": "击杀敌人后 {C:EqDaggerBatch.KRIS_SEC} 秒内攻击速度提高 {C:EqDaggerBatch.KRIS_ASPD%}%。",
@@ -1467,7 +1467,7 @@
     "id": "p2eq_123",
     "name": "亡者之书",
     "cost": 4,
-    "baseStats1": "+生命200/420/1000·攻20/38/90·生命偷取8/12/20%",
+    "baseStats1": "+生命200/420/1000·攻20/38/90",
     "shopAvailable": 1,
     "emoji": "📖",
     "effectDesc1": "释放技能后随机召唤一具【骷髅战士】、【骷髅法师】或【骷髅祭司】，存在（{C:EqMagicBatch.SKEL_SEC_PER_EN} × 龟能消耗）秒。",
@@ -1677,7 +1677,7 @@
     "effectDesc1": "冲势随时间和移动积攒：每秒获得 {C:EqSpearBatch.LANCE_PER_SEC} 层，每移动 {C:EqSpearBatch.LANCE_YARDS_PER_PT} 码获得 1 层，最多 {C:EqSpearBatch.LANCE_MAX} 层。每层冲势使携带者获得 {C:EqSpearBatch.LANCE_MSPD_PER%}% 移动速度。\n冲势满时，下一次攻击消耗全部冲势，造成 {C:EqSpearBatch.LANCE_PCT%}% 攻击力的物理伤害，将目标击飞并眩晕 {C:EqSpearBatch.LANCE_STUN} 秒，自己回复 {C:EqSpearBatch.LANCE_EN} 龟能。",
     "effectDesc3": "",
     "img": "equip/p2eq_140.png",
-    "effectBrief": "随时间和移动积攒冲势，冲势提高移动速度，攒满后下一击击飞敌人。"
+    "effectBrief": "随时间和移动积攒冲势，冲势提高移动速度，冲势满时下一击击飞敌人。"
   },
   {
     "id": "p2eq_141",
@@ -1734,8 +1734,8 @@
     "baseStats1": "+攻40/90/400·护甲穿透8/12/20",
     "shopAvailable": 1,
     "emoji": "🔱",
-    "effectDesc1": "每秒生成 {C:EqSpearBatch.ETERNAL_PS} 点【枪势】，每造成或受到 100 伤害额外生成 {C:EqSpearBatch.ETERNAL_PER_DMG} 点，永恒之枪自身的伤害不生成枪势。枪势满 {C:EqSpearBatch.ETERNAL_NEED} 点时，永恒之枪从场外飞向生命值最高的敌人，造成（{C:EqSpearBatch.ETERNAL_HIT_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_HIT_HP%}% 目标最大生命值）物理伤害，将其击倒滑行并眩晕 {C:EqSpearBatch.ETERNAL_STUN} 秒，滑行共造成（{C:EqSpearBatch.ETERNAL_SLIDE_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_SLIDE_HP%}% 目标最大生命值）物理伤害。滑行路径上的其他敌人受到（{C:EqSpearBatch.ETERNAL_PASS_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_PASS_HP%}% 目标最大生命值）物理伤害。目标免疫控制时转而额外受到（{C:EqSpearBatch.ETERNAL_IMM_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_IMM_HP%}% 目标最大生命值）物理伤害。\n命中时携带者获得 {C:EqSpearBatch.ETERNAL_TEMP%}% 最大生命值的临时生命值，持续 {C:EqSpearBatch.ETERNAL_TEMP_SEC} 秒，周围燃起灼烧圈 {C:EqSpearBatch.ETERNAL_BURN_SEC} 秒，每秒对圈内敌人造成（{C:EqSpearBatch.ETERNAL_BURN_PCT%}% 目标最大生命值）魔法伤害。临时生命值与灼烧圈均可叠加。",
-    "effectDesc3": "",
+    "effectDesc1": "每秒生成 {C:EqSpearBatch.ETERNAL_PS} 点【枪势】，每造成或受到 100 伤害再生成 {C:EqSpearBatch.ETERNAL_PER_DMG} 点。枪势满 {C:EqSpearBatch.ETERNAL_NEED} 点时，永恒之枪飞向生命值最高的敌人，造成（{C:EqSpearBatch.ETERNAL_HIT_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_HIT_HP%}% 目标最大生命值）物理伤害，将其击倒滑行并眩晕 {C:EqSpearBatch.ETERNAL_STUN} 秒，滑行共造成（{C:EqSpearBatch.ETERNAL_SLIDE_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_SLIDE_HP%}% 目标最大生命值）物理伤害，撞到的其他敌人受到（{C:EqSpearBatch.ETERNAL_PASS_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_PASS_HP%}% 目标最大生命值）物理伤害。\n命中后携带者获得 {C:EqSpearBatch.ETERNAL_TEMP%}% 最大生命值的临时生命值，持续 {C:EqSpearBatch.ETERNAL_TEMP_SEC} 秒，并燃起跟随自身的灼烧圈 {C:EqSpearBatch.ETERNAL_BURN_SEC} 秒，每秒对圈内敌人造成（{C:EqSpearBatch.ETERNAL_BURN_PCT%}% 目标最大生命值）魔法伤害，均可叠加。",
+    "effectDesc3": "永恒之枪自身的伤害不生成枪势。目标免疫控制时不会被击倒，转而额外受到（{C:EqSpearBatch.ETERNAL_IMM_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_IMM_HP%}% 目标最大生命值）物理伤害。",
     "img": "equip/p2eq_145.png",
     "effectBrief": "积攒进度满后，永恒之枪从场外飞向生命值最高的敌人，将其击倒拖行，并获得临时生命值、点燃携带者周围的灼烧圈。"
   },

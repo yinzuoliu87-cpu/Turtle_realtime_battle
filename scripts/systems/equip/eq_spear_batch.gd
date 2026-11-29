@@ -297,7 +297,7 @@ func _lance_mspd(u: Dictionary, ck: String, pts: float) -> void:
 	for k in m:
 		s += float(m[k])
 	u["_mp_lance"] = 1.0 + LANCE_MSPD_PER * s
-	EquipStatsApply.recompose_move_perm(u)
+	SkillText.class_script("EquipStatsApply").recompose_move_perm(u)   # 用到时再取: 本文件启动就被界面引用, 直接写类名会把 EquipSystem 整条链编进来(11-29)
 
 
 ## 143 方天画戟: 受到伤害攒战意(攻击 / 技能 / 持续伤害都算; 蓄力 / 跃起期间和横扫状态里不攒)

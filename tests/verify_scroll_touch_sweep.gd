@@ -602,6 +602,14 @@ func _ready() -> void:
 	await get_tree().process_frame
 	_ok("分母: 触屏分支开着(ScrollContainer 走手指拖动)", DisplayServer.is_touchscreen_available())
 	_ok("分母: 后端关着(不往外发请求)", not SB.enabled())
+	## 11-29 逐件审把长文案收短后, 小木斧全文在图鉴 / 背包 / 商店都放得下、不再滚 ⇒ 这里临时给它的全文补 40 行探针行
+	##   (只改内存里的 DataRegistry, 结尾还原), 继续拿它验「正文超高 ⇒ 滚动框 ⇒ 手指拖得动」这条链。
+	var axe_def: Dictionary = DataRegistry.phase2_equipment_by_id.get(AXE, {})
+	var axe_desc0: String = str(axe_def.get("effectDesc1", ""))
+	var pad := PackedStringArray()
+	for k in range(40):
+		pad.append("滚动探针第 %d 行" % k)
+	axe_def["effectDesc1"] = axe_desc0 + "\n" + "\n".join(pad)
 	for vp in [Vector2i(1280, 720), Vector2i(2340, 1080)]:
 		get_tree().root.size = vp
 		await _frames(3)
@@ -624,6 +632,7 @@ func _ready() -> void:
 	for kn in KNOWN:
 		_ok("⑤ KNOWN 仍复现(不复现 = 已修好, 把这一条从 KNOWN 删掉): %s" % kn, _known_seen.has(kn))
 	## 还原
+	axe_def["effectDesc1"] = axe_desc0
 	Input.emulate_touch_from_mouse = em0
 	Input.emulate_mouse_from_touch = em1
 	if had_env:
@@ -800,6 +809,13 @@ func _s_codex() -> void:
 				pick = i
 				found = true
 				break
+		## 装备页前 40 条都放得下 ⇒ 直接选小木斧(上面补长了全文, 详情必滚)
+		if tab == "equips" and not found:
+			for i in range(items.size()):
+				if str(items[i]).find(AXE) >= 0:
+					pick = i
+					found = true
+					break
 		if not items.is_empty():
 			r.call("_select", pick)
 		await _frames(4)

@@ -107,7 +107,7 @@ func _drop_cross_targets() -> void:
 			u["taunt_until"] = 0.0
 
 
-func tick(delta: float) -> void:
+func tick(_delta: float) -> void:
 	var t := float(battle._t)
 	var el: float = t - float(battle._sd_t0)
 	for c in _carriers:

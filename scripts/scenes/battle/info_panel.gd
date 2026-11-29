@@ -122,7 +122,7 @@ func _update_team_panels() -> void:
 			var cf = cb.get("fill", null)
 			if cf == null or not is_instance_valid(cf): continue
 			if bool(cb.get("cd", false)):   # 周期件: 下一次还要多久(EqCountdown)
-				EqCountdown.paint(cb["bg"], cf, u, str(cb["iid"]), false)
+				SkillText.class_script("EqCountdown").paint(cb["bg"], cf, u, str(cb["iid"]), false)
 				continue
 			var cstt = u.get("eq_state", {}).get(str(cb["iid"]), {})
 			var cfrac: float = clampf(float(cstt.get(str(cb["key"]), 0.0)) / float(cb["cap"]), 0.0, 1.0)
@@ -277,7 +277,7 @@ func _refresh_info_panel() -> void:
 						if bool((ent2 as Dictionary).get("chg", false)):
 							paint_charge(ebar, ud, str((ent2 as Dictionary)["eid"]), str((ent2 as Dictionary).get("ck", "")))
 						else:
-							EqCountdown.paint((ent2 as Dictionary)["bg"], ebar, ud, str((ent2 as Dictionary).get("ck", "")))
+							SkillText.class_script("EqCountdown").paint((ent2 as Dictionary)["bg"], ebar, ud, str((ent2 as Dictionary).get("ck", "")))
 					continue
 				var elb = (ent2 as Dictionary).get("lbl", null)
 				if elb == null or not is_instance_valid(elb):
@@ -932,7 +932,7 @@ func _info_equip_slots(vb: VBoxContainer, u: Dictionary) -> void:
 	var equips: Array = (u.get("equips", []) as Array).duplicate()
 	## ★古灵精怪枪(敌方 FPGA板 扔来的)不在 equips 里: 补一格虚拟的, 点开看枪的说明(用户 11-29)
 	if int(u.get("gremlin_guns", 0)) > 0:
-		equips.append({"id": GremlinGun.ITEM_ID, "star": 1})
+		equips.append({"id": SkillText.class_script("GremlinGun").ITEM_ID, "star": 1})
 	var cap: int = maxi(3, equips.size())
 	## 一排放不下 cap 格就同一行缩格(见 EQ_GAP_TIGHT): 总宽始终 = 3 格 + 2 个格距 = 面板内容宽。
 	var eq_gap: float = SLOT_GAP if cap <= 3 else EQ_GAP_TIGHT
@@ -1012,7 +1012,7 @@ func _info_equip_slots(vb: VBoxContainer, u: Dictionary) -> void:
 		## 底边一条充能条, 与头像下装备格同一条(用户 11-28「以充能条形式去展示倒计时」):
 		##   周期件 = 下一次还要多久(EqCountdown); CHARGE 表里的件 = 它自己的充能 / 法力 / 持续时间(原来这里只写字, 073 连字都没有)
 		var is_chg: bool = EquipReadouts.CHARGE.has(eid)
-		var has_cd: bool = EqCountdown.SRC.has(eid) or is_chg
+		var has_cd: bool = SkillText.class_script("EqCountdown").SRC.has(eid) or is_chg
 		if has_cd:
 			var cbg := ColorRect.new()
 			cbg.name = "CdBar"
@@ -1028,7 +1028,7 @@ func _info_equip_slots(vb: VBoxContainer, u: Dictionary) -> void:
 			if is_chg:
 				paint_charge(cfl, u, eid, ck)
 			else:
-				EqCountdown.paint(cbg, cfl, u, ck)
+				SkillText.class_script("EqCountdown").paint(cbg, cfl, u, ck)
 			_info_eq_readouts.append({"bar": cfl, "bg": cbg, "eid": eid, "ck": ck, "chg": is_chg})
 		# 局内读数(压图标下沿) —— 与装备图标框同一个数据源
 		var ro := _equip_readout_text(u, eid, ck)
@@ -1099,7 +1099,7 @@ func _info_loot_slots(vb: VBoxContainer, u: Dictionary) -> void:
 ##   11-29 用户「点开了个装备，怎么跟其他装备的对局内界面完全不一样？提供了基础属性也没有」(原来是一张文字浮层)。
 func _open_loot_card(u: Dictionary, tid: String, anchor: Control) -> void:
 	var g: String = ChestLoot.pool_of(tid)
-	var col := Color(str(CodexDetail.LOOT_COL.get(g, "#ffd93d")))
+	var col := Color(str(ChestLoot.COL.get(g, "#ffd93d")))
 	var stats: Array = []
 	for kv in ChestLoot.stat_lines(tid):
 		stats.append(InspectCard.eq_stat_row(kv, Color("#f4ead8")))
@@ -1214,7 +1214,7 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 			## 073 藤弓: 藤蔓箭暴击给的攻速加成(持续 VINE_ASPD_SEC 秒, 再暴击刷新)
 			var vg: int = int(round(float(st.get("vine_aspd_given", 0.0)) * 100.0))
 			if vg > 0:
-				out.append(Lang.t("获得 %d%% 攻击速度，剩余 %d 秒") % [vg, int(ceil(float(st.get("vine_buff_pct", 0.0)) / 100.0 * EqBowBatch.VINE_ASPD_SEC))])
+				out.append(Lang.t("获得 %d%% 攻击速度，剩余 %d 秒") % [vg, int(ceil(float(st.get("vine_buff_pct", 0.0)) / 100.0 * SkillText.class_script("EqBowBatch").VINE_ASPD_SEC))])
 		"low_hot":
 			## 044 / 045: 生命值首次低于一半触发持续回复(每个战场一次; hp50_fired 是这只龟这一战场的标记)
 			var hp_: float = float(st.get("hot_pct", 0.0))
@@ -1241,7 +1241,7 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 		"pierce":
 			out.append(Lang.t("无视目标 %d%% 护甲") % int(round(float(st.get("pierce", 0.0)) * 100.0)))
 		"cake":
-			out.append(Lang.t("已吃 %d / %d 块") % [int(st.get("eaten", 0)), int(EqFoodBatch.CAKE_COUNT)])
+			out.append(Lang.t("已吃 %d / %d 块") % [int(st.get("eaten", 0)), int(SkillText.class_script("EqFoodBatch").CAKE_COUNT)])
 		"oil":
 			var oa: int = int(round(float(st.get("oil_aspd", 0.0)) * 100.0))
 			if oa > 0:
@@ -2532,12 +2532,12 @@ func _cake_box_entries(u: Dictionary) -> Array:
 	var si: int = clampi(int(u.get("_cake_si", 0)), 0, 2)
 	var lure := Lang.t("嘲讽附近所有敌人。每有一个敌人以礼盒为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER[%d]} 护甲和魔抗。") % si
 	var field := Lang.t("在身边展开蛋糕法阵，法阵跟随蛋糕礼盒，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中的友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL[%d]} 生命值和 {C:EqFoodBatch.BOX_FIELD_ENERGY[%d]} 龟能。") % [si, si]
-	var btpl := Lang.t("礼盒的攻击造成（{C:EqFoodBatch.BOX_HIT_COEF%}%×攻击力({ATK}) = {N:EqFoodBatch.BOX_HIT_COEF*ATK}）物理伤害。")
+	var btpl := Lang.t("礼盒的攻击造成 {N:EqFoodBatch.BOX_HIT_COEF*ATK} 物理伤害。")
 	var out: Array = []
 	out.append({"name": "嘲讽", "role": "被动", "cost": -1.0, "icon": "res://assets/sprites/passive/summon-cake-lure-icon.png",
 		"desc": battle._render._render_skill_text(lure, u, {}), "tpl": lure, "sk": {}, "stype": "summon"})
 	out.append({"name": "礼盒攻击 (普攻)", "role": "攻击", "cost": -1.0, "icon": "res://assets/sprites/skills/summon-cake-bump.png",
 		"desc": battle._render._render_skill_text(btpl, u, {}), "tpl": btpl, "sk": {}, "stype": "summon"})
-	out.append({"name": "蛋糕法阵", "role": "技能", "cost": EqFoodBatch.BOX_FIELD_EN, "icon": "res://assets/sprites/passive/summon-cake-field-icon.png",
+	out.append({"name": "蛋糕法阵", "role": "技能", "cost": SkillText.class_script("EqFoodBatch").BOX_FIELD_EN, "icon": "res://assets/sprites/passive/summon-cake-field-icon.png",
 		"desc": battle._render._render_skill_text(field, u, {}), "tpl": field, "sk": {}, "stype": "summon"})
 	return out

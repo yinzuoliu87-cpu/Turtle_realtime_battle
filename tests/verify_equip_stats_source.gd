@@ -139,7 +139,10 @@ func _selftest_can_fail() -> void:
 			break
 	_ok("★自证: 伪造的错误数值会被判据抓出来", caught,
 		"p2eq_003 的 STATS 数值集=%s" % [code_nums.keys()])
-	_ok("★自证: 真实镜像串不会被误报", _numbers_in("+攻8/14/30").all(func(n): return code_nums.has(n)))
+	## 11-28 逐件审改过 003 的攻击力(8/14/30 → 12/22/40) ⇒ 真实串从 STATS 现拼, 不再手抄
+	var st3: Array = P2RT.STATS["p2eq_003"]
+	var real := "+攻%d/%d/%d" % [int(st3[0]["atk"]), int(st3[1]["atk"]), int(st3[2]["atk"])]
+	_ok("★自证: 真实镜像串不会被误报", _numbers_in(real).all(func(n): return code_nums.has(n)), real)
 
 
 func _src(path: String) -> String:

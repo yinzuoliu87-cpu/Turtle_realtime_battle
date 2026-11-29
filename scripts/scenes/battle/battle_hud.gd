@@ -1688,8 +1688,8 @@ func _build_brush_bar() -> void:
 ##   别的单位走原来的取图链(avatars/<id>.png → 战场立绘首帧)。
 func unit_portrait(u: Dictionary) -> Texture2D:
 	## 11-29 用户「他整个人不是被幻化成这个蛋糕礼盒吗？那他这个头像…和技能面板都应该是礼盒的」: 072 礼盒形态期间头像换成礼盒
-	if bool(u.get("_cake_box", false)) and ResourceLoader.exists(EqFoodBatch.BOX_FORM_TEX):
-		return load(EqFoodBatch.BOX_FORM_TEX) as Texture2D
+	if bool(u.get("_cake_box", false)) and ResourceLoader.exists(SkillText.class_script("EqFoodBatch").BOX_FORM_TEX):
+		return load(SkillText.class_script("EqFoodBatch").BOX_FORM_TEX) as Texture2D
 	if u.has("minion_role") and not u.get("is_summon", false):
 		var mp: String = MinionCodex.avatar_path(MinionCodex.kind_of(u))
 		if mp != "":
@@ -2285,7 +2285,7 @@ func add_equip_charge_bar(u: Dictionary, slot: Control, eid: String, spec: Array
 		cd_fill.anchor_bottom = 1.0
 		cd_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cb_bg.add_child(cd_fill)
-		EqCountdown.paint(cb_bg, cd_fill, u, eid, false)
+		SkillText.class_script("EqCountdown").paint(cb_bg, cd_fill, u, eid, false)
 		(u["panel_charge_bars"] as Array).append({"fill": cd_fill, "bg": cb_bg, "iid": eid, "cd": true})
 		return
 	var cb_fill := ColorRect.new()

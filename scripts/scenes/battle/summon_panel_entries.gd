@@ -65,7 +65,7 @@ static func _none(role: String) -> Dictionary:
 ## 图鉴列号: 召唤它的那件装备(份号)的星级 - 1; 不是装备召唤的 ⇒ 0。
 ## 11-29 修: 原来调 copy_si, 它只在装备结算上下文里有效, 面板在上下文外调一律 -1 ⇒ 对局里所有装备召唤物小卡都按 ★1 取数。
 ## 现在读召出时记下的 `_src_si`; 老数据没有就按份号现查这只龟身上那一件。
-static func col_of(battle, u: Dictionary) -> int:
+static func col_of(_battle, u: Dictionary) -> int:
 	var si: int = int(u.get("_src_si", -1))
 	if si < 0:
 		si = EquipCopies.star_si_of(u.get("summon_owner", null), str(u.get("_src_ck", "")))

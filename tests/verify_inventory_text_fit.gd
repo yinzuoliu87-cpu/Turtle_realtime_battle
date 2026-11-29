@@ -93,6 +93,24 @@ func _ready() -> void:
 		##   ⇒ 改成量它的**真实屏幕矩形**: 不能冲出底栏、更不能冲出屏幕。
 		var lr: Rect2 = target.get_global_rect()
 		var bar: Control = target.get_parent() as Control
+		## 11-29: 背包改用 InspectCard 后, 正文超高会装进卡内滚动框(CardScroll) —— 那时看得见的是滚动框那一截,
+		##   label 本身的矩形在框外的部分被裁掉、可以滚过去看 ⇒ 量滚动框的可见矩形, 并核它真的能滚到底。
+		var sc_anc: ScrollContainer = null
+		var pp: Node = target.get_parent()
+		while pp != null and pp != sc:
+			if pp is ScrollContainer:
+				sc_anc = pp as ScrollContainer
+				break
+			pp = pp.get_parent()
+		if sc_anc != null:
+			var vr: Rect2 = sc_anc.get_global_rect()
+			var vbar := sc_anc.get_v_scroll_bar()
+			print("    [探针] 正文在卡内滚动框里: 可见 %s, 可滚 %.0f px" % [str(vr), vbar.max_value - vbar.page])
+			_ok("★正文超高 ⇒ 卡内滚动框能滚到正文底部(可滚长度 ≥ 被裁掉的那截)",
+				vbar.max_value - vbar.page + 1.0 >= lr.end.y - vr.end.y,
+				"被裁 %.0f px, 可滚 %.0f px" % [lr.end.y - vr.end.y, vbar.max_value - vbar.page])
+			lr = vr
+			bar = sc_anc
 		var br: Rect2 = bar.get_global_rect() if bar != null else Rect2()
 		var vp: Vector2 = get_tree().root.get_visible_rect().size
 		print("    [探针] 文案框 %s / 底栏 %s / 视口高 %.0f" % [str(lr), str(br), vp.y])

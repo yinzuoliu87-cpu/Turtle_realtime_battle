@@ -74,7 +74,7 @@ static func _panel_ids(u: Dictionary) -> Array:
 			if i < 4 or eid == "p2eq_036":
 				ids.append(eid)
 	if int(u.get("gremlin_guns", 0)) > 0:
-		ids.append(GremlinGun.ITEM_ID)
+		ids.append(SkillText.class_script("GremlinGun").ITEM_ID)   # 用到时再取: 直接写类名会在启动时把 EquipSystem 整条链编进来(11-29)
 	return ids
 
 

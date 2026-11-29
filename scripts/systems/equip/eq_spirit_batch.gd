@@ -241,6 +241,8 @@ func on_parasol_dodge(u: Dictionary) -> void:
 
 ## 单目标破损上限(用户定稿 20 层)
 const BREACH_CAP := 20
+## 每次施加的破损层数(11-28 逐件审用户: 1/1/2 → 2/2/3)
+const BREACH_ADD := [2, 2, 3]
 
 
 ## 当前破损层数(门禁与演出共用这一个读法)
@@ -265,7 +267,7 @@ func _eq_drill_snail(src: Dictionary, tgt: Dictionary, si: int, basic: bool = fa
 	else:
 		battle._damage._apply_damage_from(src, tgt,
 			battle._resolve_dmg(src, amount, tgt, true), Color("#8fe3ff"), 0.0, false, true)
-	tgt["breach_stacks"] = mini(BREACH_CAP, breach_of(tgt) + [2, 2, 3][si])   # 11-28 逐件审用户: 1/1/2 → 2/2/3 层
+	tgt["breach_stacks"] = mini(BREACH_CAP, breach_of(tgt) + int(BREACH_ADD[si]))
 	# 演出: 持久裂纹覆盖层(层数读数, Paris 律驱动, 满 20 白热) + 每击钻入闪/壳屑
 	_vfx.breach_overlay(tgt, breach_of(tgt))
 	_vfx.drill_flash(tgt["pos"])

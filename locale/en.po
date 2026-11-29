@@ -4535,7 +4535,7 @@ msgstr "Every {C:EquipTickSystem.RUST_IV} seconds, flings a sword wave that deal
 msgid "【法力】充满时连斩随机敌人 5/6/8 次。溢出的治疗转化为血护盾。"
 msgstr "[Mana] When full, slashes random enemies 5/6/8 times. Overflow healing becomes a Blood Shield."
 
-msgid "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾。每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
+msgid "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾。每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 携带者最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
 msgstr "On spawn, gains a Magic Shield equal to {C:MagicShield.SEAWEED_MAXHP_PCT%}% of max health. Every {C:EquipTickSystem.JELLY_IV} seconds, gains a {C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% max health shield for {C:BattleDamage.COMMON_SHIELD_SEC} seconds."
 
 msgid "每次被攻击或技能命中时叠加 1 层硬化，每层提供 1/1.5/2 护甲和魔抗，最多叠加 {C:EquipSystem.URCHIN_CAP} 层，层数达到上限时获得护盾。"
@@ -5141,7 +5141,7 @@ msgstr "Every {C:EquipTickSystem.RUST_IV} seconds, flings a flying sword wave at
 msgid "【法力】充满时，连斩随机敌人 5/6/8 次，每次造成（40/50/70 + 55/75/95% 攻击力）物理伤害，并附带 {C:EqBloodCombo.BLOOD_LIFESTEAL%}% 生命偷取。每刀伤害衰减为上一刀的 {C:EqBloodCombo.BLOOD_DECAY%}%。\n溢出的治疗转化为血护盾，至多 200/350/500。"
 msgstr "[Mana] When full, slashes random enemies 5/6/8 times, each dealing (40/50/70 + 55/75/95% Attack) physical damage with {C:EqBloodCombo.BLOOD_LIFESTEAL%}% Lifesteal. Each slash deals {C:EqBloodCombo.BLOOD_DECAY%}% of the previous one.\noverflow healing becomes a Blood Shield, up to 200/350/500."
 
-msgid "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾，该护盾只吸收魔法伤害。\n每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
+msgid "登场时获得相当于携带者 {C:MagicShield.SEAWEED_MAXHP_PCT%}% 最大生命值的魔法护盾，该护盾只吸收魔法伤害。\n每 {C:EquipTickSystem.JELLY_IV} 秒获得（{C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% 携带者最大生命值）护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒。"
 msgstr "On spawn, gains a Magic Shield equal to {C:MagicShield.SEAWEED_MAXHP_PCT%}% of max health that absorbs only magic damage.\nEvery {C:EquipTickSystem.JELLY_IV} seconds, gains a shield of {C:EquipTickSystem.JELLY_SHIELD} + {C:EquipTickSystem.JELLY_MAXHP_PCT%}% of max health for {C:BattleDamage.COMMON_SHIELD_SEC} seconds."
 
 msgid "每次被攻击或技能命中时获得 1 层硬化，每层提供 1/1.5/2 护甲和魔抗，最多叠加 {C:EquipSystem.URCHIN_CAP} 层。\n层数达到上限时获得【海胆护盾】：（200/350/500 + 15/25/40% 最大生命值）护盾，在 {C:EquipSystem.URCHIN_DECAY} 秒内逐渐衰减。"
@@ -5351,8 +5351,8 @@ msgstr "The two barrels fire in turn every {C:EqGunBatch.EEL_IV} seconds, only w
 msgid "在携带者后方生成一座【急救塔】。"
 msgstr "Creates an [Aid Tower] behind the holder."
 
-msgid "直升机：登场时召唤无法被选中且完全免疫的直升机，在战场上空盘旋，拥有独立龟能条。\n机炮扫射：每 {C:EqGunBatch.HELI_FIRE_IV} 秒向正下方最近的敌人扫射 3/4/10 发机炮，每发造成（{C:EqGunBatch.HELI_SHOT_COEF%}% 攻击力）物理伤害，每发命中获得 {C:EqGunBatch.HELI_EN_PER_HIT} 龟能，龟能上限 {C:EqGunBatch.HELI_EN_MAX}。\n地毯轰炸：龟能满时沿覆盖敌人最多的航线飞过，投下 8/10/14 枚炸弹，每枚对落点附近敌人造成（40/70/150% 攻击力）物理伤害与 50/100/120 魔法伤害。\n坠机：携带者阵亡后，直升机继续飞行 {C:EqGunBatch.DOOM_SEC} 秒，随后坠向随机敌人并爆炸，对附近敌人造成 200/300/500 物理伤害并施加 {C:EqGunBatch.CRASH_BURN} 层灼烧。\n机炮与炸弹均计入枪羁绊【金弹】计数。"
-msgstr "[Helicopter]: On entry, summons an untargetable, fully immune helicopter that circles the battlefield with its own Energy bar.\n[Strafe]: Every {C:EqGunBatch.HELI_FIRE_IV} seconds, fires 3/4/10 cannon rounds at the nearest enemy below, each dealing ({C:EqGunBatch.HELI_SHOT_COEF%}% Attack) physical damage and granting {C:EqGunBatch.HELI_EN_PER_HIT} Energy on hit, up to {C:EqGunBatch.HELI_EN_MAX}.\n[Carpet Bombing]: At full Energy, flies along the route covering the most enemies and drops 8/10/14 bombs, each dealing (40/70/150% Attack) physical damage plus 50/100/120 magic damage to enemies near the impact.\n[Crash]: After the holder dies, the helicopter keeps flying for {C:EqGunBatch.DOOM_SEC} seconds, then crashes into a random enemy, dealing 200/300/500 physical damage to nearby enemies and applying {C:EqGunBatch.CRASH_BURN} Burn stacks.\nCannon rounds and bombs both count toward the Gun synergy [Golden Bullet]."
+msgid "登场时召唤一架无法被选中且完全免疫的直升机，在战场上空盘旋，拥有独立龟能条。\n每 {C:EqGunBatch.HELI_FIRE_IV} 秒向正下方最近的敌人扫射 3/4/10 发机炮，每发造成（{C:EqGunBatch.HELI_SHOT_COEF%}% 攻击力）物理伤害，命中获得 {C:EqGunBatch.HELI_EN_PER_HIT} 龟能。\n龟能满 {C:EqGunBatch.HELI_EN_MAX} 时发动【地毯轰炸】，沿覆盖敌人最多的航线投下 8/10/14 枚炸弹，每枚对落点附近敌人造成（40/70/150% 攻击力）物理伤害与 50/100/120 魔法伤害。\n携带者阵亡后，直升机继续飞行 {C:EqGunBatch.DOOM_SEC} 秒，随后坠向随机敌人爆炸，对附近敌人造成 200/300/500 物理伤害并施加 {C:EqGunBatch.CRASH_BURN} 层灼烧。"
+msgstr "On entry, summons an untargetable, fully immune helicopter that circles the battlefield with its own Energy bar.\nEvery {C:EqGunBatch.HELI_FIRE_IV} seconds, fires 3/4/10 cannon rounds at the nearest enemy below, each dealing ({C:EqGunBatch.HELI_SHOT_COEF%}% Attack) physical damage and granting {C:EqGunBatch.HELI_EN_PER_HIT} Energy on hit.\nAt {C:EqGunBatch.HELI_EN_MAX} Energy, it uses [Carpet Bombing], flying along the route covering the most enemies and dropping 8/10/14 bombs, each dealing (40/70/150% Attack) physical damage plus 50/100/120 magic damage to enemies near the impact.\nAfter the holder dies, the helicopter keeps flying for {C:EqGunBatch.DOOM_SEC} seconds, then crashes into a random enemy, dealing 200/300/500 physical damage to nearby enemies and applying {C:EqGunBatch.CRASH_BURN} Burn stacks."
 
 msgid "每 {C:EquipTickSystem.CORAL_IV} 秒向距离携带者最远的敌人发射一根珊瑚尖刺，命中时造成100/120/150% 攻击力的物理伤害，外加相当于目标最大生命值 8/12/18% 的魔法伤害。"
 msgstr "Every {C:EquipTickSystem.CORAL_IV} seconds, fires a coral spike at the farthest enemy. On hit, deals 100/120/150% Attack as physical damage plus magic damage equal to 8/12/18% of the target's max health."
@@ -8594,7 +8594,7 @@ msgstr "Every {C:EqSpearBatch.JAV_IV} seconds, throws a javelin at the farthest 
 msgid "骑枪"
 msgstr "Lance"
 
-msgid "随时间和移动积攒冲势，冲势提高移动速度，攒满后下一击击飞敌人。"
+msgid "随时间和移动积攒冲势，冲势提高移动速度，冲势满时下一击击飞敌人。"
 msgstr "Builds Momentum over time and while moving. Momentum grants movement speed, and at max the next attack knocks the enemy up."
 
 msgid "冲势随时间和移动积攒：每秒获得 {C:EqSpearBatch.LANCE_PER_SEC} 层，每移动 {C:EqSpearBatch.LANCE_YARDS_PER_PT} 码获得 1 层，最多 {C:EqSpearBatch.LANCE_MAX} 层。每层冲势使携带者获得 {C:EqSpearBatch.LANCE_MSPD_PER%}% 移动速度。\n冲势满时，下一次攻击消耗全部冲势，造成 {C:EqSpearBatch.LANCE_PCT%}% 攻击力的物理伤害，将目标击飞并眩晕 {C:EqSpearBatch.LANCE_STUN} 秒，自己回复 {C:EqSpearBatch.LANCE_EN} 龟能。"
@@ -8642,8 +8642,8 @@ msgstr "Eternal Spear"
 msgid "积攒进度满后，永恒之枪从场外飞向生命值最高的敌人，将其击倒拖行，并获得临时生命值、点燃携带者周围的灼烧圈。"
 msgstr "When its charge is full, the Eternal Spear flies in from off the field at the highest-health enemy, knocking it down and dragging it, while the holder gains temporary health and ignites a Burn ring around itself."
 
-msgid "每秒生成 {C:EqSpearBatch.ETERNAL_PS} 点【枪势】，每造成或受到 100 伤害额外生成 {C:EqSpearBatch.ETERNAL_PER_DMG} 点，永恒之枪自身的伤害不生成枪势。枪势满 {C:EqSpearBatch.ETERNAL_NEED} 点时，永恒之枪从场外飞向生命值最高的敌人，造成（{C:EqSpearBatch.ETERNAL_HIT_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_HIT_HP%}% 目标最大生命值）物理伤害，将其击倒滑行并眩晕 {C:EqSpearBatch.ETERNAL_STUN} 秒，滑行共造成（{C:EqSpearBatch.ETERNAL_SLIDE_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_SLIDE_HP%}% 目标最大生命值）物理伤害。滑行路径上的其他敌人受到（{C:EqSpearBatch.ETERNAL_PASS_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_PASS_HP%}% 目标最大生命值）物理伤害。目标免疫控制时转而额外受到（{C:EqSpearBatch.ETERNAL_IMM_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_IMM_HP%}% 目标最大生命值）物理伤害。\n命中时携带者获得 {C:EqSpearBatch.ETERNAL_TEMP%}% 最大生命值的临时生命值，持续 {C:EqSpearBatch.ETERNAL_TEMP_SEC} 秒，周围燃起灼烧圈 {C:EqSpearBatch.ETERNAL_BURN_SEC} 秒，每秒对圈内敌人造成（{C:EqSpearBatch.ETERNAL_BURN_PCT%}% 目标最大生命值）魔法伤害。临时生命值与灼烧圈均可叠加。"
-msgstr "Builds charge during combat: {C:EqSpearBatch.ETERNAL_PS} per second and {C:EqSpearBatch.ETERNAL_PER_DMG} per 100 damage dealt or taken. Damage from the Eternal Spear itself does not count. At {C:EqSpearBatch.ETERNAL_NEED} charge, an Eternal Spear flies in from off the field at the highest-health enemy, dealing {C:EqSpearBatch.ETERNAL_HIT_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_HIT_HP%}% of the target's max health as physical damage, knocking it down and sliding it backward. The slide deals a total of {C:EqSpearBatch.ETERNAL_SLIDE_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_SLIDE_HP%}% of the target's max health as physical damage and stuns for {C:EqSpearBatch.ETERNAL_STUN} seconds. Other enemies in the slide path take {C:EqSpearBatch.ETERNAL_PASS_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_PASS_HP%}% of their max health as physical damage. If the target is immune to crowd control, it instead takes an extra {C:EqSpearBatch.ETERNAL_IMM_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_IMM_HP%}% of its max health as physical damage.\nOn hit, the holder gains temporary health equal to {C:EqSpearBatch.ETERNAL_TEMP%}% of max health for {C:EqSpearBatch.ETERNAL_TEMP_SEC} seconds, and a Burn ring ignites around the holder for {C:EqSpearBatch.ETERNAL_BURN_SEC} seconds, dealing magic damage equal to {C:EqSpearBatch.ETERNAL_BURN_PCT%}% of each enemy's max health per second to enemies inside. Temporary health and Burn rings both stack."
+msgid "每秒生成 {C:EqSpearBatch.ETERNAL_PS} 点【枪势】，每造成或受到 100 伤害再生成 {C:EqSpearBatch.ETERNAL_PER_DMG} 点。枪势满 {C:EqSpearBatch.ETERNAL_NEED} 点时，永恒之枪飞向生命值最高的敌人，造成（{C:EqSpearBatch.ETERNAL_HIT_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_HIT_HP%}% 目标最大生命值）物理伤害，将其击倒滑行并眩晕 {C:EqSpearBatch.ETERNAL_STUN} 秒，滑行共造成（{C:EqSpearBatch.ETERNAL_SLIDE_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_SLIDE_HP%}% 目标最大生命值）物理伤害，撞到的其他敌人受到（{C:EqSpearBatch.ETERNAL_PASS_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_PASS_HP%}% 目标最大生命值）物理伤害。\n命中后携带者获得 {C:EqSpearBatch.ETERNAL_TEMP%}% 最大生命值的临时生命值，持续 {C:EqSpearBatch.ETERNAL_TEMP_SEC} 秒，并燃起跟随自身的灼烧圈 {C:EqSpearBatch.ETERNAL_BURN_SEC} 秒，每秒对圈内敌人造成（{C:EqSpearBatch.ETERNAL_BURN_PCT%}% 目标最大生命值）魔法伤害，均可叠加。"
+msgstr "Gains {C:EqSpearBatch.ETERNAL_PS} charge per second and {C:EqSpearBatch.ETERNAL_PER_DMG} more per 100 damage dealt or taken. At {C:EqSpearBatch.ETERNAL_NEED} charge, the Eternal Spear flies at the highest-health enemy, dealing ({C:EqSpearBatch.ETERNAL_HIT_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_HIT_HP%}% of the target's max health) physical damage, knocking it into a slide and stunning it for {C:EqSpearBatch.ETERNAL_STUN} seconds. The slide deals a total of ({C:EqSpearBatch.ETERNAL_SLIDE_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_SLIDE_HP%}% of the target's max health) physical damage, and other enemies it hits take ({C:EqSpearBatch.ETERNAL_PASS_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_PASS_HP%}% of their max health) physical damage.\nOn hit, the holder gains temporary health equal to {C:EqSpearBatch.ETERNAL_TEMP%}% of max health for {C:EqSpearBatch.ETERNAL_TEMP_SEC} seconds and ignites a Burn ring that follows it for {C:EqSpearBatch.ETERNAL_BURN_SEC} seconds, dealing ({C:EqSpearBatch.ETERNAL_BURN_PCT%}% of each enemy's max health) magic damage per second to enemies inside. Both stack."
 
 msgid "圣枪"
 msgstr "Holy Spear"
@@ -9928,3 +9928,9 @@ msgstr "Total gained: %d Attack, %d Armor and Magic Resist, %d max health"
 
 msgid "获得满 %d 次：额外获得 %d%% 增伤与 %d%% 减伤"
 msgstr "Gained %d times: +%d%% Damage Amp and +%d%% Damage Reduction"
+
+msgid "永恒之枪自身的伤害不生成枪势。目标免疫控制时不会被击倒，转而额外受到（{C:EqSpearBatch.ETERNAL_IMM_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_IMM_HP%}% 目标最大生命值）物理伤害。"
+msgstr "Damage from the Eternal Spear itself does not build charge. If the target is immune to crowd control, it is not knocked down and instead takes an extra ({C:EqSpearBatch.ETERNAL_IMM_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_IMM_HP%}% of its max health) physical damage."
+
+msgid "机炮与炸弹均计入枪羁绊【金弹】计数。"
+msgstr "Cannon rounds and bombs both count toward the Gun synergy [Golden Bullet]."

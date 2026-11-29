@@ -2993,29 +2993,6 @@ func _big_bear_attack(u: Dictionary, tgt: Dictionary) -> void:   # 大熊: 每�
 		if int(u["bear_atk_n"]) + 1 >= EquipTickSystem.BEAR_WAVE_EVERY:
 			u["atk_range"] = EquipTickSystem.BEAR_WAVE_RANGE                   # 下一下是冲击波: 射程 600(进程即放, 不贴脸)
 
-func _spawn_ice_spike(pos2d: Vector2, hscale: float, linger: float) -> void:
-	var tex: Texture2D = load("res://assets/sprites/vfx/ice-spike-vfx.png")
-	if tex == null:
-		return
-	var spr := Sprite3D.new()
-	spr.texture = tex
-	spr.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	spr.shaded = false
-	spr.transparent = true
-	spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	spr.modulate = Color(1, 1, 1, 0)
-	spr.pixel_size = (1.7 * hscale) / float(maxi(1, int(tex.get_height())))
-	var world_h: float = float(tex.get_height()) * spr.pixel_size
-	var base_pos: Vector3 = _world_pos(pos2d, world_h * 0.42)
-	spr.position = base_pos - Vector3(0.0, 0.6, 0.0)
-	_world.add_child(spr)
-	var tw := _reg_tween()
-	tw.set_parallel(true)
-	tw.tween_property(spr, "position", base_pos, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)   # 破土弹出
-	tw.tween_property(spr, "modulate:a", 0.95, 0.1)
-	tw.chain().tween_interval(linger)                        # 冰墙留存
-	tw.chain().tween_property(spr, "modulate:a", 0.0, 0.35)  # 按生成序消退(前面先erupt→先消退)
-	tw.chain().tween_callback(spr.queue_free)
 
 func _unfollow_vfx(spr) -> void:
 	for i in range(_follow_vfx.size() - 1, -1, -1):

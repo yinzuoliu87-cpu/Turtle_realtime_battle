@@ -1073,7 +1073,12 @@ func _check_equip_slot_pt() -> void:
 		var ucard: Control = sc.find_child("UnitInspectCard", true, false) as Control
 		_ok("⑤ 点龟卡 ⇒ 属性小卡弹出", ucard != null)
 		if ucard != null:
-			var want_eq := {"atk": 5 + 12 + 8, "crit": 10 + 15}   # 001 / 002 / 003 一星: 攻击 5+12+8, 暴击 10%+15%
+			## 001 / 002 / 003 一星的攻击 / 暴击加成从 EquipStats 现算(11-29: 逐件审改了数, 原来手抄 5+12+8 / 10%+15%)
+			var want_eq := {"atk": 0, "crit": 0}
+			for _eid in ["p2eq_001", "p2eq_002", "p2eq_003"]:
+				var _st: Dictionary = (EquipStats.STATS.get(_eid, [{}]) as Array)[0]
+				want_eq["atk"] += int(_st.get("atk", 0))
+				want_eq["crit"] += int(round(float(_st.get("crit", 0.0)) * 100.0))
 			var vals: Array = []
 			for k in ["hp", "atk", "def", "mr", "crit", "critDmg"]:
 				var vl: Label = ucard.find_child("Val_" + k, true, false) as Label

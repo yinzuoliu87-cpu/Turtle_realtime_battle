@@ -154,7 +154,9 @@ func attach(u: Dictionary, anchor: Sprite3D) -> void:
 			_ignite(bn)
 			return
 	var bn := {"u": u, "t0": float(battle._t), "until": float(u.get("true_fire_until", 0.0)), "anchor": anchor,
-		"glow": _glow(BD + "glow.png", 1.0, GOLD), "nt": 0.0, "ne": 0.0, "ns": 0.2, "ig": float(battle._t)}
+		"glow": _glow(BD + "glow.png", 1.0, GOLD), "nt": float(battle._t), "ne": float(battle._t), "ns": float(battle._t) + 0.2, "ig": float(battle._t)}
+	## ↑ 排期从点燃这一刻起(原来写 0.0 = 「马上来一条」; 改成按排期补齐后 0.0 会从开局补起, 每次渲染步补 12 条 ⇒
+	##   补到现在要几轮取决于渲染步多密, 服务器与观战端场上粒子数就对不上 —— 11-29 verify_stream_parity 全量普查)
 	_burns.append(bn)
 	if bn["glow"] != null:
 		(bn["glow"] as Sprite3D).position = _foot(u) + Vector3.UP * 0.8
@@ -234,18 +236,27 @@ func _tick_burn(bn: Dictionary, now: float) -> bool:
 		var fl: float = 0.5 + 0.3 * sin(now * 13.0) + 0.2 * sin(now * 23.7 + 1.3)
 		_set_a(gl, 0.14 + 0.10 * fl)
 	var ign: bool = now - float(bn["ig"]) < IGNITE_SEC
-	## ③ 火舌: 点燃期每 0.03 秒一条, 之后每 0.07 秒一条
-	if now >= float(bn["nt"]):
-		bn["nt"] = now + (0.03 if ign else 0.055)
-		_spawn_tongue(u, bx, ign)
-	## ⑤ 火星
-	if now >= float(bn["ne"]):
-		bn["ne"] = now + 0.11
-		_spawn_ember(u, bx)
-	## ⑥ 黑烟(从头顶冒)
-	if now >= float(bn["ns"]):
-		bn["ns"] = now + 0.32
-		_spawn_smoke(u, bx, 1.0)
+	## ③⑤⑥ 按游戏钟排期: 下一条的时刻 = 上一条的排期 + 间隔(不是「现在 + 间隔」), 错过的补上, 粒子的 t0 记排期时刻
+	##   ⇒ 服务器(每 2 个 sim 步一次渲染步)与观战端(每帧一次)在同一时刻场上粒子一样多(11-29 verify_stream_parity 全量普查抓到 8 / 6)
+	var guard := 0
+	while now >= float(bn["nt"]) and guard < 12:
+		var tt: float = float(bn["nt"])
+		var ig2: bool = tt - float(bn["ig"]) < IGNITE_SEC
+		bn["nt"] = tt + (0.03 if ig2 else 0.055)
+		_spawn_tongue(u, bx, ig2, tt)
+		guard += 1
+	guard = 0
+	while now >= float(bn["ne"]) and guard < 12:
+		var te: float = float(bn["ne"])
+		bn["ne"] = te + 0.11
+		_spawn_ember(u, bx, te)
+		guard += 1
+	guard = 0
+	while now >= float(bn["ns"]) and guard < 6:
+		var ts: float = float(bn["ns"])
+		bn["ns"] = ts + 0.32
+		_spawn_smoke(u, bx, 1.0, ts)
+		guard += 1
 	return true
 
 
@@ -261,7 +272,14 @@ func _end_burn(bn: Dictionary) -> void:
 			_spawn_smoke(u, bx, 0.55 + 0.25 * float(i))
 
 
-func _spawn_tongue(u: Dictionary, bx: Dictionary, big: bool) -> void:
+## 每颗粒子按它的排期时刻定种子(寿命 / 位置): 服务器与观战端同一时刻出的那颗一模一样, 场上同一时刻一样多。
+##   原来共用一个没定种子的 _rng ⇒ 两边寿命各抽各的, 谁先灭不一样(11-29 verify_stream_parity)。
+func _seed_at(t0: float, kind: int) -> void:
+	_rng.seed = int(roundf(maxf(t0, 0.0) * 1000.0)) * 8 + kind
+
+
+func _spawn_tongue(u: Dictionary, bx: Dictionary, big: bool, t0: float = -1.0) -> void:
+	_seed_at(t0 if t0 >= 0.0 else float(battle._t), 1)
 	var H: float = bx["h"]
 	var W: float = bx["w"]
 	var roll := _rng.randf()
@@ -293,28 +311,30 @@ func _spawn_tongue(u: Dictionary, bx: Dictionary, big: bool) -> void:
 	## 横向拉宽: 贴图里火舌偏细, 第一版实拍读成一根根细针(11-29 自查录像)
 	var sx: float = _rng.randf_range(1.7, 2.2)
 	s.scale = Vector3(sx, 1.0, 1.0)
-	_fx.append({"kind": "tongue", "node": s, "t0": float(battle._t), "life": _rng.randf_range(0.50, 0.72),
+	_fx.append({"kind": "tongue", "node": s, "t0": t0 if t0 >= 0.0 else float(battle._t), "life": _rng.randf_range(0.50, 0.72),
 		"u": u, "xo": xo, "yo": float(bx["foot"]) + yo, "rise": H * _rng.randf_range(0.22, 0.38), "row": row,
 		"a": _rng.randf_range(0.72, 0.88)})
 
 
-func _spawn_ember(u: Dictionary, bx: Dictionary) -> void:
+func _spawn_ember(u: Dictionary, bx: Dictionary, t0: float = -1.0) -> void:
+	_seed_at(t0 if t0 >= 0.0 else float(battle._t), 2)
 	var H: float = bx["h"]
 	var W: float = bx["w"]
 	var s := _glow(BD + "ember.png", _rng.randf_range(0.10, 0.17), EMBER)
 	if s == null:
 		return
-	_fx.append({"kind": "ember", "node": s, "t0": float(battle._t), "life": _rng.randf_range(0.7, 1.0), "u": u,
+	_fx.append({"kind": "ember", "node": s, "t0": t0 if t0 >= 0.0 else float(battle._t), "life": _rng.randf_range(0.7, 1.0), "u": u,
 		"xo": W * _rng.randf_range(-0.45, 0.45), "yo": float(bx["foot"]) + H * _rng.randf_range(0.2, 0.9),
 		"vx": _rng.randf_range(-0.5, 0.5), "vy": _rng.randf_range(1.3, 2.1)})
 
 
-func _spawn_smoke(u: Dictionary, bx: Dictionary, k: float) -> void:
+func _spawn_smoke(u: Dictionary, bx: Dictionary, k: float, t0: float = -1.0) -> void:
+	_seed_at(t0 if t0 >= 0.0 else float(battle._t), 3)
 	var H: float = bx["h"]
 	var s := _spr(BD + "puff.png", H * 0.65 * k, Color(SMOKE.r, SMOKE.g, SMOKE.b, 0.0), -1)
 	if s == null:
 		return
-	_fx.append({"kind": "smoke", "node": s, "t0": float(battle._t), "life": _rng.randf_range(1.0, 1.3), "u": u,
+	_fx.append({"kind": "smoke", "node": s, "t0": t0 if t0 >= 0.0 else float(battle._t), "life": _rng.randf_range(1.0, 1.3), "u": u,
 		"xo": float(bx["w"]) * _rng.randf_range(-0.2, 0.2), "yo": float(bx["foot"]) + H * _rng.randf_range(0.85, 1.0),
 		"vx": _rng.randf_range(-0.25, 0.25), "vy": _rng.randf_range(0.7, 1.0), "k": k})
 

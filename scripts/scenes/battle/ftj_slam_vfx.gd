@@ -193,15 +193,22 @@ func _tick_run(run: Dictionary, now: float) -> bool:
 			(sw as Sprite3D).rotation.y -= 0.02 + 0.22 * kw * kw
 			(sw as Sprite3D).scale = Vector3.ONE * lerpf(1.2, 0.85, kw)
 			_alpha(sw, lerpf(0.25, 0.95, kw))
-			if int(el * 14.0) != int((el - 0.034) * 14.0):
-				var rs := RandomNumberGenerator.new()
-				rs.seed = int(el * 1000.0) ^ int(p2.x)
-				var a: float = rs.randf_range(0.0, TAU)
-				var off := Vector2(cos(a), sin(a)) * rs.randf_range(20.0, 46.0)
-				var em := _spr("ember.png", battle._world_pos(p2 + off, 0.1), 0.18, false, true, GOLD)
-				_add("rise", em, {"c": battle._world_pos(p2 + off, 0.1), "life": 0.6})
 		else:
 			_alpha(sw, 0.0)
+	## 蓄力期每 1/14 秒一颗火星: 按格子号补齐(渲染步频率不同也一样多), 种子与 t0 都按格子号(11-29 直播一致)。
+	##   补齐放在「还在蓄力」判断外面、格子号封顶到起跳前最后一格 ⇒ 某一帧从蓄力直接跨进腾空, 跨过去的那几颗照样补上
+	##   (原来只在 el < wind 那几帧补, 服务器与观战端谁先跨过起跳就差一颗 —— verify_stream_parity 全量普查 8 / 7)
+	var bi: int = mini(int(el * 14.0), int(ceil(wind * 14.0)) - 1)
+	var lb: int = int(nd.get("ember_bi", 0))
+	while lb < bi:
+		lb += 1
+		var rs := RandomNumberGenerator.new()
+		rs.seed = lb * 7919 ^ int(p2.x)
+		var a: float = rs.randf_range(0.0, TAU)
+		var off := Vector2(cos(a), sin(a)) * rs.randf_range(20.0, 46.0)
+		var em := _spr("ember.png", battle._world_pos(p2 + off, 0.1), 0.18, false, true, GOLD)
+		_add("rise", em, {"c": battle._world_pos(p2 + off, 0.1), "life": 0.6, "t0": float(run["t0"]) + float(lb) / 14.0})
+	nd["ember_bi"] = lb
 	## ③ 蓄力核: 暗赭 → 赤金 → 最后 0.15 秒金白最亮; 跟着身体
 	var core = nd.get("core")
 	if core != null and is_instance_valid(core):

@@ -1770,24 +1770,6 @@ func _apply_whaste(h: Dictionary, u: float) -> void:
 		m.set_shader_parameter("u_alpha", 0.85)
 
 
-## 060·丙沿用: 只要绿色恢复涌(mote 不建 ⇒ 收束段自动跳过) —— 062 的 40% 吸血也用这支绿。
-func green_heal(u: Dictionary) -> void:
-	if not _has_world():
-		return
-	_ensure_meshes()
-	_ensure_room()
-	var gm := _spawn_node(_m_upf_big, _shader_mat(SH_PLANK, 12, 1), battle._world_pos(u.get("pos", Vector2.ZERO), 1.1), "gmote")
-	if gm == null:
-		return
-	if gm.material_override is ShaderMaterial:
-		(gm.material_override as ShaderMaterial).set_shader_parameter(
-			"u_col", Vector3(HEAL_GREEN.r, HEAL_GREEN.g, HEAL_GREEN.b))
-		(gm.material_override as ShaderMaterial).set_shader_parameter("u_boost", 2.6)
-	var h := {"kind": "pheal", "gmote": gm, "u": u, "r0": 0.0, "dur": 0.95, "t": 0.28}
-	_live.append(h)
-	apply_at(h, 0.28 / 0.95)
-
-
 ## 钻入闪: 裂纹星速闪(过冲缩回) + 壳屑弹开淡出
 func _apply_pdrill(h: Dictionary, u: float) -> void:
 	var k: float = clampf(u, 0.0, 1.0)

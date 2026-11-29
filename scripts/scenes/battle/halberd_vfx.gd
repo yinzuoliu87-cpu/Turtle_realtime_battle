@@ -165,7 +165,7 @@ func play(u: Dictionary, fdir: Vector2, rng: float, hits: Array) -> void:
 		_hit(Vector2(hp), rel.normalized() if rel.length() > 1.0 else fdir, k2 * SW, rs)
 
 
-func _hit(pos: Vector2, out: Vector2, delay: float, rs: RandomNumberGenerator) -> void:
+func _hit(pos: Vector2, _out: Vector2, delay: float, rs: RandomNumberGenerator) -> void:
 	var c3: Vector3 = battle._world_pos(pos, 0.75)
 	var sh := _spr("shard.png", c3, 1.0, false, Color(1.0, 0.97, 0.9, 0.0))
 	if sh != null:

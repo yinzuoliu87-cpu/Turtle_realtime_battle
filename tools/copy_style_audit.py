@@ -165,6 +165,10 @@ def main():
             n_pct += 1
             if THRESH.search(cl) or OWNER.search(cl):
                 continue
+            ## ★2026-11-29 用户定的体例(memory fb-equip-copy-rules-one-page-1129): 目标的一律写「（X% 目标最大生命值）」,
+            ##   自己的写「最大生命值」(或携带者 / 自身最大生命值) ⇒ 不带「目标」的「X% 最大生命值」= 自己的, 不再有歧义(lint 禁「其 / 该敌人…最大生命值」)。
+            if re.search(r"%\s*最大生命值", cl) and "目标" not in cl:
+                continue
             noown.append('%s: %s' % (path, cl.strip()[:40]))
     print('  [分母] 含「%% … 生命值」的子句共 %d 条(0 条则下面是空检查)' % n_pct)
     # ★下限 30: 实测 38 条, 留一点余量。它挡的是"正则坏了于是一条都扫不到", 不是挡文案数量变化。

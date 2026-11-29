@@ -742,3 +742,4 @@ func clear_all() -> void:
 		_free(f["node"])
 	_fx.clear()
 	_last_t = -1.0
+	_last_u = null   # 换路清场: 不留上一路的单位(verify_lane_carryover)

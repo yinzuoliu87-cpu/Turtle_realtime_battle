@@ -972,6 +972,7 @@ func _dl_clear_units() -> void:
 	battle._equip_sys._axe.reset_for_lane()   # 096 斧头的蓄力/余烬之光/插地/在途镖: 由斧头系统自己收(同样要在清 _units 之前)
 	battle._cyber_sys.reset_for_lane()   # 赛博「机甲组装中仍算存活」的按阵营到期时刻: 上一路的不许带进下一路
 	battle._equip_sys._sigwave.reset_for_lane()   # 038 在途电磁波(11-15 冠军杯决赛: 上路最后一道波带进下路打人)
+	battle._equip_sys._conch_worm.clear_all()   # 033 海螺虫强化登记(11-29 verify_lane_carryover: 换路后还拿着上一路的小虫)
 	## ★下面三样是 11-15 换路通扫(verify_lane_carryover)扫出来还拿着上一路单位的: 都不改对局结果(只认 is_same, 旧字典对不上新单位),
 	##   但留着就是悬空引用、逐路越攒越多; 门禁要「一处都不许」才有意义 ⇒ 一并在这里收掉。
 	battle._equip_sys._spirit_sys._vfx.clear_all()   # 060~075 灵物装备演出句柄(浮囊 / 咬 / 盖子…跟着上一路单位走)

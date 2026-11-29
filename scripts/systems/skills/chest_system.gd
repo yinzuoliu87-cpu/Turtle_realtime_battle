@@ -370,7 +370,7 @@ func loot_detail_text(owned: Dictionary, u = null, only: String = "") -> String:
 		var g: String = ChestLoot.pool_of(k)
 		var head := "[color=#ffd93d]%s[/color]" % str(ChestLoot.NAME.get(k, k))
 		if only != "":
-			head = "[color=%s]%s[/color]" % [str(CodexDetail.LOOT_COL.get(g, "#ffd93d")), ChestLoot.tier_tag(k)]
+			head = "[color=%s]%s[/color]" % [str(ChestLoot.COL.get(g, "#ffd93d")), ChestLoot.tier_tag(k)]
 		var ip := ChestLoot.icon_path(k)
 		if ResourceLoader.exists(ip):
 			head = "[img=%dx%d]%s[/img] %s" % [LOOT_POPUP_ICON, LOOT_POPUP_ICON, ip, head]

@@ -155,6 +155,8 @@ const SRC := {
 		{"k": "eq", "id": "p2eq_096", "at": "systems/equip/axe_final_forms.gd:_boom_sweep", "lf": "systems/equip/axe_system.gd", "link": "p2eq_096"},
 	],
 	"poison": [
+		{"k": "pet", "id": "chest", "sk": "chestTreasure", "at": "scenes/battle/battle_damage.gd:_post_hit_hooks", "re": "\"poison\", maxi\\(1, roundi\\(float\\(src\\[\"atk\"\\]\\) \\* ChestSystem\\.POISON_STACK",
+			"link": "宝箱藏宝图 on-hit 战利品"},   # 宝箱龟淬毒箭矢中毒层(11-29)
 		{"k": "eq", "id": "p2eq_111", "at": "systems/equip/eq_dagger_batch.gd:on_hit", "arm": "p2eq_111"},   # 111 毒牙匕首暴击叠中毒(2026-11-25)
 		{"k": "eq", "id": "p2eq_101", "at": "systems/equip/eq_bomb_batch.gd:_tick_goos", "link": "func _tick_goos[\\s\\S]{0,1500}GOO_POISON"},   # 101 粘弹粘液(2026-11-24)
 		{"k": "pet", "id": "hunter", "sk": "hunterShot", "at": "systems/skills/hunter_system.gd:_sk_hunter_shot"},

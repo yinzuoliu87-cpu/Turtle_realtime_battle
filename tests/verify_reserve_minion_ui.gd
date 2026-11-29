@@ -154,8 +154,9 @@ func _pure() -> void:
 		desc.substr(0, 30))
 	_ok("★技能文案: 推导式系数 %s%% 攻击力 == ReserveConsts.ATK_COEF, 换算项引的是同一个常量" % _pct(ReserveConsts.ATK_COEF),
 		desc.find("（%s%%×攻击力" % _pct(ReserveConsts.ATK_COEF)) >= 0 and desc.find("{N:ReserveConsts.ATK_COEF*ATK}）物理伤害") >= 0, desc)
-	_ok("★技能文案: 该敌人 %s%% 最大生命值魔法 == ReserveConsts.MAXHP_PCT(写明是谁的生命值)" % _pct(ReserveConsts.MAXHP_PCT),
-		desc.find("该敌人 %s%% 最大生命值的魔法伤害" % _pct(ReserveConsts.MAXHP_PCT)) >= 0)
+	## 11-29 体例: 目标的生命值一律写「（X% 目标最大生命值）伤害类型」(不写「该敌人 X% 最大生命值」)
+	_ok("★技能文案: （%s%% 目标最大生命值）魔法伤害 == ReserveConsts.MAXHP_PCT(写明是谁的生命值)" % _pct(ReserveConsts.MAXHP_PCT),
+		desc.find("（%s%% 目标最大生命值）魔法伤害" % _pct(ReserveConsts.MAXHP_PCT)) >= 0)
 	_ok("技能文案: 前后左右 / 同时追向该敌人(追踪) / 命中的第一个敌人", desc.find("前后左右") >= 0 and desc.find("同时追向该敌人") >= 0 and desc.find("命中的第一个敌人") >= 0)
 	## 2026-11-11 用户「援护小将始终在终极战场登场…背我背包里的装备…随便抽取一件」⇒ 出场条件改成双方始终各一名, 并写随身装备
 	## 2026-11-11 用户「描述他在最终战场会与幸存者一起登场…再一个被动…会携带一件在背包里未被装备的装备…随机携带」⇒ 两条被动

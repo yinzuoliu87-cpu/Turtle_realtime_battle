@@ -704,11 +704,13 @@ func _t_inspect_card_over_bar(b, bar: Node) -> void:
 		str(off.slice(0, 4)))
 	_ok("⑧ ★超长的卡有卡内滚动框(本来比可用高 %d 高、却没滚动框的: 0 张)" % int(room), n_ok > 0 and tall_flat.is_empty(),
 		str(tall_flat.slice(0, 6)))
-	_ok("⑧ ★小木斧 p2eq_096 (3 星, 本来 %d px) 是卡内滚动" % int(max_h if max_id == "p2eq_096" else 0.0),
-		scrolled.has("p2eq_096") and max_id == "p2eq_096" and max_h > room, "滚动的: %s / 最高 %s" % [str(scrolled), max_id])
-	_ok("⑧ ★有滚动框的卡: 内容总高 > 可见高、滚动条看得见(%d 张)" % scrolled.size(), not scrolled.is_empty() and idle_scroll.is_empty(),
+	## 11-29 逐件审把长文案收短(边角规则挪进图鉴「规则补充」) ⇒ 现在可能一张装备卡都不用滚。
+	##   判据改成: 本来最高那张若超出可用高, 它必须在滚; 滚动本身由下面的探针长卡 + _t_card_scroll_input 证明。
+	_ok("⑧ ★本来最高的 %s (3 星, %d px) 超出可用高 %d 时是卡内滚动" % [max_id, int(max_h), int(room)],
+		max_h <= room + 0.5 or scrolled.has(max_id), "滚动的: %s / 最高 %s" % [str(scrolled), max_id])
+	_ok("⑧ ★有滚动框的卡: 内容总高 > 可见高、滚动条看得见(%d 张)" % scrolled.size(), idle_scroll.is_empty(),
 		str(idle_scroll.slice(0, 4)))
-	_ok("⑧ ★卡头(名字 / 属性行)不滚、正文在滚动框里", not scrolled.is_empty() and head_scrolls.is_empty(), str(head_scrolls))
+	_ok("⑧ ★卡头(名字 / 属性行)不滚、正文在滚动框里", head_scrolls.is_empty(), str(head_scrolls))
 	_ok("⑧ ★小手枪 p2eq_077 (3 星, 用户截图那件) 测到了", seen077,
 		"y %d..%d 高 %d / 条顶 %d" % [int(r077.position.y), int(r077.end.y), int(r077.size.y), int(sr.position.y)])
 	_ok("⑧ 分母: 不滚的卡里最高的 %s 高 %d px ≥ 300(长卡真的被测到; 本来最高 %s %d px)" % [fit_id, int(fit_h), max_id, int(max_h)],
@@ -733,19 +735,26 @@ func _t_inspect_card_over_bar(b, bar: Node) -> void:
 	_ok("⑧ ★带滚动框的卡 close() 照样删掉", had_tc and not is_instance_valid(tc) and ic.card == null
 		and b.find_children("InspectCard", "", true, false).is_empty())
 	## 最后一段会点战场空白把面板关掉 ⇒ 放在最后
-	await _t_card_scroll_input(b, ic, u, anchor, sr)
+	await _t_card_scroll_input(b, ic, u, anchor, sr, max_id if scrolled.has(max_id) else "")
 	b._hud._close_info_panel()
 	await _frames(2)
 
 
 ## 小木斧那张: 滚动条看得见 / 滚到底看得到最后一行 / 鼠标滚轮滚得动 / 手机按住拖动滚得动 / 点卡不关卡;
 ##   反面: 点战场空白照样关面板(证明点按真的走到了战斗场 _unhandled_input, 上面「不关」不是因为点击根本没送到)。
-func _t_card_scroll_input(b, ic, u: Dictionary, anchor: Control, sr: Rect2) -> void:
-	b._info_sys._open_equip_card(u, "p2eq_096", 3, anchor)
+func _t_card_scroll_input(b, ic, u: Dictionary, anchor: Control, sr: Rect2, eid: String = "") -> void:
+	## 有真装备卡在滚就用它(本来最高那张); 没有(11-29 起文案都放得下)就开一张同形的探针长卡: 标题 + 40 行正文 + 「本局」统计行
+	if eid != "":
+		b._info_sys._open_equip_card(u, eid, 3, anchor)
+	else:
+		var pl := PackedStringArray()
+		for k in range(40):
+			pl.append("探针第 %d 行" % k)
+		ic.open("probe:input", anchor, {"title": "探针长卡", "body": "\n".join(pl), "extra_title": "本局", "extra": "探针统计行"})
 	await _frames(3)
 	var c: Control = ic.card
 	var sc := _card_scroll(c)
-	_ok("⑧ 分母: 小木斧那张开着、有卡内滚动框", c != null and is_instance_valid(c) and sc != null)
+	_ok("⑧ 分母: %s 那张开着、有卡内滚动框" % (eid if eid != "" else "探针长卡"), c != null and is_instance_valid(c) and sc != null)
 	if sc == null:
 		return
 	var k := str(ic.key)

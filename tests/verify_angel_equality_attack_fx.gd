@@ -117,7 +117,7 @@ func _ready() -> void:
 	_run_pending()
 	_ok("② 分母: C 级目标排进 %d 段(4 道圣光, 没有光柱)" % q2, q2 == AngelSystem.EQUAL_SEGMENTS)
 	_ok("② ★4 道圣光各算一次攻击 ⇒ 轻盈药水正好 +4 层(攻击时的装备效果)", _oil(a2) == 4, str(_oil(a2)))
-	_ok("② ★4 道圣光命中按普攻判 ⇒ 钻孔螺破损 +4 层(命中时的装备效果)", int(t2.get("breach_stacks", 0)) == 4, str(t2.get("breach_stacks", 0)))
+	_ok("② ★4 道圣光命中按普攻判 ⇒ 钻孔螺破损 4 次(每次 BREACH_ADD 层, 命中时的装备效果)", int(t2.get("breach_stacks", 0)) == 4 * int(EqSpiritBatch.BREACH_ADD[0]), str(t2.get("breach_stacks", 0)))
 	_ok("② ★灵火: 4 下 = 满 %d 层引爆一次 + 剩 %d 层" % [trig, 4 - trig], int(t2.get("whale_rings", -1)) == 4 - trig, str(t2.get("whale_rings", -1)))
 	_ok("② 落地之后「算作普攻」的标记已清掉(不串到下一次伤害)", not bool(a2.get("_hit_as_basic", false)))
 
@@ -130,7 +130,7 @@ func _ready() -> void:
 	var q3: int = _s._pending_shots.size()
 	_run_pending()
 	_ok("③ 分母: A 级目标排进 %d 段(4 道 + 光柱)" % q3, q3 == AngelSystem.EQUAL_SEGMENTS + 1)
-	_ok("③ ★审判光柱也算一次攻击 ⇒ 轻盈药水 +5、破损 +5", _oil(a3) == 5 and int(t3.get("breach_stacks", 0)) == 5,
+	_ok("③ ★审判光柱也算一次攻击 ⇒ 轻盈药水 +5、破损 +5", _oil(a3) == 5 and int(t3.get("breach_stacks", 0)) == 5 * int(EqSpiritBatch.BREACH_ADD[0]),
 		"油 %d / 破损 %d" % [_oil(a3), int(t3.get("breach_stacks", 0))])
 
 	# ④ 分母: 不算攻击的技能伤害不触发钻孔螺

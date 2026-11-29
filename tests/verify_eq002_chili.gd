@@ -94,11 +94,9 @@ func _ready() -> void:
 	## ★★判据只许看【代码行】—— 我在产品文件里写的说明注释里也有 `0.5 if is_aoe else 1.0`
 	##   这串字, 直接 contains 会永远红。今天第三次踩这个形状(前两次: `_b4_all()` / `SKIP_MARK`)。
 	var code_only := ""
-	for ln in src.split("
-"):
+	for ln in src.split(char(10)):   # 11-29: 字面换行写进字符串会随本文件行尾变成 CRLF, 切不开 LF 的源码
 		if not str(ln).strip_edges().begins_with("#"):
-			code_only += str(ln) + "
-"
+			code_only += str(ln) + char(10)
 	_ok("③ ★分母: 剔注释后代码仍占大头(剔过头 = 空检查)",
 		float(code_only.length()) > float(src.length()) * 0.4,
 		"%d / %d 字" % [code_only.length(), src.length()])

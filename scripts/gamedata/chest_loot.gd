@@ -21,6 +21,7 @@ const OPEN_ORDER := ["basic", "basic", "adv", "adv", "legend"]
 ## 玩家看到的品级叫法(11-29 用户「该怎么样有商业味」: 原「基础池 / 进阶池 / 传说池」是程序里的说法 ⇒ 改成品级, 同云顶海克斯 / 斗魂竞技场强化的分级;
 ##   颜色同图鉴列表描边 CodexDetail.LOOT_COL 银 / 蓝 / 金)。pets.json 宝箱龟被动说明用同一套词。
 const POOL_NAME := {"basic": "普通", "adv": "稀有", "legend": "传说"}
+const COL := {"basic": "#c6ced8", "adv": "#58d3ff", "legend": "#ffd93d"}   # 普通银 / 稀有蓝 / 传说金(图鉴列表行描边 CodexDetail.LOOT_COL 与对局小卡同色)
 ## 名字 = 回合制版原名(`docs/design/回合制原始数值-对照表.md` 宝箱龟 pools 的 name)。
 ##   2026-07-09 移植实时版时被缩成两三个字(「星辉」「雷刃」…), 没经过拍板; 用户 2026-10-22「就叫星辉？不对啊」⇒ 全部恢复原名。
 const NAME := {
@@ -60,27 +61,29 @@ const DESC := {
 ## 属性行 [[属性名, 显示值], …](与装备 EquipStats.stat_lines 同形状, 属性名同一套 ⇒ 图标 / 着色走同一张表)。
 ##   战利品是按自身属性的百分比加成 ⇒ 值写「+25%」; 宝石铠甲的生命值是固定数。数全取 ChestSystem 常量。
 static func stat_lines(tid: String) -> Array:
+	## ★常量一律走 SkillText.render_consts 的 {C:} 现取, 不在这里直接写 ChestSystem.X:
+	##   本文件在商店 / 背包就会被编译, 直接引用会把 ChestSystem → 整条战斗脚本链同步编进来, 进店卡顿 + 后台预加载排空(11-29 verify_shop_no_rebuild)
 	match tid:
 		"dagger":
-			return [["攻击力", _pct(ChestSystem.DAGGER_ATK)]]
+			return [["攻击力", _pct("DAGGER_ATK")]]
 		"wood_shield":
-			return [["护甲", _pct(ChestSystem.WOOD_RES)], ["魔抗", _pct(ChestSystem.WOOD_RES)]]
+			return [["护甲", _pct("WOOD_RES")], ["魔抗", _pct("WOOD_RES")]]
 		"blood_dice":
-			return [["暴击率", _pct(ChestSystem.DICE_CRIT)]]
+			return [["暴击率", _pct("DICE_CRIT")]]
 		"long_sword":
-			return [["攻击力", _pct(ChestSystem.SWORD_ATK)]]
+			return [["攻击力", _pct("SWORD_ATK")]]
 		"bloodblade":
-			return [["生命偷取", _pct(ChestSystem.BLADE_LS)]]
+			return [["生命偷取", _pct("BLADE_LS")]]
 		"gem_armor":
-			return [["最大生命值", "+%d" % int(ChestSystem.GEM_HP)], ["护甲", _pct(ChestSystem.GEM_RES)], ["魔抗", _pct(ChestSystem.GEM_RES)]]
+			return [["最大生命值", "+" + SkillText.render_consts("{C:ChestSystem.GEM_HP}")], ["护甲", _pct("GEM_RES")], ["魔抗", _pct("GEM_RES")]]
 		"crown":
-			return [["攻击力", _pct(ChestSystem.CROWN_ATK)], ["暴击率", _pct(ChestSystem.CROWN_CRIT)],
-				["暴击伤害", _pct(ChestSystem.CROWN_CRIT_DMG)], ["生命偷取", _pct(ChestSystem.CROWN_LS)]]
+			return [["攻击力", _pct("CROWN_ATK")], ["暴击率", _pct("CROWN_CRIT")],
+				["暴击伤害", _pct("CROWN_CRIT_DMG")], ["生命偷取", _pct("CROWN_LS")]]
 	return []
 
 
-static func _pct(x: float) -> String:
-	return "+%d%%" % roundi(x * 100.0)
+static func _pct(const_name: String) -> String:
+	return "+" + SkillText.render_consts("{C:ChestSystem.%s%%}" % const_name) + "%"
 
 
 ## 品级标签「宝箱龟战利品 · 稀有」(图鉴副标 / 对局小卡标签同一句)。

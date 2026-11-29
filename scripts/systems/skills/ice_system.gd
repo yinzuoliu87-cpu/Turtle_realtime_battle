@@ -41,45 +41,6 @@ func _ice_fissure_vfx(start: Vector2, dir: Vector2, reach: float, fdur: float) -
 	fissure_fx.play(start, dir, reach, fdur, FISSURE_HALF_W)
 
 
-func _ice_field_patch(tex: Texture2D, pos2d: Vector2, dir: Vector2, life: float) -> void:
-	if tex == null:
-		return
-	var spr = Sprite3D.new()
-	spr.texture = tex
-	spr.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-	spr.axis = Vector3.AXIS_Y                                # 躺平贴地=冰原
-	spr.shaded = false
-	spr.transparent = true
-	spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	spr.modulate = Color(0.72, 0.88, 1.0, 0.0)
-	spr.rotation.y = -DetMath.datan2(dir.y, dir.x)
-	spr.pixel_size = (155.0 * battle.WS) / float(maxi(1, int(tex.get_width())))
-	spr.position = battle._world_pos(pos2d, 0.04)
-	battle._world.add_child(spr)
-	var tw = battle._reg_tween()
-	tw.tween_property(spr, "modulate:a", 0.55, 0.12)
-	tw.tween_interval(life)
-	tw.tween_property(spr, "modulate:a", 0.0, 0.4)
-	tw.tween_callback(spr.queue_free)
-
-func _frost_mist(pos2d: Vector2) -> void:
-	var tex = VfxTex._make_fire_glow_tex()
-	var spr = Sprite3D.new()
-	spr.texture = tex
-	spr.modulate = Color(0.72, 0.9, 1.0, 0.5)
-	spr.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	spr.shaded = false
-	spr.transparent = true
-	spr.pixel_size = (randf_range(55.0, 92.0) * battle.WS) / float(maxi(1, int(tex.get_width())))
-	spr.position = battle._world_pos(pos2d, 0.5)
-	battle._world.add_child(spr)
-	var tw = battle._reg_tween()
-	tw.set_parallel(true)
-	tw.tween_property(spr, "position", battle._world_pos(pos2d, 1.15), 0.7)
-	tw.tween_property(spr, "modulate:a", 0.0, 0.7)
-	tw.chain().tween_callback(spr.queue_free)
-
-
 # ============================================================================
 #  迷你水晶球 030/031 (可视叠层+引爆) + 亡灵骷髅 032 + 魔法海螺变形 033
 # ============================================================================

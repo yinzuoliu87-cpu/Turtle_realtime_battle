@@ -1106,7 +1106,7 @@ func _show_equip(eq: Dictionary) -> void:
 ##   装备栏末尾一组「宝箱龟战利品」(list_builder._add_equip_rows), 点开是这一页。版式照装备页(_show_p2eq):
 ##   头图 + 名字 + 副标「宝箱龟战利品 · 稀有」(11-29 品级, verify_ui_copy ALLOW_DOT 登记) → 属性(同装备页) → 效果(ChestLoot.desc_bb, 纯属性件没有) → 获得方式。
 ##   件数 / 分组 / 第几箱全读 ChestLoot, 不写死。
-const LOOT_COL := {"basic": "#c6ced8", "adv": "#58d3ff", "legend": "#ffd93d"}   # 基础银 / 进阶蓝 / 传说金(列表行描边同色)
+const LOOT_COL := ChestLoot.COL   # 基础银 / 进阶蓝 / 传说金(列表行描边同色)
 
 
 func _show_loot(tid: String) -> void:

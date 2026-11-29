@@ -853,10 +853,6 @@ static func axe_panel_lines(edef: Dictionary, pv: int, fin: String) -> Dictionar
 	return {"active": active, "passive": passive, "form": "\n".join(form)}
 
 
-static func _axe_dim(line: String) -> String:
-	return "<span style=\"color:%s\">%s</span>" % [AXE_DIM, line]
-
-
 ## 装备文案的【BBCode 版】—— 与龟技能走同一条上色 / 内联图标管线 (2026-10-01·两层渲染 P2)。
 ##
 ## ★由来: 用户 2026-09-30「要统一吧, 按新的学习的语术来, 包括装备和技能」。
@@ -1432,6 +1428,7 @@ static func text_of(d: Dictionary, want_detail: bool) -> String:
 
 ## class_name → 它的脚本常量表(缓存)。
 static var _const_cache: Dictionary = {}
+static var _script_cache := {}   # class_script 取过的脚本
 ## 后台线程正在加载的脚本(path → true), 见 prewarm_consts。
 static var _warm_pending: Dictionary = {}
 ## 无头(门禁 / 陪练号 / 裁判)没人点说明卡 ⇒ 默认不排后台预加载; 要量预加载本身的门禁打开它(static, 用完还原)。
@@ -1518,6 +1515,29 @@ static func prewarm_busy() -> bool:
 ##   而 json 字段本身又是代码常量的手抄(实测已有 10 条对不上) ⇒ 差的就是"直接引用代码常量"这一环。
 ## ★数组按本项目惯例渲染成三档: [3, 5, 8] → "3/5/8"。
 ## ★取不到时**原样吐回 {C:...}**, 不静默变成 0 —— 静默归零是最难查的一类错。
+## 按 class_name 取脚本, 用到时才加载。商店 / 启动就会编译的界面脚本(信息面板、HUD)要用战斗侧的类时走这里:
+##   直接写类名 ⇒ 本文件一加载就把 EquipSystem 整条战斗脚本链同步编进来, 启动卡顿 + 文案常量后台预加载排空
+##   (11-29 verify_shop_no_rebuild / verify_prewarm_scene_race)。取法同 const_of: 后台在编就取它的结果。
+static func class_script(cls: String) -> Script:
+	if _script_cache.has(cls):
+		return _script_cache[cls]
+	var path := ""
+	for c in ProjectSettings.get_global_class_list():
+		if str(c.get("class", "")) == cls:
+			path = str(c.get("path", ""))
+			break
+	var scr: Script = null
+	if _warm_pending.has(path):
+		_warm_pending.erase(path)
+		scr = ResourceLoader.load_threaded_get(path) as Script
+	if scr == null and path != "" and ResourceLoader.exists(path):
+		if not _warm_pending.is_empty() and not ResourceLoader.has_cached(path):
+			flush_prewarm()
+		scr = load(path) as Script
+	_script_cache[cls] = scr
+	return scr
+
+
 static func const_of(ref: String) -> String:
 	## ★结尾带 % ⇒ 把常量×100 再渲染。代码里大量比例存的是**小数**(0.22), 而文案写**百分比**(22%),
 	##   没有这一档的话这些常量全都引用不了 —— 转第一条真文案时就撞上了。

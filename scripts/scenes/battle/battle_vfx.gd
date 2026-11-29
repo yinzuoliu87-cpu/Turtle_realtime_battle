@@ -2925,14 +2925,6 @@ func sniper_aim_track(u: Dictionary, tgt, windup: float) -> void:
 			sniper_aim_refresh.bind(u, tgt))
 
 
-## 053 霰弹【开火那一下的枪口演出】—— 从 equip_system 搬过来(CLAUDE.md §5)。
-func shotgun_muzzle_fx(u: Dictionary, dir53: Vector2) -> void:
-	if battle._world == null:
-		return
-	battle._muzzle_flash(u["pos"], dir53, Color("#ffe0a0"))
-	battle._skill_ring(u["pos"] + dir53 * 22.0, Color(1.0, 0.85, 0.4, 0.7), 26.0)
-
-
 ## 全屏轻白闪一拍(彗星撞击帧 / 躲藏龟)。2026-10-14 从主文件搬来(纯画面, 不在 _sim_step 链上)。
 func screen_flash_light() -> void:                              # 全屏轻白闪一拍(彗星撞击帧·0.06s淡入0.12s淡出·layer60盖UI下方一点)
 	if StreamRecorder.cur != null: StreamRecorder.cur.ev("flash", ["light"])   # 逐帧直播事件层(S1)

@@ -729,7 +729,7 @@ func _tick_pages_melee(u: Dictionary, si: int, ck: String, delta: float) -> void
 				_page_hit(u, o, si, ck, base)
 
 
-func _page_hit(u: Dictionary, o: Dictionary, si: int, ck: String, base: float) -> void:
+func _page_hit(u: Dictionary, o: Dictionary, si: int, _ck: String, base: float) -> void:
 	stat["page_hit"] += 1
 	_magic(u, o, base, false)
 	_fx("page_cut", [o])
