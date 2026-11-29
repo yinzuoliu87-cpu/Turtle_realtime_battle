@@ -79,6 +79,7 @@ scripts/gamedata/dealt_stats.gd|lit|灵物触手
 scripts/gamedata/eq_stat_labels.gd|lit|免疫击飞 %d 次
 scripts/gamedata/eq_stat_labels.gd|lit|冰封 %d 次
 scripts/gamedata/eq_stat_labels.gd|lit|击退 %d 次
+scripts/gamedata/equip_readouts.gd|lit|%d 把
 scripts/gamedata/equip_readouts.gd|lit|回复 %d%%
 scripts/gamedata/equip_readouts.gd|lit|深海币 %d
 scripts/gamedata/equip_stats.gd|lit|减伤
@@ -111,6 +112,7 @@ scripts/gamedata/equip_tier_labels.gd|lit|临时等级上限 # 级
 scripts/gamedata/equip_tier_labels.gd|lit|举盾时长 # 秒
 scripts/gamedata/equip_tier_labels.gd|lit|举盾阈值 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|书页基础伤害 #
+scripts/gamedata/equip_tier_labels.gd|lit|书页最大生命值 #%
 scripts/gamedata/equip_tier_labels.gd|lit|伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|伤害 #% 充能值
 scripts/gamedata/equip_tier_labels.gd|lit|伤害 #% 护甲与魔抗之和
@@ -119,16 +121,16 @@ scripts/gamedata/equip_tier_labels.gd|lit|伤害 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|伤害 #% 自身最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|伤害加成 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|伤害转移 #%
+scripts/gamedata/equip_tier_labels.gd|lit|偷取 #%
 scripts/gamedata/equip_tier_labels.gd|lit|偷取间隔 # 秒
 scripts/gamedata/equip_tier_labels.gd|lit|偷取龟能 # 点
 scripts/gamedata/equip_tier_labels.gd|lit|充能上限 #% 最大生命值
-scripts/gamedata/equip_tier_labels.gd|lit|充能条 # 点
 scripts/gamedata/equip_tier_labels.gd|lit|充能比例 #% 受到伤害
 scripts/gamedata/equip_tier_labels.gd|lit|光束伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|光束数 # 道
 scripts/gamedata/equip_tier_labels.gd|lit|免控追加 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|免控追加 #% 最大生命值
-scripts/gamedata/equip_tier_labels.gd|lit|冰寒时长 # 秒 / 每点龟能
+scripts/gamedata/equip_tier_labels.gd|lit|冰寒时长 = 龟能 × # 秒
 scripts/gamedata/equip_tier_labels.gd|lit|冰封时长 # 秒
 scripts/gamedata/equip_tier_labels.gd|lit|冰道伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|冲击波 #% 存下伤害
@@ -137,13 +139,11 @@ scripts/gamedata/equip_tier_labels.gd|lit|减伤 # 点
 scripts/gamedata/equip_tier_labels.gd|lit|减伤 #%
 scripts/gamedata/equip_tier_labels.gd|lit|单体伤害提高 #%
 scripts/gamedata/equip_tier_labels.gd|lit|压载舱容量 #% 最大生命值
-scripts/gamedata/equip_tier_labels.gd|lit|友军双抗 +#
+scripts/gamedata/equip_tier_labels.gd|lit|友军护甲和魔抗 +#
 scripts/gamedata/equip_tier_labels.gd|lit|友军护盾 #
 scripts/gamedata/equip_tier_labels.gd|lit|友方回复 #
-scripts/gamedata/equip_tier_labels.gd|lit|双抗 +#
-scripts/gamedata/equip_tier_labels.gd|lit|双穿 +#
+scripts/gamedata/equip_tier_labels.gd|lit|反伤 # 点
 scripts/gamedata/equip_tier_labels.gd|lit|反伤阈值 #
-scripts/gamedata/equip_tier_labels.gd|lit|反击伤害 # 点
 scripts/gamedata/equip_tier_labels.gd|lit|召唤所需小熊 # 只
 scripts/gamedata/equip_tier_labels.gd|lit|命中伤害 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|命中伤害 #% 最大生命值
@@ -181,13 +181,15 @@ scripts/gamedata/equip_tier_labels.gd|lit|幽灵护盾 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|弹珠数 # 颗
 scripts/gamedata/equip_tier_labels.gd|lit|总伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|扫击灼烧 # 层
-scripts/gamedata/equip_tier_labels.gd|lit|护甲与魔抗 +#
+scripts/gamedata/equip_tier_labels.gd|lit|技能后攻击速度 +#%
+scripts/gamedata/equip_tier_labels.gd|lit|技能后最大生命值 #
+scripts/gamedata/equip_tier_labels.gd|lit|护甲 +#
 scripts/gamedata/equip_tier_labels.gd|lit|护甲和魔抗 +#
+scripts/gamedata/equip_tier_labels.gd|lit|护甲穿透 +#
 scripts/gamedata/equip_tier_labels.gd|lit|护盾 #
 scripts/gamedata/equip_tier_labels.gd|lit|护盾 # 倍消耗龟能
 scripts/gamedata/equip_tier_labels.gd|lit|护盾 #% 存下伤害
 scripts/gamedata/equip_tier_labels.gd|lit|护盾 #% 最大生命值
-scripts/gamedata/equip_tier_labels.gd|lit|护盾上限 #
 scripts/gamedata/equip_tier_labels.gd|lit|护盾加成 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|护盾比例 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|护盾比例 #% 本次伤害
@@ -202,14 +204,13 @@ scripts/gamedata/equip_tier_labels.gd|lit|攻击速度提高 #%
 scripts/gamedata/equip_tier_labels.gd|lit|攻击附伤 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|攻击附毒 # 层
 scripts/gamedata/equip_tier_labels.gd|lit|敌人伤害 #
-scripts/gamedata/equip_tier_labels.gd|lit|敌人双抗 −#
+scripts/gamedata/equip_tier_labels.gd|lit|敌人护甲和魔抗 −#
 scripts/gamedata/equip_tier_labels.gd|lit|敌方魔法伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|斩杀线 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|无视护甲 #%
 scripts/gamedata/equip_tier_labels.gd|lit|暴击伤害 +#%
 scripts/gamedata/equip_tier_labels.gd|lit|暴击加成 #×暴击率
 scripts/gamedata/equip_tier_labels.gd|lit|暴击率 +#%
-scripts/gamedata/equip_tier_labels.gd|lit|最大生命值 #
 scripts/gamedata/equip_tier_labels.gd|lit|最大生命值 +#
 scripts/gamedata/equip_tier_labels.gd|lit|机炮数 # 发
 scripts/gamedata/equip_tier_labels.gd|lit|标枪伤害 #% 攻击力
@@ -222,11 +223,9 @@ scripts/gamedata/equip_tier_labels.gd|lit|每 # 秒
 scripts/gamedata/equip_tier_labels.gd|lit|每 # 秒一叉
 scripts/gamedata/equip_tier_labels.gd|lit|每 # 秒补一张
 scripts/gamedata/equip_tier_labels.gd|lit|每 # 龟能射一箭
-scripts/gamedata/equip_tier_labels.gd|lit|每 100 码增伤 #%
 scripts/gamedata/equip_tier_labels.gd|lit|每 100 龟能嘲讽 # 秒
 scripts/gamedata/equip_tier_labels.gd|lit|每个光球消耗 # 储能
 scripts/gamedata/equip_tier_labels.gd|lit|每个魔抗 +#
-scripts/gamedata/equip_tier_labels.gd|lit|每层双抗 +#
 scripts/gamedata/equip_tier_labels.gd|lit|每层增伤 #%
 scripts/gamedata/equip_tier_labels.gd|lit|每层强化 +#%
 scripts/gamedata/equip_tier_labels.gd|lit|每层所需治疗 # 点
@@ -242,14 +241,12 @@ scripts/gamedata/equip_tier_labels.gd|lit|每枚基础伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|每根伤害 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|每次中毒 # 层
 scripts/gamedata/equip_tier_labels.gd|lit|每次充能 # 点
-scripts/gamedata/equip_tier_labels.gd|lit|每次回复 #
 scripts/gamedata/equip_tier_labels.gd|lit|每次护盾 #
 scripts/gamedata/equip_tier_labels.gd|lit|每次破甲 #
 scripts/gamedata/equip_tier_labels.gd|lit|每段减伤 #
 scripts/gamedata/equip_tier_labels.gd|lit|每秒上限 # 龟能
 scripts/gamedata/equip_tier_labels.gd|lit|每秒伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|每秒伤害提高 #%
-scripts/gamedata/equip_tier_labels.gd|lit|每秒偷取 #%
 scripts/gamedata/equip_tier_labels.gd|lit|每秒回复 #
 scripts/gamedata/equip_tier_labels.gd|lit|每秒回复 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|每秒回复 #% 最大生命值
@@ -292,6 +289,7 @@ scripts/gamedata/equip_tier_labels.gd|lit|爆炸伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|物理护盾 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|猛砸伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|生命偷取 #%
+scripts/gamedata/equip_tier_labels.gd|lit|生命偷取 +#%
 scripts/gamedata/equip_tier_labels.gd|lit|生长充能 # 次
 scripts/gamedata/equip_tier_labels.gd|lit|电击伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|电击层数 # 层
@@ -312,12 +310,12 @@ scripts/gamedata/equip_tier_labels.gd|lit|竖斩伤害加成 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|竖斩基础伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|竖波伤害加成 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|竖波基础伤害 #
-scripts/gamedata/equip_tier_labels.gd|lit|第一块 最大生命值 +#
-scripts/gamedata/equip_tier_labels.gd|lit|第一块 每秒回复 #% 最大生命值
-scripts/gamedata/equip_tier_labels.gd|lit|第三块 护盾 #
-scripts/gamedata/equip_tier_labels.gd|lit|第三块 攻击速度 +#%
-scripts/gamedata/equip_tier_labels.gd|lit|第三块 每秒回复 #% 最大生命值
-scripts/gamedata/equip_tier_labels.gd|lit|第二块 攻击力 +#
+scripts/gamedata/equip_tier_labels.gd|lit|第一块：最大生命值 +#
+scripts/gamedata/equip_tier_labels.gd|lit|第一块：每秒回复 #% 最大生命值
+scripts/gamedata/equip_tier_labels.gd|lit|第三块：护盾 #
+scripts/gamedata/equip_tier_labels.gd|lit|第三块：攻击速度 +#%
+scripts/gamedata/equip_tier_labels.gd|lit|第三块：每秒回复 #% 最大生命值
+scripts/gamedata/equip_tier_labels.gd|lit|第二块：攻击力 +#
 scripts/gamedata/equip_tier_labels.gd|lit|红脸真实伤害 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|纸刃伤害 #% 护甲
 scripts/gamedata/equip_tier_labels.gd|lit|终极护盾 #% 最大生命值
@@ -328,6 +326,7 @@ scripts/gamedata/equip_tier_labels.gd|lit|落雷数 # 道
 scripts/gamedata/equip_tier_labels.gd|lit|血护盾上限 #
 scripts/gamedata/equip_tier_labels.gd|lit|装备星级 # 星
 scripts/gamedata/equip_tier_labels.gd|lit|触发几率 #%
+scripts/gamedata/equip_tier_labels.gd|lit|距离增伤 #%
 scripts/gamedata/equip_tier_labels.gd|lit|路径伤害 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|路径伤害 #% 最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|转化比例 #%
@@ -340,13 +339,16 @@ scripts/gamedata/equip_tier_labels.gd|lit|连斩次数 # 次
 scripts/gamedata/equip_tier_labels.gd|lit|追加伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|追加概率 #%
 scripts/gamedata/equip_tier_labels.gd|lit|金弹真实伤害 #%
+scripts/gamedata/equip_tier_labels.gd|lit|镜像值上限 #
 scripts/gamedata/equip_tier_labels.gd|lit|附带伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|霰弹伤害加成 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|霰弹基础伤害 #
 scripts/gamedata/equip_tier_labels.gd|lit|额外伤害 #% 攻击力
 scripts/gamedata/equip_tier_labels.gd|lit|额外伤害 #% 目标最大生命值
 scripts/gamedata/equip_tier_labels.gd|lit|额外攻击力 #% 攻击力
+scripts/gamedata/equip_tier_labels.gd|lit|魔抗 +#
 scripts/gamedata/equip_tier_labels.gd|lit|魔法伤害 #
+scripts/gamedata/equip_tier_labels.gd|lit|魔法穿透 +#
 scripts/gamedata/equip_tier_labels.gd|lit|魔法穿透 +# 点
 scripts/gamedata/equip_tier_labels.gd|lit|黑脸护甲和魔抗 #
 scripts/gamedata/equip_tier_labels.gd|lit|黑脸每段减伤 #
@@ -355,6 +357,7 @@ scripts/gamedata/equip_tier_labels.gd|lit|龟能充能 #×
 scripts/gamedata/equip_tier_labels.gd|lit|龟能充能 +#%
 scripts/gamedata/equip_tier_labels.gd|lit|龟能消耗减少 #
 scripts/gamedata/glossary.gd|lit|【涨潮】结束后移除全部加成。此效果不会致死，生命值降至新的上限。
+scripts/gamedata/glossary.gd|lit|下一个技能施放两次。第二次同样触发施放技能时的效果，不生成镜像值。
 scripts/gamedata/glossary.gd|lit|仪式匕首的携带者每击杀一名敌人刻下的印记，整个大轮累计、换大轮清零。每道血契提高携带者的攻击力与护甲穿透，并提高全队的攻击力。
 scripts/gamedata/glossary.gd|lit|余烬攻击命中时叠加在目标身上的层数，每层提高该目标的斩杀线。
 scripts/gamedata/glossary.gd|lit|余烬施加的状态：期间该敌人受到的灼烧伤害全部转化为真实伤害（不受魔抗减免）。对龟蛋的灼烧伤害会降低，数值见燃烧瓶。
@@ -362,20 +365,22 @@ scripts/gamedata/glossary.gd|lit|余烬种子
 scripts/gamedata/glossary.gd|lit|冰霜
 scripts/gamedata/glossary.gd|lit|剑士
 scripts/gamedata/glossary.gd|lit|剑羁绊：连续命中同一个目标时触发追打。
+scripts/gamedata/glossary.gd|lit|剧毒缓速
 scripts/gamedata/glossary.gd|lit|十字斩
+scripts/gamedata/glossary.gd|lit|双重施法
 scripts/gamedata/glossary.gd|lit|叠加在同一名敌人身上的层数，不会随时间衰减。达到最大层数后，此装备造成的伤害转化为真实伤害。
 scripts/gamedata/glossary.gd|lit|古灵精怪枪
 scripts/gamedata/glossary.gd|lit|地毯轰炸
 scripts/gamedata/glossary.gd|lit|奶油护盾
 scripts/gamedata/glossary.gd|lit|寒冰龟在地面留下的减速领域。冰柱层数会同时提升其范围与持续时间。
 scripts/gamedata/glossary.gd|lit|小木斧召唤的近战随从。生命值与攻击力随砍伐经验提升。
+scripts/gamedata/glossary.gd|lit|小木斧进化所用的点数。积累到所需数量时，小木斧进化为下一形态。
 scripts/gamedata/glossary.gd|lit|幽灵护盾
 scripts/gamedata/glossary.gd|lit|弓箭系叠加在敌人身上的层数，与弓箭羁绊共用同一份层数。
 scripts/gamedata/glossary.gd|lit|手半剑替换原技能的招式：先横斩并释放一道横波，随后竖斩。
 scripts/gamedata/glossary.gd|lit|扭曲空间
-scripts/gamedata/glossary.gd|lit|护心反伤
 scripts/gamedata/glossary.gd|lit|持续伤害的负面状态：每秒造成基于目标最大生命值百分比的真实伤害，无视护甲与魔抗。不可叠加，重复施加时累加剩余持续时间。
-scripts/gamedata/glossary.gd|lit|攻击对敌人施加的层数。达到最大层数时引爆，造成基于该敌人最大生命值的真实伤害。
+scripts/gamedata/glossary.gd|lit|攻击对敌人施加的层数。达到最大层数时引爆，造成基于目标最大生命值的真实伤害。
 scripts/gamedata/glossary.gd|lit|效率
 scripts/gamedata/glossary.gd|lit|敌人被己方击飞时获得的标记，不会自然消失。飞镖每个周期向所有带有标记的敌人各发射一枚，命中后移除标记。
 scripts/gamedata/glossary.gd|lit|斧头
@@ -386,8 +391,8 @@ scripts/gamedata/glossary.gd|lit|星际龟的技能：扭曲一片区域的空�
 scripts/gamedata/glossary.gd|lit|枪羁绊：每发射若干发普通子弹后发射一发金弹，金弹继承该发子弹的全部效果并额外造成真实伤害。
 scripts/gamedata/glossary.gd|lit|每个战场开始时为全队提供的护盾，永久不衰减。护盾被击破时对周围的敌人造成伤害。
 scripts/gamedata/glossary.gd|lit|每件法器各自的法力条：每 2.5 秒回复 15 点，携带者用技能造成伤害或受到伤害时也会回复。充满时释放该法器的主动效果，随后重新回复。法器效果自身造成的伤害不回复法力。激活法器羁绊可减少充满所需的法力。
-scripts/gamedata/glossary.gd|lit|每次受到一段攻击时，对攻击者反弹一次魔法伤害。持续伤害不会触发此效果，多段攻击的每一段单独触发。
-scripts/gamedata/glossary.gd|lit|永久不衰减的护盾。护盾存在期间，自身变为蛋糕礼盒：射程变为近战，攻击与技能也替换为礼盒专属版本。
+scripts/gamedata/glossary.gd|lit|毒蛾的毒雾叠加在敌人身上的层数，降低移动速度与魔抗。一段时间未被施加后逐层消退。
+scripts/gamedata/glossary.gd|lit|永久不衰减的护盾。护盾存在期间，自身化为蛋糕礼盒，获得近战攻击，攻击与技能也替换为礼盒专属版本。
 scripts/gamedata/glossary.gd|lit|沙漏释放的全场定格：除持有全场最高星级沙漏的龟之外，所有单位、弹道与特效全部静止。
 scripts/gamedata/glossary.gd|lit|法力
 scripts/gamedata/glossary.gd|lit|海胆护盾
@@ -399,6 +404,7 @@ scripts/gamedata/glossary.gd|lit|登场一段时间后进入的强化状态：�
 scripts/gamedata/glossary.gd|lit|登场时给予敌人的枪。持枪者属性提升，但每次攻击会损失生命值。
 scripts/gamedata/glossary.gd|lit|直升机龟的龟能充满时施放的大招：沿覆盖敌人最多的航线飞行，沿途投弹。
 scripts/gamedata/glossary.gd|lit|真火
+scripts/gamedata/glossary.gd|lit|砍伐经验
 scripts/gamedata/glossary.gd|lit|破损
 scripts/gamedata/glossary.gd|lit|符咒贴在敌人身上的持续伤害效果，期间每秒降低其魔抗。可叠加，目标死亡时以剩余持续时间转移给最近的敌人。
 scripts/gamedata/glossary.gd|lit|符纸
@@ -408,7 +414,7 @@ scripts/gamedata/glossary.gd|lit|蓄力猛砸
 scripts/gamedata/glossary.gd|lit|血契
 scripts/gamedata/glossary.gd|lit|诅咒
 scripts/gamedata/glossary.gd|lit|迷你水晶
-scripts/gamedata/glossary.gd|lit|迷你水晶球施加在敌人身上的层数。达到最大层数时引爆，造成基于该敌人最大生命值的魔法伤害，并重置层数。
+scripts/gamedata/glossary.gd|lit|迷你水晶球施加在敌人身上的层数。达到最大层数时引爆，造成基于目标最大生命值的魔法伤害，并重置层数。
 scripts/gamedata/glossary.gd|lit|退潮
 scripts/gamedata/glossary.gd|lit|金弹
 scripts/gamedata/glossary.gd|lit|金斧攻击命中时叠加的层数，提供攻击速度与移动速度，叠加时刷新持续时间。
@@ -422,7 +428,7 @@ scripts/gamedata/minion_codex.gd|lit|援军
 scripts/gamedata/minion_codex.gd|lit|援军 · 远程
 scripts/gamedata/minion_codex.gd|lit|援军小将登场时，从所属玩家背包中未装备的装备里随机携带一件。
 scripts/gamedata/minion_codex.gd|lit|援军小将的攻击造成（{C:BasicConsts.DEFAULT_BASIC_COEF%}%×攻击力({ATK}) = {N:BasicConsts.DEFAULT_BASIC_COEF*ATK}）物理伤害。
-scripts/gamedata/minion_codex.gd|lit|援军小将锁定一名敌人，在其前后左右各出现一道气波，同时追向该敌人。每道气波对命中的第一个敌人造成（{C:ReserveConsts.ATK_COEF%}%×攻击力({ATK}) = {N:ReserveConsts.ATK_COEF*ATK}）物理伤害，外加相当于该敌人 {C:ReserveConsts.MAXHP_PCT%}% 最大生命值的魔法伤害。
+scripts/gamedata/minion_codex.gd|lit|援军小将锁定一名敌人，在其前后左右各出现一道气波，同时追向该敌人。每道气波对命中的第一个敌人造成（{C:ReserveConsts.ATK_COEF%}%×攻击力({ATK}) = {N:ReserveConsts.ATK_COEF*ATK}）物理伤害，外加（{C:ReserveConsts.MAXHP_PCT%}% 目标最大生命值）魔法伤害。
 scripts/gamedata/minion_codex.gd|lit|旋刃
 scripts/gamedata/minion_codex.gd|lit|普通攻击
 scripts/gamedata/minion_codex.gd|lit|每场 +{C:ReserveConsts.GROWTH_PER_BATTLE%}%
@@ -436,7 +442,7 @@ scripts/gamedata/minion_codex.gd|lit|精英小将的攻击造成（{C:EliteSyste
 scripts/gamedata/minion_codex.gd|lit|终极战场中，援军小将与幸存单位一起登场。所属玩家本周每进行一场对局，援军小将的生命值、攻击力、护甲和魔抗提升 {C:ReserveConsts.GROWTH_PER_BATTLE%}%。
 scripts/gamedata/minion_codex.gd|lit|近战小将
 scripts/gamedata/minion_codex.gd|lit|近战小将的攻击造成（{C:BasicConsts.DEFAULT_BASIC_COEF%}%×攻击力({ATK}) = {N:BasicConsts.DEFAULT_BASIC_COEF*ATK}）物理伤害。
-scripts/gamedata/minion_codex.gd|lit|近战小将锁定一个敌人并跃起，起跳时回复（{C:HidingSystem.SURF_HEAL_COEF%}%×攻击力({ATK}) = {E:HidingSystem.SURF_HEAL_COEF*ATK}）生命值，距离过近时先向后跳开。随后射出铁链，将该敌人眩晕 {C:HidingSystem.SURF_STUN_SEC} 秒并将自身拉向目标，接触时造成其 {C:HidingSystem.SURF_CONTACT_MAXHP_PCT%}% 最大生命值的物理伤害。之后踩着目标滑行，对其持续造成（{C:HidingSystem.SURF_RIDE_ATK_COEF%}%×攻击力({ATK}) = {N:HidingSystem.SURF_RIDE_ATK_COEF*ATK}）物理伤害，并对沿途敌人造成（{C:HidingSystem.SURF_PASS_ATK_COEF%}%×攻击力({ATK}) = {N:HidingSystem.SURF_PASS_ATK_COEF*ATK}）物理伤害并将其击退，最后跳下。
+scripts/gamedata/minion_codex.gd|lit|近战小将锁定一个敌人并跃起，起跳时回复（{C:HidingSystem.SURF_HEAL_COEF%}%×攻击力({ATK}) = {E:HidingSystem.SURF_HEAL_COEF*ATK}）生命值，距离过近时先向后跳开。随后射出铁链，将该敌人眩晕 {C:HidingSystem.SURF_STUN_SEC} 秒并将自身拉向目标，接触时造成（{C:HidingSystem.SURF_CONTACT_MAXHP_PCT%}% 目标最大生命值）物理伤害。之后踩着目标滑行，对其持续造成（{C:HidingSystem.SURF_RIDE_ATK_COEF%}%×攻击力({ATK}) = {N:HidingSystem.SURF_RIDE_ATK_COEF*ATK}）物理伤害，并对沿途敌人造成（{C:HidingSystem.SURF_PASS_ATK_COEF%}%×攻击力({ATK}) = {N:HidingSystem.SURF_PASS_ATK_COEF*ATK}）物理伤害并将其击退，最后跳下。
 scripts/gamedata/minion_codex.gd|lit|远程小将
 scripts/gamedata/minion_codex.gd|lit|远程小将的攻击造成（{C:BasicConsts.DEFAULT_BASIC_COEF%}%×攻击力({ATK}) = {N:BasicConsts.DEFAULT_BASIC_COEF*ATK}）物理伤害。
 scripts/gamedata/minion_codex.gd|lit|远程小将锁定一名敌人，蓄力 {C:HidingSystem.ROCKET_CHARGE_SEC} 秒后发射一枚慢速追踪导弹，命中时引发核爆，对附近的敌人造成（{C:HidingSystem.ROCKET_ATK_COEF%}%×攻击力({ATK}) = {N:HidingSystem.ROCKET_ATK_COEF*ATK}）物理伤害，并施加 {C:HidingSystem.ROCKET_HEALCUT_PCT%}% 治疗削减，持续 {C:HidingSystem.ROCKET_HEALCUT_SEC} 秒。
@@ -605,8 +611,8 @@ scripts/gamedata/phase2_types.gd|lit|每件 +{STAT:def} 护甲，冲击波造成
 scripts/gamedata/phase2_types.gd|lit|每件 +{STAT:def} 护甲，冲击波造成自身 {C:ShieldSynergySystem.WAVE_PCT[2]%}% 最大生命值的真实伤害，获得 2 件圣光护盾，收殓，圣光·强化
 scripts/gamedata/phase2_types.gd|lit|每件 +{STAT:dodgePct}% 闪避，{C:SpiritSynergySystem.TENTACLES[0]} 根触手，召唤亡魂
 scripts/gamedata/phase2_types.gd|lit|每件 +{STAT:dodgePct}% 闪避，{C:SpiritSynergySystem.TENTACLES[1]} 根触手，闪避蓄能，亡魂继承更多属性，阵亡后可再化为亡魂
-scripts/gamedata/phase2_types.gd|lit|每件 +{STAT:dodgePct}% 闪避，{C:SpiritSynergySystem.TENTACLES[2]} 根触手，拍击伤害变为原来的 {C:SpiritSynergySystem.HIT_MULT[2]%}%，亡魂继承更多属性，可多次再化为亡魂
-scripts/gamedata/phase2_types.gd|lit|每件 +{STAT:dodgePct}% 闪避，{C:SpiritSynergySystem.TENTACLES[3]} 根触手，拍击伤害变为原来的 {C:SpiritSynergySystem.HIT_MULT[3]%}%，亡魂继承阵亡单位全部的生命值与攻击力
+scripts/gamedata/phase2_types.gd|lit|每件 +{STAT:dodgePct}% 闪避，{C:SpiritSynergySystem.TENTACLES[2]} 根触手，拍击伤害调整为原来的 {C:SpiritSynergySystem.HIT_MULT[2]%}%，亡魂继承更多属性，可多次再化为亡魂
+scripts/gamedata/phase2_types.gd|lit|每件 +{STAT:dodgePct}% 闪避，{C:SpiritSynergySystem.TENTACLES[3]} 根触手，拍击伤害调整为原来的 {C:SpiritSynergySystem.HIT_MULT[3]%}%，亡魂继承阵亡单位全部的生命值与攻击力
 scripts/gamedata/phase2_types.gd|lit|每件 +{STAT:healAmp}% 治疗强度、+{STAT:shieldAmp}% 护盾强度、+{STAT:_maxEnergy} 最大龟能，对猎物的伤害提高 {C:PotionSynergySystem.PREY_AMP[0]%}%
 scripts/gamedata/phase2_types.gd|lit|每件 +{STAT:healAmp}% 治疗强度、+{STAT:shieldAmp}% 护盾强度、+{STAT:_maxEnergy} 最大龟能，对猎物的伤害提高 {C:PotionSynergySystem.PREY_AMP[1]%}%，每击杀 1 名猎物全队 +{C:PotionSynergySystem.HARVEST_ATK[1]} 攻击力
 scripts/gamedata/phase2_types.gd|lit|每件 +{STAT:healAmp}% 治疗强度、+{STAT:shieldAmp}% 护盾强度、+{STAT:_maxEnergy} 最大龟能，对猎物的伤害提高 {C:PotionSynergySystem.PREY_AMP[2]%}%，每击杀 1 名猎物全队 +{C:PotionSynergySystem.HARVEST_ATK[2]} 攻击力
@@ -656,8 +662,8 @@ scripts/gamedata/phase2_types.gd|lit|每件法器为携带者提供 +14 魔法�
 scripts/gamedata/phase2_types.gd|lit|每件法器为携带者提供 +4 魔法穿透、+4 最大龟能 · 【法力】每件法器有独立的法力，充满 {C:StaffSynergySystem.MANA_FULL_BY_TIER[1]} 点时释放该法器的主动效果。每 {C:RealtimeBattle3DScene.EQ_TICK} 秒回复 {C:StaffSynergySystem.MANA_PER_TICK} 点，携带者造成或受到伤害时也会回复。未激活羁绊时需要 {C:StaffSynergySystem.MANA_FULL_BY_TIER[0]} 点
 scripts/gamedata/phase2_types.gd|lit|每件法器为携带者提供 +7 魔法穿透、+6 最大龟能 · 【法力】充满所需降低至 {C:StaffSynergySystem.MANA_FULL_BY_TIER[2]} 点
 scripts/gamedata/phase2_types.gd|lit|每件法器为携带者提供魔法穿透与最大龟能。
-scripts/gamedata/phase2_types.gd|lit|每件灵物为携带者提供 +13% 闪避 · 【触手】拍击伤害变为原来的 {C:SpiritSynergySystem.HIT_MULT[2]%}% · 【亡灵】亡魂继承更多属性，可多次再化为亡魂
-scripts/gamedata/phase2_types.gd|lit|每件灵物为携带者提供 +18% 闪避 · 【触手】拍击伤害变为原来的 {C:SpiritSynergySystem.HIT_MULT[3]%}% · 【亡灵】亡魂继承阵亡单位全部的生命值与攻击力
+scripts/gamedata/phase2_types.gd|lit|每件灵物为携带者提供 +13% 闪避 · 【触手】拍击伤害调整为原来的 {C:SpiritSynergySystem.HIT_MULT[2]%}% · 【亡灵】亡魂继承更多属性，可多次再化为亡魂
+scripts/gamedata/phase2_types.gd|lit|每件灵物为携带者提供 +18% 闪避 · 【触手】拍击伤害调整为原来的 {C:SpiritSynergySystem.HIT_MULT[3]%}% · 【亡灵】亡魂继承阵亡单位全部的生命值与攻击力
 scripts/gamedata/phase2_types.gd|lit|每件灵物为携带者提供 +5% 闪避 · 【触手】召唤 {C:SpiritSynergySystem.TENTACLES[0]} 根无法被击杀的触手。触手每 {C:SpiritSynergySystem.SLAP_PERIOD} 秒获得 1 层拍击，无上限。射程内有敌人时消耗 1 层，朝最近的敌人拍下，对沿途敌人造成 {C:SpiritSynergySystem.HIT_FLAT} 外加 {C:SpiritSynergySystem.HIT_HP_PCT%}% 目标最大生命值的物理伤害 · 【亡灵】友方单位阵亡时原地召唤 1 只【亡魂】，自动攻击最近的敌人
 scripts/gamedata/phase2_types.gd|lit|每件灵物为携带者提供 +9% 闪避 · 【触手】增加至 {C:SpiritSynergySystem.TENTACLES[1]} 根 · 【闪避蓄能】我方任一单位闪避成功时，每根触手获得 1 层拍击 · 【亡灵】亡魂继承更多属性，阵亡后可再化为亡魂
 scripts/gamedata/phase2_types.gd|lit|每件灵物为携带者提供闪避。
@@ -806,6 +812,7 @@ scripts/gamedata/summon_codex_equip.gd|lit|同步射速
 scripts/gamedata/summon_codex_equip.gd|lit|啃咬
 scripts/gamedata/summon_codex_equip.gd|lit|嘲讽附近所有敌人。每有一个敌人以蛋糕礼盒为目标，蛋糕礼盒获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER[%d]} 护甲和魔抗。
 scripts/gamedata/summon_codex_equip.gd|lit|回复自身 {C:AxeEvolution.ACTIVE_HEAL_PCT%}% 最大生命值，并获得自身 {C:AxeEvolution.ACTIVE_SHIELD_PCT%}% 最大生命值的护盾。
+scripts/gamedata/summon_codex_equip.gd|lit|在身边展开蛋糕法阵，法阵跟随蛋糕礼盒，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中的友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL[%d]} 生命值和 {C:EqFoodBatch.BOX_FIELD_ENERGY[%d]} 龟能。
 scripts/gamedata/summon_codex_equip.gd|lit|大熊
 scripts/gamedata/summon_codex_equip.gd|lit|小不点
 scripts/gamedata/summon_codex_equip.gd|lit|小手枪
@@ -828,7 +835,7 @@ scripts/gamedata/summon_codex_equip.gd|lit|护卫
 scripts/gamedata/summon_codex_equip.gd|lit|携带者阵亡后，炮台的护甲与魔抗降为 0。
 scripts/gamedata/summon_codex_equip.gd|lit|攻击在横扫和竖劈之间交替。横扫对前方 {C:AxeEvolution.SWEEP_ARC_DEG}° 内的所有敌人造成伤害，竖劈额外造成目标 {C:AxeEvolution.CLEAVE_MAXHP_PCT%}% 最大生命值的真实伤害，并施加 {C:AxeEvolution.CLEAVE_BLEED} 层流血。
 scripts/gamedata/summon_codex_equip.gd|lit|攻击还会为生命值百分比最低的友军提供 {C:AxeFinalStats.HOLO_ONHIT_SHIELD} 护盾和 {C:AxeFinalStats.HOLO_ONHIT_ENERGY} 龟能。
-scripts/gamedata/summon_codex_equip.gd|lit|攻击还会对目标施加 {C:AxeFinalStats.EMBER_SEED_PER_HIT} 层【余烬种子】。目标的生命值低于其最大生命值的（{C:AxeFinalStats.EMBER_SEED_EXEC_PCT%}%×余烬种子层数）时，这次攻击直接将其处决。
+scripts/gamedata/summon_codex_equip.gd|lit|攻击还会对目标施加 {C:AxeFinalStats.EMBER_SEED_PER_HIT} 层【余烬种子】。目标的生命值低于目标最大生命值的（{C:AxeFinalStats.EMBER_SEED_EXEC_PCT%}%×余烬种子层数）时，这次攻击直接将其处决。
 scripts/gamedata/summon_codex_equip.gd|lit|攻击还会施加 {C:AxeFinalStats.SERAPH_BURN_ON_HIT} 层灼烧。
 scripts/gamedata/summon_codex_equip.gd|lit|效率
 scripts/gamedata/summon_codex_equip.gd|lit|斧之守护
@@ -843,7 +850,7 @@ scripts/gamedata/summon_codex_equip.gd|lit|暗影忍者
 scripts/gamedata/summon_codex_equip.gd|lit|暗影忍者化为黑烟，闪到生命值比例最低的敌人身后背刺，造成（{C:EqDaggerBatch.NINJA_STRIKE_MULT%}%×攻击力({ATK}) = {N:EqDaggerBatch.NINJA_STRIKE_MULT*ATK}）物理伤害，必定暴击。
 scripts/gamedata/summon_codex_equip.gd|lit|暗影忍者拥有 {C:EqDaggerBatch.NINJA_CRIT[%d]%%}%% 暴击率。
 scripts/gamedata/summon_codex_equip.gd|lit|暗影忍者登场时隐身，攻击时现形。
-scripts/gamedata/summon_codex_equip.gd|lit|暗影忍者的生命值首次低于 {C:EqDaggerBatch.NINJA_CLONE_HP_PCT%}% 时，分出一名影子忍者，持续 {C:EqDaggerBatch.NINJA_CLONE_SEC} 秒，拥有其 {C:EqDaggerBatch.NINJA_CLONE_STAT%}% 最大生命值与攻击力，同样会施放影袭。
+scripts/gamedata/summon_codex_equip.gd|lit|暗影忍者的生命值首次低于 {C:EqDaggerBatch.NINJA_CLONE_HP_PCT%}% 时，分出一名影子忍者，持续 {C:EqDaggerBatch.NINJA_CLONE_SEC} 秒，拥有暗影忍者 {C:EqDaggerBatch.NINJA_CLONE_STAT%}% 的最大生命值与攻击力，同样会施放影袭。
 scripts/gamedata/summon_codex_equip.gd|lit|暗影潜行
 scripts/gamedata/summon_codex_equip.gd|lit|未知
 scripts/gamedata/summon_codex_equip.gd|lit|枪
@@ -853,10 +860,12 @@ scripts/gamedata/summon_codex_equip.gd|lit|每次攻击使炮台获得 {C:EquipS
 scripts/gamedata/summon_codex_equip.gd|lit|每次攻击窃取目标 {C:AxeEvolution.SHIELD_STEAL_PCT%}% 的护盾，转为自身的护盾。
 scripts/gamedata/summon_codex_equip.gd|lit|每秒损失 {C:EqBombBatch.REMOTE_DECAY[%d]%%}%% 最大生命值。
 scripts/gamedata/summon_codex_equip.gd|lit|每第 %d 次攻击转而向前方打出一道射程 {C:EquipTickSystem.BEAR_WAVE_RANGE} 的冲击波，对路径上的敌人造成（{C:EquipTickSystem.BEAR_WAVE_COEF%%}%%×攻击力({ATK}) = {N:EquipTickSystem.BEAR_WAVE_COEF*ATK}）物理伤害，将其击飞并拉到大熊身前。
-scripts/gamedata/summon_codex_equip.gd|lit|每第 2 次攻击变为竖劈，额外造成目标 {C:AxeEvolution.CLEAVE_MAXHP_PCT%}% 最大生命值的真实伤害，并施加 {C:AxeEvolution.CLEAVE_BLEED} 层流血。
+scripts/gamedata/summon_codex_equip.gd|lit|每第 2 次攻击转而施放竖劈，额外造成目标 {C:AxeEvolution.CLEAVE_MAXHP_PCT%}% 最大生命值的真实伤害，并施加 {C:AxeEvolution.CLEAVE_BLEED} 层流血。
 scripts/gamedata/summon_codex_equip.gd|lit|海螺虫
+scripts/gamedata/summon_codex_equip.gd|lit|海螺虫的下次攻击额外造成（{C:EquipSystem.WORM_EMP_COEF%}%×攻击力({ATK}) = {N:EquipSystem.WORM_EMP_COEF*ATK}）魔法伤害。
 scripts/gamedata/summon_codex_equip.gd|lit|海螺虫诞生时随机携带 3 件 %d 星的 {C:EquipSystem.CONCH_COST_MIN} 费或 {C:EquipSystem.CONCH_COST_MAX} 费装备。
 scripts/gamedata/summon_codex_equip.gd|lit|海螺馈赠
+scripts/gamedata/summon_codex_equip.gd|lit|潮涌啃咬
 scripts/gamedata/summon_codex_equip.gd|lit|火力同调
 scripts/gamedata/summon_codex_equip.gd|lit|炮击
 scripts/gamedata/summon_codex_equip.gd|lit|炮台
@@ -867,7 +876,6 @@ scripts/gamedata/summon_codex_equip.gd|lit|炮筒进入重炮状态，每次攻�
 scripts/gamedata/summon_codex_equip.gd|lit|熊掌
 scripts/gamedata/summon_codex_equip.gd|lit|狮咬
 scripts/gamedata/summon_codex_equip.gd|lit|甜蜜诱惑
-scripts/gamedata/summon_codex_equip.gd|lit|登场 {C:EqFoodBatch.BOX_SPLIT_FIELD_FIRST} 秒后在身边展开蛋糕法阵，之后每 {C:EqFoodBatch.BOX_SPLIT_FIELD_IV} 秒展开一次。法阵跟随蛋糕礼盒，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中的友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL[%d]} 生命值和 {C:EqFoodBatch.BOX_FIELD_ENERGY[%d]} 龟能。
 scripts/gamedata/summon_codex_equip.gd|lit|砍伐成长
 scripts/gamedata/summon_codex_equip.gd|lit|礼盒分身
 scripts/gamedata/summon_codex_equip.gd|lit|礼盒撞击
@@ -892,7 +900,7 @@ scripts/gamedata/summon_codex_equip.gd|lit|遥控炸弹阵亡时爆炸，对大�
 scripts/gamedata/summon_codex_equip.gd|lit|重击
 scripts/gamedata/summon_codex_equip.gd|lit|重炮
 scripts/gamedata/summon_codex_equip.gd|lit|锁定追踪
-scripts/gamedata/summon_codex_equip.gd|lit|附近的敌人每秒受到其 {C:AxeFinalStats.UNDEAD_RING_MAXHP_PCT%}% 最大生命值的魔法伤害。附近每有一个敌人，斧头每秒回复自身 {C:AxeFinalStats.UNDEAD_LEECH_PCT%}% 最大生命值。斧头阵亡 {C:AxeFinalStats.UNDEAD_REVIVE_DELAY} 秒后以自身 {C:AxeFinalStats.UNDEAD_REVIVE_HP_PCT%}% 最大生命值复活，每个战场一次。
+scripts/gamedata/summon_codex_equip.gd|lit|附近的敌人每秒受到（{C:AxeFinalStats.UNDEAD_RING_MAXHP_PCT%}% 目标最大生命值）魔法伤害。附近每有一个敌人，斧头每秒回复自身 {C:AxeFinalStats.UNDEAD_LEECH_PCT%}% 最大生命值。斧头阵亡 {C:AxeFinalStats.UNDEAD_REVIVE_DELAY} 秒后以自身 {C:AxeFinalStats.UNDEAD_REVIVE_HP_PCT%}% 最大生命值复活，每个战场一次。
 scripts/gamedata/summon_codex_equip.gd|lit|随后在 {C:AxeFinalStats.SERAPH_CAST_TIME} 秒内投出 {C:AxeFinalStats.SERAPH_BOOMERANGS} 把回旋镖，回旋镖飞出后返回，命中时造成（{C:AxeFinalStats.SERAPH_BOOM_ATK%}%×攻击力({ATK}) = {M:AxeFinalStats.SERAPH_BOOM_ATK*ATK}）魔法伤害，并施加 {C:AxeFinalStats.SERAPH_BOOM_BURN} 层灼烧。
 scripts/gamedata/summon_codex_equip.gd|lit|随后开始【蓄力猛砸】，蓄力 {C:AxeEvolution.CHARGE_TIME} 秒，期间获得 {C:AxeEvolution.CHARGE_DR%}% 减伤。蓄力结束时砸下，对前方区域内的每个敌人造成（{C:AxeEvolution.SLAM_ATK%}%×攻击力({ATK}) = {N:AxeEvolution.SLAM_ATK*ATK}）物理伤害，将其击飞并眩晕 {C:AxeEvolution.SLAM_STUN} 秒。
 scripts/gamedata/summon_codex_equip.gd|lit|随后插地 {C:AxeFinalStats.HOLO_PLANT_TIME} 秒，期间获得 {C:AxeFinalStats.HOLO_PLANT_DR%}% 减伤，附近的友军每 {C:AxeFinalStats.HOLO_AURA_TICK} 秒回复 {C:AxeFinalStats.HOLO_AURA_HEAL} 生命值和 {C:AxeFinalStats.HOLO_AURA_ENERGY} 龟能，并获得 {C:AxeFinalStats.HOLO_AURA_ASPD%}% 攻击速度。
@@ -916,7 +924,7 @@ scripts/gamedata/summon_codex_misc.gd|lit|不可编入
 scripts/gamedata/summon_codex_misc.gd|lit|亡灵
 scripts/gamedata/summon_codex_misc.gd|lit|亡魂
 scripts/gamedata/summon_codex_misc.gd|lit|亡魂的攻击造成 {C:BasicConsts.DEFAULT_BASIC_COEF%}% 攻击力的物理伤害。
-scripts/gamedata/summon_codex_misc.gd|lit|亡魂阵亡后会再次化为亡魂，至多 {C:SpiritSynergySystem.WRAITH_LOOPS[%d]} 次，每次继承的比例变为上一次的 {C:SpiritSynergySystem.WRAITH_DECAY%%}%%。
+scripts/gamedata/summon_codex_misc.gd|lit|亡魂阵亡后会再次化为亡魂，至多 {C:SpiritSynergySystem.WRAITH_LOOPS[%d]} 次，每次继承的比例为上一次的 {C:SpiritSynergySystem.WRAITH_DECAY%%}%%。
 scripts/gamedata/summon_codex_misc.gd|lit|全场
 scripts/gamedata/summon_codex_misc.gd|lit|决战
 scripts/gamedata/summon_codex_misc.gd|lit|围栏
@@ -924,7 +932,7 @@ scripts/gamedata/summon_codex_misc.gd|lit|在终极战场，或一方已赢下�
 scripts/gamedata/summon_codex_misc.gd|lit|坚壳
 scripts/gamedata/summon_codex_misc.gd|lit|幽魂爪
 scripts/gamedata/summon_codex_misc.gd|lit|成长
-scripts/gamedata/summon_codex_misc.gd|lit|我方单位阵亡时化为亡魂，继承其 {C:SpiritSynergySystem.WRAITH_INHERIT[%d]%%}%% 的最大生命值与攻击力，没有护甲与魔抗。召唤物阵亡不会化为亡魂。
+scripts/gamedata/summon_codex_misc.gd|lit|我方单位阵亡时化为亡魂，继承阵亡单位 {C:SpiritSynergySystem.WRAITH_INHERIT[%d]%%}%% 的最大生命值与攻击力，没有护甲与魔抗。召唤物阵亡不会化为亡魂。
 scripts/gamedata/summon_codex_misc.gd|lit|投喂
 scripts/gamedata/summon_codex_misc.gd|lit|投石
 scripts/gamedata/summon_codex_misc.gd|lit|旁观者
@@ -946,7 +954,7 @@ scripts/gamedata/summon_codex_misc.gd|lit|灵物羁绊
 scripts/gamedata/summon_codex_misc.gd|lit|甜蜜引信
 scripts/gamedata/summon_codex_misc.gd|lit|破浪登场
 scripts/gamedata/summon_codex_misc.gd|lit|糖果炸弹
-scripts/gamedata/summon_codex_misc.gd|lit|糖果炸弹每秒损失 {C:CandySystem.BOMB_DECAY_PCT%}% 最大生命值，阵亡时爆炸，造成相当于其最大生命值 {C:CandySystem.BOMB_DEATH_AOE%}% 的魔法伤害，由所有敌人平摊。
+scripts/gamedata/summon_codex_misc.gd|lit|糖果炸弹每秒损失 {C:CandySystem.BOMB_DECAY_PCT%}% 最大生命值，阵亡时爆炸，造成相当于自身最大生命值 {C:CandySystem.BOMB_DEATH_AOE%}% 的魔法伤害，由所有敌人平摊。
 scripts/gamedata/summon_codex_misc.gd|lit|糖果龟施放技能时，若糖果炸弹还在，炸弹最大生命值增加糖果龟最大生命值的 {C:CandySystem.BOMB_FEED_MAXHP_PCT%}%，并回复相当于糖果龟最大生命值 {C:CandySystem.BOMB_FEED_HEAL_PCT%}% 的生命值。若炸弹已不在，召唤一枚新的糖果炸弹，生命值为糖果龟最大生命值的 {C:CandySystem.BOMB_REVIVE_HP_PCT%}%。
 scripts/gamedata/summon_codex_misc.gd|lit|舷炮
 scripts/gamedata/summon_codex_misc.gd|lit|训龟大师
@@ -1031,7 +1039,7 @@ scripts/gamedata/vfxlab_cases.gd|lit|★审查用: 只摆携带者 + 3 个假人
 scripts/gamedata/vfxlab_cases.gd|lit|★审查用: 整套演出约 1.2 秒(蓄力0.45 → 生成0.42 → 转向0.34 → 推进), 拍点每 60ms 一张覆盖全程。zoom 0.85 拉远才框得下 1050 码的推进。3 个敌人排开看穿透。假人 50 万血/600 秒(用户点名)。
 scripts/gamedata/vfxlab_cases.gd|lit|★审查用: 每 6 秒一次(BROADSWORD_IV), 整套 = 高举 0.6s → 下劈 0.2s → 剑气墙以 820 码/秒扫 2000 码(约 2.4 秒)。拍点每 60ms 覆盖前 2.9 秒。zoom 0.85 才框得下 2000 码。3 个敌人排开看一线穿透 + 每命中给盾。假人 50 万血/600 秒(用户点名)。
 scripts/gamedata/vfxlab_cases.gd|lit|★审查用: 每 9 秒射一根珊瑚刺(CORAL_IV)打【最远】的敌人 ⇒ 三个敌人排开才看得出选的是最远那个。飞行时长 = 距离/900 钳在 0.22~0.8 秒, 所以拍点每 50ms 铺满 2.4 秒够覆盖飞行 + 命中碎裂。假人 50 万血/600 秒(用户点名)。
-scripts/gamedata/vfxlab_cases.gd|lit|★审查用: 毒牙每 FANG_IV(6s) 一发 ⇒ 拍点压在第一发前后。enemy_dist 拉到 480 才看得清飞行段。假人 50 万血/600 秒(用户点名)。处决要低血才触发, 那部分靠 verify 不靠台子。
+scripts/gamedata/vfxlab_cases.gd|lit|★审查用: 毒牙每 FANG_IV(4s, 11-29) 一发 ⇒ 拍点压在第一发前后。enemy_dist 拉到 480 才看得清飞行段。假人 50 万血/600 秒(用户点名)。处决要低血才触发, 那部分靠 verify 不靠台子。
 scripts/gamedata/vfxlab_cases.gd|lit|★审查用: 溅射要看得见就得有【多个】敌人挤在 200 码内 ⇒ enemies=4 且 gap=95(远小于半径)。假人 50 万血 / 600 秒(用户 2026-09-06:「50万才看得久」)。
 scripts/gamedata/vfxlab_cases.gd|lit|★常驻小球先拍(1.0 秒那张, 还没开打就该看得见 —— 2026-08-11 起走 EqBowBatch 自扫, 开场 0.5 秒内到位); 之后按普攻节拍三连拍抓藤蔓箭在途(2026-08-11 起箭有头有倒刺·寿命 0.26/0.34 秒)。enemies=3 才看得出它每次挑的目标不一样。ui=攻速 buff 剩余的充能条(vine_buff_pct, 要暴击后才看得到)。
 scripts/gamedata/vfxlab_cases.gd|lit|★必须有友军(它连的是友军); 绑定光束是**持续**的, 所以每一刻都该看得到线。 ★两个已踩过的坑: `shots: []` 会让台子进 HOLD 永不退出; `enemy_attacks` 是「假人还不还手」, 没人先动手它们就不还手。
@@ -2008,10 +2016,9 @@ scripts/scenes/battle/incense_vfx.gd|lit|香火 +%d
 scripts/scenes/battle/incense_vfx.gd|lit|香火 满
 scripts/scenes/battle/info_panel.gd|lit| (普攻)
 scripts/scenes/battle/info_panel.gd|lit|%.1f 秒后爆炸：治疗 %d，伤害 %d
-scripts/scenes/battle/info_panel.gd|lit|%d 层：获得 %d 攻击力、%d 护甲和魔抗、%d 最大生命值
-scripts/scenes/battle/info_panel.gd|lit|%d 层：获得 %d 最大生命值、%d 攻击力
 scripts/scenes/battle/info_panel.gd|lit|%d 秒后举盾
 scripts/scenes/battle/info_panel.gd|lit|%d 秒后引导
+scripts/scenes/battle/info_panel.gd|lit|%d%%×攻击次数(%d) = %d%%
 scripts/scenes/battle/info_panel.gd|lit|%d层 · %d%%
 scripts/scenes/battle/info_panel.gd|lit|%d层 · %s/%s
 scripts/scenes/battle/info_panel.gd|lit|%s %d 层
@@ -2025,6 +2032,7 @@ scripts/scenes/battle/info_panel.gd|lit|中毒
 scripts/scenes/battle/info_panel.gd|lit|主动
 scripts/scenes/battle/info_panel.gd|lit|举盾 %d 次
 scripts/scenes/battle/info_panel.gd|lit|举盾中：已存下 %d 伤害，%d 秒后放盾
+scripts/scenes/battle/info_panel.gd|lit|伤害提高 %d%%
 scripts/scenes/battle/info_panel.gd|lit|储能
 scripts/scenes/battle/info_panel.gd|lit|储能 %d / %d
 scripts/scenes/battle/info_panel.gd|lit|充能 %d%%
@@ -2039,16 +2047,21 @@ scripts/scenes/battle/info_panel.gd|lit|减伤
 scripts/scenes/battle/info_panel.gd|lit|减免伤害 %d
 scripts/scenes/battle/info_panel.gd|lit|减速
 scripts/scenes/battle/info_panel.gd|lit|击飞 %d 次
+scripts/scenes/battle/info_panel.gd|lit|千变世界偷取：+%d 攻击力、+%d 护甲、+%d 魔抗
 scripts/scenes/battle/info_panel.gd|lit|反伤
 scripts/scenes/battle/info_panel.gd|lit|反伤 
+scripts/scenes/battle/info_panel.gd|lit|受到伤害 %d
 scripts/scenes/battle/info_panel.gd|lit|受到伤害时，按比例反弹给攻击者。
 scripts/scenes/battle/info_panel.gd|lit|受到的所有伤害按比例降低。
+scripts/scenes/battle/info_panel.gd|lit|吸收伤害 %d
 scripts/scenes/battle/info_panel.gd|lit|嘲讽
+scripts/scenes/battle/info_panel.gd|lit|嘲讽附近所有敌人。每有一个敌人以礼盒为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER[%d]} 护甲和魔抗。
 scripts/scenes/battle/info_panel.gd|lit|回复
 scripts/scenes/battle/info_panel.gd|lit|回复中：剩余 %d 秒
 scripts/scenes/battle/info_panel.gd|lit|回复：已用
 scripts/scenes/battle/info_panel.gd|lit|回复：待命
 scripts/scenes/battle/info_panel.gd|lit|圣枪护盾 %d
+scripts/scenes/battle/info_panel.gd|lit|在身边展开蛋糕法阵，法阵跟随蛋糕礼盒，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中的友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL[%d]} 生命值和 {C:EqFoodBatch.BOX_FIELD_ENERGY[%d]} 龟能。
 scripts/scenes/battle/info_panel.gd|lit|增伤
 scripts/scenes/battle/info_panel.gd|lit|增伤 
 scripts/scenes/battle/info_panel.gd|lit|增伤生效 %d 次，多造成 %d 伤害
@@ -2057,7 +2070,7 @@ scripts/scenes/battle/info_panel.gd|lit|复活：待命
 scripts/scenes/battle/info_panel.gd|lit|射程
 scripts/scenes/battle/info_panel.gd|lit|射程 %d
 scripts/scenes/battle/info_panel.gd|lit|层数 %d
-scripts/scenes/battle/info_panel.gd|lit|已叠满：额外获得增伤与减伤
+scripts/scenes/battle/info_panel.gd|lit|已吃 %d / %d 块
 scripts/scenes/battle/info_panel.gd|lit|引导中
 scripts/scenes/battle/info_panel.gd|lit|当前：%s，%d 秒后换脸
 scripts/scenes/battle/info_panel.gd|lit|怒气
@@ -2087,6 +2100,7 @@ scripts/scenes/battle/info_panel.gd|lit|施加中毒 %d 层
 scripts/scenes/battle/info_panel.gd|lit|施加流血 %d 层
 scripts/scenes/battle/info_panel.gd|lit|施加灼烧 %d 层
 scripts/scenes/battle/info_panel.gd|lit|无
+scripts/scenes/battle/info_panel.gd|lit|无视目标 %d%% 护甲
 scripts/scenes/battle/info_panel.gd|lit|无视闪避 %d 次
 scripts/scenes/battle/info_panel.gd|lit|时停 %d 秒
 scripts/scenes/battle/info_panel.gd|lit|星能
@@ -2101,6 +2115,7 @@ scripts/scenes/battle/info_panel.gd|lit|暴击时造成的伤害倍率。暴击�
 scripts/scenes/battle/info_panel.gd|lit|最大生命值
 scripts/scenes/battle/info_panel.gd|lit|本局
 scripts/scenes/battle/info_panel.gd|lit|本战场免疫控制
+scripts/scenes/battle/info_panel.gd|lit|枪势 %d / 100
 scripts/scenes/battle/info_panel.gd|lit|横扫状态：%d 秒
 scripts/scenes/battle/info_panel.gd|lit|每点 +2% 攻击
 scripts/scenes/battle/info_panel.gd|lit|每秒攻击次数。
@@ -2136,11 +2151,14 @@ scripts/scenes/battle/info_panel.gd|lit|真实伤害
 scripts/scenes/battle/info_panel.gd|lit|真火
 scripts/scenes/battle/info_panel.gd|lit|眩晕
 scripts/scenes/battle/info_panel.gd|lit|眩晕 %d 次
-scripts/scenes/battle/info_panel.gd|lit|积攒进度 %d%%
+scripts/scenes/battle/info_panel.gd|lit|礼盒攻击 (普攻)
+scripts/scenes/battle/info_panel.gd|lit|礼盒的攻击造成（{C:EqFoodBatch.BOX_HIT_COEF%}%×攻击力({ATK}) = {N:EqFoodBatch.BOX_HIT_COEF*ATK}）物理伤害。
 scripts/scenes/battle/info_panel.gd|lit|移动速度，受减速、加速效果影响。
 scripts/scenes/battle/info_panel.gd|lit|移速
 scripts/scenes/battle/info_panel.gd|lit|移速 %d
 scripts/scenes/battle/info_panel.gd|lit|窃取护盾
+scripts/scenes/battle/info_panel.gd|lit|累计获得 %d 攻击力、%d 护甲和魔抗、%d 最大生命值
+scripts/scenes/battle/info_panel.gd|lit|累计获得 %d 最大生命值、%d 攻击力
 scripts/scenes/battle/info_panel.gd|lit|红脸
 scripts/scenes/battle/info_panel.gd|lit|药水：已饮用
 scripts/scenes/battle/info_panel.gd|lit|药水：待命
@@ -2150,7 +2168,10 @@ scripts/scenes/battle/info_panel.gd|lit|获得 %d%% 攻击速度
 scripts/scenes/battle/info_panel.gd|lit|获得 %d%% 攻击速度，剩余 %d 秒
 scripts/scenes/battle/info_panel.gd|lit|获得 %d%% 移动速度
 scripts/scenes/battle/info_panel.gd|lit|获得深海币 %d 枚
+scripts/scenes/battle/info_panel.gd|lit|获得满 %d 次：额外获得 %d%% 增伤与 %d%% 减伤
 scripts/scenes/battle/info_panel.gd|lit|获得龟能 %d
+scripts/scenes/battle/info_panel.gd|lit|蛋糕法阵
+scripts/scenes/battle/info_panel.gd|lit|血契 %d 道：攻击力 +%s、护甲穿透 +%s
 scripts/scenes/battle/info_panel.gd|lit|被动
 scripts/scenes/battle/info_panel.gd|lit|被动 · 
 scripts/scenes/battle/info_panel.gd|lit|财宝
@@ -2162,7 +2183,6 @@ scripts/scenes/battle/info_panel.gd|lit|造成物理伤害时无视目标的护�
 scripts/scenes/battle/info_panel.gd|lit|造成的所有伤害按比例提高。
 scripts/scenes/battle/info_panel.gd|lit|造成魔法伤害时无视目标的魔抗值。
 scripts/scenes/battle/info_panel.gd|lit|释放：冲击波 %d，护盾 %d
-scripts/scenes/battle/info_panel.gd|lit|里世界偷取：+%d 攻击力、+%d 护甲、+%d 魔抗
 scripts/scenes/battle/info_panel.gd|lit|金币
 scripts/scenes/battle/info_panel.gd|lit|金色护罩：已触发
 scripts/scenes/battle/info_panel.gd|lit|金色护罩：每个战场开始 %d 秒后触发
@@ -2225,7 +2245,7 @@ scripts/scenes/battle/mask_eq_vfx.gd|lit|抗
 scripts/scenes/battle/mask_eq_vfx.gd|lit|攻
 scripts/scenes/battle/mask_eq_vfx.gd|lit|甲
 scripts/scenes/battle/mask_eq_vfx.gd|tooltip_text|回到主世界
-scripts/scenes/battle/mask_eq_vfx.gd|tooltip_text|观看里世界
+scripts/scenes/battle/mask_eq_vfx.gd|tooltip_text|观看千变世界
 scripts/scenes/battle/replay_controls.gd|lit|上路战场
 scripts/scenes/battle/replay_controls.gd|lit|下路战场
 scripts/scenes/battle/replay_controls.gd|lit|决赛日
@@ -2493,6 +2513,9 @@ scripts/scenes/codex/detail_views.gd|lit|并
 scripts/scenes/codex/detail_views.gd|lit|并且
 scripts/scenes/codex/detail_views.gd|lit|技能
 scripts/scenes/codex/detail_views.gd|lit|护甲
+scripts/scenes/codex/detail_views.gd|lit|护甲、
+scripts/scenes/codex/detail_views.gd|lit|护甲与
+scripts/scenes/codex/detail_views.gd|lit|护甲和
 scripts/scenes/codex/detail_views.gd|lit|护甲穿透
 scripts/scenes/codex/detail_views.gd|lit|护盾增幅
 scripts/scenes/codex/detail_views.gd|lit|收起
@@ -2502,6 +2525,7 @@ scripts/scenes/codex/detail_views.gd|lit|攻击力
 scripts/scenes/codex/detail_views.gd|lit|攻击射程
 scripts/scenes/codex/detail_views.gd|lit|攻击速度
 scripts/scenes/codex/detail_views.gd|lit|效果
+scripts/scenes/codex/detail_views.gd|lit|敌方 FPGA板登场时给予
 scripts/scenes/codex/detail_views.gd|lit|暴击伤害
 scripts/scenes/codex/detail_views.gd|lit|暴击率
 scripts/scenes/codex/detail_views.gd|lit|最大生命值
@@ -2535,7 +2559,7 @@ scripts/scenes/codex/list_builder.gd|lit|增益
 scripts/scenes/codex/list_builder.gd|lit|宝箱龟战利品
 scripts/scenes/codex/list_builder.gd|lit|持续伤害
 scripts/scenes/codex/list_builder.gd|lit|控制
-scripts/scenes/codex/list_builder.gd|lit|羁绊获得
+scripts/scenes/codex/list_builder.gd|lit|特殊获得
 scripts/scenes/codex/list_builder.gd|text|本周未上架
 scripts/scenes/codex/status_page.gd|lit|%s · 技能
 scripts/scenes/codex/status_page.gd|lit|%s · 被动
@@ -2617,8 +2641,6 @@ scripts/scenes/codex/status_sources.gd|lit|奇械
 scripts/scenes/codex/status_sources.gd|lit|宝箱藏宝图 on-hit 战利品
 scripts/scenes/codex/status_sources.gd|lit|小木斧
 scripts/scenes/codex/status_sources.gd|lit|弓箭
-scripts/scenes/codex/status_sources.gd|lit|攻速 −{C:RainbowSystem.PRISM_CHILL_DOWN%}% · {C:RainbowSystem.PRISM_BUFF_SEC} 秒
-scripts/scenes/codex/status_sources.gd|lit|攻速 移速 龟能 −{C:IceSystem.AURA_SLOW%}% · {C:IceSystem.AURA_SEC} 秒
 scripts/scenes/codex/status_sources.gd|lit|枪
 scripts/scenes/codex/status_sources.gd|lit|棱镜
 scripts/scenes/codex/status_sources.gd|lit|每次觉醒 +{C:ShellSystem.AWAKEN_PCT%}%
@@ -2631,10 +2653,12 @@ scripts/scenes/codex/status_sources.gd|lit|玩偶小熊仔
 scripts/scenes/codex/status_sources.gd|lit|登场 {C:CyberSystem.AI_START_CHARGE} 层
 scripts/scenes/codex/status_sources.gd|lit|盾
 scripts/scenes/codex/status_sources.gd|lit|盾羁绊9档
-scripts/scenes/codex/status_sources.gd|lit|移速 −{C:BambooSystem.SMACK_CHILL_DOWN%}% · {C:BambooSystem.SMACK_CHILL_SEC} 秒
-scripts/scenes/codex/status_sources.gd|lit|移速 −{C:CrystalSystem.SPIKE_SLOW_PCT%}% · {C:CrystalSystem.SPIKE_SLOW_SEC} 秒
+scripts/scenes/codex/status_sources.gd|lit|移速 −{C:BambooSystem.SMACK_CHILL_DOWN%}% · 攻速 −{C:BambooSystem.SMACK_CHILL_ASPD%}% · {C:BambooSystem.SMACK_CHILL_SEC} 秒
+scripts/scenes/codex/status_sources.gd|lit|移速 −{C:CrystalSystem.SPIKE_SLOW_PCT%}% · 攻速 −{C:CrystalSystem.SPIKE_CHILL_ASPD%}% · {C:CrystalSystem.SPIKE_SLOW_SEC} 秒
+scripts/scenes/codex/status_sources.gd|lit|移速 −{C:IceSystem.AURA_CHILL_MOVE%}% · 攻速 −{C:IceSystem.AURA_CHILL_ASPD%}% · 龟能充能 −{C:IceSystem.AURA_SLOW%}% · {C:IceSystem.AURA_SEC} 秒
 scripts/scenes/codex/status_sources.gd|lit|移速 −{C:IceSystem.VIAL_MOVE_DOWN%}% · 攻速 −{C:IceSystem.VIAL_ASPD_DOWN%}% · {C:IceSystem.VIAL_CHILL_SEC} 秒
-scripts/scenes/codex/status_sources.gd|lit|移速 −{C:ShellSystem.BURN_SLOW_PCT%}%
+scripts/scenes/codex/status_sources.gd|lit|移速 −{C:RainbowSystem.PRISM_CHILL_MOVE%}% · 攻速 −{C:RainbowSystem.PRISM_CHILL_DOWN%}% · {C:RainbowSystem.PRISM_BUFF_SEC} 秒
+scripts/scenes/codex/status_sources.gd|lit|移速 −{C:ShellSystem.BURN_SLOW_PCT%}% · 攻速 −{C:ShellSystem.BURN_CHILL_ASPD%}%
 scripts/scenes/codex/status_sources.gd|lit|精英小将铁锁
 scripts/scenes/codex/status_sources.gd|lit|赛博龟阵亡 → 浮游炮组装成机甲
 scripts/scenes/codex/status_sources.gd|lit|铁锁
@@ -2995,7 +3019,6 @@ scripts/systems/equip/eq_countdown.gd|lit|装备格已有自己的充能条(can_
 scripts/systems/equip/eq_countdown.gd|lit|装备格已有自己的充能条(shots_pct: 离终极射线还差几发), 不再叠一条周期条
 scripts/systems/equip/eq_countdown.gd|lit|计时在旋翼机召唤物身上(看召唤物面板)
 scripts/systems/equip/eq_countdown.gd|lit|计时挂在被钩住的敌人身上, 不是携带者的周期
-scripts/systems/equip/eq_countdown.gd|lit|跟全局 2.5 秒装备节拍(EQ_TICK)叠层, 是持续成长不是一次释放
 scripts/systems/equip/eq_countdown.gd|lit|跟全局 2.5 秒装备节拍, 且只在有靶子时出手
 scripts/systems/equip/eq_countdown.gd|lit|阵亡后墓碑的计时, 携带者已不在场
 scripts/systems/equip/eq_dagger_batch.gd|lit|仪式
@@ -3013,8 +3036,8 @@ scripts/systems/equip/eq_gun_batch.gd|lit|枪
 scripts/systems/equip/eq_magic_batch.gd|lit|骷髅战士
 scripts/systems/equip/eq_magic_batch.gd|lit|骷髅法师
 scripts/systems/equip/eq_magic_batch.gd|lit|骷髅祭司
+scripts/systems/equip/eq_mask_batch.gd|lit|累计提供 %d 最大生命值、%d 攻击力
 scripts/systems/equip/eq_mask_batch.gd|lit|舞狮
-scripts/systems/equip/eq_mask_batch.gd|lit|金光层数 %d（每层 +%d 生命值、+%d 攻击力）
 scripts/systems/equip/eq_potion_batch.gd|lit|浓浆
 scripts/systems/equip/eq_summons.gd|lit|亡灵骷髅
 scripts/systems/equip/eq_summons.gd|lit|炮台
@@ -3348,9 +3371,15 @@ scripts/util/big_title.gd|lit|负
 scripts/util/keyboard_bar.gd|lit|完成
 scripts/util/lang.gd|lit|语言：简体中文
 scripts/util/scene_fader.gd|text|加载中
+scripts/util/skill_text.gd|lit| 伤害
+scripts/util/skill_text.gd|lit|%s %s 秒
 scripts/util/skill_text.gd|lit|%s 层%s
+scripts/util/skill_text.gd|lit|%s 水
 scripts/util/skill_text.gd|lit|%s(?:\\s*%%\\s*%s|\\s*×\\s*暴击率|\\s*%%\\s*(?:目标|该敌人)最大生命值)?
 scripts/util/skill_text.gd|lit|%s: %s×龟能消耗(%d) = %d
+scripts/util/skill_text.gd|lit|%s\\s*%%\\s*最大生命值
+scripts/util/skill_text.gd|lit|%s层数: %s%%×龟能消耗(%d) = %d
+scripts/util/skill_text.gd|lit|%s时间: 龟能消耗(%d)×%s = %s 秒
 scripts/util/skill_text.gd|lit|(?:\\s*外加[^，。；\\n]{0,50}?)?)[^，。；\\n（]{0,4}?生命值)
 scripts/util/skill_text.gd|lit|(?:携带者\\s*)?%s(?:\\s*\\+\\s*%s)*
 scripts/util/skill_text.gd|lit|(?:攻击力|最大生命值|护甲与魔抗之和|护甲|魔抗)
@@ -3361,6 +3390,8 @@ scripts/util/skill_text.gd|lit|(?<!\">)(?:治疗效果提升|受到的治疗)(?!
 scripts/util/skill_text.gd|lit|(?<!\">)(?:魔法穿透|魔抗穿透|法穿)(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)(?:龟能充能|充能速度)(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)(?<!泡泡)束缚(?!<)
+scripts/util/skill_text.gd|lit|(?<!\">)(?<=% )闪避(?!<)
+scripts/util/skill_text.gd|lit|(?<!\">)(?<=%)闪避(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)(?<=其)最大生命值?(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)(?<=目标|敌人)最大生命值?(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)中毒(?!<)
@@ -3371,6 +3402,7 @@ scripts/util/skill_text.gd|lit|(?<!\">)减速(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)击退(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)击飞(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)反伤(?!<)
+scripts/util/skill_text.gd|lit|(?<!\">)反伤(?= ?\\+)(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)嘲讽(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)增伤(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)定身(?!<)
@@ -3405,23 +3437,30 @@ scripts/util/skill_text.gd|lit|(?<!\">)魔法护盾(?!<)
 scripts/util/skill_text.gd|lit|(?<!\">)龟能(?!充能)(?!<)
 scripts/util/skill_text.gd|lit|(?<=回复)(\\s*)((?:相当于[^，。；\\n]{0,60}?的|
 scripts/util/skill_text.gd|lit|(?<=获得)(\\s*)((?:相当于[^，。；\\n]{0,60}?的|
-scripts/util/skill_text.gd|lit|(其|目标|敌人|该单位|对方)((?:\\s|<[^<>]*>|\\{[^{}]*\\}|[\\d.%]|的)+)(最大生命值?)(?!<)
+scripts/util/skill_text.gd|lit|(?<v>上限为|吸收)\\s*[（(]\\s*(?<e>%s)\\s*[）)](?<dn>的伤害)?|相当于\\s*(?<w>%s)\\s*的水|不低于(?:携带者)?\\s*(?<g>%s)
+scripts/util/skill_text.gd|lit|(?<v>持续|存在)（\\s*(?<x>%s?\\d+(?:\\.\\d+)?%s?)\\s*×\\s*龟能消耗\\s*）秒
+scripts/util/skill_text.gd|lit|(其|目标|敌人|该单位|对方)((?:\\s|<[^<>]*>|\\{[^{}]*\\}|[\\d.%/]|的)+)(最大生命值?)(?!<)
 scripts/util/skill_text.gd|lit|(物理伤害|魔法伤害|真实伤害)|[，。；\\n]
 scripts/util/skill_text.gd|lit|)\\s*(?:的)?护盾)
 scripts/util/skill_text.gd|lit|[（(]([^（）()]*%[^（）()]*)[）)]\\s*(物理伤害|魔法伤害|真实伤害)?
-scripts/util/skill_text.gd|lit|[（(]\\s*(?<p>%s)\\s*[）)]\\s*(?<pn>物理伤害|魔法伤害|真实伤害|层灼烧|层流血|层中毒|生命值|护盾)
+scripts/util/skill_text.gd|lit|[（(]\\s*(?<p>%s)\\s*[）)]\\s*(?<pn>物理伤害|魔法伤害|真实伤害|层灼烧|层流血|层中毒|生命值|护盾|【[^】]{1,6}护盾】)
 scripts/util/skill_text.gd|lit|\\s*%\\s*攻击力的?\\s*(物理伤害|魔法伤害|真实伤害)
 scripts/util/skill_text.gd|lit|^(%s)(?:(%%)\\s*(攻击力|护甲|魔抗|最大生命值|目标最大生命值|该敌人最大生命值))?$
 scripts/util/skill_text.gd|lit|^(%s)(?:\\s*(%%)\\s*(%s)|\\s*(×)\\s*暴击率|\\s*%%\\s*((?:目标|该敌人)最大生命值))?$
 scripts/util/skill_text.gd|lit||(?<eq>相当于\\s*)?(?<d>%s)\\s*的?\\s*(?<dn>物理伤害|魔法伤害|真实伤害|伤害|流血层数|灼烧层数|中毒层数|魔法护盾|物理护盾|护盾|生命值|攻击力)
 scripts/util/skill_text.gd|lit||回复\\s*(?<h>(?:携带者\\s*|自身\\s*)?%s\\s*%%\\s*最大生命值)(?![的\\d])
 scripts/util/skill_text.gd|lit|【蓄力猛砸】替换为
+scripts/util/skill_text.gd|lit|上限
+scripts/util/skill_text.gd|lit|上限为
+scripts/util/skill_text.gd|lit|不低于 %s
 scripts/util/skill_text.gd|lit|之和
 scripts/util/skill_text.gd|lit|回复 
 scripts/util/skill_text.gd|lit|回复自身 {C:AxeEvolution.ACTIVE_HEAL_PCT%}% 最大生命值，并获得自身 {C:AxeEvolution.ACTIVE_SHIELD_PCT%}% 最大生命值的护盾。
 scripts/util/skill_text.gd|lit|层
 scripts/util/skill_text.gd|lit|层数
 scripts/util/skill_text.gd|lit|已损失生命值
+scripts/util/skill_text.gd|lit|并施加 %d 层%s
+scripts/util/skill_text.gd|lit|并施加(?<n>灼烧|流血|中毒)，层数等于这次技能消耗的?龟能的\\s*(?<x>%s?\\d+(?:\\.\\d+)?%s?)\\s*%%
 scripts/util/skill_text.gd|lit|护甲
 scripts/util/skill_text.gd|lit|护甲与魔抗之和
 scripts/util/skill_text.gd|lit|携带者
@@ -3431,12 +3470,17 @@ scripts/util/skill_text.gd|lit|暴击率
 scripts/util/skill_text.gd|lit|最大生命
 scripts/util/skill_text.gd|lit|最大生命值
 scripts/util/skill_text.gd|lit|每次攻击窃取目标 {C:AxeEvolution.SHIELD_STEAL_PCT%}% 的护盾，转为自身的护盾。
+scripts/util/skill_text.gd|lit|水
 scripts/util/skill_text.gd|lit|物理伤害
 scripts/util/skill_text.gd|lit|生命值
+scripts/util/skill_text.gd|lit|的
 scripts/util/skill_text.gd|lit|目标
+scripts/util/skill_text.gd|lit|目标已损失生命值
+scripts/util/skill_text.gd|lit|目标最大生命值
 scripts/util/skill_text.gd|lit|相当于这次消耗的?龟能\\s*(?<x>%s?\\d+(?:\\.\\d+)?%s?)\\s*倍的(?<n>护盾)
 scripts/util/skill_text.gd|lit|真实伤害
 scripts/util/skill_text.gd|lit|自身
+scripts/util/skill_text.gd|lit|门槛
 scripts/util/skill_text.gd|lit|防御力加成
 scripts/util/skill_text.gd|lit|魔抗
 scripts/util/skill_text.gd|lit|魔法伤害
