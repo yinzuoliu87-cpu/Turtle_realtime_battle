@@ -101,7 +101,7 @@ const FORB_ATK := 0.8
 const FORB_MAXHP := [0.04, 0.06, 0.10]
 const FORB_SPLASH_R := 200.0
 const FORB_SPLASH := 0.5
-const FORB_CUT := [10.0, 15.0, 25.0]
+const FORB_CUT := [15.0, 25.0, 40.0]   # 11-29 用户「龟能只能减少十五、二十五、四十吧」(原 10/15/25)
 const FORB_SPD := 1000.0
 # ── 126 浮空魔典 ──
 const PAGE_N := [3, 4, 6]
