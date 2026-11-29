@@ -8628,8 +8628,8 @@ msgstr "Sky Piercer"
 msgid "受到足够伤害后跃起砸地，之后几次攻击附带横扫。"
 msgstr "Builds stacks when taking damage, leaps and slams the ground, then attacks sweep all around."
 
-msgid "累计受到相当于 {C:EqSpearBatch.FTJ_NEED_PCT%}% 最大生命值的伤害后，原地蓄力跃起，将戟砸入地面，对周围大范围的敌人造成 {C:EqSpearBatch.FTJ_SLAM_PCT%}% 攻击力的物理伤害并击飞。之后 {C:EqSpearBatch.FTJ_SWEEPS} 次攻击额外绕身横扫一圈，对周围的敌人造成 {C:EqSpearBatch.FTJ_PCT%}% 攻击力的物理伤害。"
-msgstr "After taking damage equal to {C:EqSpearBatch.FTJ_NEED_PCT%}% of max health, charges up, leaps and drives the halberd into the ground, dealing {C:EqSpearBatch.FTJ_SLAM_PCT%}% Attack as physical damage to enemies in a large area and knocking them up. The next {C:EqSpearBatch.FTJ_SWEEPS} attacks also sweep around the holder, dealing {C:EqSpearBatch.FTJ_PCT%}% Attack as physical damage to nearby enemies."
+msgid "累计受到相当于 {C:EqSpearBatch.FTJ_NEED_PCT%}% 最大生命值的伤害后，原地蓄力跃起，将戟砸入地面，对周围大范围的敌人造成 {C:EqSpearBatch.FTJ_SLAM_PCT%}% 攻击力的物理伤害并击飞。之后 {C:EqSpearBatch.FTJ_BUFF_SEC} 秒内每次攻击额外绕身横扫一圈，对周围的敌人造成 {C:EqSpearBatch.FTJ_PCT%}% 攻击力的物理伤害。"
+msgstr "After taking damage equal to {C:EqSpearBatch.FTJ_NEED_PCT%}% of max health, charges up, leaps and drives the halberd into the ground, dealing {C:EqSpearBatch.FTJ_SLAM_PCT%}% Attack as physical damage to enemies in a large area and knocking them up. For {C:EqSpearBatch.FTJ_BUFF_SEC} seconds, each attack also sweeps around the holder, dealing {C:EqSpearBatch.FTJ_PCT%}% Attack as physical damage to nearby enemies."
 
 msgid "投矛器"
 msgstr "Atlatl"
@@ -9896,9 +9896,6 @@ msgstr "Mirror cap #"
 
 msgid "+生命300/550/1000·减伤4/6/10%·魔抗20/35/60"
 msgstr "+300/550/1000 Health · 4/6/10% Damage Reduction · +20/35/60 Magic Resist"
-
-msgid "横扫剩余 %d 次"
-msgstr "%d sweeps left"
 
 msgid "+生命200/420/1000·攻20/38/90·生命偷取8/12/20%"
 msgstr "+200/420/1000 Health · +20/38/90 Attack · +8/12/20% Lifesteal"

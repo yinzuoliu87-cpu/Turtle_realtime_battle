@@ -1710,7 +1710,7 @@
     "baseStats1": "+生命200/420/1000·攻20/38/90·生命偷取8/12/20%",
     "shopAvailable": 1,
     "emoji": "🔱",
-    "effectDesc1": "累计受到相当于 {C:EqSpearBatch.FTJ_NEED_PCT%}% 最大生命值的伤害后，原地蓄力跃起，将戟砸入地面，对周围大范围的敌人造成 {C:EqSpearBatch.FTJ_SLAM_PCT%}% 攻击力的物理伤害并击飞。之后 {C:EqSpearBatch.FTJ_SWEEPS} 次攻击额外绕身横扫一圈，对周围的敌人造成 {C:EqSpearBatch.FTJ_PCT%}% 攻击力的物理伤害。",
+    "effectDesc1": "累计受到相当于 {C:EqSpearBatch.FTJ_NEED_PCT%}% 最大生命值的伤害后，原地蓄力跃起，将戟砸入地面，对周围大范围的敌人造成 {C:EqSpearBatch.FTJ_SLAM_PCT%}% 攻击力的物理伤害并击飞。之后 {C:EqSpearBatch.FTJ_BUFF_SEC} 秒内每次攻击额外绕身横扫一圈，对周围的敌人造成 {C:EqSpearBatch.FTJ_PCT%}% 攻击力的物理伤害。",
     "effectDesc3": "",
     "img": "equip/p2eq_143.png",
     "effectBrief": "受到足够伤害后跃起砸地，之后几次攻击附带横扫。"

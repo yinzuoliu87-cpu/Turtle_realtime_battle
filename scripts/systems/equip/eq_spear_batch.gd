@@ -62,8 +62,7 @@ const FTJ_AIR := 0.9              # 跃起到落地(演出按这个摆, 结算�
 const FTJ_SLAM_R := 260.0
 const FTJ_SLAM_PCT := [1.6, 2.2, 2.5]   # 11-29 逐件审 用户「砸地的伤害肯定要给高一点点」100/150% → 160/220%
 const FTJ_SLAM_VY := 9.0          # 击飞上抛初速(滞空 = 2 × 9 / 22 ≈ 0.8 秒)
-const FTJ_SWEEPS := 4   # 砸地后接下来几次攻击带横扫(11-29 用户「中间释放这四次这个刀…每一刀消耗一段充能条」; 原 4 秒)
-const FTJ_BUFF_SEC := 4.0   # 只给演出: 砸地后脚下余焰留多久
+const FTJ_BUFF_SEC := 4.0   # 砸地后横扫状态持续几秒(期间每次攻击都绕身扫一圈); 装备格充能条在这几秒里从满格减到零(11-29 用户)
 const FTJ_R := 170.0
 const FTJ_PCT := [0.30, 0.45, 0.80]
 # ── 144 投矛器: 每 10 秒朝敌人最密集的位置落一圈矛雨 ──
@@ -310,7 +309,7 @@ func on_damaged(u: Dictionary, _src, dmg: float, eid: String, si: int) -> void:
 	if eid != "p2eq_143" or dmg <= 0.0:
 		return
 	var ck: String = battle._equip_sys.key_of(u, eid)
-	if _acc(u, "ftj_busy:" + ck) > 0.0 or _acc(u, "ftj_sw:" + ck) > 0.0:   # 砸地中 / 横扫还没用完: 不攒
+	if _acc(u, "ftj_busy:" + ck) > 0.0 or float(battle._t) < _acc(u, "ftj_buff:" + ck):   # 砸地中 / 横扫状态中: 不攒
 		return
 	var need: float = float(u.get("maxHp", 1.0)) * FTJ_NEED_PCT
 	var a: float = _acc(u, "ftj:" + ck) + dmg
@@ -354,10 +353,8 @@ func on_any_basic(u: Dictionary, _tgt) -> void:
 			continue
 		es.ck_set(u, e)
 		var ck: String = es.key_of(u, "p2eq_143")
-		var sw: float = _acc(u, "ftj_sw:" + ck)
-		if sw <= 0.0:
+		if t >= _acc(u, "ftj_buff:" + ck):
 			continue
-		_set_acc(u, "ftj_sw:" + ck, sw - 1.0)   # 每一刀消耗一段充能条(11-29)
 		var si := _si_of(e)
 		var tl: Array = es.tally.push(u, ck)
 		stat["ftj_spin"] += 1
@@ -497,7 +494,7 @@ func _tick_slams(delta: float) -> void:
 						battle._knock_up(o, Vector2(u["pos"]), FTJ_SLAM_VY)
 			battle._equip_sys.tally.pop(tl)
 			_set_acc(u, "ftj_busy:" + ck, 0.0)
-			_set_acc(u, "ftj_sw:" + ck, float(FTJ_SWEEPS))
+			_set_acc(u, "ftj_buff:" + ck, float(battle._t) + FTJ_BUFF_SEC)
 			_fx("ftj_slam", [u, FTJ_SLAM_R, FTJ_BUFF_SEC])
 			continue
 		keep.append(s)
@@ -565,15 +562,15 @@ func _live_mirror(u: Dictionary) -> void:
 				else:
 					_live_put(u, ck, {"raise": false, "next": int(ceil(SHSP_IV - _acc(u, "shsp:" + ck)))})
 			"p2eq_143":
-				## 装备格充能条(11-29): 攒的时候 0 → 100%; 砸完满格, 每扫一刀扣 1/FTJ_SWEEPS
-				var swn: int = int(_acc(u, "ftj_sw:" + ck))
-				if swn > 0 or _acc(u, "ftj_busy:" + ck) > 0.0:
-					var shown: int = swn if swn > 0 else FTJ_SWEEPS
-					_live_put(u, ck, {"sw": shown, "pct": 0, "bar": float(shown) * 100.0 / float(FTJ_SWEEPS), "active": true})
+				## 装备格充能条(11-29): 攒的时候 0 → 100%; 砸地中满格, 横扫状态 4 秒内从满格减到零
+				var bu: float = _acc(u, "ftj_buff:" + ck)
+				if t < bu or _acc(u, "ftj_busy:" + ck) > 0.0:
+					var left: float = (bu - t) if t < bu else FTJ_BUFF_SEC
+					_live_put(u, ck, {"buff": int(ceil(left)), "pct": 0, "bar": left / FTJ_BUFF_SEC * 100.0, "active": true})
 				else:
 					var need: float = maxf(1.0, float(u.get("maxHp", 1.0)) * FTJ_NEED_PCT)
 					var pc: float = minf(100.0, _acc(u, "ftj:" + ck) / need * 100.0)
-					_live_put(u, ck, {"sw": 0, "pct": int(floor(pc)), "bar": pc, "active": false})
+					_live_put(u, ck, {"buff": 0, "pct": int(floor(pc)), "bar": pc, "active": false})
 			"p2eq_145":
 				_live_put(u, ck, {"pct": int(floor(_acc(u, "eter:" + ck) / ETERNAL_NEED * 100.0))})
 			"p2eq_146":
