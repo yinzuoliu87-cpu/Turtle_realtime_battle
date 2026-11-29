@@ -429,8 +429,9 @@ static func collapse_formulas(template: String) -> String:
 		var lhs := m.get_string(1)
 		var icons := ""
 		var seen := {}
+		var lhs_own := lhs.replace("目标最大生命值", "").replace("目标已损失生命值", "")   # 11-29: 目标的生命值不挂自己的生命图标
 		for pair in _FORMULA_ICONS:
-			if lhs.contains(str(pair[0])) and not seen.has(pair[1]):
+			if lhs_own.contains(str(pair[0])) and not seen.has(pair[1]):
 				seen[pair[1]] = true
 				icons += "<img src=\"res://assets/sprites/stats/%s-icon.png\"/>" % str(pair[1])
 		var before := template.substr(last, m.get_start() - last)
@@ -553,7 +554,8 @@ static func _mark_target_hp(t: String) -> String:
 	if not t.contains("最大生命"):
 		return t
 	if _target_hp_re == null:
-		_target_hp_re = RegEx.create_from_string("(其|目标|敌人|该单位|对方)((?:\\s|<[^<>]*>|\\{[^{}]*\\}|[\\d.%]|的)+)(最大生命值?)(?!<)")
+		## 11-29: 数字里带「/」(图鉴三档合写「3/4/6%」)原来认不出 ⇒ 145 图鉴「3/4/6% 最大生命值」挂上了自己的生命图标
+		_target_hp_re = RegEx.create_from_string("(其|目标|敌人|该单位|对方)((?:\\s|<[^<>]*>|\\{[^{}]*\\}|[\\d.%/]|的)+)(最大生命值?)(?!<)")
 	return _target_hp_re.sub(t, "$1$2<span class=\"val-emph\">$3</span>", true)
 
 

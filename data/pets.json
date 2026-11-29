@@ -223,8 +223,8 @@
         "pierce": 0,
         "cd": 0,
         "shieldTurns": 3,
-        "brief": "竹叶龟回复 {E:HP*BambooSystem.REGEN_SELF} 生命值，并为每名龟队友提供其 {C:BambooSystem.REGEN_ALLY_SHIELD%}% 最大生命值的护盾，持续 {C:BambooSystem.REGEN_SHIELD_SEC} 秒。若没有其他龟队友存活，转而回复 {E:HP*BambooSystem.REGEN_SOLO} 生命值。",
-        "detail": "竹叶龟回复（{C:BambooSystem.REGEN_SELF%}%×最大生命值({HP}) = {E:HP*BambooSystem.REGEN_SELF}）生命值，并为每名龟队友提供其 {C:BambooSystem.REGEN_ALLY_SHIELD%}% 最大生命值的护盾，持续 {C:BambooSystem.REGEN_SHIELD_SEC} 秒。\n若没有其他龟队友存活，转而回复（{C:BambooSystem.REGEN_SOLO%}%×最大生命值({HP}) = {E:HP*BambooSystem.REGEN_SOLO}）生命值。\n<span style=\"color:#8a93a0\">训龟大师、龟蛋与召唤物不算龟队友。</span>",
+        "brief": "竹叶龟回复 {E:HP*BambooSystem.REGEN_SELF} 生命值，并为每名龟队友提供相当于自身 {C:BambooSystem.REGEN_ALLY_SHIELD%}% 最大生命值的护盾，持续 {C:BambooSystem.REGEN_SHIELD_SEC} 秒。若没有其他龟队友存活，转而回复 {E:HP*BambooSystem.REGEN_SOLO} 生命值。",
+        "detail": "竹叶龟回复（{C:BambooSystem.REGEN_SELF%}%×最大生命值({HP}) = {E:HP*BambooSystem.REGEN_SELF}）生命值，并为每名龟队友提供相当于自身 {C:BambooSystem.REGEN_ALLY_SHIELD%}% 最大生命值的护盾，持续 {C:BambooSystem.REGEN_SHIELD_SEC} 秒。\n若没有其他龟队友存活，转而回复（{C:BambooSystem.REGEN_SOLO%}%×最大生命值({HP}) = {E:HP*BambooSystem.REGEN_SOLO}）生命值。\n<span style=\"color:#8a93a0\">训龟大师、龟蛋与召唤物不算龟队友。</span>",
         "energyCost": 110
       },
       {
@@ -1163,8 +1163,8 @@
     "passive": {
       "type": "pirateBarrage",
       "name": "掠夺",
-      "brief": "海盗龟登场时轰击 1 名随机敌人，造成其 {C:PirateSystem.PLUNDER_MAXHP_PCT%}% 最大生命值的真实伤害。\n海盗龟阵亡时甩出钩索抓住击杀它的单位，将其拉到身旁并眩晕 {C:PirateSystem.HOOK_STUN} 秒，造成其 {C:PirateSystem.PLUNDER_MAXHP_PCT%}% 最大生命值的真实伤害。",
-      "desc": "海盗龟登场时轰击 1 名随机敌人，造成其 {C:PirateSystem.PLUNDER_MAXHP_PCT%}% 最大生命值的真实伤害。\n海盗龟阵亡时甩出钩索抓住击杀它的单位，将其拉到身旁并眩晕 {C:PirateSystem.HOOK_STUN} 秒，造成其 {C:PirateSystem.PLUNDER_MAXHP_PCT%}% 最大生命值的真实伤害。"
+      "brief": "海盗龟登场时轰击 1 名随机敌人，造成（{C:PirateSystem.PLUNDER_MAXHP_PCT%}% 目标最大生命值）真实伤害。\n海盗龟阵亡时甩出钩索抓住击杀它的单位，将其拉到身旁并眩晕 {C:PirateSystem.HOOK_STUN} 秒，造成（{C:PirateSystem.PLUNDER_MAXHP_PCT%}% 目标最大生命值）真实伤害。",
+      "desc": "海盗龟登场时轰击 1 名随机敌人，造成（{C:PirateSystem.PLUNDER_MAXHP_PCT%}% 目标最大生命值）真实伤害。\n海盗龟阵亡时甩出钩索抓住击杀它的单位，将其拉到身旁并眩晕 {C:PirateSystem.HOOK_STUN} 秒，造成（{C:PirateSystem.PLUNDER_MAXHP_PCT%}% 目标最大生命值）真实伤害。"
     },
     "skillPool": [
       {
@@ -1288,8 +1288,8 @@
         "power": 0,
         "pierce": 0,
         "cd": 0,
-        "brief": "糖果龟登场时召唤一颗糖果炸弹，其生命值为自身 {C:CandySystem.BOMB_HP_PCT%}% 最大生命值。\n每当龟能充满，若炸弹存活，糖果龟使其生命上限提升自身 {C:CandySystem.BOMB_FEED_MAXHP_PCT%}% 最大生命值，并为其回复自身 {C:CandySystem.BOMB_FEED_HEAL_PCT%}% 最大生命值的生命值。\n若炸弹已阵亡，则召唤一颗生命值为自身 {C:CandySystem.BOMB_REVIVE_HP_PCT%}% 最大生命值的新炸弹。\n炸弹死亡时爆炸，对全体敌人均摊其 {C:CandySystem.BOMB_DEATH_AOE%}% 最大生命值的魔法伤害。\n<span style=\"color:#8a93a0\">炸弹每秒损失自身 {C:CandySystem.BOMB_DECAY_PCT%}% 最大生命值，不攻击也不移动。</span>",
-        "detail": "被动：糖果龟登场时召唤一颗糖果炸弹。炸弹最大生命值为糖果龟登场时最大生命值×{C:CandySystem.BOMB_HP_PCT%}%，攻击力、护甲与魔抗均为 0，不主动攻击，每秒衰减自身 {C:CandySystem.BOMB_DECAY_PCT%}% 最大生命值。\n\n主动：若炸弹存活，其最大生命值上限提升糖果龟最大生命值的 {C:CandySystem.BOMB_FEED_MAXHP_PCT%}%，并回复相当于糖果龟最大生命值 {C:CandySystem.BOMB_FEED_HEAL_PCT%}% 的生命值。\n若炸弹已阵亡，则召唤一颗新炸弹，生命值为糖果龟最大生命值的 {C:CandySystem.BOMB_REVIVE_HP_PCT%}%。\n炸弹因自身衰减或被击杀而死亡时爆炸，对全体敌人造成总计相当于炸弹 {C:CandySystem.BOMB_DEATH_AOE%}% 最大生命值的魔法伤害，由存活敌人均摊。"
+        "brief": "糖果龟登场时召唤一颗糖果炸弹，其生命值为自身 {C:CandySystem.BOMB_HP_PCT%}% 最大生命值。\n每当龟能充满，若炸弹存活，糖果龟使其生命上限提升自身 {C:CandySystem.BOMB_FEED_MAXHP_PCT%}% 最大生命值，并为其回复自身 {C:CandySystem.BOMB_FEED_HEAL_PCT%}% 最大生命值的生命值。\n若炸弹已阵亡，则召唤一颗生命值为自身 {C:CandySystem.BOMB_REVIVE_HP_PCT%}% 最大生命值的新炸弹。\n炸弹死亡时爆炸，对全体敌人均摊炸弹 {C:CandySystem.BOMB_DEATH_AOE%}% 最大生命值的魔法伤害。\n<span style=\"color:#8a93a0\">炸弹每秒损失自身 {C:CandySystem.BOMB_DECAY_PCT%}% 最大生命值，不攻击也不移动。</span>",
+        "detail": "被动：糖果龟登场时召唤一颗糖果炸弹。炸弹最大生命值为糖果龟登场时最大生命值×{C:CandySystem.BOMB_HP_PCT%}%，攻击力、护甲与魔抗均为 0，不主动攻击，每秒衰减自身 {C:CandySystem.BOMB_DECAY_PCT%}% 最大生命值。\n\n主动：若炸弹存活，炸弹最大生命值上限提升糖果龟最大生命值的 {C:CandySystem.BOMB_FEED_MAXHP_PCT%}%，并回复相当于糖果龟最大生命值 {C:CandySystem.BOMB_FEED_HEAL_PCT%}% 的生命值。\n若炸弹已阵亡，则召唤一颗新炸弹，生命值为糖果龟最大生命值的 {C:CandySystem.BOMB_REVIVE_HP_PCT%}%。\n炸弹因自身衰减或被击杀而死亡时爆炸，对全体敌人造成总计相当于炸弹 {C:CandySystem.BOMB_DEATH_AOE%}% 最大生命值的魔法伤害，由存活敌人均摊。"
       }
     ],
     "defaultSkills": [

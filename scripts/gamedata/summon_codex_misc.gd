@@ -61,7 +61,7 @@ static func _candybomb() -> Dictionary:
 		SC.stats(U, 0, 0, 0, 0, 0, 0),
 		{}, {},
 		[{"name": "甜蜜引信", "icon": "passive/summon-candy-boom-icon.png",
-			"desc": "糖果炸弹每秒损失 {C:CandySystem.BOMB_DECAY_PCT%}% 最大生命值，阵亡时爆炸，造成相当于其最大生命值 {C:CandySystem.BOMB_DEATH_AOE%}% 的魔法伤害，由所有敌人平摊。"},
+			"desc": "糖果炸弹每秒损失 {C:CandySystem.BOMB_DECAY_PCT%}% 最大生命值，阵亡时爆炸，造成相当于自身最大生命值 {C:CandySystem.BOMB_DEATH_AOE%}% 的魔法伤害，由所有敌人平摊。"},
 		 {"name": "投喂", "icon": "passive/summon-candy-feed-icon.png",
 			"desc": "糖果龟施放技能时，若糖果炸弹还在，炸弹最大生命值增加糖果龟最大生命值的 {C:CandySystem.BOMB_FEED_MAXHP_PCT%}%，并回复相当于糖果龟最大生命值 {C:CandySystem.BOMB_FEED_HEAL_PCT%}% 的生命值。若炸弹已不在，召唤一枚新的糖果炸弹，生命值为糖果龟最大生命值的 {C:CandySystem.BOMB_REVIVE_HP_PCT%}%。"}])
 
@@ -105,7 +105,7 @@ static func _wraith(ci: int) -> Dictionary:
 	var W := SpiritSynergySystem
 	var k: int = clampi(ci, 0, W.WRAITH_INHERIT.size() - 1)
 	var ps: Array = [{"name": "亡灵", "icon": "passive/summon-wraith-rise-icon.png",
-		"desc": Lang.t("我方单位阵亡时化为亡魂，继承其 {C:SpiritSynergySystem.WRAITH_INHERIT[%d]%%}%% 的最大生命值与攻击力，没有护甲与魔抗。召唤物阵亡不会化为亡魂。") % k}]
+		"desc": Lang.t("我方单位阵亡时化为亡魂，继承阵亡单位 {C:SpiritSynergySystem.WRAITH_INHERIT[%d]%%}%% 的最大生命值与攻击力，没有护甲与魔抗。召唤物阵亡不会化为亡魂。") % k}]
 	if int(W.WRAITH_LOOPS[k]) > 0:
 		ps.append({"name": "轮回", "icon": "passive/summon-wraith-loop-icon.png",
 			"desc": Lang.t("亡魂阵亡后会再次化为亡魂，至多 {C:SpiritSynergySystem.WRAITH_LOOPS[%d]} 次，每次继承的比例变为上一次的 {C:SpiritSynergySystem.WRAITH_DECAY%%}%%。") % k})

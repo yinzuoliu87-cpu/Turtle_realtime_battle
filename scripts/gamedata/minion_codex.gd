@@ -132,7 +132,7 @@ const MINION_INFO := {
 		"name": "近战小将", "img": "minion.png", "role": "前排 · 近战",
 		"hp": 750, "atk": 42, "def": 13, "mr": 13, "interval": 0.85, "range": 100, "spd": 105,
 		"skill_name": "人体浪板", "skill_cost": 120, "skill_icon": "skills/minion-bodysurf.png",
-		"skill_desc": "近战小将锁定一个敌人并跃起，起跳时回复（{C:HidingSystem.SURF_HEAL_COEF%}%×攻击力({ATK}) = {E:HidingSystem.SURF_HEAL_COEF*ATK}）生命值，距离过近时先向后跳开。随后射出铁链，将该敌人眩晕 {C:HidingSystem.SURF_STUN_SEC} 秒并将自身拉向目标，接触时造成其 {C:HidingSystem.SURF_CONTACT_MAXHP_PCT%}% 最大生命值的物理伤害。之后踩着目标滑行，对其持续造成（{C:HidingSystem.SURF_RIDE_ATK_COEF%}%×攻击力({ATK}) = {N:HidingSystem.SURF_RIDE_ATK_COEF*ATK}）物理伤害，并对沿途敌人造成（{C:HidingSystem.SURF_PASS_ATK_COEF%}%×攻击力({ATK}) = {N:HidingSystem.SURF_PASS_ATK_COEF*ATK}）物理伤害并将其击退，最后跳下。",
+		"skill_desc": "近战小将锁定一个敌人并跃起，起跳时回复（{C:HidingSystem.SURF_HEAL_COEF%}%×攻击力({ATK}) = {E:HidingSystem.SURF_HEAL_COEF*ATK}）生命值，距离过近时先向后跳开。随后射出铁链，将该敌人眩晕 {C:HidingSystem.SURF_STUN_SEC} 秒并将自身拉向目标，接触时造成（{C:HidingSystem.SURF_CONTACT_MAXHP_PCT%}% 目标最大生命值）物理伤害。之后踩着目标滑行，对其持续造成（{C:HidingSystem.SURF_RIDE_ATK_COEF%}%×攻击力({ATK}) = {N:HidingSystem.SURF_RIDE_ATK_COEF*ATK}）物理伤害，并对沿途敌人造成（{C:HidingSystem.SURF_PASS_ATK_COEF%}%×攻击力({ATK}) = {N:HidingSystem.SURF_PASS_ATK_COEF*ATK}）物理伤害并将其击退，最后跳下。",
 		## ★2026-11-04 补「普通攻击」(用户「能力排被动，攻击，技能呢」): 近战 / 远程 / 援军小将的普攻在代码里走通用普攻
 		##   (RealtimeBattle3DScene.DEFAULT_BASIC, 系数 BasicConsts.DEFAULT_BASIC_COEF, 单体物理) —— 原来这张表只有精英写了「长手刃」,
 		##   面板与图鉴都缺这一条。写法与长手刃同一句式。
@@ -180,7 +180,7 @@ const MINION_INFO := {
 		"interval": ReserveConsts.ATK_INTERVAL, "range": ReserveConsts.RANGE, "spd": ReserveConsts.MOVE,
 		"skill_name": ReserveConsts.SKILL_NAME, "skill_cost": ReserveConsts.ENERGY, "skill_icon": "skills/reserve-converge.png",
 		"growth_tag": "每场 +{C:ReserveConsts.GROWTH_PER_BATTLE%}%",
-		"skill_desc": "援军小将锁定一名敌人，在其前后左右各出现一道气波，同时追向该敌人。每道气波对命中的第一个敌人造成（{C:ReserveConsts.ATK_COEF%}%×攻击力({ATK}) = {N:ReserveConsts.ATK_COEF*ATK}）物理伤害，外加相当于该敌人 {C:ReserveConsts.MAXHP_PCT%}% 最大生命值的魔法伤害。",
+		"skill_desc": "援军小将锁定一名敌人，在其前后左右各出现一道气波，同时追向该敌人。每道气波对命中的第一个敌人造成（{C:ReserveConsts.ATK_COEF%}%×攻击力({ATK}) = {N:ReserveConsts.ATK_COEF*ATK}）物理伤害，外加（{C:ReserveConsts.MAXHP_PCT%}% 目标最大生命值）魔法伤害。",
 		"passives": [
 			## 2026-11-11 用户「它的被动是…描述他在最终战场会与幸存者一起登场，然后再一个被动呢就是。会携带一件在背包里未被装备的装备，就是随机携带」 ⇒ 拆成两条被动
 			{"name": "援军", "slot": "passive", "icon": "passive/reserve-reinforce-icon.png", "desc": "终极战场中，援军小将与幸存单位一起登场。所属玩家本周每进行一场对局，援军小将的生命值、攻击力、护甲和魔抗提升 {C:ReserveConsts.GROWTH_PER_BATTLE%}%。"},

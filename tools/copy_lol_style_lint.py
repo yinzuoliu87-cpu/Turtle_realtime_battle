@@ -78,12 +78,21 @@ def _strip(s):
     return BB.sub('', HTML.sub('', BRACE.sub('', s)))
 
 
+## 11-29 用户「有的时候是自己的最大生命值，有的时候是目标最大生命值，那怎么区分呢？」:
+##   「其 / 该敌人 …最大生命值」归属不明(同一个「其」有时指目标、有时指携带者, 渲染只能猜, 145 就猜错算成了携带者的)。
+##   规矩(照 LoL): 目标的一律写「目标最大生命值」(不挂图标、对局不换算); 自己的写「最大生命值」/「携带者 / 自身最大生命值」。
+HP_OWNER = re.compile(r'(其|该敌人)(?:相当于)?[\s\d./%{}#的]*最大生命值')
+
+
 def violations(text):
     out = []
     plain = _strip(text)
     for w in BANNED:
         if w in plain:
             out.append('禁用「%s」' % w)
+    m_hp = HP_OWNER.search(BRACE.sub('#', plain))
+    if m_hp:
+        out.append('最大生命值归属不明「%s」(目标的写「目标最大生命值」, 自己的写「最大生命值」/「携带者 / 自身最大生命值」)' % m_hp.group(0))
     for m in PAREN.finditer(BRACE.sub('{}', text)):
         inner = m.group(1)
         ## 11-28: 「% 目标已损失生命值 / % 目标最大生命值」也是公式括号

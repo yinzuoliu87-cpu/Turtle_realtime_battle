@@ -195,7 +195,7 @@ static func _axe(ci: int) -> Dictionary:
 	if fin == "seraph":
 		basic += Lang.t("攻击还会施加 {C:AxeFinalStats.SERAPH_BURN_ON_HIT} 层灼烧。")
 	elif fin == "ember":
-		basic += Lang.t("攻击还会对目标施加 {C:AxeFinalStats.EMBER_SEED_PER_HIT} 层【余烬种子】。目标的生命值低于其最大生命值的（{C:AxeFinalStats.EMBER_SEED_EXEC_PCT%}%×余烬种子层数）时，这次攻击直接将其处决。")
+		basic += Lang.t("攻击还会对目标施加 {C:AxeFinalStats.EMBER_SEED_PER_HIT} 层【余烬种子】。目标的生命值低于目标最大生命值的（{C:AxeFinalStats.EMBER_SEED_EXEC_PCT%}%×余烬种子层数）时，这次攻击直接将其处决。")
 	elif fin == "holo":
 		basic += Lang.t("攻击还会为生命值百分比最低的友军提供 {C:AxeFinalStats.HOLO_ONHIT_SHIELD} 护盾和 {C:AxeFinalStats.HOLO_ONHIT_ENERGY} 龟能。")
 	var skill: String = Lang.t("回复自身 {C:AxeEvolution.ACTIVE_HEAL_PCT%}% 最大生命值，并获得自身 {C:AxeEvolution.ACTIVE_SHIELD_PCT%}% 最大生命值的护盾。")
@@ -217,7 +217,7 @@ static func _axe(ci: int) -> Dictionary:
 			"desc": "斧头每次攻击命中获得 1 层【效率】，持续 {C:AxeEvolution.EFF_DUR} 秒，可无限叠加，叠加时刷新持续时间。每层【效率】提供 {C:AxeEvolution.EFF_ASPD%}% 攻击速度和 {C:AxeEvolution.EFF_MOVE%}% 移动速度。"})
 	match fin:
 		"undead": ps.append({"name": "亡灵之斧", "icon": "passive/summon-axe-undead-icon.png",
-			"desc": "附近的敌人每秒受到其 {C:AxeFinalStats.UNDEAD_RING_MAXHP_PCT%}% 最大生命值的魔法伤害。附近每有一个敌人，斧头每秒回复自身 {C:AxeFinalStats.UNDEAD_LEECH_PCT%}% 最大生命值。斧头阵亡 {C:AxeFinalStats.UNDEAD_REVIVE_DELAY} 秒后以自身 {C:AxeFinalStats.UNDEAD_REVIVE_HP_PCT%}% 最大生命值复活，每个战场一次。"})
+			"desc": "附近的敌人每秒受到（{C:AxeFinalStats.UNDEAD_RING_MAXHP_PCT%}% 目标最大生命值）魔法伤害。附近每有一个敌人，斧头每秒回复自身 {C:AxeFinalStats.UNDEAD_LEECH_PCT%}% 最大生命值。斧头阵亡 {C:AxeFinalStats.UNDEAD_REVIVE_DELAY} 秒后以自身 {C:AxeFinalStats.UNDEAD_REVIVE_HP_PCT%}% 最大生命值复活，每个战场一次。"})
 		"holo": ps.append({"name": "全息斧", "icon": "passive/summon-axe-holo-icon.png",
 			"desc": "斧头获得 {C:AxeFinalStats.HOLO_ENERGY_RATE%}% 龟能充能。"})
 		"ember": ps.append({"name": "余烬", "icon": "passive/summon-axe-ember-icon.png",
@@ -285,7 +285,7 @@ static func _ninja(si: int) -> Dictionary:
 		[{"name": "暗影潜行", "icon": "passive/summon-ninja-stealth-icon.png",
 			"desc": "暗影忍者登场时隐身，攻击时现形。"},
 		 {"name": "影分身", "icon": "passive/summon-ninja-clone-icon.png",
-			"desc": "暗影忍者的生命值首次低于 {C:EqDaggerBatch.NINJA_CLONE_HP_PCT%}% 时，分出一名影子忍者，持续 {C:EqDaggerBatch.NINJA_CLONE_SEC} 秒，拥有其 {C:EqDaggerBatch.NINJA_CLONE_STAT%}% 最大生命值与攻击力，同样会施放影袭。"}])
+			"desc": "暗影忍者的生命值首次低于 {C:EqDaggerBatch.NINJA_CLONE_HP_PCT%}% 时，分出一名影子忍者，持续 {C:EqDaggerBatch.NINJA_CLONE_SEC} 秒，拥有暗影忍者 {C:EqDaggerBatch.NINJA_CLONE_STAT%}% 的最大生命值与攻击力，同样会施放影袭。"}])
 
 
 # ─── 123 亡者之书 · 骷髅战士 / 骷髅法师 / 骷髅祭司 ───
