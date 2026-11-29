@@ -1587,7 +1587,7 @@
     "id": "p2eq_133",
     "name": "防毒面具",
     "cost": 4,
-    "baseStats1": "+生命200/420/1000·减伤4/6/10%",
+    "baseStats1": "+生命300/550/1000·减伤4/6/10%·魔抗20/35/60",
     "shopAvailable": 1,
     "emoji": "🎭",
     "effectDesc1": "免疫灼烧、中毒和流血。每损失 1% 生命值，获得 {C:EqMaskBatch.GAS_MOVE_PER_PCT%}% 移动速度。",

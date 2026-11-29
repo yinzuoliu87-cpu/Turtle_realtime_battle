@@ -9893,3 +9893,6 @@ msgstr "Energy spent #"
 
 msgid "镜像值上限 #"
 msgstr "Mirror cap #"
+
+msgid "+生命300/550/1000·减伤4/6/10%·魔抗20/35/60"
+msgstr "+300/550/1000 Health · 4/6/10% Damage Reduction · +20/35/60 Magic Resist"

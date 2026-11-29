@@ -244,7 +244,7 @@ func _ready() -> void:
 	for gi in range(3):
 		grp[gi]["pos"] = Vector2(me["pos"]) + Vector2(300.0 + 20.0 * float(gi), -20.0 + 20.0 * float(gi))
 	grp[3]["pos"] = Vector2(me["pos"]) + Vector2(0.0, -400.0)
-	_adv(10.02, [me])
+	_adv(EqSpearBatch.ATL_IV + 0.02, [me])   # 11-29 间隔 10 → 7 秒: 读常量
 	var nd := (_b._drops as Array).size()
 	var c0: Vector2 = Vector2(_b._drops[0]["at"]) if nd > 0 else Vector2.ZERO   # 第一根正落在被选中的那只身上
 	var far_ok := false
@@ -256,7 +256,7 @@ func _ready() -> void:
 			far_ok = false
 	var hits0 := int(_b.stat["atl_hit"])
 	_adv(1.5, [me])
-	_ok("144 投矛器: 第 10 秒在敌群那一圈落 8 根矛(第一根正落在目标身上), 出手时不结算, 落地后命中, 离群那只不挨",
+	_ok("144 投矛器: 第一轮(ATL_IV 秒)在敌群那一圈落 8 根矛(第一根正落在目标身上), 出手时不结算, 落地后命中, 离群那只不挨",
 		int(_b.stat["atl"]) == 1 and nd == 8 and far_ok and hits0 == 0 and int(_b.stat["atl_hit"]) >= 2 and float(grp[3]["hp"]) == 5000.0,
 		"批 %d · 矛 %d · 落点都在圈内 %s · 出手时 %d · 落地后 %d" % [int(_b.stat["atl"]), nd, str(far_ok), hits0, int(_b.stat["atl_hit"])])
 
