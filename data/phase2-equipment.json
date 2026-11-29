@@ -857,7 +857,7 @@
     "baseStats1": "+生命200/550/1400·+护甲10/24/55·+魔抗10/24/55",
     "shopAvailable": 1,
     "emoji": "🎂",
-    "effectDesc1": "获得（50/80/120% 最大生命值）【终极护盾】，持续到被打破为止。\n礼盒形态：终极护盾存在时，携带者化为蛋糕礼盒，射程变为近战，并嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 护甲和 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 魔抗。攻击造成（{C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力）物理伤害。技能替换为蛋糕法阵，龟能满 {C:EqFoodBatch.BOX_FIELD_EN} 时召唤，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。终极护盾破碎时变回原样。\n携带者阵亡时分裂出两个【蛋糕礼盒】。",
+    "effectDesc1": "获得（50/80/120% 最大生命值）【终极护盾】，持续到被打破为止。\n礼盒形态：终极护盾存在时，携带者化为蛋糕礼盒，射程变为近战，并嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 护甲和 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 魔抗。攻击造成（{C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力）物理伤害。技能替换为蛋糕法阵，龟能满 {C:EqFoodBatch.BOX_FIELD_EN} 时召唤，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。终极护盾破碎时，礼盒形态结束。\n携带者阵亡时分裂出两个【蛋糕礼盒】。",
     "effectDesc3": "",
     "img": "equip/p2eq_072.png",
     "effectBrief": "获得携带者最大生命值 50/80/120% 的终极护盾，护盾存在期间化身蛋糕礼盒并嘲讽敌人。"
