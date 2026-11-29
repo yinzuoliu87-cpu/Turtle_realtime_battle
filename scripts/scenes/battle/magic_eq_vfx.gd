@@ -544,28 +544,30 @@ func skm_blast(_p: Dictionary, c: Vector2, r: float) -> void:
 	_anim("skel-blast", c, r * 1.5, 0.55, 0.05, false, false, Color.WHITE, "ground")   # 内容直径按 1.5 × 半径: 火团最大时盖住范围内的人, 后半段烟团不至于糊满屏(11-25 录像自查)
 
 
-func wave_launch(p: Dictionary, _dir: Vector2):
-	var s := _anim("skel-wave", Vector2(p["pos"]), 90.0, 60.0, 0.05, false, true)
-	if s == null:
-		return null
-	s.no_depth_test = true
-	s.render_priority = 10
-	s.set_meta("h", 0.05 + 70.0 * 0.5 * s.pixel_size)
-	s.position = battle._world_pos(Vector2(p["pos"]), float(s.get_meta("h")))
-	_flies.append(s)
-	return s
+## 11-29 逐件审重做: 亡灵浪潮八层分层演出住 UndeadWaveVfx(undead_wave_vfx.gd); 旧的 90 码「鬼火团」贴图和 200 码判定对不上, 不再用
+var uwave: UndeadWaveVfx
+
+func _uw() -> UndeadWaveVfx:
+	if uwave == null:
+		uwave = UndeadWaveVfx.new(battle)
+	return uwave
+
+
+func wave_launch(p: Dictionary, dir: Vector2):
+	return _uw().launch(p, dir)
 
 
 func wave_step(node, b: Vector2, _dir) -> void:
-	_fly_to(node, b)
+	_uw().step(node, b)
 
 
 func wave_end(node) -> void:
-	_fly_end(node)
+	_uw().finish(node)
 
 
 func wave_hit(o: Dictionary) -> void:
 	_anim("wave-hit", Vector2(o["pos"]), 56.0, 0.35, 0.02, false, false, Color.WHITE, o)
+	_uw().hit(o)
 
 
 func wave_heal(o: Dictionary) -> void:
@@ -756,9 +758,13 @@ func tick(delta: float) -> void:
 	_tick_books(delta)
 	_tick_clones(delta)
 	_tick_trail(delta)
+	if uwave != null:
+		uwave.tick()
 
 
 func clear() -> void:
+	if uwave != null:
+		uwave.clear_all()
 	super.clear()
 	for s in _flies:
 		if is_instance_valid(s):

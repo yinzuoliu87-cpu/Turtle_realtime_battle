@@ -135,6 +135,9 @@ static func cases() -> Dictionary:
 		## 亡者之书: 两次技能召两具(随机种类), 敌人会打 ⇒ 骷髅有对手
 		"mb_skel": [[_u("angel", "left", Vector2(-170, 0), {"fe": true, "equips": _eq([123]), "hp": 8000.0, "killable": false})]
 			+ _ring_dummies(Vector2(-170, 0), [Vector2(320, -90), Vector2(380, 40), Vector2(300, 150)]), 30.0],
+		## 亡灵浪潮(11-29 重做): 开场召一只骷髅祭司, 每 4 秒推一道浪; 前方竖排三只靶子 ±90 码在 200 码宽内, 第四只 150 码在宽外(看画多宽 = 打多宽)
+		"mb_priest": [[_u("angel", "left", Vector2(-330, 0), {"fe": true, "equips": _eq([123]), "hp": 8000.0, "killable": false, "hold": true})]
+			+ _ring_dummies(Vector2(-330, 0), [Vector2(420, -90), Vector2(460, 0), Vector2(420, 90), Vector2(460, 150)]), 14.0],
 		"mb_mirror": [[_u("angel", "left", Vector2(-260, 0), {"fe": true, "equips": _eq([124]), "hp": 8000.0, "killable": false})] + _dummies(80, 3), 12.0],
 		"mb_forb": [[_u("angel", "left", Vector2(-260, 0), {"fe": true, "equips": _eq([125]), "hp": 8000.0, "killable": false})] + _dummies(80, 3), 12.0],
 		## 近战书页: 只会站着的小将带(钻石龟自己的技能白光把书页盖住, 11-25 录像自查); 三只靶子正好站在书页转的那一圈上 ⇒ 看每张书页扫过才挨打
@@ -428,6 +431,19 @@ func _process(d: float) -> void:
 					else:
 						uu["pos"] = Vector2(_b.ARENA.position.x + 300.0 + float(k2) * 120.0, _b.ARENA.position.y + 60.0)
 					k2 += 1
+	if OS.get_environment("REC_CASE") == "mb_priest" and _started:
+		var ms: EqMagicBatch = _b._equip_sys._magic_sys
+		if not _seen.has("skp"):
+			for uu in _b._units:
+				if uu is Dictionary and str(uu.get("side", "")) == "left" and bool(uu.get("alive", false)) and str(uu.get("id", "")) == "angel":
+					_seen["skp"] = ms._summon_skeleton(uu, 2, 200.0, "skel_priest")
+					break
+		var pr = _seen.get("skp")
+		if pr is Dictionary and int((_el - 1.0) / 4.0) != int((_el - d - 1.0) / 4.0) and _el > 1.0:
+			var pu = (pr as Dictionary).get("u", pr)
+			var tg = _b._targeting._nearest_enemy(pu)
+			if tg is Dictionary:
+				ms._skp_wave(pu, tg, 2)
 	if OS.get_environment("REC_CASE") == "sp_cav" and _el > 2.0 and not _seen.has("cav_go"):
 		_seen["cav_go"] = 1
 		for uu in _b._units:
