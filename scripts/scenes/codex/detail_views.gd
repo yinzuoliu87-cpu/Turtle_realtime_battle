@@ -1501,8 +1501,17 @@ static func tier_values_in_order(plain: String) -> Array:
 		if seen.has(clause):
 			continue
 		seen[clause] = true
+		var prev_end := -1
+		var prev_v: Array = []
 		for m in tier_matches(clause):
-			vals.append([m.get_string(1), m.get_string(2), m.get_string(3)])
+			var v: Array = [m.get_string(1), m.get_string(2), m.get_string(3)]
+			## 「30/60/120 护甲和 30/60/120 魔抗」(11-29 不写「双抗」后数值各写一次): 同一组数紧挨着出现两次只算一组, 对一个「护甲和魔抗 +#」标签
+			if prev_end >= 0 and v == prev_v and clause.substr(prev_end, m.get_start() - prev_end).strip_edges() in ["护甲和", "护甲与", "护甲、"]:
+				prev_end = m.get_end()
+				continue
+			vals.append(v)
+			prev_end = m.get_end()
+			prev_v = v
 	return vals
 
 
