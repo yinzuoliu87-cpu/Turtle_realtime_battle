@@ -1870,5 +1870,17 @@
     "effectDesc3": "",
     "img": "equip/p2eq_156.png",
     "effectBrief": "攻击或受到攻击时叠层，每层提升攻击力、护甲、魔抗与生命值。"
+  },
+  {
+    "id": "p2eq_157",
+    "name": "古灵精怪枪",
+    "cost": 0,
+    "baseStats1": "+攻1·+生命1·攻速1%",
+    "shopAvailable": 0,
+    "emoji": "🔫",
+    "effectDesc1": "攻击时对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害。",
+    "effectDesc3": "",
+    "img": "vfx/gremlin-gun.png",
+    "effectBrief": "攻击时对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害。"
   }
 ]

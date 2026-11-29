@@ -8212,14 +8212,12 @@ func _refresh_panel_equips(u: Dictionary) -> void:
 	for _ei in range(mini(4, equips.size())):
 		row.add_child(_make_panel_equip_slot(u, str((equips[_ei] as Dictionary).get("id", ""))))
 	## ★古灵精怪枪(040 扔给敌人的)**不在 `u["equips"]` 里** —— 它是战斗内的标记不是真装备,
-	##   所以补一格虚拟的。用户 2026-09-13:「我没懂为什么对面装备栏什么都没显示」。
+	##   所以按把数补一格(装备表 p2eq_157, 11-29 起是正式条目)。用户 2026-09-13:「我没懂为什么对面装备栏什么都没显示」。
 	if int(u.get("gremlin_guns", 0)) > 0 and (row as Node).get_child_count() < 4:
-		row.add_child(_make_panel_equip_slot(u, "gremlin_gun"))
+		row.add_child(_make_panel_equip_slot(u, GremlinGun.ITEM_ID))
 
 func _make_panel_equip_slot(u: Dictionary, eid: String) -> Control:   # 头像下装备格: 图标(稀有度描边)+充能条/层数徽章
 	var edef: Dictionary = DataRegistry.phase2_equipment_by_id.get(eid, {})
-	if eid == "gremlin_gun":   # 虚拟格: 它不在 phase2-equipment.json 里(不是背包里的装备)
-		edef = GremlinGun.card_def()   # 0 深海币(敌方送的; 11-29 与对局小卡同一份定义)
 	var slot := VBoxContainer.new()
 	slot.add_theme_constant_override("separation", 1)
 	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -201,9 +201,9 @@ func _finish() -> void:
 		if x is Dictionary and x.get("alive", false) and int(x.get("gremlin_guns", 0)) > 0:
 			_b._hud._show_unit_info_panel(x)
 			_b._info_sys._refresh_info_panel()
-			_b._info_sys._open_equip_card(x, "gremlin_gun", 1, _b._info_panel, "gremlin_gun")
+			_b._info_sys._open_equip_card(x, GremlinGun.ITEM_ID, 1, _b._info_panel, GremlinGun.ITEM_ID)
 			await _shot("gun_panel")
-			print("[REVIEW] 持枪单位本局: ", _b._info_sys.eq_stats_text_live(x, "gremlin_gun"))
+			print("[REVIEW] 持枪单位本局: ", _b._info_sys.eq_stats_text_live(x, GremlinGun.ITEM_ID))
 			break
 	# ② 伤害统计
 	_b._on_dmg_stats_toggle()

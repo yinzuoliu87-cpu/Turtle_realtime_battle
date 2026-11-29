@@ -1187,6 +1187,9 @@ func _show_p2eq(eq: Dictionary) -> void:
 	if _gift_of != "":
 		var _gt: Array = (host.Phase2Types.TYPES.get(_gift_of, {}) as Dictionary).get("tiers", [3])
 		sub_bb += " " + Lang.t("(%d) 获得") % int(_gt[0])
+	## 157 古灵精怪枪: 敌方 FPGA板登场时扔来的(11-29 用户「这是一件官方的装备…只是买不到」)
+	if str(eq.get("id", "")) == GremlinGun.ITEM_ID:
+		sub_bb += ("" if sub_bb == "" else "    ") + Lang.t("敌方 FPGA板登场时给予")
 	var subrt := RichTextLabel.new()
 	subrt.bbcode_enabled = true
 	subrt.fit_content = true

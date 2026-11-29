@@ -279,13 +279,13 @@ func _ready() -> void:
 		var lbls: Array = pu.get("panel_count_labels", [])
 		var found := false
 		for cl in lbls:
-			if str(cl.get("iid", "")) == "gremlin_gun":
+			if str(cl.get("iid", "")) == GremlinGun.ITEM_ID:
 				found = true
 		_ok("★★枚数徽章登记到了(共 %d 个计数标签)" % lbls.size(), found,
 			"走的是既有的 EquipReadouts.COUNT 通道, 不自造头顶条")
 		_ok("★★枚数读得到 2(eq_state 镜像 = %s)"
-			% str(pu.get("eq_state", {}).get("gremlin_gun", {})),
-			int(pu.get("eq_state", {}).get("gremlin_gun", {}).get("n", 0)) == 2)
+			% str(pu.get("eq_state", {}).get(GremlinGun.ITEM_ID, {})),
+			int(pu.get("eq_state", {}).get(GremlinGun.ITEM_ID, {}).get("n", 0)) == 2)
 
 	if _n < 28:
 		print("  [FAIL] ★分母: 断言只有 %d 条(<28)" % _n)

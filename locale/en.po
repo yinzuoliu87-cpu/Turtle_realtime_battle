@@ -9818,3 +9818,12 @@ msgstr "Damage taken %d"
 
 msgid "%d 把"
 msgstr "x%d"
+
+msgid "+攻1·+生命1·攻速1%"
+msgstr "+1 Attack · +1 Health · +1% Attack Speed"
+
+msgid "特殊获得"
+msgstr "Special"
+
+msgid "敌方 FPGA板登场时给予"
+msgstr "Given by an enemy FPGA Board on spawn"

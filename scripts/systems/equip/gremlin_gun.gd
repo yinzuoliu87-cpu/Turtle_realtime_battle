@@ -25,14 +25,9 @@ const ASPD_PCT_PER_GUN := 0.01          # +1%(不是 +1 次/秒)
 ## 携带者每次普攻的自伤 = 自己最大生命 × 这个比例, 真实伤害
 const SELF_TRUE_PCT := 0.01
 
-## 持枪单位面板里那一格「枪」的说明卡(用户 11-29「对面拿到装备的时候，对面的显示面板里面点这个装备会去显示」)。
-##   它不是背包装备(不在 phase2-equipment.json), 卡片用这份虚拟定义; 文案进 copy_lol_style_lint 扫描名单。
-const CARD_DESC := "攻击时对自身造成最大生命值 {C:GremlinGun.SELF_TRUE_PCT%}% 的真实伤害。"
-## 卡片「属性」那一行(与背包装备同一种: 图标 + 数), 一把枪的量
-const CARD_STATS := {"atk": ATK_PER_GUN, "hp": HP_PER_GUN, "_aspdPct": ASPD_PCT_PER_GUN * 100.0}
-
-static func card_def() -> Dictionary:
-	return {"id": "gremlin_gun", "name": "古灵精怪枪", "img": "vfx/gremlin-gun.png", "cost": 0, "effectDesc1": CARD_DESC}   # 敌方送的, 0 深海币(11-29)
+## 古灵精怪枪是正式装备(用户 11-29「这是一件官方的装备啊…只是买不到」): 装备表 p2eq_157(0 费、不上商店, 同 095 圣光护盾)。
+##   它不进 u["equips"](战斗内按把数加属性 + 自损), 面板 / 图鉴 / 对局小卡都按这个 id 读装备表那一条。
+const ITEM_ID := "p2eq_157"
 
 var battle = null
 
@@ -63,7 +58,7 @@ func give(u: Dictionary) -> int:
 	##   不自造头顶条(memory: 读数一律进装备图标框)。
 	if not (u.get("eq_state", null) is Dictionary):
 		u["eq_state"] = {}
-	u["eq_state"]["gremlin_gun"] = {"n": n}
+	u["eq_state"][ITEM_ID] = {"n": n}
 	if battle != null and battle.has_method("_refresh_panel_equips"):
 		battle._refresh_panel_equips(u)
 	return n
@@ -124,9 +119,9 @@ func on_hit(src: Dictionary, basic: bool) -> void:
 
 ## 持枪面板「本局」: 因枪累计受到的真实伤害(与记进 FPGA 板「造成伤害」的同一个数; eq_state 随直播下发 ⇒ 观战 / 回放一致)
 func _note_lost(src: Dictionary, amt: float) -> void:
-	var st: Dictionary = (src.get("eq_state", {}) as Dictionary).get("gremlin_gun", {})
+	var st: Dictionary = (src.get("eq_state", {}) as Dictionary).get(ITEM_ID, {})
 	st["lost"] = float(st.get("lost", 0.0)) + amt
-	src["eq_state"]["gremlin_gun"] = st
+	src["eq_state"][ITEM_ID] = st
 
 ## FPGA板【登场】的每帧入口: 首帧把枪塞给对方 1/2/3 个敌人(照 058/032 的 pending 模式)。
 ## ★由 `EquipSystem._tick_eq_intervals` 每单位每帧调。2026-09-15 从那边搬过来 ——

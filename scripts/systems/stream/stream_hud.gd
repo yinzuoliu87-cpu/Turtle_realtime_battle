@@ -74,7 +74,7 @@ static func _panel_ids(u: Dictionary) -> Array:
 			if i < 4 or eid == "p2eq_036":
 				ids.append(eid)
 	if int(u.get("gremlin_guns", 0)) > 0:
-		ids.append("gremlin_gun")
+		ids.append(GremlinGun.ITEM_ID)
 	return ids
 
 

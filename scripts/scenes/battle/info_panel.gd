@@ -921,7 +921,7 @@ func _info_equip_slots(vb: VBoxContainer, u: Dictionary) -> void:
 	var equips: Array = (u.get("equips", []) as Array).duplicate()
 	## ★古灵精怪枪(敌方 FPGA板 扔来的)不在 equips 里: 补一格虚拟的, 点开看枪的说明(用户 11-29)
 	if int(u.get("gremlin_guns", 0)) > 0:
-		equips.append({"id": "gremlin_gun", "star": 1})
+		equips.append({"id": GremlinGun.ITEM_ID, "star": 1})
 	var cap: int = maxi(3, equips.size())
 	## 一排放不下 cap 格就同一行缩格(见 EQ_GAP_TIGHT): 总宽始终 = 3 格 + 2 个格距 = 面板内容宽。
 	var eq_gap: float = SLOT_GAP if cap <= 3 else EQ_GAP_TIGHT
@@ -973,7 +973,7 @@ func _info_equip_slots(vb: VBoxContainer, u: Dictionary) -> void:
 		var ck := EquipCk.ck_of(u, it)
 		if ck == "":
 			ck = eid
-		var edef: Dictionary = GremlinGun.card_def() if eid == "gremlin_gun" else DataRegistry.phase2_equipment_by_id.get(eid, {})
+		var edef: Dictionary = DataRegistry.phase2_equipment_by_id.get(eid, {})
 		var inner = Control.new()
 		inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		slot.add_child(inner)
@@ -2439,10 +2439,10 @@ const _EQ_STAT_ICON := InspectCard.EQ_STAT_ICON
 func _open_equip_card(u: Dictionary, eid: String, star: int, anchor: Control, ck: String = "") -> void:
 	if ck == "":
 		ck = eid
-	var edef: Dictionary = GremlinGun.card_def() if eid == "gremlin_gun" else DataRegistry.phase2_equipment_by_id.get(eid, {})
+	var edef: Dictionary = DataRegistry.phase2_equipment_by_id.get(eid, {})
 	var img := str(edef.get("img", ""))
 	var stats: Array = []
-	for kv in (_EquipStatsT.lines_of(GremlinGun.CARD_STATS) if eid == "gremlin_gun" else _EquipStatsT.stat_lines(eid, star)):
+	for kv in _EquipStatsT.stat_lines(eid, star):
 		var ik := str(_EQ_STAT_ICON.get(str(kv[0]), ""))
 		var ip := ("res://assets/sprites/stats/%s-icon.png" % ik) if ik != "" else ""
 		stats.append([ip, str(kv[1]) if ip != "" else "%s %s" % [Lang.t(str(kv[0])), kv[1]], Color("#f4ead8")])
