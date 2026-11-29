@@ -928,6 +928,15 @@ static func equip_formula_text(terms: Array) -> String:
 	return " + ".join(ps)
 
 
+## 公式接伤害名词的连接: 最后一项是别人的属性(目标最大生命值) ⇒「的」(「66 + 3% 目标最大生命值的魔法伤害」, LoL 同写法), 否则空格。
+##   11-29 逐件审 135: 只有「固定数 + 目标属性」的公式走这条旧换算, 原来一律空格 ⇒「…目标最大生命值 真实伤害」读着断。
+static func equip_formula_join(terms: Array) -> String:
+	if terms.is_empty():
+		return " "
+	var st := str(terms[terms.size() - 1][1])
+	return "的" if st != "" and not EQ_SELF_STAT.has(st) else " "
+
+
 ## 三档「a/b/c」只留第 star 档(star 越界 ⇒ 原样)。
 static func pick_star(t: String, star: int) -> String:
 	if star < 1 or star > 3:
@@ -997,7 +1006,7 @@ static func live_formula_bb(t: String, vars: Dictionary, font_px: int = 0, carri
 			out += before + sp + "<span class=\"%s\">%s %s</span>" % [cls, xs, dmg]
 			rows.append([html_to_bbcode("%s: <span class=\"%s\">%s</span> = %s" % [dmg, cls, xs, fml], ipx), ""])
 		else:
-			out += before + sp + "<span class=\"%s\">%s %s</span>" % [cls, fml, dmg]
+			out += before + sp + "<span class=\"%s\">%s%s%s</span>" % [cls, fml, equip_formula_join(terms), dmg]
 		last = m.get_end()
 	out += t.substr(last)
 	return {"body": plain_to_bb(out, font_px), "rows": rows + en_rows}

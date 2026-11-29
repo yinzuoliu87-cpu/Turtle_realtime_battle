@@ -1406,7 +1406,7 @@ static func equip_formula_shape(t: String) -> String:
 			body += " "
 		if dmg != "":
 			body = body.replace(_mk_a(), "").replace(_mk_b(), "")
-			out += "<span class=\"%s\">%s %s</span>" % [SkillText.EQ_DMG_CLASS[dmg], body, dmg]
+			out += "<span class=\"%s\">%s%s%s</span>" % [SkillText.EQ_DMG_CLASS[dmg], body, SkillText.equip_formula_join(terms), dmg]
 		else:
 			out += body
 		last = m.get_end()
