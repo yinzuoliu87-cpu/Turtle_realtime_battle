@@ -761,7 +761,7 @@
     "baseStats1": "+生命100/260/600·+充能10/18/30%",
     "shopAvailable": 1,
     "emoji": "🎈",
-    "effectDesc1": "生命值首次降至 {C:EqSpiritBatch.GHOST_HP_LINE%}% 以下时，获得携带者最大生命值 50/80/160% 的【幽灵护盾】，在 {C:EqSpiritBatch.GHOST_DECAY} 秒内逐渐衰减。\n持有该护盾期间获得 {C:EqSpiritBatch.GHOST_DODGE%}% 闪避、30/60/120 护甲和 30/60/120 魔抗。\n该护盾被击破或自然衰减耗尽时会爆炸，使附近的敌人陷入 {C:EqSpiritBatch.GHOST_CURSE_SEC} 秒【诅咒】。\n每个战场一次。",
+    "effectDesc1": "生命值首次降至 {C:EqSpiritBatch.GHOST_HP_LINE%}% 以下时，获得（50/80/160% 最大生命值）【幽灵护盾】，在 {C:EqSpiritBatch.GHOST_DECAY} 秒内逐渐衰减。\n持有该护盾期间获得 {C:EqSpiritBatch.GHOST_DODGE%}% 闪避、30/60/120 护甲和 30/60/120 魔抗。\n该护盾被击破或自然衰减耗尽时会爆炸，使附近的敌人陷入 {C:EqSpiritBatch.GHOST_CURSE_SEC} 秒【诅咒】。\n每个战场一次。",
     "effectDesc3": "",
     "img": "equip/p2eq_064.png",
     "effectBrief": "生命值首次低于 {C:EqSpiritBatch.GHOST_HP_LINE%}% 时获得 50/80/160% 最大生命值的幽灵护盾，破碎时诅咒敌人。"
@@ -857,7 +857,7 @@
     "baseStats1": "+生命200/550/1400·+护甲10/24/55·+魔抗10/24/55",
     "shopAvailable": 1,
     "emoji": "🎂",
-    "effectDesc1": "获得最大生命值 50/80/120% 的【终极护盾】，持续到被打破为止。\n护盾存在时，携带者化为蛋糕礼盒：属性不变，射程变为近战，攻击与技能替换为礼盒效果。\n礼盒嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 护甲和 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 魔抗。攻击造成 {C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力物理伤害。技能召唤蛋糕法阵，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。\n终极护盾破碎时，携带者脱离礼盒。\n携带者阵亡时分裂出两个【蛋糕礼盒】。",
+    "effectDesc1": "获得（50/80/120% 最大生命值）【终极护盾】，持续到被打破为止。\n护盾存在时，携带者化为蛋糕礼盒：属性不变，射程变为近战，攻击与技能替换为礼盒效果。\n礼盒嘲讽附近所有敌人，每有一个敌人以携带者为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 护甲和 {C:EqFoodBatch.BOX_RES_PER_LOCKER} 魔抗。攻击造成 {C:EqFoodBatch.BOX_HIT_COEF%}% 攻击力物理伤害。技能召唤蛋糕法阵，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL} 生命值与 {C:EqFoodBatch.BOX_FIELD_ENERGY} 龟能。\n终极护盾破碎时，携带者脱离礼盒。\n携带者阵亡时分裂出两个【蛋糕礼盒】。",
     "effectDesc3": "",
     "img": "equip/p2eq_072.png",
     "effectBrief": "获得携带者最大生命值 50/80/120% 的终极护盾，护盾存在期间化身蛋糕礼盒并嘲讽敌人。"
