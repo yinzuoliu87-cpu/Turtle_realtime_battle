@@ -6416,7 +6416,7 @@ msgstr "+18/30/70 Attack · +10/16/30 Armor Pen"
 msgid "+攻17/29/41·+20龟能"
 msgstr "+17/29/41 Attack · +20 Energy"
 
-msgid "+生命100/210/1000·龟能充能+10%"
+msgid "+生命100/210/1000·魔抗20/35/80·龟能充能+10%"
 msgstr "+100/210/1000 Health ·+10% Energy Charge"
 
 msgid "+护甲5/11/19·+魔抗5/11/19"

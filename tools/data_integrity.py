@@ -111,6 +111,8 @@ chk('装备文案无未闭合占位符', [e['id'] for e in eq if str(e.get('effe
 #     「之」只有在【不接方位/时间词】时才是残渣(之力涌动 ✗ / 之后 ✓ / 之前 ✓)。
 _PARTICLE = ('的', '之', '得', '地')
 _ZHI_OK = ('后', '前', '中', '内', '间', '上', '下', '外')
+## 11-29: 「地」起句也可能是名词(080「地毯轰炸：」被误判) ⇒ 接这些字时是名词不是助词
+_DI_OK = ('毯', '面', '雷', '上', '下', '底', '震', '裂', '刺', '狱', '形', '图', '块', '板', '方', '区', '带')
 _dangle = []
 def _lines(t):
     return [x.strip() for x in re.sub(r'<[^>]*>', '', str(t)).strip().split(chr(10)) if x.strip()]
@@ -119,6 +121,8 @@ def _is_dangle(ln):
         return False
     if ln[0] == '之':
         return len(ln) < 2 or ln[1] not in _ZHI_OK
+    if ln[0] == '地':
+        return len(ln) < 2 or ln[1] not in _DI_OK
     return True
 # ⚠★2026-08-17 覆盖面订正: 这里原来只扫 skillPool.brief 和 **passive.desc** ——
 #   而 `SkillText.brief_of` 优先取 `brief`, 所以**默认显示给玩家的是 `passive.brief`**。

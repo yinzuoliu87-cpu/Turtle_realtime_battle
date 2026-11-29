@@ -225,7 +225,7 @@ const STATS := {
 	"p2eq_049": [{"atk": 15, "crit": 0.15}, {"atk": 32, "crit": 0.25}, {"atk": 50, "crit": 0.40}],
 	"p2eq_053": [{"atk": 14, "crit": 0.10}, {"atk": 25, "crit": 0.15}, {"atk": 41, "crit": 0.25}],
 	"p2eq_054": [{"atk": 10, "crit": 0.15, "critDmg": 0.10}, {"atk": 15, "crit": 0.25, "critDmg": 0.15}, {"atk": 20, "crit": 0.40, "critDmg": 0.20}],
-	"p2eq_059": [{"hp": 100, "_echargePct": 10}, {"hp": 210, "_echargePct": 10}, {"hp": 1000, "_echargePct": 10}],   # 沙漏: +生命 + 龟能充能+10%(echarge_perm×1.1); 主动=JoJo时停(登场10s触发, _eq_hourglass_timestop)
+	"p2eq_059": [{"hp": 100, "mr": 20, "_echargePct": 10}, {"hp": 210, "mr": 35, "_echargePct": 10}, {"hp": 1000, "mr": 80, "_echargePct": 10}],   # 11-29 用户「沙漏需要提供点魔抗」+魔抗 20/35/80   # 沙漏: +生命 + 龟能充能+10%(echarge_perm×1.1); 主动=JoJo时停(登场10s触发, _eq_hourglass_timestop)
 	# ── 杖系026雷电/027电击器/030·031水晶球 + 潮汐043海浪护符 (批10) ──
 	"p2eq_026": [{"magicPen": 8}, {"magicPen": 13}, {"magicPen": 20}],
 	## 电击器属性加强(用户 11-08「最大生命值改为一百一、二百五、四百。提供的双抗改为9/16/25」; 原 20/40/80 · 5/8/13)
