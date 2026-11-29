@@ -109,12 +109,12 @@ func _ready() -> void:
 			var ds := _one("LootDesc") as RichTextLabel
 			var src := _one("LootSource") as RichTextLabel
 			var g: String = ChestLoot.pool_of(tid)
-			if nm == null or ds == null or sub == null or src == null:
+			if nm == null or sub == null or src == null or (ds == null and ChestLoot.desc_plain(tid).strip_edges() != ""):   # 11-29 纯属性件没有「效果」
 				bad.append("%s:没画全" % tid)
 				continue
 			if nm.text != str(ChestLoot.NAME.get(tid, "")):
 				bad.append("%s:名字「%s」" % [tid, nm.text])
-			if _plain(ds.text).strip_edges() != ChestLoot.desc_plain(tid).strip_edges() or ChestLoot.desc_plain(tid).strip_edges() == "":
+			if (ds == null and ChestLoot.desc_plain(tid).strip_edges() != "") or (ds != null and _plain(ds.text).strip_edges() != ChestLoot.desc_plain(tid).strip_edges()) or (ChestLoot.desc_plain(tid).strip_edges() == "" and ChestLoot.stat_lines(tid).is_empty()):   # 11-29 纯属性件只有属性行
 				bad.append("%s:效果「%s」" % [tid, _plain(ds.text).left(16)])
 			if sub.text.find(str(ChestLoot.POOL_NAME.get(g, "?"))) < 0 or ChestLoot.box_text(g) == "":   # 11-29 副标只写品级, 第几个宝箱在「获得方式」里
 				bad.append("%s:副标「%s」" % [tid, sub.text])
@@ -124,6 +124,8 @@ func _ready() -> void:
 			var clip: Rect2 = (_c.detail.get_parent() as Control).get_global_rect()
 			var vr: Rect2 = get_viewport().get_visible_rect()
 			for c in [nm, sub, ds, src]:
+				if c == null:
+					continue   # 纯属性件没有「效果」块
 				var r: Rect2 = (c as Control).get_global_rect()
 				var w: float = (c as Control).get_combined_minimum_size().x if c is Label else r.size.x
 				var right: float = r.position.x + w

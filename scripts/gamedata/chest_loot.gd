@@ -38,22 +38,56 @@ const NAME := {
 ##   「一部分伤害会转化为真实伤害」·「她的攻击和技能会造成额外伤害」。
 ##   体例门禁 `tools/copy_lol_style_lint.py` 扫这个文件。效果的实现在 `ChestSystem._chest_apply_treasure` 与 battle_damage 的命中钩子。
 const DESC := {
-	"dagger": "获得 {C:ChestSystem.DAGGER_ATK%}% 攻击力。",
-	"wood_shield": "获得 {C:ChestSystem.WOOD_RES%}% 护甲与魔抗。",
+	"dagger": "",
+	"wood_shield": "",
 	"rum": "每秒回复 {C:ChestSystem.RUM_HEAL_PCT%}% 最大生命值。",
-	"blood_dice": "获得 {C:ChestSystem.DICE_CRIT%}% 暴击率。",
+	"blood_dice": "",
 	"chain": "【宝箱砸击】的范围提高 {C:ChestSystem.CHAIN_AOE_UP%}%。",
 	"stone": "【宝箱砸击】额外造成（{C:ChestSystem.STONE_RES_COEF%}% 护甲与魔抗之和）物理伤害。",
-	"long_sword": "获得 {C:ChestSystem.SWORD_ATK%}% 攻击力。",
-	"bloodblade": "获得 {C:ChestSystem.BLADE_LS%}% 生命偷取。",
+	"long_sword": "",
+	"bloodblade": "",
 	"flint": "攻击和技能命中时，施加（{C:ChestSystem.FLINT_BURN_COEF%}% 攻击力）层灼烧。",
-	"gem_armor": "获得 {C:ChestSystem.GEM_HP} 最大生命值、{C:ChestSystem.GEM_RES%}% 护甲与魔抗。",
+	"gem_armor": "",
 	"poison": "攻击和技能命中时，施加（{C:ChestSystem.POISON_STACK_COEF%}% 攻击力）层中毒与持续 {C:ChestSystem.POISON_SEC} 秒的 {C:ChestSystem.POISON_CUT%}% 治疗削减。",
 	"phoenix_statue": "首次死亡时以自身 {C:AngelSystem.REVIVE_HP_PCT%}% 最大生命值复活一次。",
-	"crown": "获得 {C:ChestSystem.CROWN_ATK%}% 攻击力、{C:ChestSystem.CROWN_CRIT%}% 暴击率、{C:ChestSystem.CROWN_CRIT_DMG%}% 暴击伤害与 {C:ChestSystem.CROWN_LS%}% 生命偷取。",
+	"crown": "",
 	"thunder": "攻击和技能命中时为目标叠加 1 层金色闪电。在 {C:ChestSystem.THUNDER_STACKS} 层时，金色闪电会引爆，造成（{C:ChestSystem.THUNDER_ATK_COEF%}% 攻击力）真实伤害。",
 	"starlight": "攻击和技能伤害转化为真实伤害。",   # 用户 2026-10-22 原话「攻击和技能伤害转化为真实伤害」
 }
+
+## 纯属性件(7 件)只有「属性」行、效果句为空(11-29 用户「提供了基础属性也没有」: 装备体例 = 属性进属性行, 不写进效果句)。
+
+## 属性行 [[属性名, 显示值], …](与装备 EquipStats.stat_lines 同形状, 属性名同一套 ⇒ 图标 / 着色走同一张表)。
+##   战利品是按自身属性的百分比加成 ⇒ 值写「+25%」; 宝石铠甲的生命值是固定数。数全取 ChestSystem 常量。
+static func stat_lines(tid: String) -> Array:
+	match tid:
+		"dagger":
+			return [["攻击力", _pct(ChestSystem.DAGGER_ATK)]]
+		"wood_shield":
+			return [["护甲", _pct(ChestSystem.WOOD_RES)], ["魔抗", _pct(ChestSystem.WOOD_RES)]]
+		"blood_dice":
+			return [["暴击率", _pct(ChestSystem.DICE_CRIT)]]
+		"long_sword":
+			return [["攻击力", _pct(ChestSystem.SWORD_ATK)]]
+		"bloodblade":
+			return [["生命偷取", _pct(ChestSystem.BLADE_LS)]]
+		"gem_armor":
+			return [["最大生命值", "+%d" % int(ChestSystem.GEM_HP)], ["护甲", _pct(ChestSystem.GEM_RES)], ["魔抗", _pct(ChestSystem.GEM_RES)]]
+		"crown":
+			return [["攻击力", _pct(ChestSystem.CROWN_ATK)], ["暴击率", _pct(ChestSystem.CROWN_CRIT)],
+				["暴击伤害", _pct(ChestSystem.CROWN_CRIT_DMG)], ["生命偷取", _pct(ChestSystem.CROWN_LS)]]
+	return []
+
+
+static func _pct(x: float) -> String:
+	return "+%d%%" % roundi(x * 100.0)
+
+
+## 品级标签「宝箱龟战利品 · 稀有」(图鉴副标 / 对局小卡标签同一句)。
+static func tier_tag(tid: String) -> String:
+	var g := pool_of(tid)
+	return Lang.t("宝箱龟战利品 · %s") % Lang.t(str(POOL_NAME.get(g, g)))
+
 
 ## 大轮制开箱阈值(用户 2026-08-14 上调: 原 1000/2500/4500/7000/12000)。件数上限 = 本表长度。
 const THRESH := [3000.0, 6000.0, 10000.0, 18000.0, 30000.0]

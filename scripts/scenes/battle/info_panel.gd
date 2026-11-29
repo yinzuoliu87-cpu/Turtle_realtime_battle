@@ -1088,12 +1088,36 @@ func _info_loot_slots(vb: VBoxContainer, u: Dictionary) -> void:
 			ir.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			slot.add_child(ir)
 		slot.tooltip_text = str(ChestLoot.NAME.get(tid, tid))
+		slot.set_meta("loot_tid", tid)
 		slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		slot.gui_input.connect(func(ev: InputEvent) -> void:
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-				## 11-29: 只开点的那一件(原来点任一格都把 5 件全列出来), 按对局规矩写结果
-				_show_detail(battle._info_panel, "chest_loot:" + tid, str(ChestLoot.NAME.get(tid, tid)),
-					battle._chest_sys.loot_detail_text(owned, u, tid), {}, u))
+				_open_loot_card(u, tid, slot))
+
+
+## 宝箱龟战利品小卡: 与装备小卡(_open_equip_card)同一张 —— 图标 / 名字 / 品级标签 / 属性行 / 效果(按结果写, 拆解行在下)。
+##   11-29 用户「点开了个装备，怎么跟其他装备的对局内界面完全不一样？提供了基础属性也没有」(原来是一张文字浮层)。
+func _open_loot_card(u: Dictionary, tid: String, anchor: Control) -> void:
+	var g: String = ChestLoot.pool_of(tid)
+	var col := Color(str(CodexDetail.LOOT_COL.get(g, "#ffd93d")))
+	var stats: Array = []
+	for kv in ChestLoot.stat_lines(tid):
+		stats.append(InspectCard.eq_stat_row(kv, Color("#f4ead8")))
+	var body := ""
+	var rows: Array = []
+	if ChestLoot.desc_plain(tid).strip_edges() != "":
+		var live: Dictionary = SkillText.live_formula_bb(ChestLoot.desc_plain(tid), SkillText.build_vars(u, {}), 14, true)
+		body = str(live["body"])
+		rows = live["rows"]
+	card().open("loot:" + tid, anchor, {
+		"icon": ChestLoot.icon_path(tid),
+		"title": str(ChestLoot.NAME.get(tid, tid)),
+		"icon_border": col, "frame_col": col, "title_col": col,
+		"tag_bb": "[color=#%s]%s[/color]" % [col.to_html(false), ChestLoot.tier_tag(tid)], "tag_col": Color("#e8dcc4"),
+		"stats": stats,
+		"body": body,
+		"table": rows,
+	})
 
 
 ## 装备本局统计文字(数据源 `u["_st_eq"][eid]`, 由 EquipTally 记账)。口径与结算页同一套词:

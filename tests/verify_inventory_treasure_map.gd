@@ -142,9 +142,11 @@ func _check_battle_panel_matches(loot: Array, tag: String) -> void:
 				ev.pressed = true
 				first_lit.gui_input.emit(ev)
 				await _frames(3)
-				var ov: Node = s._info_panel.get_node_or_null("DetailOverlay")
-				_ok("⑫ ★点亮格 ⇒ 打开这一件的战利品浮层(key = chest_loot:<tid>)", ov != null and (ov as CanvasItem).visible
-					and str(ov.get_meta("key", "")).begins_with("chest_loot:"), str(ov.get_meta("key", "")) if ov else "无浮层")   # 11-29 只开点的那一件: key = chest_loot:<tid>
+				## 11-29 点战利品格 = 装备同一张小卡(InspectCard, 键 loot:<tid>), 不再是文字浮层
+				var lk: String = "loot:" + str(first_lit.get_meta("loot_tid", ""))
+				var cd = s._info_sys.card()
+				_ok("⑫ ★点亮格 ⇒ 打开这一件的战利品小卡(与装备小卡同一张, 键 loot:<tid>)", cd.is_open(lk),
+					"%s 开着=%s" % [lk, str(cd.is_open(lk))])
 	s._units.clear()
 	s.set_process(false)
 	s.queue_free()
@@ -324,7 +326,7 @@ func _ready() -> void:
 	var bad: Array = []
 	for tid in all_ids:
 		var d := ChestLoot.desc_plain(str(tid))
-		if d == "" or d.contains("{") or not d.ends_with("。"):
+		if (d == "" and ChestLoot.stat_lines(str(tid)).is_empty()) or d.contains("{") or (d != "" and not d.ends_with("。")):   # 11-29 纯属性件效果句为空、只有属性行
 			bad.append("%s「%s」" % [tid, d])
 	_ok("⑥ ★分母: 15 件", all_ids.size() == ChestSystem.TREASURE_TOTAL, str(all_ids.size()))
 	_ok("⑥ ★15 条说明的 {C:} 全部能展开、以句号结尾", bad.is_empty(), str(bad))

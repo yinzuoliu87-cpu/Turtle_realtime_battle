@@ -32,40 +32,40 @@ scripts/gamedata/axe_evolution.gd|lit|钻石斧
 scripts/gamedata/axe_evolution.gd|lit|铁斧
 scripts/gamedata/chest_loot.gd|lit|【宝箱砸击】的范围提高 {C:ChestSystem.CHAIN_AOE_UP%}%。
 scripts/gamedata/chest_loot.gd|lit|【宝箱砸击】额外造成（{C:ChestSystem.STONE_RES_COEF%}% 护甲与魔抗之和）物理伤害。
-scripts/gamedata/chest_loot.gd|lit|传说池
+scripts/gamedata/chest_loot.gd|lit|传说
 scripts/gamedata/chest_loot.gd|lit|凤凰龟雕像
 scripts/gamedata/chest_loot.gd|lit|嗜血之刃
 scripts/gamedata/chest_loot.gd|lit|坚固木盾
-scripts/gamedata/chest_loot.gd|lit|基础池
 scripts/gamedata/chest_loot.gd|lit|宝石铠甲
-scripts/gamedata/chest_loot.gd|lit|宝箱龟被动【藏宝图】%s开箱时从%s中随机获得，同一大轮内不会重复。获得后在本大轮的每局对局中自动生效，新的大轮开始时重置。
+scripts/gamedata/chest_loot.gd|lit|宝箱龟战利品 · %s
+scripts/gamedata/chest_loot.gd|lit|护甲
+scripts/gamedata/chest_loot.gd|lit|攻击力
 scripts/gamedata/chest_loot.gd|lit|攻击和技能伤害转化为真实伤害。
-scripts/gamedata/chest_loot.gd|lit|攻击和技能命中时为目标叠加 1 层金色闪电。在 {C:ChestSystem.THUNDER_STACKS} 层时，金色闪电会引爆，造成 {C:ChestSystem.THUNDER_ATK_COEF%}% 攻击力的真实伤害。
-scripts/gamedata/chest_loot.gd|lit|攻击和技能命中时，对目标施加 {C:ChestSystem.POISON_CUT%}% 治疗削减，持续 {C:ChestSystem.POISON_SEC} 秒。
+scripts/gamedata/chest_loot.gd|lit|攻击和技能命中时为目标叠加 1 层金色闪电。在 {C:ChestSystem.THUNDER_STACKS} 层时，金色闪电会引爆，造成（{C:ChestSystem.THUNDER_ATK_COEF%}% 攻击力）真实伤害。
 scripts/gamedata/chest_loot.gd|lit|攻击和技能命中时，施加（{C:ChestSystem.FLINT_BURN_COEF%}% 攻击力）层灼烧。
+scripts/gamedata/chest_loot.gd|lit|攻击和技能命中时，施加（{C:ChestSystem.POISON_STACK_COEF%}% 攻击力）层中毒与持续 {C:ChestSystem.POISON_SEC} 秒的 {C:ChestSystem.POISON_CUT%}% 治疗削减。
 scripts/gamedata/chest_loot.gd|lit|星际龟的星辉
-scripts/gamedata/chest_loot.gd|lit|每秒回复自身 {C:ChestSystem.RUM_HEAL_PCT%}% 最大生命值。
+scripts/gamedata/chest_loot.gd|lit|普通
+scripts/gamedata/chest_loot.gd|lit|暴击伤害
+scripts/gamedata/chest_loot.gd|lit|暴击率
+scripts/gamedata/chest_loot.gd|lit|最大生命值
+scripts/gamedata/chest_loot.gd|lit|来自宝箱龟的【藏宝图】。
+scripts/gamedata/chest_loot.gd|lit|每秒回复 {C:ChestSystem.RUM_HEAL_PCT%}% 最大生命值。
 scripts/gamedata/chest_loot.gd|lit|海盗龟的小瓶朗姆酒
 scripts/gamedata/chest_loot.gd|lit|淬毒箭矢
 scripts/gamedata/chest_loot.gd|lit|灼热火石
 scripts/gamedata/chest_loot.gd|lit|王者之冠
+scripts/gamedata/chest_loot.gd|lit|生命偷取
 scripts/gamedata/chest_loot.gd|lit|神奇石头
-scripts/gamedata/chest_loot.gd|lit|第 %d 箱
-scripts/gamedata/chest_loot.gd|lit|第 %d-%d 箱
+scripts/gamedata/chest_loot.gd|lit|稀有
+scripts/gamedata/chest_loot.gd|lit|第 %s 个宝箱
 scripts/gamedata/chest_loot.gd|lit|精钢长剑
-scripts/gamedata/chest_loot.gd|lit|获得 {C:ChestSystem.BLADE_LS%}% 生命偷取。
-scripts/gamedata/chest_loot.gd|lit|获得 {C:ChestSystem.CROWN_ATK%}% 攻击力、{C:ChestSystem.CROWN_CRIT%}% 暴击率、{C:ChestSystem.CROWN_CRIT_DMG%}% 暴击伤害与 {C:ChestSystem.CROWN_LS%}% 生命偷取。
-scripts/gamedata/chest_loot.gd|lit|获得 {C:ChestSystem.DAGGER_ATK%}% 攻击力。
-scripts/gamedata/chest_loot.gd|lit|获得 {C:ChestSystem.DICE_CRIT%}% 暴击率。
-scripts/gamedata/chest_loot.gd|lit|获得 {C:ChestSystem.GEM_HP} 最大生命值、{C:ChestSystem.GEM_RES%}% 护甲与魔抗。
-scripts/gamedata/chest_loot.gd|lit|获得 {C:ChestSystem.SWORD_ATK%}% 攻击力。
-scripts/gamedata/chest_loot.gd|lit|获得 {C:ChestSystem.WOOD_RES%}% 护甲与魔抗。
-scripts/gamedata/chest_loot.gd|lit|进阶池
 scripts/gamedata/chest_loot.gd|lit|锁链
 scripts/gamedata/chest_loot.gd|lit|锋利短刃
 scripts/gamedata/chest_loot.gd|lit|闪电龟的雷刃
 scripts/gamedata/chest_loot.gd|lit|首次死亡时以自身 {C:AngelSystem.REVIVE_HP_PCT%}% 最大生命值复活一次。
 scripts/gamedata/chest_loot.gd|lit|骰子龟的血筛子
+scripts/gamedata/chest_loot.gd|lit|魔抗
 scripts/gamedata/chip_burn.gd|lit|筹码
 scripts/gamedata/copy_rules.gd|lit|变形态: cyber_ai_charge=1 6 秒后仍为真(赛博龟的充能形态)
 scripts/gamedata/copy_rules.gd|lit|变形态: hunter_roll_buff=true + state=move(猎人的翻滚形态)
@@ -81,6 +81,7 @@ scripts/gamedata/eq_stat_labels.gd|lit|冰封 %d 次
 scripts/gamedata/eq_stat_labels.gd|lit|击退 %d 次
 scripts/gamedata/equip_readouts.gd|lit|%d 把
 scripts/gamedata/equip_readouts.gd|lit|回复 %d%%
+scripts/gamedata/equip_readouts.gd|lit|已获得 %d 次
 scripts/gamedata/equip_readouts.gd|lit|深海币 %d
 scripts/gamedata/equip_stats.gd|lit|减伤
 scripts/gamedata/equip_stats.gd|lit|初始龟能
@@ -2075,7 +2076,6 @@ scripts/scenes/battle/info_panel.gd|lit|引导中
 scripts/scenes/battle/info_panel.gd|lit|当前：%s，%d 秒后换脸
 scripts/scenes/battle/info_panel.gd|lit|怒气
 scripts/scenes/battle/info_panel.gd|lit|恐惧
-scripts/scenes/battle/info_panel.gd|lit|战利品 %d/%d
 scripts/scenes/battle/info_panel.gd|lit|技能
 scripts/scenes/battle/info_panel.gd|lit|技能 · %d 龟能
 scripts/scenes/battle/info_panel.gd|lit|护甲
@@ -2506,7 +2506,6 @@ scripts/scenes/codex/detail_views.gd|lit|初始龟能
 scripts/scenes/codex/detail_views.gd|lit|反伤
 scripts/scenes/codex/detail_views.gd|lit|增伤
 scripts/scenes/codex/detail_views.gd|lit|外加
-scripts/scenes/codex/detail_views.gd|lit|宝箱龟战利品：%s，%s开出
 scripts/scenes/codex/detail_views.gd|lit|射程
 scripts/scenes/codex/detail_views.gd|lit|属性
 scripts/scenes/codex/detail_views.gd|lit|并

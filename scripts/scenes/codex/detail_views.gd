@@ -1104,7 +1104,7 @@ func _show_equip(eq: Dictionary) -> void:
 # ── 宝箱龟战利品详情(2026-11-20) ──
 ## 用户 11-20「宝箱龟的…被动装备…需要在图鉴里面去显示」→「十几件装备其实可以放在装备那一栏不用塞到龟里面吧」:
 ##   装备栏末尾一组「宝箱龟战利品」(list_builder._add_equip_rows), 点开是这一页。版式照装备页(_show_p2eq):
-##   头图 + 名字 + 副标「宝箱龟战利品：某池，第几箱开出」(一行一件事, 不用「·」拼; verify_ui_copy ③) → 效果(ChestLoot.desc_bb, 与背包 / 对局面板同一条上色管线) → 获得方式。
+##   头图 + 名字 + 副标「宝箱龟战利品 · 稀有」(11-29 品级, verify_ui_copy ALLOW_DOT 登记) → 属性(同装备页) → 效果(ChestLoot.desc_bb, 纯属性件没有) → 获得方式。
 ##   件数 / 分组 / 第几箱全读 ChestLoot, 不写死。
 const LOOT_COL := {"basic": "#c6ced8", "adv": "#58d3ff", "legend": "#ffd93d"}   # 基础银 / 进阶蓝 / 传说金(列表行描边同色)
 
@@ -1118,12 +1118,19 @@ func _show_loot(tid: String) -> void:
 	host._add_image(60, 70, ChestLoot.icon_path(tid), 64, 64)   # 32 像素原图 × 2(整数倍不糊)
 	var nl: Label = host._add_text(130, 34, str(ChestLoot.NAME.get(tid, tid)), 30, "#ffd93d", 0.0, 0.5, true)
 	nl.name = "LootName"
-	var sl: Label = host._add_text(130, 74, Lang.t("宝箱龟战利品 · %s") % Lang.t(str(ChestLoot.POOL_NAME.get(g, g))), 17, col, 0.0, 0.5)
+	var sl: Label = host._add_text(130, 74, ChestLoot.tier_tag(tid), 17, col, 0.0, 0.5)
 	sl.name = "LootSub"
 	var y := 130.0
-	host._add_text(20, y, "效果", 17, "#58d3ff", 0.0, 0.0, true)
-	y += 26.0
-	y = _loot_body(y, ChestLoot.desc_bb(tid, 19), "LootDesc") + 20.0
+	## 11-29 属性行同装备页(图标 + 数); 纯属性件没有效果句 ⇒ 不画「效果」
+	var kvs: Array = ChestLoot.stat_lines(tid)
+	if not kvs.is_empty():
+		host._add_text(20, y, "属性", 17, "#58d3ff", 0.0, 0.0, true)
+		y += 26.0
+		y = _loot_body(y, stat_kvs_bb(kvs, 19), "LootStats") + 20.0
+	if ChestLoot.desc_plain(tid).strip_edges() != "":
+		host._add_text(20, y, "效果", 17, "#58d3ff", 0.0, 0.0, true)
+		y += 26.0
+		y = _loot_body(y, ChestLoot.desc_bb(tid, 19), "LootDesc") + 20.0
 	host._add_text(20, y, "获得方式", 17, "#58d3ff", 0.0, 0.0, true)
 	y += 26.0
 	_loot_body(y, ChestLoot.source_text(g), "LootSource")
@@ -1439,7 +1446,11 @@ const STAT_ICON_KEY := {"攻击力": "atk", "最大生命值": "hp", "护甲": "
 	"增伤": "dmg-amp", "减伤": "dmg-red"}   # 11-28 逐件审 #30 学徒笔记: 这两项原来没登记 ⇒ 只有它们写字不带图标
 
 static func stat_row_bb(eid: String, star: int, font_px: int) -> String:
-	var kvs: Array = _EquipStatsRef.stat_lines(eid, star)
+	return stat_kvs_bb(_EquipStatsRef.stat_lines(eid, star), font_px)
+
+
+## 属性行 [[名, 值], …] → 「[图标] 值 名」一行(装备页与宝箱龟战利品页共用, 11-29 抽出)。
+static func stat_kvs_bb(kvs: Array, font_px: int) -> String:
 	if kvs.is_empty():
 		return "[color=#8c9cab]无属性加成[/color]"
 	var ipx: int = maxi(12, roundi(float(font_px) * 1.15))

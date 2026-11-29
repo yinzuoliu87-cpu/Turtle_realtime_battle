@@ -1437,7 +1437,14 @@ func _treasure_map_section(vb: VBoxContainer) -> void:
 		dl.custom_minimum_size = Vector2(1, 0)
 		dl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		dl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		dl.text = ChestLoot.desc_bb(tid, MIN_FONT_PX)
+		## 11-29 属性行同装备(图标 + 数) 在前, 效果句在后; 纯属性件没有效果句
+		var _kv: Array = ChestLoot.stat_lines(tid)
+		var _parts: PackedStringArray = []
+		if not _kv.is_empty():
+			_parts.append(CodexDetail.stat_kvs_bb(_kv, MIN_FONT_PX))
+		if ChestLoot.desc_plain(tid).strip_edges() != "":
+			_parts.append(ChestLoot.desc_bb(tid, MIN_FONT_PX))
+		dl.text = "\n".join(_parts)
 		col.add_child(dl)
 
 
