@@ -8628,8 +8628,8 @@ msgstr "Sky Piercer"
 msgid "受到伤害时积攒层数，跃起砸地，之后攻击附带横扫。"
 msgstr "Builds stacks when taking damage, leaps and slams the ground, then attacks sweep all around."
 
-msgid "受到伤害时积攒层数，层数达到上限后原地蓄力跃起，将戟砸入地面，对周围大范围的敌人造成 {C:EqSpearBatch.FTJ_SLAM_PCT%}% 攻击力的物理伤害并击飞。之后 {C:EqSpearBatch.FTJ_BUFF_SEC} 秒内每次攻击额外绕身横扫一圈，对周围的敌人造成 {C:EqSpearBatch.FTJ_PCT%}% 攻击力的物理伤害，并回复 {C:EqSpearBatch.FTJ_HEAL} 生命值。"
-msgstr "Builds stacks when taking damage. At max stacks, charges up, leaps and drives the halberd into the ground, dealing {C:EqSpearBatch.FTJ_SLAM_PCT%}% Attack as physical damage to enemies in a large area and knocking them up. For the next {C:EqSpearBatch.FTJ_BUFF_SEC} seconds, each attack also sweeps all around, dealing {C:EqSpearBatch.FTJ_PCT%}% Attack as physical damage to nearby enemies and restoring {C:EqSpearBatch.FTJ_HEAL} health."
+msgid "累计受到相当于 {C:EqSpearBatch.FTJ_NEED_PCT%}% 最大生命值的伤害后，原地蓄力跃起，将戟砸入地面，对周围大范围的敌人造成 {C:EqSpearBatch.FTJ_SLAM_PCT%}% 攻击力的物理伤害并击飞。之后 {C:EqSpearBatch.FTJ_BUFF_SEC} 秒内每次攻击额外绕身横扫一圈，对周围的敌人造成 {C:EqSpearBatch.FTJ_PCT%}% 攻击力的物理伤害，并回复 {C:EqSpearBatch.FTJ_HEAL} 生命值。"
+msgstr "After taking damage equal to {C:EqSpearBatch.FTJ_NEED_PCT%}% of max health, charges up, leaps and drives the halberd into the ground, dealing {C:EqSpearBatch.FTJ_SLAM_PCT%}% Attack as physical damage to enemies in a large area and knocking them up. For the next {C:EqSpearBatch.FTJ_BUFF_SEC} seconds, each attack also sweeps all around, dealing {C:EqSpearBatch.FTJ_PCT%}% Attack as physical damage to nearby enemies and restoring {C:EqSpearBatch.FTJ_HEAL} health."
 
 msgid "投矛器"
 msgstr "Atlatl"
