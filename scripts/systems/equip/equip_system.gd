@@ -1701,7 +1701,7 @@ func _eq_chain_lightning(u: Dictionary, si: int) -> void:
 	if enemies.is_empty():
 		return
 	var hops: int = CHAIN_HOPS[si]
-	var dmg: int = roundi(float(CHAIN_DMG[si]) + float(u["atk"]) * CHAIN_ATK_COEF)   # 每跳 = 基础 + 10% 攻击力(出手那一刻)
+	var dmg: int = roundi(float(CHAIN_DMG[si]) + float(u["atk"]) * CHAIN_ATK_COEF)   # 每跳 = 基础 + CHAIN_ATK_COEF(20%) × 攻击力(出手那一刻)
 	# 目标序列: 首个随机, 之后每跳=离当前最近(优先未命中; 无未命中则跳已命中, 排除刚打的→两目标间来回弹)
 	var seq: Array = []
 	var hit: Array = []  # ★2026-07-10 闪退真因: 不能拿【单位字典】当 Dictionary 的 key —— Godot 会对 key 求哈希, 单位字典里有 summons/summon_owner 等互相引用的结构 → recursive_hash 无限递归 → 每次查表刷一条 ERROR: Max recursion reached。改用 Array(.has 走 == 不哈希)。
@@ -1757,7 +1757,7 @@ const THUNDER_MANA_PER_HIT := 15.0
 ## 【026 雷电法杖】连锁闪电(用户 2026-10-22「每条伤害改为25/40/70+0.1ATK，共7/10/15跳」; 原 40/60/90 魔法伤害、4/5/6 跳)。
 const CHAIN_HOPS := [7, 10, 15]          # 共命中几次(1/2/3 星)
 const CHAIN_DMG := [25, 40, 70]          # 每跳基础魔法伤害(1/2/3 星)
-const CHAIN_ATK_COEF := 0.25             # 每跳另加 25% 攻击力(11-29 逐件审「稍微加一点」10% → 25%)
+const CHAIN_ATK_COEF := 0.20             # 每跳另加 20% 攻击力(11-29 逐件审: 10% → 20%, 用户定「改为百分之二十」; 法力回复不动)
 const LASER_MELEE_BONUS := 250.0   # 激光长刃 010: 近战携带者额外 +250 码半径(用户 2026-08-01)
 
 ## ★2026-11-27 画面整体重做(用户「图标和技能特效都全部再重新做一遍…以特效师的身份去做」): 旧的 16 向序列帧贴图删掉,
