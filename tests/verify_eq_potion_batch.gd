@@ -709,7 +709,7 @@ func _rc_frac(t: float) -> float:
 
 ## 068 氧气瓶(药水·5费):
 ##   受伤 ×60/100/200% 进充能条(上限 = 最大生命 30/50/100% ★2026-09-06, 原 20/40/100%)
-##   本路第 12 秒起每 12 秒: 清空充能 → 法力护盾(充能 100/120/300%, 8 秒衰减)
+##   本路第 10 秒起每 10 秒(11-29 起, 原 12): 清空充能 → 法力护盾(充能 100/120/300%, 8 秒衰减)
 ##                        + 2000 码法力激光(3 秒共 充能 100/120/600% 魔法伤害)
 ##   法力护盾存在时锁充能条; 普攻 +5 龟能 + 回血 20/35/50
 func _t068_pressure_can() -> void:
@@ -844,24 +844,24 @@ func _t068_pressure_can() -> void:
 	_ok("068 ★★跨路地雷: 下路一开场(_t=9000, 本路才过 0 秒) → 【不】释放",
 		int(p["eq_state"]["p2eq_068"].get("can_fired", -1)) == 0,
 		"can_fired=%d" % int(p["eq_state"]["p2eq_068"].get("can_fired", -1)))
-	_s._t = 9011.9
+	_s._t = 9009.9
 	_s._equip_sys._potion_sys.tick_unit(p, 0.016)
-	_ok("068 ★本路第 11.9 秒仍不释放(阈值是 12 秒整)",
+	_ok("068 ★本路第 9.9 秒仍不释放(阈值是 10 秒整 · 11-29 起每 10 秒)",
 		int(p["eq_state"]["p2eq_068"].get("can_fired", -1)) == 0,
 		"can_fired=%d" % int(p["eq_state"]["p2eq_068"].get("can_fired", -1)))
-	_s._t = 9012.1
+	_s._t = 9010.1
 	_s._equip_sys._potion_sys.tick_unit(p, 0.016)
-	_ok("068 ★本路第 12.1 秒 → 第一次释放",
+	_ok("068 ★本路第 10.1 秒 → 第一次释放",
 		int(p["eq_state"]["p2eq_068"].get("can_fired", -1)) == 1,
 		"can_fired=%d" % int(p["eq_state"]["p2eq_068"].get("can_fired", -1)))
-	_s._t = 9023.9
+	_s._t = 9019.9
 	_s._equip_sys._potion_sys.tick_unit(p, 0.016)
-	_ok("068 ★后续每 12 秒: 第 23.9 秒还不到第二次",
+	_ok("068 ★后续每 10 秒: 第 19.9 秒还不到第二次",
 		int(p["eq_state"]["p2eq_068"].get("can_fired", -1)) == 1,
 		"can_fired=%d" % int(p["eq_state"]["p2eq_068"].get("can_fired", -1)))
-	_s._t = 9024.1
+	_s._t = 9020.1
 	_s._equip_sys._potion_sys.tick_unit(p, 0.016)
-	_ok("068 ★后续每 12 秒: 第 24.1 秒第二次释放",
+	_ok("068 ★后续每 10 秒: 第 20.1 秒第二次释放",
 		int(p["eq_state"]["p2eq_068"].get("can_fired", -1)) == 2,
 		"can_fired=%d" % int(p["eq_state"]["p2eq_068"].get("can_fired", -1)))
 	_s._t = t_save

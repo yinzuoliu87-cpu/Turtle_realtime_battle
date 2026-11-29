@@ -358,7 +358,7 @@ const CAN_SHIELD_DECAY := 8.0    # 法力护盾几秒内衰减完(其间充能�
 ## ★激光的射程与时长【不在这里】: 真源是 PotionEqVfx.BEAM_RANGE / BEAM_SEC
 ##   (伤害 tick 自己读的就是 Vfx.BEAM_SEC)。这里不存副本 —— 存了就会各走各的。
 const CAN_HIT_ENERGY := 5.0      # 普攻额外龟能
-const CAN_PERIOD := 12.0
+const CAN_PERIOD := 10.0   # 11-29 逐件审 用户「氧气瓶可能要改为每十秒」(原 12)
 ## 法力护盾的 SpecialBalance key(契约 §2)
 const CAN_MANA_KEY := "p2eq_068_mana"
 
