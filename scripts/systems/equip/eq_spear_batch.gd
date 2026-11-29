@@ -81,23 +81,23 @@ const ETERNAL_PS := 4.0                        # 每秒 +
 const ETERNAL_PER_DMG := 3.0                   # 每造成 / 受到 100 点伤害 +
 const ETERNAL_SPD := 700.0                     # 飞行速度(用户嫌飞刀飞镖快, 同手雷)
 const ETERNAL_FROM := Vector2(900.0, 520.0)    # 从目标的「我方一侧上方」这么远处飞来(场外)
-const ETERNAL_HIT_ATK := [1.2, 1.8, 3.0]       # 插中: 攻击力 ×
-const ETERNAL_HIT_HP := [0.04, 0.06, 0.10]     # 插中: + 目标最大生命值 ×
+const ETERNAL_HIT_ATK := [2.0, 3.0, 5.0]       # 插中: 攻击力 ×(11-29 逐件审 用户「百分比上要加，攻击加成也要加」原 120/180/300%)
+const ETERNAL_HIT_HP := [0.08, 0.12, 0.18]     # 插中: + 目标最大生命值 ×(11-29 原 4/6/10%)
 const ETERNAL_SLIDE := 250.0                   # 击倒后往后滑行距离
 const ETERNAL_SLIDE_SEC := 0.833                # 先快后慢(ease-out 1-(1-k)^2, 同近战小将人体浪板; 用户 07-18「非匀速」, 11-26 晚「插倒滑行是匀速的吗」)
 const ETERNAL_STUN := 1.0                      # 击倒 + 滑行期间眩晕(滑 0.833 + 起身 0.15 ≈ 1 秒)
-const ETERNAL_SLIDE_ATK := [0.4, 0.6, 1.0]     # 滑行期间共: 攻击力 ×(按每一步滑过的距离分摊)
-const ETERNAL_SLIDE_HP := [0.02, 0.03, 0.05]   # 滑行期间共: + 目标最大生命值 ×
+const ETERNAL_SLIDE_ATK := [0.8, 1.2, 2.0]     # (11-29 原 40/60/100%) 滑行期间共: 攻击力 ×(按每一步滑过的距离分摊)
+const ETERNAL_SLIDE_HP := [0.04, 0.06, 0.10]   # (11-29 原 2/3/5%) 滑行期间共: + 目标最大生命值 ×
 const ETERNAL_PASS_W := 50.0                   # 滑行路径上撞到其他敌人的判定半宽(加敌人体型一半)
-const ETERNAL_PASS_ATK := [0.8, 1.2, 2.0]      # 路径上的其他敌人各: 攻击力 ×
-const ETERNAL_PASS_HP := [0.03, 0.04, 0.06]    # 路径上的其他敌人各: + 其最大生命值 ×
+const ETERNAL_PASS_ATK := [1.5, 2.2, 3.5]      # (11-29 原 80/120/200%) 路径上的其他敌人各: 攻击力 ×
+const ETERNAL_PASS_HP := [0.06, 0.08, 0.12]    # (11-29 原 3/4/6%) 路径上的其他敌人各: + 目标最大生命值 ×
 const ETERNAL_IMM_ATK := [1.0, 1.5, 2.5]       # 目标免疫控制 ⇒ 不倒不滑, 转而追加: 攻击力 ×
 const ETERNAL_IMM_HP := [0.04, 0.05, 0.08]     # 转而追加: + 目标最大生命值 ×
 const ETERNAL_TEMP := [0.2, 0.3, 0.5]          # 命中时携带者临时生命值 = 自身最大生命值 ×(可叠加)
 const ETERNAL_TEMP_SEC := 6.0
 const ETERNAL_BURN_R := 250.0                  # 携带者身上灼烧圈半径(跟着携带者走)
 const ETERNAL_BURN_SEC := 6.0
-const ETERNAL_BURN_PCT := [0.02, 0.03, 0.05]   # 每秒: 圈内敌人各自最大生命值 × 的魔法伤害(多个圈各自生效)
+const ETERNAL_BURN_PCT := [0.04, 0.06, 0.09]   # (11-29 原 2/3/5%) 每秒: 圈内敌人各自最大生命值 × 的魔法伤害(多个圈各自生效)
 # ── 146 圣枪(待重新设计) ──
 ## 146 圣枪(11-26 晚用户重做成坦克装 · 方案书 20261126c)
 const HOLY_GUARD_AT := 0.5                     # 每一路首次生命值低于这个比例 ⇒ 圣枪护盾 + 双抗

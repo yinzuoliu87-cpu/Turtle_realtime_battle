@@ -136,11 +136,11 @@ func _ready() -> void:
 	var half: float = Vector2(big["pos"]).distance_to(ph)
 	_ok("③ 滑行先快后慢(同近战小将人体浪板): 前一半时间滑出 ≥ 70% 距离", half >= 250.0 * 0.7 and half < 250.0 - 1.0, "%.1f 码" % half)
 	_adv(0.5, [me])   # 滑完(0.833 秒); 灼烧第一跳在命中后 1 秒(还没到)
-	var hit_dmg: int = _s._phys_after_armor(me, 1.2 * float(me["atk"]) + 0.04 * 9000.0, big)
-	var slide_dmg: int = _s._phys_after_armor(me, 0.4 * float(me["atk"]) + 0.02 * 9000.0, big)
+	var hit_dmg: int = _s._phys_after_armor(me, 2.0 * float(me["atk"]) + 0.08 * 9000.0, big)
+	var slide_dmg: int = _s._phys_after_armor(me, 0.8 * float(me["atk"]) + 0.04 * 9000.0, big)
 	var moved: float = Vector2(big["pos"]).distance_to(p0)
 	_ok("② 打的是生命值最高的、碰到才结算", int(_b.stat["eternal_hit"]) == 1)
-	_ok("② ③ 目标掉血 ≈ 命中(攻击 120% + 最大生命 4%) + 滑行(攻击 40% + 最大生命 2%)",
+	_ok("② ③ 目标掉血 ≈ 命中(攻击 200% + 目标最大生命 8%) + 滑行(攻击 80% + 目标最大生命 4%)(11-29 加强)",
 		absf(_hp_lost(big, hb) - float(hit_dmg + slide_dmg)) <= 12.0, "掉 %.0f(应 %d; 滑行按每步分摊, 每步取整最多差 1)" % [_hp_lost(big, hb), hit_dmg + slide_dmg])
 	_ok("③ 滑行 250 码(往远离出手方向)", absf(moved - 250.0) < 3.0, "%.1f 码" % moved)
 	_ok("③ 路线上的另一个敌人被撞到一次(攻击 80% + 其最大生命 3%)", int(_b.stat["eternal_pass"]) == 1 and float(small["hp"]) < 5000.0,
@@ -158,8 +158,8 @@ func _ready() -> void:
 	var tp0 := Vector2(tank["pos"])
 	var th := float(tank["hp"])
 	_adv(2.0, [me3])
-	var imm_dmg: int = _s._phys_after_armor(me3, 1.2 * float(me3["atk"]) + 0.04 * 9000.0, tank) + _s._phys_after_armor(me3, 1.0 * float(me3["atk"]) + 0.04 * 9000.0, tank)
-	imm_dmg += int(_b.stat["eternal_burn"]) * _s._resolve_dmg(me3, 9000.0 * 0.02, tank, true, false)   # 2 秒里灼烧圈可能已经跳过
+	var imm_dmg: int = _s._phys_after_armor(me3, 2.0 * float(me3["atk"]) + 0.08 * 9000.0, tank) + _s._phys_after_armor(me3, 1.0 * float(me3["atk"]) + 0.04 * 9000.0, tank)
+	imm_dmg += int(_b.stat["eternal_burn"]) * _s._resolve_dmg(me3, 9000.0 * 0.04, tank, true, false)   # 2 秒里灼烧圈可能已经跳过
 	_ok("④ 免控: 没滑、转而追加(攻击 100% + 最大生命 4%)", int(_b.stat["eternal_imm"]) == 1 and Vector2(tank["pos"]).distance_to(tp0) < 0.5
 		and absf(_hp_lost(tank, th) - float(imm_dmg)) <= 3.0, "免控 %d · 掉 %.0f(应 %d)" % [int(_b.stat["eternal_imm"]), _hp_lost(tank, th), imm_dmg])
 
@@ -171,8 +171,8 @@ func _ready() -> void:
 	var tb := float(tank["hp"])
 	var b0 := int(_b.stat["eternal_burn"])
 	_adv(3.0, [me3])
-	var burn_each: int = _s._resolve_dmg(me3, 9000.0 * 0.02, tank, true, false)
-	_ok("⑤ 灼烧圈每秒按圈内敌人最大生命 2% 魔伤(3 秒 3 跳)", int(_b.stat["eternal_burn"]) - b0 == 3 and absf(_hp_lost(tank, tb) - 3.0 * float(burn_each)) <= 3.0,
+	var burn_each: int = _s._resolve_dmg(me3, 9000.0 * 0.04, tank, true, false)
+	_ok("⑤ 灼烧圈每秒按圈内敌人目标最大生命 4% 魔伤(11-29 加强)(3 秒 3 跳)", int(_b.stat["eternal_burn"]) - b0 == 3 and absf(_hp_lost(tank, tb) - 3.0 * float(burn_each)) <= 3.0,
 		"跳 %d · 掉 %.0f(应 %d)" % [int(_b.stat["eternal_burn"]) - b0, _hp_lost(tank, tb), 3 * burn_each])
 	me3["pos"] = Vector2(tank["pos"]) - Vector2(600.0, 0.0)   # 携带者走远: 圈跟着走, 坦克不在圈里了
 	var b1 := int(_b.stat["eternal_burn"])
