@@ -845,10 +845,10 @@
     "baseStats1": "+治疗与护盾14/26/45%·+护甲10/22/40·+魔抗10/22/40",
     "shopAvailable": 1,
     "emoji": "🥛",
-    "effectDesc1": "每个战场开始时，为包括携带者在内的所有友军提供其最大生命值 10/18/25% 的【奶油护盾】，该护盾持续到被打破为止。\n奶油护盾被打破时，对附近的敌人造成 70/100/150 魔法伤害，随后该友军获得 {C:EqFoodBatch.CREAM_RESIST} 护甲、{C:EqFoodBatch.CREAM_RESIST} 魔抗、20/30/40% 攻击速度和 {C:EqFoodBatch.CREAM_RANGE} 射程，持续到本战场结束。\n携带者每累计受到相当于其最大生命值 {C:EqFoodBatch.CREAM_LOSS_STEP%}% 的伤害，再次为全队提供一次奶油护盾，每个战场共 {C:EqFoodBatch.CREAM_TIMES} 次。",
+    "effectDesc1": "每个战场开始时，为包括携带者在内的所有友军提供其最大生命值 9/17/24% 的【奶油护盾】，该护盾持续到被打破为止。\n奶油护盾被打破时，对附近的敌人造成 70/100/150 魔法伤害，随后该友军获得 {C:EqFoodBatch.CREAM_RESIST} 护甲、{C:EqFoodBatch.CREAM_RESIST} 魔抗、20/30/40% 攻击速度和 {C:EqFoodBatch.CREAM_RANGE} 射程，持续到本战场结束。\n携带者每累计受到相当于其最大生命值 {C:EqFoodBatch.CREAM_LOSS_STEP%}% 的伤害，再次为全队提供一次奶油护盾，每个战场共 {C:EqFoodBatch.CREAM_TIMES} 次。",
     "effectDesc3": "",
     "img": "equip/p2eq_071.png",
-    "effectBrief": "每个战场开始时为全队提供各自最大生命值 10/18/25% 的奶油护盾，护盾破碎时对周围敌人造成伤害。"
+    "effectBrief": "每个战场开始时为全队提供各自最大生命值 9/17/24% 的奶油护盾，护盾破碎时对周围敌人造成伤害。"
   },
   {
     "id": "p2eq_072",

@@ -419,7 +419,7 @@ func _cream_grant_all(u: Dictionary, si: int, stt: Dictionary) -> void:
 	if int(stt.get("given_n", 0)) >= CREAM_TIMES:
 		return
 	stt["given_n"] = int(stt.get("given_n", 0)) + 1
-	var pct: float = [0.10, 0.18, 0.25][si]   # 最大生命的 10/18/25%
+	var pct: float = [0.09, 0.17, 0.24][si]   # 最大生命的 9/17/24%(11-29 逐件审 用户「护盾有点多了」每档 −1 个百分点; 原 10/18/25)
 	var n := 0
 	for o in battle._targeting._allies_of(u, true):
 		if not o.get("alive", false):

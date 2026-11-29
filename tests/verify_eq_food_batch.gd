@@ -391,7 +391,7 @@ func _t070() -> void:
 # ═══════════════════════════════════════════════════════════════════
 func _t071() -> void:
 	print("── ③ 071 炼乳罐 ──")
-	var pct := [0.10, 0.18, 0.25]
+	var pct := [0.09, 0.17, 0.24]   # 11-29 逐件审
 	for si in range(3):
 		var y: float = -300.0 + 40.0 * float(si)
 		var u: Dictionary = _equip(_mk("fortune", "left", Vector2(120.0, y), 3000.0), "p2eq_071", si + 1)
@@ -403,7 +403,7 @@ func _t071() -> void:
 		_food.tick_unit(u, 0.016)
 		_ok("071 si=%d ★#19 我方龟蛋拿不到奶油护盾(分母: 它确实是龟蛋=%s)" % [si, str(egg.get("_isEgg", false))],
 			egg.get("_isEgg", false) and _s._spec.val(egg, "p2eq_071_cream") <= 0.001, "实测 %.1f" % _s._spec.val(egg, "p2eq_071_cream"))
-		_ok("071 si=%d 队友拿到 最大生命 10/18/25%% = %.0f 奶油护盾" % [si, 2000.0 * pct[si]],
+		_ok("071 si=%d 队友拿到 最大生命 9/17/24%% = %.0f 奶油护盾" % [si, 2000.0 * pct[si]],
 			absf(_s._spec.val(mate, "p2eq_071_cream") - 2000.0 * pct[si]) < 0.51,
 			"实测 %.1f" % _s._spec.val(mate, "p2eq_071_cream"))
 		_ok("071 si=%d ★「所有友军」包括携带者自己(%.0f)" % [si, 3000.0 * pct[si]],
