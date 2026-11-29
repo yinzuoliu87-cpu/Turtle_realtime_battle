@@ -132,7 +132,9 @@ const CASES := [
 	##     RULES_FP_ONLY=3 RULES_FP_SEED 扫 7140004~7140011, 取最近的三路打满 7140006。
 	##   ★2026-11-25 种子 7140006 → 7140011: 全游戏飞行物改按速度飞到才结算(用户「肯定是有飞行速度的呀…可以全部改了」)后
 	##     7140006 又在第一路碎蛋 1:0 结束; 扫 7140007~7140022, 三路打满的是 7140011 / 7140019 / 7140020, 取最近的 7140011。
-	{"tag": "④ 奇械/药水 vs 遗物(香火石)/枪 · 宝箱", "seed": 7140011,
+	##   ★2026-11-29 种子 7140011 → 7140014: 装备逐件审改数值后 7140011 又在第一路碎蛋 1:0 结束(下路彩虹 / 047 / 085 / 086 / 092 / 093 没上场);
+	##     扫 7140012~7140031 没有三路打满的, 两路都打的是 14 / 16 / 18 / 21 / 23 / 26 / 27 / 28 / 30, 取最近的 7140014(覆盖只要求两路都开打)。
+	{"tag": "④ 奇械/药水 vs 遗物(香火石)/枪 · 宝箱", "seed": 7140014,
 		"a": {"lv": 7, "tr": "tame", "top": ["two_head", "fortune"], "bottom": ["rainbow"],
 			"lo": {"two_head": 3, "fortune": 2, "rainbow": 1},
 			"eq": [["p2eq_008", "p2eq_020", "p2eq_027"], ["p2eq_035", "p2eq_038", "p2eq_040"],
@@ -515,6 +517,9 @@ func _on_step(bt, hc: HashingContext, pr: Dictionary) -> void:
 		for e in u2.get("equips", []):
 			if e is Dictionary:
 				pr["equips"][str((e as Dictionary).get("id", ""))] = true
+		## 157 古灵精怪枪不进 u["equips"](GremlinGun 按把数加属性): 真的有单位被扔到枪才算挂上过
+		if int(u2.get("gremlin_guns", 0)) > 0:
+			pr["equips"][GremlinGun.ITEM_ID] = true
 	for sd in ["left", "right"]:
 		var tiers = bt._synergy._by_side.get(sd, {})
 		if tiers is Dictionary:
@@ -605,6 +610,9 @@ func _check_table() -> void:
 	_ok("★分母 · 场景表上场了全部 %d 只龟(缺 %d)" % [pets.size(), t_miss.size()],
 		pets.size() >= 28 and t_miss.is_empty(), "缺 %s —— 新龟要进场景表(加一局, 不要改已有的局)" % str(t_miss))
 	var e_miss: Array = []
+	## 157 古灵精怪枪: 0 费买不到、不占装备格, 只由 040 FPGA 板在对局里扔给敌人(GremlinGun.give) ⇒ 场景表带了 040 就算带了它(11-29)
+	if e_in.has("p2eq_040"):
+		e_in[GremlinGun.ITEM_ID] = true
 	for e2 in stats_ids:
 		if not e_in.has(str(e2)):
 			e_miss.append(str(e2))
