@@ -174,10 +174,10 @@
     "baseStats1": "+生命300/550/1300·反伤20/30/50%",
     "shopAvailable": 1,
     "emoji": "🦔",
-    "effectDesc1": "每累计反伤 250/200/150 伤害，便获得 50/70/200 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，并使下次攻击命中时对目标施加 30/50/90 层流血。\n反伤命中时，对目标施加 {C:ThornCut.AMP_CUT%}% 治疗削减和护盾削减，持续 {C:ThornCut.CUT_SEC} 秒。",
+    "effectDesc1": "反伤每累计造成 250/200/150 伤害，获得 50/70/200 护盾，持续 {C:BattleDamage.COMMON_SHIELD_SEC} 秒，且下次攻击命中时对目标施加 30/50/90 层流血。\n反伤命中时，对目标施加 {C:ThornCut.AMP_CUT%}% 治疗削减和护盾削减，持续 {C:ThornCut.CUT_SEC} 秒。",
     "effectDesc3": "",
     "img": "equip/p2eq_015.png",
-    "effectBrief": "每反伤 250/200/150 点获得护盾，并使下次攻击施加 30/50/90 层流血。反伤命中时，对目标施加 {C:ThornCut.AMP_CUT%}% 治疗削减和护盾削减，持续 {C:ThornCut.CUT_SEC} 秒。"
+    "effectBrief": "反伤每累计造成 250/200/150 伤害，获得护盾，且下次攻击施加 30/50/90 层流血。反伤命中时，对目标施加 {C:ThornCut.AMP_CUT%}% 治疗削减和护盾削减，持续 {C:ThornCut.CUT_SEC} 秒。"
   },
   {
     "id": "p2eq_016",
