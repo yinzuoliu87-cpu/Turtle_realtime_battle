@@ -879,6 +879,7 @@ const EQ_CARRY: Dictionary = {
 	"p2eq_039": ["bamboo_charges", "bamboo_hits"],          # 竹弓: 剩余生长充能
 	"p2eq_020": ["exercise"],                               # 哑铃: 锻炼层
 	"p2eq_036": ["incub", "egg_levels", "incub_given", "egg_cap", "heal_ps", "incub_shield"],   # 温泉蛋
+	"p2eq_086": ["sext_n", "shots", "shots_pct"],   # 终极浮游炮: 攒了几门 + 离终极射线已打几发(用户 11-29「每一对局才重置」)
 }
 const BAMBOO_INIT := [6, 10, 15]      # 与 equip_stats_apply.gd 的初始充能同源
 const BAMBOO_GROW := [50.0, 70.0, 90.0]   # 每消耗 1 充能永久 +maxHp (battle_ballistics.gd:191)

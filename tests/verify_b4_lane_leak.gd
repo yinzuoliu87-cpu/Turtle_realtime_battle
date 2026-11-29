@@ -330,7 +330,7 @@ func _t_new_lane_summons_alive() -> void:
 const RO_KEYS: Array = [
 	["p2eq_080", "heli_en"],    # 直升机龟能
 	["p2eq_079", "gold_pct"],   # 炮台铸币进度
-	["p2eq_086", "shots_pct"],  # 浮游炮齐射进度
+	## 086 齐射进度 11-29 起按用户规则跨路保留(EQ_CARRY), 不在「换路必须清零」名单里了
 ]
 
 
@@ -399,6 +399,8 @@ func _t_readout_lane_reset() -> void:
 		if _i % 60 == 0:
 			await get_tree().process_frame
 
+	## 086 换路前攒了几门(11-29 起按用户规则跨路保留)
+	var sext_before: int = _sext_max()
 	# ── 换到下路, 走真入口重建 ──
 	## ★★必须是 `_dl_clear_units()` + `_dl_build_lane_field()` **这一对** ——
 	##   第一版只调了后者, 结果反向验证打不红: 把 `heli_en` 塞进 `EQ_CARRY` 之后读数照样 0。
@@ -411,6 +413,12 @@ func _t_readout_lane_reset() -> void:
 	_s._dl_sys._dl_clear_units()
 	_s._dl_sys._dl_build_lane_field()
 	await get_tree().process_frame
+	## ⑥ 086 终极浮游炮: 上路攒的炮下路接着有(用户 11-29「上半战场积攒了几个浮游炮…是继承的…每一对局才重置」)
+	_s._sim_step(1.0 / 60.0, false, false)
+	var sext_after: int = _sext_max()
+	_ok("⑥ ★分母: 上路真的攒出了浮游炮(%d 门)" % sext_before, sext_before > 0)
+	_ok("⑥ ★★086 换路后浮游炮门数继承(上路 %d 门 ⇒ 下路开打第一步 %d 门)" % [sext_before, sext_after],
+		sext_before > 0 and sext_after == sext_before)
 
 	var checked := 0
 	for p in RO_KEYS:
@@ -437,3 +445,15 @@ func _t_readout_lane_reset() -> void:
 	GameState.set("dual_active", saved_active)
 	GameState.season_leaders = saved_leaders
 	_s._units.clear()
+
+
+## 场上左侧带 086 的携带者身上浮游炮门数的最大值
+func _sext_max() -> int:
+	var best := 0
+	for u in _s._units:
+		if not (u is Dictionary) or str(_s._eff_side(u)) != "left" or not (u.get("eq_state") is Dictionary):
+			continue
+		for k in (u["eq_state"] as Dictionary).keys():
+			if str(k).begins_with("p2eq_086") and (u["eq_state"][k] is Dictionary):
+				best = maxi(best, ((u["eq_state"][k] as Dictionary).get("drones", []) as Array).size())
+	return best

@@ -335,8 +335,18 @@ const SEXT_RAY_ATK_COEF := 0.5
 const SEXT_RAY_HALF_W := 40.0
 
 
+## 086 跨路保留(11-29 用户「上半战场积攒了几个浮游炮…在终极战场是继承的…每一对局才重置」):
+##   「攒了几门」= sext_n、「离终极射线已打几发」= shots 进 dual_lane_flow.EQ_CARRY(已有的跨路保留机制, 新对局 = 新场景自然清零)。
+##   每路第一次 tick 按 sext_n 把炮直接摆回环绕位(不再从 0 门重新攒)。
 func _tick_sextant(u: Dictionary, delta: float, si: int) -> void:
 	var st: Dictionary = _stt(u, "p2eq_086")
+	if int(st.get("sext_n", 0)) > 0 and (st.get("drones", []) as Array).is_empty():
+		var dr0: Array = []
+		for i in range(mini(SEXT_CAP, int(st["sext_n"]))):
+			dr0.append({"ang": TAU * float(i) / float(SEXT_CAP), "ft": battle._battle_rng.randf() * SEXT_FIRE_IV,
+				"sx": 0.0, "sy": 0.0, "scat": 0.0})
+		st["drones"] = dr0
+		_remember(u)
 	var atk_mult: float = [0.3, 0.4, 0.5][si]            # 每炮伤害 = 携带者 0.3/0.4/0.5 ATK
 	var mr_per: float = [10.0, 15.0, 20.0][si]           # 每门炮给携带者 10/15/20 魔抗
 	var need: int = [40, 30, 20][si]                     # 累计 40/30/20 次攻击 → 终极射线
@@ -387,6 +397,7 @@ func _tick_sextant(u: Dictionary, delta: float, si: int) -> void:
 			st["shots_pct"] = 0.0
 			u["_sext_shots"] = 0
 			sext_ultimate(u, si)
+	st["sext_n"] = drones.size()   # 跨路保留读这个(EQ_CARRY)
 	vfx.sextant_sync(u, drones, SEXT_ORBIT_R)
 
 
