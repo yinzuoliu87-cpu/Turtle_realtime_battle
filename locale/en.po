@@ -8547,7 +8547,7 @@ msgstr "Venetian Mask"
 msgid "首次受到致命伤害时倒地复活，继续战斗。"
 msgstr "The first time it takes lethal damage, falls down instead of dying, then rises to keep fighting."
 
-msgid "首次受到致命伤害时倒地不死，{C:EqMaskBatch.VEN_SEC} 秒内生命值逐渐回复至携带者 {C:EqMaskBatch.VEN_HEAL%}% 最大生命值后继续战斗，倒地期间无法被选中。每个战场一次。"
+msgid "首次受到致命伤害时倒地不死，在 {C:EqMaskBatch.VEN_SEC} 秒内逐渐回复（{C:EqMaskBatch.VEN_HEAL%}% 最大生命值）生命值后继续战斗，倒地期间无法被选中。每个战场一次。"
 msgstr "The first time it takes lethal damage, falls down instead of dying, gradually restores health to {C:EqMaskBatch.VEN_HEAL%}% of max health over {C:EqMaskBatch.VEN_SEC} seconds, then keeps fighting. Cannot be targeted while down. Once per battle."
 
 msgid "黄金面具"
@@ -8655,7 +8655,7 @@ msgstr "Holy Spear"
 msgid "首次半血时获得圣枪护盾与双抗。护盾存入储能，定期引导光球：强化友军或攻击敌人。"
 msgstr "The first time it drops to half health, gains a Holy Spear shield, Armor and Magic Resist. Shields fill Stored Energy, which periodically channels light orbs that empower allies or strike enemies."
 
-msgid "每个战场中生命值首次低于 {C:EqSpearBatch.HOLY_GUARD_AT%}% 时，在 {C:EqSpearBatch.HOLY_GUARD_SEC} 秒内每秒获得一层圣枪护盾，共计携带者 {C:EqSpearBatch.HOLY_GUARD_PCT%}% 最大生命值，圣枪护盾不会衰减。同时获得 {C:EqSpearBatch.HOLY_RESIST} 护甲和魔抗，持续到本战场结束。\n获得任何护盾时，将护盾存入储能，储能上限为携带者最大生命值。每 {C:EqSpearBatch.HOLY_IV} 秒开始引导：每 {C:EqSpearBatch.HOLY_ORB_IV} 秒消耗 {C:EqSpearBatch.HOLY_ORB_COST} 点储能，向场上随机一个单位射出光球，储能不足时引导结束。光球命中友方统领或小将时，使其获得 1 点临时等级，持续到本战场结束，并回复 {C:EqSpearBatch.HOLY_ORB_HEAL} 生命值。命中敌方单位时，造成 {C:EqSpearBatch.HOLY_ORB_DMG} 魔法伤害，并为携带者提供 {C:EqSpearBatch.HOLY_ORB_SHIELD} 护盾。"
+msgid "每个战场中生命值首次低于 {C:EqSpearBatch.HOLY_GUARD_AT%}% 时，在 {C:EqSpearBatch.HOLY_GUARD_SEC} 秒内每秒获得一层圣枪护盾，共计（{C:EqSpearBatch.HOLY_GUARD_PCT%}% 最大生命值）护盾，圣枪护盾不会衰减。同时获得 {C:EqSpearBatch.HOLY_RESIST} 护甲和魔抗，持续到本战场结束。\n获得任何护盾时，将护盾存入储能，储能上限为携带者最大生命值。每 {C:EqSpearBatch.HOLY_IV} 秒开始引导：每 {C:EqSpearBatch.HOLY_ORB_IV} 秒消耗 {C:EqSpearBatch.HOLY_ORB_COST} 点储能，向场上随机一个单位射出光球，储能不足时引导结束。光球命中友方统领或小将时，使其获得 1 点临时等级，持续到本战场结束，并回复 {C:EqSpearBatch.HOLY_ORB_HEAL} 生命值。命中敌方单位时，造成 {C:EqSpearBatch.HOLY_ORB_DMG} 魔法伤害，并为携带者提供 {C:EqSpearBatch.HOLY_ORB_SHIELD} 护盾。"
 msgstr "In each battlefield, the first time health drops below {C:EqSpearBatch.HOLY_GUARD_AT%}%, gains a layer of Holy Spear shield every second for {C:EqSpearBatch.HOLY_GUARD_SEC} seconds, totaling {C:EqSpearBatch.HOLY_GUARD_PCT%}% of max health. Holy Spear shields do not decay. Also gains {C:EqSpearBatch.HOLY_RESIST} Armor and Magic Resist until this battlefield ends.\nWhenever it gains any shield, the shield amount is added to Stored Energy, up to max health. Every {C:EqSpearBatch.HOLY_IV} seconds, starts channeling: every {C:EqSpearBatch.HOLY_ORB_IV} seconds, spends {C:EqSpearBatch.HOLY_ORB_COST} Stored Energy to fire a light orb at a random unit on the field. Channeling ends when Stored Energy runs out. An orb that hits an allied Leader or Minion grants it 1 temporary level (until this battlefield ends) and restores {C:EqSpearBatch.HOLY_ORB_HEAL} health. An orb that hits an enemy unit deals {C:EqSpearBatch.HOLY_ORB_DMG} magic damage and grants the holder {C:EqSpearBatch.HOLY_ORB_SHIELD} shield."
 
 msgid "白色筹码"
@@ -8721,7 +8721,7 @@ msgstr "Brown Chip"
 msgid "提供护甲与魔抗，首次受到致命伤害时倒地不死。"
 msgstr "Grants Armor and Magic Resist. The first time it takes lethal damage, falls down instead of dying."
 
-msgid "首次受到致命伤害时倒地不死，{C:EqChipBatch.BROWN_SEC} 秒内回复至携带者 {C:EqChipBatch.BROWN_HEAL%}% 最大生命值后继续战斗。每个战场一次。\n<span style=\"color:#8a93a0\">一场对局后消失。</span>"
+msgid "首次受到致命伤害时倒地不死，在 {C:EqChipBatch.BROWN_SEC} 秒内逐渐回复（{C:EqChipBatch.BROWN_HEAL%}% 最大生命值）生命值后继续战斗。每个战场一次。\n<span style=\"color:#8a93a0\">一场对局后消失。</span>"
 msgstr "The first time it takes lethal damage, falls down instead of dying, restores to {C:EqChipBatch.BROWN_HEAL%}% of max health over {C:EqChipBatch.BROWN_SEC} seconds, then keeps fighting. Once per battle.\n<span style=\"color:#8a93a0\">Disappears after one match.</span>"
 
 msgid "金色筹码"
