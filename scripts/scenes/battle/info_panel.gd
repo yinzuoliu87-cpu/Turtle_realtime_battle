@@ -75,6 +75,11 @@ func _update_team_panels() -> void:
 		var fr = u.get("panel_frame", null)
 		if fr == null or not is_instance_valid(fr):
 			continue
+		## 072 礼盒形态进出 ⇒ 头像跟着换(读单位字段 _cake_box: 看直播的播放端不跑 sim 也一样)
+		var pp = u.get("panel_portrait", null)
+		if pp != null and is_instance_valid(pp) and bool(u.get("_cake_box", false)) != bool(u.get("_panel_portrait_box", false)):
+			u["_panel_portrait_box"] = bool(u.get("_cake_box", false))
+			(pp as TextureRect).texture = battle._hud.unit_portrait(u)
 		var plb = u.get("panel_lv_badge", null)   # 面板等级框也随036临时等级跳
 		if plb != null and is_instance_valid(plb) and plb.get_child_count() > 0:
 			(plb.get_child(0) as Label).text = str(battle._effective_level(u))
@@ -146,6 +151,11 @@ func _refresh_info_panel() -> void:
 	if u == null or not (u is Dictionary):
 		return
 	var ud: Dictionary = u
+	## 072 礼盒形态进出: 头像与技能格整块换, 直接重开面板
+	if bool(ud.get("_cake_box", false)) != bool(battle.get_meta("_info_cake_box", false)):
+		battle.set_meta("_info_cake_box", bool(ud.get("_cake_box", false)))
+		battle._hud._show_unit_info_panel(ud)
+		return
 	# HP 条
 	if battle._info_hp_bar != null and is_instance_valid(battle._info_hp_bar):
 		var mx: float = maxf(1.0, float(ud.get("maxHp", 1.0)))
@@ -1582,6 +1592,8 @@ func _axe_entries(u: Dictionary) -> Array:
 func _skill_bar_entries(u: Dictionary) -> Array:
 	if u.get("_eq_axe", false):
 		return _axe_entries(u)
+	if bool(u.get("_cake_box", false)):
+		return _cake_box_entries(u)
 	## 11-28 其余召唤物: 读图鉴召唤物页那一份(被动 / 攻击 / 技能), 按这只的真属性算(原来一栏都不出, 装备逐件审 #9 骨哨)
 	if u.get("is_summon", false):
 		var _se: Array = _SummonEntries.entries(battle, u)
@@ -2483,3 +2495,27 @@ func _open_equip_card(u: Dictionary, eid: String, star: int, anchor: Control, ck
 		_eq_stats_lbl = lv["extra"]
 		_eq_stats_eid = ck
 		_eq_stats_unit = u
+
+
+## 072 蛋糕盒: 携带者化为礼盒期间, 技能格换成礼盒的(11-29 用户「头像和…技能面板都应该是礼盒的」)。
+##   本体技能被清空、普攻被礼盒撞击接管, 蛋糕法阵按携带者原技能冷却定时放 ⇒ 时间触发算被动(召唤物页规矩), 技能格「无」。
+func _cake_box_entries(u: Dictionary) -> Array:
+	var si: int = clampi(int(u.get("_cake_si", 0)), 0, 2)
+	var F := EqFoodBatch
+	var stt: Dictionary = {}
+	if u.get("eq_state") is Dictionary:
+		for k in (u["eq_state"] as Dictionary).keys():
+			if str(k).begins_with("p2eq_072") and (u["eq_state"][k] is Dictionary):
+				stt = u["eq_state"][k]
+	var iv: float = float(stt.get("field_iv", 8.0))
+	var lure := Lang.t("【甜蜜诱惑】嘲讽附近所有敌人。每有一个敌人以礼盒为目标，获得 {C:EqFoodBatch.BOX_RES_PER_LOCKER[%d]} 护甲和魔抗。") % si
+	var field := Lang.t("【蛋糕法阵】每 %s 秒在身边展开蛋糕法阵，持续 {C:EqFoodBatch.BOX_FIELD_SEC} 秒，每秒为其中的友军回复 {C:EqFoodBatch.BOX_FIELD_HEAL[%d]} 生命值和 {C:EqFoodBatch.BOX_FIELD_ENERGY[%d]} 龟能。") % [str(snappedf(iv, 0.1)), si, si]
+	var ptpl := lure + "\n" + field
+	var btpl := Lang.t("礼盒的攻击造成（{C:EqFoodBatch.BOX_HIT_COEF%}%×攻击力({ATK}) = {N:EqFoodBatch.BOX_HIT_COEF*ATK}）物理伤害。")
+	var out: Array = []
+	out.append({"name": "甜蜜诱惑 · 蛋糕法阵", "role": "被动", "cost": -1.0, "icon": "res://assets/sprites/passive/summon-cake-lure-icon.png",
+		"desc": battle._render._render_skill_text(ptpl, u, {}), "tpl": ptpl, "sk": {}, "stype": "summon"})
+	out.append({"name": "礼盒撞击 (普攻)", "role": "攻击", "cost": -1.0, "icon": "res://assets/sprites/skills/summon-cake-bump.png",
+		"desc": battle._render._render_skill_text(btpl, u, {}), "tpl": btpl, "sk": {}, "stype": "summon"})
+	out.append({"name": "无", "role": "技能", "cost": -1.0, "icon": "", "none": true, "desc": "", "tpl": "", "sk": {}})
+	return out

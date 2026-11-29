@@ -1687,6 +1687,9 @@ func _build_brush_bar() -> void:
 ##   原来小将没有头像, 退回战场立绘首帧: 远程小将那帧 100×100 里人物只占 21%, 框里一小团暗红。
 ##   别的单位走原来的取图链(avatars/<id>.png → 战场立绘首帧)。
 func unit_portrait(u: Dictionary) -> Texture2D:
+	## 11-29 用户「他整个人不是被幻化成这个蛋糕礼盒吗？那他这个头像…和技能面板都应该是礼盒的」: 072 礼盒形态期间头像换成礼盒
+	if bool(u.get("_cake_box", false)) and ResourceLoader.exists(EqFoodBatch.BOX_FORM_TEX):
+		return load(EqFoodBatch.BOX_FORM_TEX) as Texture2D
 	if u.has("minion_role") and not u.get("is_summon", false):
 		var mp: String = MinionCodex.avatar_path(MinionCodex.kind_of(u))
 		if mp != "":
@@ -1772,6 +1775,8 @@ func _make_team_frame(u: Dictionary) -> Control:
 	# 头像 (44x44)
 	var portrait = TextureRect.new()
 	portrait.texture = unit_portrait(u)
+	u["panel_portrait"] = portrait   # 072 礼盒形态进出时由 _update_team_panels 换图
+	u["_panel_portrait_box"] = bool(u.get("_cake_box", false))
 	portrait.custom_minimum_size = Vector2(44, 44)
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
