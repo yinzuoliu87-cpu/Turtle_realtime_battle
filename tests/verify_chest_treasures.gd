@@ -94,7 +94,7 @@ func _ready() -> void:
 	# ── ② 本轮调整的五个数值(用户 2026-08-14)──────────────────────────────
 	_ok("★朗姆酒 每秒回 0.5%%", absf(Chest.RUM_HEAL_PCT - 0.005) < 1e-9,
 		"实得 %.4f" % Chest.RUM_HEAL_PCT)
-	_ok("★宝石甲 +500 最大生命", absf(Chest.GEM_HP - 500.0) < 1e-6, "实得 %.0f" % Chest.GEM_HP)
+	_ok("★宝石甲 +300 最大生命(11-29 500 → 300)", absf(Chest.GEM_HP - 300.0) < 1e-6, "实得 %.0f" % Chest.GEM_HP)
 	_ok("★火石 0.05×ATK 层灼烧", absf(Chest.FLINT_BURN_COEF - 0.05) < 1e-9,
 		"实得 %.3f" % Chest.FLINT_BURN_COEF)
 	var src_dmg := FileAccess.get_file_as_string("res://scripts/scenes/battle/battle_damage.gd")
@@ -131,6 +131,18 @@ func _ready() -> void:
 	_ok("★★★火石: 命中后目标着火【正好 %d 层】(= 0.05×ATK, 钩子有人读)" % want_burn,
 		burn1 - burn0 == want_burn,
 		"灼烧 %d → %d(增 %d, 应 %d)" % [burn0, burn1, burn1 - burn0, want_burn])
+	## 毒箭(11-29 用户「加一个新东西，叫施加中毒层数」): 命中施加精确 0.1×ATK 层中毒 + 治疗削减
+	var up: Dictionary = _mk(s, c + Vector2(-200, 0))
+	cs._chest_apply_treasure(up, "poison")
+	s._units.clear()
+	s._units.append_array([up, ef])
+	var pz0: int = int((ef.get("dot_stacks", {}) as Dictionary).get("poison", 0))
+	s._damage._apply_damage_from(up, ef, 100, Color.RED)
+	var pz1: int = int((ef.get("dot_stacks", {}) as Dictionary).get("poison", 0))
+	var want_pz: int = maxi(1, roundi(float(up["atk"]) * Chest.POISON_STACK_COEF))
+	_ok("★★★毒箭: 命中后目标中毒【正好 %d 层】(= 0.1×ATK) 且挂上治疗削减" % want_pz,
+		pz1 - pz0 == want_pz and want_pz > 1 and float(ef.get("heal_reduce_pct", 0.0)) >= Chest.POISON_CUT - 1e-9,
+		"中毒 %d → %d(应增 %d) · 治疗削减 %.2f" % [pz0, pz1, want_pz, float(ef.get("heal_reduce_pct", 0.0))])
 	## 反面: 装备触发的段(from_equip)不该叠雷刃 —— 顺带验 ⑤ 的收窄真的生效
 	var ut: Dictionary = _mk(s, c + Vector2(-200, 0))
 	cs._chest_apply_treasure(ut, "thunder")

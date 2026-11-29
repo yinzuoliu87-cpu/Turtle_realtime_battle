@@ -1892,7 +1892,7 @@
       "type": "chestTreasure",
       "name": "藏宝图",
       "brief": "宝箱龟根据造成的伤害积累财宝值，每达到一个阈值便从战利品池中随机获得一件装备，并回复生命值。\n<span style=\"color:#8a93a0\"><b>一大轮</b>内最多获得 {C:ChestSystem.CHEST_MAX_OPEN} 件装备，跨场累积，新的大轮开始时重置。\n</span>",
-      "desc": "宝箱龟造成的伤害转化为财宝值，并随一大轮持续累积。\n财宝值达到 {C:RealtimeBattle3DScene._CHEST_THRESH} 时开箱：\n第 1-2 箱开出基础池装备，第 3-4 箱开出进阶池装备，第 {C:ChestSystem.CHEST_MAX_OPEN} 箱开出传说池装备。战利品共 {C:ChestSystem.TREASURE_TOTAL} 件，均为专属且不会重复，开箱时额外回复自身最大生命值的 {C:ChestSystem.CHEST_HEAL_PCT%}%。\n开出的战利品为一大轮常驻装备，在本轮的每局对局中自动生效，新的大轮开始时重置。"
+      "desc": "宝箱龟造成的伤害转化为财宝值，并随一大轮持续累积。\n财宝值达到 {C:RealtimeBattle3DScene._CHEST_THRESH} 时开箱：\n第 1、2 个宝箱开出普通战利品，第 3、4 个宝箱开出稀有战利品，第 {C:ChestSystem.CHEST_MAX_OPEN} 个宝箱开出传说战利品。战利品共 {C:ChestSystem.TREASURE_TOTAL} 件，均为专属且不会重复，开箱时额外回复自身最大生命值的 {C:ChestSystem.CHEST_HEAL_PCT%}%。\n开出的战利品为一大轮常驻装备，在本轮的每局对局中自动生效，新的大轮开始时重置。"
     },
     "skillPool": [
       {

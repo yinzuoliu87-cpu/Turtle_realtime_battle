@@ -18,8 +18,9 @@ const POOL := {
 }
 ## 开第几箱从哪个池子抽(下标 = 已开件数)。`ChestSystem._chest_treasure_tick` 与图鉴战利品分组读同一张。
 const OPEN_ORDER := ["basic", "basic", "adv", "adv", "legend"]
-## 池子的叫法 = 藏宝图说明里的词(pets.json chest 被动 desc「基础池 / 进阶池 / 传说池」)。
-const POOL_NAME := {"basic": "基础池", "adv": "进阶池", "legend": "传说池"}
+## 玩家看到的品级叫法(11-29 用户「该怎么样有商业味」: 原「基础池 / 进阶池 / 传说池」是程序里的说法 ⇒ 改成品级, 同云顶海克斯 / 斗魂竞技场强化的分级;
+##   颜色同图鉴列表描边 CodexDetail.LOOT_COL 银 / 蓝 / 金)。pets.json 宝箱龟被动说明用同一套词。
+const POOL_NAME := {"basic": "普通", "adv": "稀有", "legend": "传说"}
 ## 名字 = 回合制版原名(`docs/design/回合制原始数值-对照表.md` 宝箱龟 pools 的 name)。
 ##   2026-07-09 移植实时版时被缩成两三个字(「星辉」「雷刃」…), 没经过拍板; 用户 2026-10-22「就叫星辉？不对啊」⇒ 全部恢复原名。
 const NAME := {
@@ -47,10 +48,10 @@ const DESC := {
 	"bloodblade": "获得 {C:ChestSystem.BLADE_LS%}% 生命偷取。",
 	"flint": "攻击和技能命中时，施加（{C:ChestSystem.FLINT_BURN_COEF%}% 攻击力）层灼烧。",
 	"gem_armor": "获得 {C:ChestSystem.GEM_HP} 最大生命值、{C:ChestSystem.GEM_RES%}% 护甲与魔抗。",
-	"poison": "攻击和技能命中时，对目标施加 {C:ChestSystem.POISON_CUT%}% 治疗削减，持续 {C:ChestSystem.POISON_SEC} 秒。",
+	"poison": "攻击和技能命中时，施加（{C:ChestSystem.POISON_STACK_COEF%}% 攻击力）层中毒，并施加 {C:ChestSystem.POISON_CUT%}% 治疗削减，持续 {C:ChestSystem.POISON_SEC} 秒。",
 	"phoenix_statue": "首次死亡时以自身 {C:AngelSystem.REVIVE_HP_PCT%}% 最大生命值复活一次。",
 	"crown": "获得 {C:ChestSystem.CROWN_ATK%}% 攻击力、{C:ChestSystem.CROWN_CRIT%}% 暴击率、{C:ChestSystem.CROWN_CRIT_DMG%}% 暴击伤害与 {C:ChestSystem.CROWN_LS%}% 生命偷取。",
-	"thunder": "攻击和技能命中时为目标叠加 1 层金色闪电。在 {C:ChestSystem.THUNDER_STACKS} 层时，金色闪电会引爆，造成 {C:ChestSystem.THUNDER_ATK_COEF%}% 攻击力的真实伤害。",
+	"thunder": "攻击和技能命中时为目标叠加 1 层金色闪电。在 {C:ChestSystem.THUNDER_STACKS} 层时，金色闪电会引爆，造成（{C:ChestSystem.THUNDER_ATK_COEF%}% 攻击力）真实伤害。",
 	"starlight": "攻击和技能伤害转化为真实伤害。",   # 用户 2026-10-22 原话「攻击和技能伤害转化为真实伤害」
 }
 
@@ -68,18 +69,15 @@ static func desc_bb(tid: String, font_px: int = 0) -> String:
 	return SkillText.plain_to_bb(desc_plain(tid), font_px)
 
 
-## 某个池子在第几箱开出:「第 1-2 箱」/「第 5 箱」(从 OPEN_ORDER 推, 不写死)。不在表里 ⇒ ""。
+## 某个品级在第几个宝箱开出:「第 1、2 个宝箱」/「第 5 个宝箱」(从 OPEN_ORDER 推, 不写死)。不在表里 ⇒ ""。
 static func box_text(group: String) -> String:
-	var first := -1
-	var last := -1
+	var idx: PackedStringArray = []
 	for i in range(OPEN_ORDER.size()):
 		if str(OPEN_ORDER[i]) == group:
-			if first < 0:
-				first = i
-			last = i
-	if first < 0:
+			idx.append(str(i + 1))
+	if idx.is_empty():
 		return ""
-	return Lang.t("第 %d 箱") % (first + 1) if first == last else Lang.t("第 %d-%d 箱") % [first + 1, last + 1]
+	return Lang.t("第 %s 个宝箱") % "、".join(idx)
 
 
 ## 这件战利品在哪个池子("basic" / "adv" / "legend"); 不是战利品 ⇒ ""。
@@ -90,10 +88,9 @@ static func pool_of(tid: String) -> String:
 	return ""
 
 
-## 图鉴「获得方式」一句(措辞与藏宝图被动说明一致: pets.json chest passive desc)。
+## 图鉴「获得方式」一句(11-29 改短: 原「宝箱龟被动【藏宝图】第 1-2 箱开箱时从基础池中随机获得…新的大轮开始时重置」一整段)。
 static func source_text(group: String) -> String:
-	return Lang.t("宝箱龟被动【藏宝图】%s开箱时从%s中随机获得，同一大轮内不会重复。获得后在本大轮的每局对局中自动生效，新的大轮开始时重置。") % [
-		box_text(group), Lang.t(str(POOL_NAME.get(group, group)))]   # 11-27: 池名原来没过 Lang.t, 英文句子里夹着「传说池」
+	return Lang.t("宝箱龟【藏宝图】%s随机开出，同一大轮内不重复。本大轮内持续生效。") % box_text(group)
 
 
 static func icon_path(tid: String) -> String:

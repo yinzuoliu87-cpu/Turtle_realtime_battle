@@ -222,7 +222,7 @@ func _chest_pick_treasure(u: Dictionary, group: String) -> String:   # 该档随
 ## ★消费点在别处(battle_damage / RealtimeBattle3DScene 的周期 tick), 但**数值只有这一份**,
 ##   否则就是"手抄的副本必然落后"。
 const RUM_HEAL_PCT := 0.005     # 朗姆酒: 每秒回 0.5% 最大生命(原每 10 秒 8%)
-const GEM_HP := 500.0           # 宝石甲: +500 最大生命(原 +60)
+const GEM_HP := 300.0           # 宝石甲: +300 最大生命(原 +60 → 500; 11-29 用户「生命值太多了，砍一下」)
 ## 2026-10-22 其余战利品的数也收进来: 原来写在 _chest_apply_treasure / battle_damage 的字面量里,
 ##   说明(ChestLoot.DESC)只能手抄 —— 手抄的那份已经漂了(星辉 08-14 收窄成只算攻击和技能, 说明还写「所有伤害」)。
 const DAGGER_ATK := 0.25        # 短刃: 攻击力 +25%
@@ -235,12 +235,13 @@ const BLADE_LS := 0.25          # 嗜血之刃: 生命偷取 +25%
 const GEM_RES := 0.25           # 宝石甲: 护甲与魔抗 +25%
 const POISON_CUT := 0.5         # 毒箭: 治疗削减
 const POISON_SEC := 5.0         # 毒箭: 持续秒
+const POISON_STACK_COEF := 0.1  # 毒箭: 命中施加 0.1×攻击力 层中毒(11-29 用户「毒箭…加一个新东西，叫施加中毒层数」; 中毒每层每跳 1 点魔法伤害、衰减 80%, 比灼烧弱, 故系数是火石的两倍)
 const CROWN_ATK := 0.40         # 王冠: 攻击力 +40%
 const CROWN_CRIT := 0.40        # 王冠: 暴击率 +40%
 const CROWN_CRIT_DMG := 0.25    # 王冠: 暴击伤害 +25%
 const CROWN_LS := 0.15          # 王冠: 生命偷取 +15%
 const THUNDER_STACKS := 5       # 雷刃: 叠满几层引爆
-const THUNDER_ATK_COEF := 1.0   # 雷刃: 引爆 ×ATK 真实伤害
+const THUNDER_ATK_COEF := 1.5   # 雷刃: 引爆 ×ATK 真实伤害(11-29 用户 100% → 150%)
 ## 【财宝风暴】以目标为心的圆形风暴, 逐跳结算。
 const STORM_RADIUS := 400.0     # 半径(码)
 const STORM_TICKS := 5          # 共几跳

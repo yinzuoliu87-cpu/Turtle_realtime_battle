@@ -3329,14 +3329,11 @@ msgstr "Season XP %d"
 msgid "临时等级器 %d 个"
 msgstr "%d Level Booster(s)"
 
-msgid "第 %d 箱"
-msgstr "Chest %d"
+msgid "第 %s 个宝箱"
+msgstr "Chest %s"
 
-msgid "第 %d-%d 箱"
-msgstr "Chests %d–%d"
-
-msgid "宝箱龟被动【藏宝图】%s开箱时从%s中随机获得，同一大轮内不会重复。获得后在本大轮的每局对局中自动生效，新的大轮开始时重置。"
-msgstr "Treasure Chest Turtle's passive [Treasure Map]: %s, a random reward is drawn from %s when a chest opens, with no repeats in the same Season. Once obtained, it takes effect automatically in every match this Season and resets when a new Season starts."
+msgid "宝箱龟【藏宝图】%s随机开出，同一大轮内不重复。本大轮内持续生效。"
+msgstr "Randomly found in %s of the Treasure Chest Turtle's [Treasure Map], with no repeats in the same Season. Stays active for the rest of the Season."
 
 msgid "冰封 %d 次"
 msgstr "Froze %d times"
@@ -5459,8 +5456,8 @@ msgstr "Cyber Turtle creates 1 drone every {C:CyberSystem.DRONE_SPAWN_SEC} secon
 msgid "水晶龟受到的魔法伤害降低 {C:CrystalSystem.MAGIC_DR%}%。\n水晶龟的攻击为目标叠加结晶印记，满 {C:CrystalSystem.STACK_MAX} 层时引爆，造成目标 {C:CrystalSystem.BURST_MAXHP_PCT%}% 最大生命值的魔法伤害，并使其魔抗降低 {C:CrystalSystem.BURST_MR_SHRED%}%，持续 {C:RealtimeBattle3DScene.BUFF_SEC} 秒。\n<span style=\"color:#8a93a0\">所有来源叠加的结晶印记共用层数。</span>"
 msgstr "Crystal Turtle takes {C:CrystalSystem.MAGIC_DR%}% less magic damage.\nIts attacks apply Crystal Marks to targets. At {C:CrystalSystem.STACK_MAX} stacks, they detonate for magic damage equal to {C:CrystalSystem.BURST_MAXHP_PCT%}% of the target's max health and reduce its Magic Resist by {C:CrystalSystem.BURST_MR_SHRED%}% for {C:RealtimeBattle3DScene.BUFF_SEC} seconds.\n<span style=\"color:#8a93a0\">Crystal Marks from all sources share the same stacks.</span>"
 
-msgid "宝箱龟造成的伤害转化为财宝值，并随一大轮持续累积。\n财宝值达到 {C:RealtimeBattle3DScene._CHEST_THRESH} 时开箱：\n第 1-2 箱开出基础池装备，第 3-4 箱开出进阶池装备，第 {C:ChestSystem.CHEST_MAX_OPEN} 箱开出传说池装备。战利品共 {C:ChestSystem.TREASURE_TOTAL} 件，均为专属且不会重复，开箱时额外回复自身最大生命值的 {C:ChestSystem.CHEST_HEAL_PCT%}%。\n开出的战利品为一大轮常驻装备，在本轮的每局对局中自动生效，新的大轮开始时重置。"
-msgstr "Treasure Chest Turtle turns damage dealt into Treasure, which keeps building over the Season.\nAt {C:RealtimeBattle3DScene._CHEST_THRESH} Treasure, it opens a chest:\nChests 1–2 give basic-pool items, chests 3–4 advanced-pool items, and chest {C:ChestSystem.CHEST_MAX_OPEN} a legendary-pool item. There are {C:ChestSystem.TREASURE_TOTAL} loot items in total, all exclusive with no repeats. Opening a chest also heals {C:ChestSystem.CHEST_HEAL_PCT%}% of max health.\nLoot stays for the whole Season, taking effect automatically in every match, and resets when a new Season starts."
+msgid "宝箱龟造成的伤害转化为财宝值，并随一大轮持续累积。\n财宝值达到 {C:RealtimeBattle3DScene._CHEST_THRESH} 时开箱：\n第 1、2 个宝箱开出普通战利品，第 3、4 个宝箱开出稀有战利品，第 {C:ChestSystem.CHEST_MAX_OPEN} 个宝箱开出传说战利品。战利品共 {C:ChestSystem.TREASURE_TOTAL} 件，均为专属且不会重复，开箱时额外回复自身最大生命值的 {C:ChestSystem.CHEST_HEAL_PCT%}%。\n开出的战利品为一大轮常驻装备，在本轮的每局对局中自动生效，新的大轮开始时重置。"
+msgstr "Treasure Chest Turtle turns damage dealt into Treasure, which keeps building over the Season.\nAt {C:RealtimeBattle3DScene._CHEST_THRESH} Treasure, it opens a chest:\nChests 1 and 2 give Common loot, chests 3 and 4 Rare loot, and chest {C:ChestSystem.CHEST_MAX_OPEN} Legendary loot. There are {C:ChestSystem.TREASURE_TOTAL} loot items in total, all exclusive with no repeats. Opening a chest also heals {C:ChestSystem.CHEST_HEAL_PCT%}% of max health.\nLoot stays for the whole Season, taking effect automatically in every match, and resets when a new Season starts."
 
 msgid "星际龟将攻击与技能造成伤害的 {C:StarSystem.ENERGY_GAIN%}% 转化为星能，星能上限为（{C:StarSystem.ENERGY_CAP_PCT%}%×最大生命值({HP}) = {E:HP*StarSystem.ENERGY_CAP_PCT}）。\n星际龟每次攻击或释放技能后，对目标额外造成相当于星能 {C:StarSystem.ENERGY_TRUE_PCT%}% 的真实伤害。\n若携带【星波】或【扭曲空间】，星能充满时释放强化版本并消耗全部星能。\n<span style=\"color:#8a93a0\">持续伤害不产生星能。</span>"
 msgstr "Space Turtle converts {C:StarSystem.ENERGY_GAIN%}% of attack and ability damage into Star Power, capped at ({C:StarSystem.ENERGY_CAP_PCT%}% × Max Health ({HP}) = {E:HP*StarSystem.ENERGY_CAP_PCT}).\nAfter each attack or ability, it deals bonus true damage to the target equal to {C:StarSystem.ENERGY_TRUE_PCT%}% of its Star Power.\nWith [Star Wave] or [Warp Space], full Star Power casts the empowered version and spends it all.\n<span style=\"color:#8a93a0\">Damage over time doesn't generate Star Power.</span>"
@@ -7361,14 +7358,14 @@ msgstr "Ranged Assassin"
 msgid "远程辅助"
 msgstr "Ranged Support"
 
-msgid "基础池"
-msgstr "Basic Pool"
+msgid "普通"
+msgstr "Common"
 
-msgid "进阶池"
-msgstr "Advanced Pool"
+msgid "稀有"
+msgstr "Rare"
 
-msgid "传说池"
-msgstr "Legendary Pool"
+msgid "传说"
+msgstr "Legendary"
 
 msgid "锋利短刃"
 msgstr "Sharp Dagger"
@@ -7445,8 +7442,8 @@ msgstr "Attack and ability hits apply ({C:ChestSystem.FLINT_BURN_COEF%}% Attack)
 msgid "获得 {C:ChestSystem.GEM_HP} 最大生命值、{C:ChestSystem.GEM_RES%}% 护甲与魔抗。"
 msgstr "Gain {C:ChestSystem.GEM_HP} Max Health and {C:ChestSystem.GEM_RES%}% Armor and Magic Resist."
 
-msgid "攻击和技能命中时，对目标施加 {C:ChestSystem.POISON_CUT%}% 治疗削减，持续 {C:ChestSystem.POISON_SEC} 秒。"
-msgstr "Attack and ability hits apply {C:ChestSystem.POISON_CUT%}% Grievous Wounds for {C:ChestSystem.POISON_SEC} seconds."
+msgid "攻击和技能命中时，施加（{C:ChestSystem.POISON_STACK_COEF%}% 攻击力）层中毒，并施加 {C:ChestSystem.POISON_CUT%}% 治疗削减，持续 {C:ChestSystem.POISON_SEC} 秒。"
+msgstr "Attack and ability hits apply ({C:ChestSystem.POISON_STACK_COEF%}% Attack) Poison stacks and {C:ChestSystem.POISON_CUT%}% Grievous Wounds for {C:ChestSystem.POISON_SEC} seconds."
 
 msgid "首次死亡时以自身 {C:AngelSystem.REVIVE_HP_PCT%}% 最大生命值复活一次。"
 msgstr "The first time it dies, revives once with {C:AngelSystem.REVIVE_HP_PCT%}% of its max health."
@@ -7454,8 +7451,8 @@ msgstr "The first time it dies, revives once with {C:AngelSystem.REVIVE_HP_PCT%}
 msgid "获得 {C:ChestSystem.CROWN_ATK%}% 攻击力、{C:ChestSystem.CROWN_CRIT%}% 暴击率、{C:ChestSystem.CROWN_CRIT_DMG%}% 暴击伤害与 {C:ChestSystem.CROWN_LS%}% 生命偷取。"
 msgstr "Gain {C:ChestSystem.CROWN_ATK%}% attack damage, {C:ChestSystem.CROWN_CRIT%}% Crit Chance, {C:ChestSystem.CROWN_CRIT_DMG%}% Crit Damage and {C:ChestSystem.CROWN_LS%}% Lifesteal."
 
-msgid "攻击和技能命中时为目标叠加 1 层金色闪电。在 {C:ChestSystem.THUNDER_STACKS} 层时，金色闪电会引爆，造成 {C:ChestSystem.THUNDER_ATK_COEF%}% 攻击力的真实伤害。"
-msgstr "Attack and ability hits apply 1 Golden Lightning stack. At {C:ChestSystem.THUNDER_STACKS} stacks, it detonates for {C:ChestSystem.THUNDER_ATK_COEF%}% Attack as true damage."
+msgid "攻击和技能命中时为目标叠加 1 层金色闪电。在 {C:ChestSystem.THUNDER_STACKS} 层时，金色闪电会引爆，造成（{C:ChestSystem.THUNDER_ATK_COEF%}% 攻击力）真实伤害。"
+msgstr "Attack and ability hits apply 1 Golden Lightning stack. At {C:ChestSystem.THUNDER_STACKS} stacks, it detonates, dealing ({C:ChestSystem.THUNDER_ATK_COEF%}% Attack) true damage."
 
 msgid "攻击和技能伤害转化为真实伤害。"
 msgstr "Attack and ability damage becomes true damage."
@@ -7745,8 +7742,8 @@ msgstr "Earned the \"%s\" title (%s)"
 msgid "　[color=#06d6a0][font_size=20]龟能 %d[/font_size][/color]"
 msgstr "　[color=#06d6a0][font_size=20]Energy %d[/font_size][/color]"
 
-msgid "宝箱龟战利品：%s，%s开出"
-msgstr "Treasure Chest Turtle loot: %s, from %s"
+msgid "宝箱龟战利品 · %s"
+msgstr "Treasure Chest Turtle Loot · %s"
 
 msgid "费用 %d"
 msgstr "Cost %d"

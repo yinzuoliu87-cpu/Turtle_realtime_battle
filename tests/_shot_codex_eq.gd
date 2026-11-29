@@ -1,6 +1,6 @@
 extends Node
 ## DEV 工具(不是门禁): 图鉴装备页逐件拍(看底部「所属羁绊」块; 11-27 统一成「(N) 一句」写法)。
-## 跑法: SHOT_DIR=<目录> EQ_IDS=p2eq_052,p2eq_093 TURTLE_SUPABASE=" " APPDATA=<单独目录> WINDOW=1 bash godot-quiet.sh --position 1960,60 --resolution 1560x720 res://tests/_shot_codex_eq.tscn
+## 跑法: SHOT_DIR=<目录> EQ_IDS=p2eq_052,p2eq_093(宝箱龟战利品直接写 tid, 如 dagger,crown) TURTLE_SUPABASE=" " APPDATA=<单独目录> WINDOW=1 bash godot-quiet.sh --position 1960,60 --resolution 1560x720 res://tests/_shot_codex_eq.tscn
 ## ★不能 --headless: 无头拿不到视口纹理。
 
 
@@ -21,7 +21,7 @@ func _ready() -> void:
 	for eid in OS.get_environment("EQ_IDS").split(",", false):
 		for i in range(c._items.size()):
 			var it = c._items[i]
-			if it is Dictionary and str(it.get("id", "")) == eid:
+			if it is Dictionary and (str(it.get("id", "")) == eid or str(it.get("_loot", "")) == eid):   # 宝箱龟战利品条目是 {"_loot": tid}(11-29)
 				c._select(i)
 		await get_tree().create_timer(0.8).timeout   # 切页签 / 选条目也有滑入
 		## SCROLL_BOTTOM=1: 详情滚到底再拍(看羁绊块); 默认拍顶上(效果文案)

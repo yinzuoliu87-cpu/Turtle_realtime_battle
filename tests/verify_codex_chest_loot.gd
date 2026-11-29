@@ -116,7 +116,7 @@ func _ready() -> void:
 				bad.append("%s:名字「%s」" % [tid, nm.text])
 			if _plain(ds.text).strip_edges() != ChestLoot.desc_plain(tid).strip_edges() or ChestLoot.desc_plain(tid).strip_edges() == "":
 				bad.append("%s:效果「%s」" % [tid, _plain(ds.text).left(16)])
-			if sub.text.find(str(ChestLoot.POOL_NAME.get(g, "?"))) < 0 or sub.text.find(ChestLoot.box_text(g)) < 0 or ChestLoot.box_text(g) == "":
+			if sub.text.find(str(ChestLoot.POOL_NAME.get(g, "?"))) < 0 or ChestLoot.box_text(g) == "":   # 11-29 副标只写品级, 第几个宝箱在「获得方式」里
 				bad.append("%s:副标「%s」" % [tid, sub.text])
 			if _plain(src.text).find(ChestLoot.box_text(g)) < 0 or _plain(src.text).find("藏宝图") < 0:
 				bad.append("%s:获得方式「%s」" % [tid, _plain(src.text).left(16)])
@@ -132,9 +132,9 @@ func _ready() -> void:
 		_ok("★分母[%s]: 逐件点了 %d 件" % [sz[0], n], n == want.size())
 		_ok("★★★②[%s] 名字 / 效果 / 池名 · 第几箱 / 获得方式都对得上 ChestLoot" % sz[0], bad.is_empty(), str(bad.slice(0, 4)))
 		_ok("★★③[%s] 详情页的字都在详情框内、屏幕内" % sz[0], out.is_empty(), str(out.slice(0, 4)))
-	_ok("★② 第几箱与战斗开箱顺序一致(基础 1-2 / 进阶 3-4 / 传说 5)",
-		ChestLoot.box_text("basic") == "第 1-2 箱" and ChestLoot.box_text("adv") == "第 3-4 箱"
-		and ChestLoot.box_text("legend") == "第 %d 箱" % ChestLoot.OPEN_ORDER.size())
+	_ok("★② 第几个宝箱与战斗开箱顺序一致(普通 1、2 / 稀有 3、4 / 传说 5)",
+		ChestLoot.box_text("basic") == "第 1、2 个宝箱" and ChestLoot.box_text("adv") == "第 3、4 个宝箱"
+		and ChestLoot.box_text("legend") == "第 %d 个宝箱" % ChestLoot.OPEN_ORDER.size())
 
 	# ④ 龟页不再有战利品那一节
 	_c._switch_tab("pets")

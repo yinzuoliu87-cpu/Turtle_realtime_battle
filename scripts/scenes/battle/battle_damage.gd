@@ -744,7 +744,8 @@ func _post_hit_hooks(src: Dictionary, u: Dictionary, dmg: int, basic: bool, was_
 		if _cht is Dictionary and not is_same(src, u) and u.get("alive", false):
 			if _cht.has("flint"):    # 火石: 命中→灼烧层(用户2026-08-14: 0.1→0.05, 走 ChestSystem 常量)
 				_apply_dot_stacks(u, "burn", maxi(1, roundi(float(src["atk"]) * ChestSystem.FLINT_BURN_COEF)), src)
-			if _cht.has("poison"):   # 毒箭: 命中→治疗削减-50%·5秒
+			if _cht.has("poison"):   # 毒箭: 命中→中毒层(0.1×攻击力, 11-29) + 治疗削减-50%·5秒
+				_apply_dot_stacks(u, "poison", maxi(1, roundi(float(src["atk"]) * ChestSystem.POISON_STACK_COEF)), src)
 				u["heal_reduce_until"] = maxf(float(u.get("heal_reduce_until", 0.0)), battle._t + ChestSystem.POISON_SEC)
 				u["heal_reduce_pct"] = maxf(float(u.get("heal_reduce_pct", 0.0)), ChestSystem.POISON_CUT)
 			## 雷刃: 命中叠金闪电·满5→引爆1.0A真伤(引爆那下 from_equip=true 防循环)
