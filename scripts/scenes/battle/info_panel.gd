@@ -1223,7 +1223,7 @@ static func eq_live_lines(u: Dictionary, ck: String) -> Array:
 			else:
 				out.append(Lang.t("充能 %d%%") % mini(100, int(st.get("pct", 0))))   # 11-29 与装备格充能条同一个叫法
 		"eternal_spear":
-			out.append(Lang.t("积攒进度 %d%%") % mini(100, int(st.get("pct", 0))))
+			out.append(Lang.t("枪势 %d / 100") % mini(100, int(st.get("pct", 0))))   # 11-29 文案改叫【枪势】
 		"holy_spear":
 			out.append(Lang.t("储能 %d / %d") % [int(st.get("store", 0)), int(st.get("cap", 0))])
 			out.append(Lang.t("引导中") if bool(st.get("channel", false)) else Lang.t("%d 秒后引导") % maxi(0, int(st.get("next", 0))))

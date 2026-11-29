@@ -3716,8 +3716,8 @@ msgstr "Charge %s / %s"
 msgid "层数 %d"
 msgstr "Stacks %d"
 
-msgid "积攒进度 %d%%"
-msgstr "Charge %d%%"
+msgid "枪势 %d / 100"
+msgstr "Momentum %d / 100"
 
 msgid "储能 %d / %d"
 msgstr "Stored %d / %d"
@@ -8646,7 +8646,7 @@ msgstr "Eternal Spear"
 msgid "积攒进度满后，永恒之枪从场外飞向生命值最高的敌人，将其击倒拖行，并获得临时生命值、点燃携带者周围的灼烧圈。"
 msgstr "When its charge is full, the Eternal Spear flies in from off the field at the highest-health enemy, knocking it down and dragging it, while the holder gains temporary health and ignites a Burn ring around itself."
 
-msgid "积攒进度：每秒 {C:EqSpearBatch.ETERNAL_PS} 点，每造成或受到 100 伤害积攒 {C:EqSpearBatch.ETERNAL_PER_DMG} 点，永恒之枪自身的伤害不计入。进度满 {C:EqSpearBatch.ETERNAL_NEED} 时，永恒之枪从场外飞向生命值最高的敌人，造成（{C:EqSpearBatch.ETERNAL_HIT_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_HIT_HP%}% 目标最大生命值）物理伤害，将其击倒滑行并眩晕 {C:EqSpearBatch.ETERNAL_STUN} 秒，滑行共造成（{C:EqSpearBatch.ETERNAL_SLIDE_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_SLIDE_HP%}% 目标最大生命值）物理伤害。滑行路径上的其他敌人受到（{C:EqSpearBatch.ETERNAL_PASS_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_PASS_HP%}% 目标最大生命值）物理伤害。目标免疫控制时转而额外受到（{C:EqSpearBatch.ETERNAL_IMM_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_IMM_HP%}% 目标最大生命值）物理伤害。\n命中时携带者获得 {C:EqSpearBatch.ETERNAL_TEMP%}% 最大生命值的临时生命值，持续 {C:EqSpearBatch.ETERNAL_TEMP_SEC} 秒，周围燃起灼烧圈 {C:EqSpearBatch.ETERNAL_BURN_SEC} 秒，每秒对圈内敌人造成（{C:EqSpearBatch.ETERNAL_BURN_PCT%}% 目标最大生命值）魔法伤害。临时生命值与灼烧圈均可叠加。"
+msgid "每秒生成 {C:EqSpearBatch.ETERNAL_PS} 点【枪势】，每造成或受到 100 伤害额外生成 {C:EqSpearBatch.ETERNAL_PER_DMG} 点，永恒之枪自身的伤害不生成枪势。枪势满 {C:EqSpearBatch.ETERNAL_NEED} 点时，永恒之枪从场外飞向生命值最高的敌人，造成（{C:EqSpearBatch.ETERNAL_HIT_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_HIT_HP%}% 目标最大生命值）物理伤害，将其击倒滑行并眩晕 {C:EqSpearBatch.ETERNAL_STUN} 秒，滑行共造成（{C:EqSpearBatch.ETERNAL_SLIDE_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_SLIDE_HP%}% 目标最大生命值）物理伤害。滑行路径上的其他敌人受到（{C:EqSpearBatch.ETERNAL_PASS_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_PASS_HP%}% 目标最大生命值）物理伤害。目标免疫控制时转而额外受到（{C:EqSpearBatch.ETERNAL_IMM_ATK%}% 攻击力 + {C:EqSpearBatch.ETERNAL_IMM_HP%}% 目标最大生命值）物理伤害。\n命中时携带者获得 {C:EqSpearBatch.ETERNAL_TEMP%}% 最大生命值的临时生命值，持续 {C:EqSpearBatch.ETERNAL_TEMP_SEC} 秒，周围燃起灼烧圈 {C:EqSpearBatch.ETERNAL_BURN_SEC} 秒，每秒对圈内敌人造成（{C:EqSpearBatch.ETERNAL_BURN_PCT%}% 目标最大生命值）魔法伤害。临时生命值与灼烧圈均可叠加。"
 msgstr "Builds charge during combat: {C:EqSpearBatch.ETERNAL_PS} per second and {C:EqSpearBatch.ETERNAL_PER_DMG} per 100 damage dealt or taken. Damage from the Eternal Spear itself does not count. At {C:EqSpearBatch.ETERNAL_NEED} charge, an Eternal Spear flies in from off the field at the highest-health enemy, dealing {C:EqSpearBatch.ETERNAL_HIT_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_HIT_HP%}% of the target's max health as physical damage, knocking it down and sliding it backward. The slide deals a total of {C:EqSpearBatch.ETERNAL_SLIDE_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_SLIDE_HP%}% of the target's max health as physical damage and stuns for {C:EqSpearBatch.ETERNAL_STUN} seconds. Other enemies in the slide path take {C:EqSpearBatch.ETERNAL_PASS_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_PASS_HP%}% of their max health as physical damage. If the target is immune to crowd control, it instead takes an extra {C:EqSpearBatch.ETERNAL_IMM_ATK%}% Attack + {C:EqSpearBatch.ETERNAL_IMM_HP%}% of its max health as physical damage.\nOn hit, the holder gains temporary health equal to {C:EqSpearBatch.ETERNAL_TEMP%}% of max health for {C:EqSpearBatch.ETERNAL_TEMP_SEC} seconds, and a Burn ring ignites around the holder for {C:EqSpearBatch.ETERNAL_BURN_SEC} seconds, dealing magic damage equal to {C:EqSpearBatch.ETERNAL_BURN_PCT%}% of each enemy's max health per second to enemies inside. Temporary health and Burn rings both stack."
 
 msgid "圣枪"
@@ -9906,5 +9906,5 @@ msgstr "Shifting Realm steal: +%d Attack, +%d Armor, +%d Magic Resist"
 msgid "潮涌啃咬"
 msgstr "Surging Bite"
 
-msgid "海螺虫强化下一次攻击，额外造成（{C:EquipSystem.WORM_EMP_COEF%}%×攻击力({ATK}) = {N:EquipSystem.WORM_EMP_COEF*ATK}）魔法伤害。"
-msgstr "The Conch Worm empowers its next attack to deal an extra ({C:EquipSystem.WORM_EMP_COEF%}%×Attack({ATK}) = {N:EquipSystem.WORM_EMP_COEF*ATK}) magic damage."
+msgid "海螺虫的下次攻击额外造成（{C:EquipSystem.WORM_EMP_COEF%}%×攻击力({ATK}) = {N:EquipSystem.WORM_EMP_COEF*ATK}）魔法伤害。"
+msgstr "The Conch Worm's next attack deals an extra ({C:EquipSystem.WORM_EMP_COEF%}%×Attack({ATK}) = {N:EquipSystem.WORM_EMP_COEF*ATK}) magic damage."

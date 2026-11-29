@@ -83,7 +83,7 @@ static func _worm(si: int) -> Dictionary:
 		{"name": "啃咬", "icon": "skills/summon-worm-bite.png", "desc": SC.basic_line("海螺虫")},
 		## 11-29 用户设计的主动技能(名字是我起的; 图标临时由普攻图标脚本改色, tools/assetgen/worm_surge_icon.py)
 		{"name": "潮涌啃咬", "icon": "skills/summon-worm-surge.png", "energy": int(E.WORM_EN_MAX),
-			"desc": Lang.t("海螺虫强化下一次攻击，额外造成（{C:EquipSystem.WORM_EMP_COEF%}%×攻击力({ATK}) = {N:EquipSystem.WORM_EMP_COEF*ATK}）魔法伤害。")}, ps)
+			"desc": Lang.t("海螺虫的下次攻击额外造成（{C:EquipSystem.WORM_EMP_COEF%}%×攻击力({ATK}) = {N:EquipSystem.WORM_EMP_COEF*ATK}）魔法伤害。")}, ps)
 
 
 # ─── 034 玩偶小熊 · 大熊 ───
