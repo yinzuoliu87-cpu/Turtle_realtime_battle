@@ -17,6 +17,7 @@ const EL := preload("res://scripts/gamedata/econ_ledger.gd")
 const RW := preload("res://scripts/systems/replay/referee_watch.gd")
 const P2 := preload("res://scripts/gamedata/phase2_config.gd")
 const InvScene := preload("res://scripts/scenes/InventoryScene.gd")
+const SC := preload("res://scripts/referee/det_scenarios.gd")
 const MID := "5b2c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b"
 const SQL_MIG := "res://server/supabase/migrations/20261106g_econ_axe_temp.sql"
 const SQL_CHK := "res://server/supabase/tests/20261106g_econ_axe_temp_check.sql"
@@ -171,8 +172,10 @@ func _ready() -> void:
 	var gs = GameState
 	gs.test_mode = true
 	var keep: int = P2.now_override_ts
-	var wk0 := P2.week_anchor_utc(int(P2.now_utc()))
-	P2.now_override_ts = wk0 + 2 * 86400 + 12 * 3600                   # 本周三 12:00
+	## ★11-30 钉死绝对周(同 verify_rules_fingerprint / verify_determinism_cross): 原来取「真实的本周」, 而本周商店池
+	##   (16 个大羁绊每周轮换 10 个)跟着周变 ⇒ 嵌在 SQL 里的契约样本每到周一就对不上(11-30 周一 main 自己就红了)。
+	var wk0 := int(SC.PIN_WEEK_ANCHOR)
+	P2.now_override_ts = wk0 + 2 * 86400 + 12 * 3600                   # 钉死那一周的周三 12:00
 
 	## ── A 老实的一周 ──
 	var facts: Dictionary = await _honest_week(gs)
