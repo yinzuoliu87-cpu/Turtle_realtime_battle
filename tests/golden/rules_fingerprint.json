@@ -1,7 +1,7 @@
 {
  "_note": "verify_rules_fingerprint 的金标；只用 python tools/rules_fingerprint.py --update 写（它核对 RULES_VER）",
  "cases": 10,
- "fingerprint": "6dad2ffe1202f6294677d419fd4d82d3046283961954a1d12a22566f640e261d",
+ "fingerprint": "0d47c071efa2b204dfd64b5f8a5a000b2b83b1ca99589e6b5af0d1a8e5576670",
  "per_case": [
   {
    "def": "31683cf9fcd99331",
@@ -30,17 +30,17 @@
   },
   {
    "def": "28d5c2b94dc9943c",
-   "hash": "339179cdaac33b012dc8304865bb3dd5eec98a1aa7af509200f1938fb515b873",
+   "hash": "227cf7f39bd4339343cbe28b62d1a3a6687618f7ca4453be4ac7babc45771f70",
    "tag": "⑥ 炸弹顶档(导弹) + 武士刀小将 vs 盾/剑"
   },
   {
    "def": "1edc1a4ca1200c12",
-   "hash": "095fe80ae3af73b0ac99b660155b602580f0315457551f3dd548b9ebacb09365",
+   "hash": "3e73b26d4d9bb542ad7d69ae278b66eee48f510119319484bad5e51d965f1084",
    "tag": "⑦ 匕首顶档(刺杀) + 暗影忍者 + 血契 vs 剑顶档/枪"
   },
   {
    "def": "85302955d91ce28e",
-   "hash": "54fc025a073773bd7a5045d9edeefc547974a46d7575aae04bc2936c1dd86808",
+   "hash": "4f2072b9ec9013fa3c861f52f58afe8f7cb4f6ec7e3848595cbc9b79f7c3c634",
    "tag": "⑧ 魔法书顶档(飞弹) + 骷髅 + 镜像再放 + 书页两套 vs 匕首/剑"
   },
   {
