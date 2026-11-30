@@ -339,7 +339,7 @@ func _sk_minion_bodysurf(u: Dictionary, tgt) -> void:   # 近战小将·人体�
 			uu["height"] = 5.76 * DetMath.dsin(q * PI * 0.5)
 	, 0.0, 1.0, 0.34)
 	battle._pending_shots.append({"delay": 0.68, "fn": func() -> void:   # 到顶后→从小将射铁链向目标+晕住顿一下(蓄力变久后挪·2026-07-18)
-		if not (uu.get("alive", false) and tref.get("alive", false)):
+		if not (uu.get("alive", false) and tref.get("alive", false)) or OtherworldSystem.separated(uu, tref):   # 136 千面把其中一个拽走 = 照目标没了收招(用户 11-30)
 			## ★2026-08-21 用户报「小将跳起时敌人死亡会飞到天上」—— 根因就在这里:
 			##   起跳 tween 把 height 抬到 5.76 后【故意悬停不落】(等 _minion_bodysurf_ride 拉下来),
 			##   而这两个提前返回只解锁了 _slam, **height 一个字没碰** ⇒ 永远挂在天上。
@@ -360,7 +360,7 @@ func _sk_minion_bodysurf(u: Dictionary, tgt) -> void:   # 近战小将·人体�
 		if battle._damage._is_cc_immune(tref):
 			battle._pending_shots.append({"delay": cfly, "fn": func() -> void:
 				chain.release()
-				if uu.get("alive", false) and tref.get("alive", false):
+				if uu.get("alive", false) and tref.get("alive", false) and not OtherworldSystem.separated(uu, tref):
 					var _ib: float = float(tref.get("maxHp", 0.0)) * IMMUNE_BRANCH_MAXHP_PCT + float(uu.get("atk", 0.0)) * IMMUNE_BRANCH_ATK_COEF
 					battle._damage._apply_damage_from(uu, tref,
 						maxi(1, int(battle._resolve_dmg(uu, _ib, tref, false))), Color("#ff4444"))
@@ -369,13 +369,13 @@ func _sk_minion_bodysurf(u: Dictionary, tgt) -> void:   # 近战小将·人体�
 			, "src": uu})
 			return
 		battle._pending_shots.append({"delay": cfly, "fn": func() -> void:   # 链头扎进胸口那一刻
-			if uu.get("alive", false) and tref.get("alive", false):
+			if uu.get("alive", false) and tref.get("alive", false) and not OtherworldSystem.separated(uu, tref):
 				battle._damage._stun(tref, SURF_STUN_SEC, "_sk_minion_bodysurf", true)   # 晕住覆盖整个空中顿+俯冲
 				battle._vfx._hit_spark(tref)
 		, "src": uu})
 	, "src": u})
 	battle._pending_shots.append({"delay": 1.28, "fn": func() -> void:   # 空中顿~0.6s(0.68射链→1.28拉)→拉己俯冲向目标→接触→踩滑(coroutine·用户2026-07-18)
-		if not (uu.get("alive", false) and tref.get("alive", false)):
+		if not (uu.get("alive", false) and tref.get("alive", false)) or OtherworldSystem.separated(uu, tref):   # 136 千面把其中一个拽走 = 照目标没了收招(用户 11-30)
 			## ★2026-08-21 用户报「小将跳起时敌人死亡会飞到天上」—— 根因就在这里:
 			##   起跳 tween 把 height 抬到 5.76 后【故意悬停不落】(等 _minion_bodysurf_ride 拉下来),
 			##   而这两个提前返回只解锁了 _slam, **height 一个字没碰** ⇒ 永远挂在天上。
@@ -429,6 +429,10 @@ func _minion_bodysurf_ride(u: Dictionary, tref: Dictionary, rope: Array = []) ->
 		await battle._dl_sys.lane_step()
 		if not is_instance_valid(battle): return   ## ★await 期间战斗可能已结束(场景 queue_free), 回来必须重新确认
 		if battle._over: break
+		if OtherworldSystem.separated(u, tref):   # 136 千面把其中一个拽进里世界: 收链落地, 不追到另一个世界、不悬空卡住(用户 11-30)
+			_chain_release(rope)
+			_minion_abort_fall(u)
+			return
 		if battle._hitstop > 0.0 or (not battle._timestop._ts_active.is_empty() and not battle._arr_has_unit(battle._timestop._ts_active, u)): continue   # 时停: 只冻非active单位; 携带沙漏的自己要照常落地(否则_slam永不解锁=卡空中·用户2026-07-19)
 		d += battle._frame_sim_dt
 		var kk: float = clampf(d / dive_sec, 0.0, 1.0)
@@ -461,6 +465,10 @@ func _minion_bodysurf_ride(u: Dictionary, tref: Dictionary, rope: Array = []) ->
 		await battle._dl_sys.lane_step()
 		if not is_instance_valid(battle): return   ## ★await 期间战斗可能已结束(场景 queue_free), 回来必须重新确认
 		if battle._over: break
+		if OtherworldSystem.separated(u, tref):   # 136 千面把其中一个拽进里世界: 收链落地, 不追到另一个世界、不悬空卡住(用户 11-30)
+			_chain_release(rope)
+			_minion_abort_fall(u)
+			return
 		if battle._hitstop > 0.0 or (not battle._timestop._ts_active.is_empty() and not battle._arr_has_unit(battle._timestop._ts_active, u)): continue   # 时停: 只冻非active单位; 携带沙漏的自己要照常落地(否则_slam永不解锁=卡空中·用户2026-07-19)
 		## 每帧续免控(减速要周期清), 并检查目标是否中途变成免控
 		_unstoppable_apply(u)

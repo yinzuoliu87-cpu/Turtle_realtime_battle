@@ -250,6 +250,8 @@ func execute_saved(u: Dictionary) -> bool:
 func _apply_damage(u: Dictionary, dmg: int, _col: Color, src = null, bucket: String = "dot", is_self: bool = false, dot_accum: bool = false, mute_sfx: bool = false) -> void:
 	if battle._untouch_block(u, "apply_damage"):
 		return   # §UNTOUCHABLE 训龟大师(见 RealtimeBattle3DScene._is_untouchable)
+	if battle._equip_sys._mask_sys.ow.block(src, u, "apply_damage"):
+		return   # 136 千面: 来源与目标不在一个世界(技能放到一半被拽, 见 OtherworldSystem.block)
 	if u.get("_assembling", false):
 		return   # 机甲组装期免疫一切伤害。★这条路径(DoT/真伤)原先没有这个闸, 只有 _apply_damage_from 有 → DoT 能打穿组装免疫(2026-07-19)
 	if battle._sd_stacks > 0:
@@ -472,6 +474,8 @@ func _apply_damage_from(src: Dictionary, u: Dictionary, dmg: int, _col: Color, e
 	if battle._stress or battle._wd_on: battle._dbg_op2 = str(u.get("id", "?"))   # 卡死猎手诊断: 最后经手的受伤单位
 	if battle._untouch_block(u, "apply_damage_from"):
 		return   # §UNTOUCHABLE 训龟大师(见 RealtimeBattle3DScene._is_untouchable)
+	if battle._equip_sys._mask_sys.ow.block(src, u, "apply_damage_from"):
+		return   # 136 千面: 来源与目标不在一个世界(技能放到一半被拽, 见 OtherworldSystem.block)
 	# pre_crit=true: 该 raw 段的暴击已在上游算进 dmg(如手里剑真伤段=暴击总伤的一部分)→ 此处不再掷真伤暴击(防二次暴击)
 	if u.get("_assembling", false):   # 机甲组装期免疫一切攻击(用户2026-07-16)
 		return
@@ -809,6 +813,8 @@ func knock_blocked(o: Dictionary) -> bool:
 
 
 func _knockback(by: Dictionary, tgt: Dictionary, _ignored_dist: float, vy_mult: float = 1.0, push_mult: float = 1.0) -> void:
+	if battle._equip_sys._mask_sys.ow.block(by, tgt, "knockback"):
+		return   # 136 千面: 推人的与被推的不在一个世界
 	if battle._untouch_block(tgt, "knockback"):
 		return   # §UNTOUCHABLE 训龟大师(见 RealtimeBattle3DScene._is_untouchable)
 	## ★★三道守卫必须与 `_knock_up` 完全一致 —— 它们是同一件事(让单位飞起来)的两条路。

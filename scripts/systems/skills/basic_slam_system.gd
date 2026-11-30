@@ -97,7 +97,7 @@ func _run(u: Dictionary, tgt: Dictionary) -> void:
 			return
 		if _paused(u, null):
 			continue
-		if not tgt.get("alive", false):
+		if not tgt.get("alive", false) or OtherworldSystem.separated(u, tgt):   # 136 千面把其中一个拽走 = 目标没了
 			_release(u, owns_u)
 			last_phase = "target_gone"
 			return
@@ -161,6 +161,11 @@ func _run(u: Dictionary, tgt: Dictionary) -> void:
 			_release(u, owns_u)
 			last_phase = "caster_dead"
 			return
+		if OtherworldSystem.separated(u, tgt):   # 136 千面把其中一个拽进里世界: 松手放下, 不隔着世界拖人摔(用户 11-30)
+			_drop(tgt, tspr, owns_t)
+			_release(u, owns_u)
+			last_phase = "world_split"
+			return
 		if _paused(u, tgt):
 			continue
 		el += float(battle._frame_sim_dt)
@@ -188,6 +193,11 @@ func _run(u: Dictionary, tgt: Dictionary) -> void:
 			_drop(tgt, tspr, owns_t)
 			_release(u, owns_u)
 			last_phase = "caster_dead"
+			return
+		if OtherworldSystem.separated(u, tgt):   # 136 千面把其中一个拽进里世界: 松手放下, 不隔着世界拖人摔(用户 11-30)
+			_drop(tgt, tspr, owns_t)
+			_release(u, owns_u)
+			last_phase = "world_split"
 			return
 		if _paused(u, tgt):
 			continue
@@ -275,7 +285,7 @@ func _hop_slam(u: Dictionary, tgt: Dictionary, owns_u: bool) -> void:
 	u["_slam_voff"] = Vector3.ZERO
 	u["land_t"] = battle.JUICE_LAND_SEC
 	var c: Vector2 = tgt["pos"]
-	if tgt.get("alive", false) and not (tgt.get("_eggImmune", false) or tgt.get("_isEgg", false)):
+	if tgt.get("alive", false) and not (tgt.get("_eggImmune", false) or tgt.get("_isEgg", false)) and not OtherworldSystem.separated(u, tgt):
 		stun_target(tgt)
 	last_land = c
 	var _cp2: Array = battle._shell_sys.ctx_enter_opt(u.get("_slam_copy"))

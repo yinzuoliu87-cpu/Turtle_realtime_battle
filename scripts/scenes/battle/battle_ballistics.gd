@@ -396,6 +396,9 @@ func _step_projectiles(delta: float) -> void:
 				keep.append(pr)
 			continue
 		var tgt: Dictionary = pr["tgt"]
+		if battle._equip_sys._mask_sys.ow.block(pr.get("src"), tgt, "projectile"):
+			node.queue_free()
+			continue   # 136 千面: 飞行中目标(或射手)被拽到另一个世界 ⇒ 这一发作废, 不追过去
 		var to = battle._world_pos(tgt["pos"], 1.0)
 		var frac: float = proj_seek(pr, tgt, delta) if pr.has("spd") else clampf(pr["t"] / pr["dur"], 0.0, 1.0)
 		node.position = pr["from"].lerp(to, frac)

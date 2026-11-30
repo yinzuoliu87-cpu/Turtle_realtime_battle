@@ -32,8 +32,10 @@ var pairs: Array = []         # {thief, victim, si, acc, ck}
 var _grabs: Array = []        # 抓取中: {thief, victim, si, ck, t_end}
 ## 里世界开着期间, 主世界里出现过能打的单位的阵营(main_over 只认「出现过、后来打没了」, 不认「被拉空」)
 var _main_seen := {}
-## 门禁量
-var stat := {"pull": 0, "open": 0, "close": 0, "steals": 0}
+## 门禁量(block_* = 两个世界之间被挡掉的作用, 按落地点分; snap = 站错世界被放回的次数)
+var stat := {"pull": 0, "open": 0, "close": 0, "steals": 0, "snap": 0}
+## 这一路开过里世界 ⇒ 每步归位(关了之后也要跑: 回到主世界的人身上可能还挂着按里世界坐标写位置的技能)
+var _snap_live := false
 var last_close_reason := ""
 
 
@@ -46,6 +48,38 @@ static func separated(a, b) -> bool:
 	if not (a is Dictionary) or not (b is Dictionary):
 		return false
 	return bool((a as Dictionary).get("_ow", false)) != bool((b as Dictionary).get("_ow", false))
+
+
+## ★11-30 用户「如果你是精英小将或者近战小将, 放那个技能…这个时候你被拉进去是什么情况呢？」
+##   技能放到一半被拽(或目标被拽): 技能闭包 / tween / 协程里抓着的目标与坐标还在另一个世界 ⇒
+##   探针 tests/probes/_probe_ow_midcast 量到 87 个技能里约 35 个跨世界掉血 / 被晕 / 被推, 人站到另一块地上, 人体浪板 / 熔岩龟悬在半空。
+##   落地层在这里统一挡(两个世界互不影响, 用户 11-26「两个世界互不敌对」), 照训龟大师 _untouch_block 的写法: 挡掉 + 按落地点计数。
+func block(src, tgt, where: String) -> bool:
+	if not separated(src, tgt):
+		return false
+	var k := "block_" + where
+	stat[k] = int(stat.get(k, 0)) + 1
+	return true
+
+
+## 每个 sim 步结尾: 站错世界的人放回自己那块地上的同一相对位置(两块地一样大, 只差 OW_SHIFT)。
+##   技能 tween / 冲刺 / 跳跃按拽之前那个世界的坐标往下写 ⇒ 这里换算过去, 动作在自己的世界里播完, 不会跑到另一块地上。
+func snap_worlds() -> void:
+	if not _snap_live:
+		return
+	var rc: Vector2 = battle.ARENA.position + battle.ARENA.size * 0.5
+	var oc: Vector2 = rc + OW_SHIFT
+	for u in battle._units:
+		if not (u is Dictionary) or not u.get("alive", false) or battle._is_untouchable(u):
+			continue
+		var p := Vector2(u["pos"])
+		var in_ow: bool = DetMath.dist2(p, oc) < DetMath.dist2(p, rc)
+		var want: bool = bool(u.get("_ow", false))
+		if in_ow == want:
+			continue
+		u["pos"] = ArenaShape.clamp_in(p + (OW_SHIFT if want else -OW_SHIFT), battle.ARENA)
+		u["_nav_path"] = PackedVector2Array()
+		stat["snap"] = int(stat.get("snap", 0)) + 1
 
 
 func add_carrier(u: Dictionary, si: int, ck: String = "p2eq_136") -> void:
@@ -142,6 +176,7 @@ func tick(_delta: float) -> void:
 			active = true
 			t0 = t
 			ArenaShape.ow_rect = ow_rect_of(battle.ARENA)
+			_snap_live = true
 			stat["open"] += 1
 			if battle.get("_equip_sys") != null:
 				battle._equip_sys._mask_sys._fx("ow_open", [])
@@ -243,5 +278,6 @@ func clear_all() -> void:
 	_carriers.clear()
 	_grabs.clear()
 	_main_seen = {}
+	_snap_live = false
 	active = false
 	ArenaShape.ow_rect = Rect2()

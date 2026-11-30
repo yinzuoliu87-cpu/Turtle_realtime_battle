@@ -1,7 +1,7 @@
 {
  "_note": "verify_rules_fingerprint 的金标；只用 python tools/rules_fingerprint.py --update 写（它核对 RULES_VER）",
  "cases": 10,
- "fingerprint": "dcce24762e7d1bc06e226103789319cc4df5de61e05963f0197ad58eeea7ff1c",
+ "fingerprint": "6dad2ffe1202f6294677d419fd4d82d3046283961954a1d12a22566f640e261d",
  "per_case": [
   {
    "def": "31683cf9fcd99331",
@@ -45,7 +45,7 @@
   },
   {
    "def": "c74f3eed261e1b5e",
-   "hash": "15fca005bdee41e6def9ad6b6cd096b3394284c6499a22a646c413588fcb9879",
+   "hash": "b1d49aa3e0e3bf4442e01c938cf0c00854704b5724c64b4bb3c017a5b4ff86e7",
    "tag": "⑨ 面具顶档(偷脸 / 里世界) + 筹码 vs 长矛顶档(百夫长) + 筹码"
   },
   {

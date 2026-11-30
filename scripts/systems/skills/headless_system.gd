@@ -597,7 +597,7 @@ func _sk_headless_tendrils(u: Dictionary, _tgt = null) -> void:  # 无头·万�
 	var pass_fn = func():                                      # 伸/穿过(≈0.3s铺满): 无差别 敌1A+眩晕 / 友0.5A+眩晕(刷新不叠)
 		if not uu.get("alive", false): return                  # 施法者已阵亡: 触须不再伸出(10-16)
 		for o in battle._units:
-			if not o.get("alive", false) or is_same(o, uu) or battle._is_untouchable(o): continue   # §UNTOUCHABLE: 无差别触须也不缠训龟大师
+			if not o.get("alive", false) or is_same(o, uu) or battle._is_untouchable(o) or OtherworldSystem.separated(uu, o): continue   # §UNTOUCHABLE: 无差别触须也不缠训龟大师; 136 千面: 不缠另一个世界的人(用户 11-30)
 			if DetMath.dist((o["pos"] as Vector2), center) > TENDRIL_RADIUS: continue   # 射程1500码(用户2026-07-19; 原为全场无差别)
 			var sc: float = TENDRIL_PASS_FOE if battle._is_hostile(uu, o) else TENDRIL_PASS_ALLY
 			battle._damage._apply_damage_from(uu, o, battle._atk_dmg(uu, sc, o), Color("#9b3bff"), TENDRIL_LIFESTEAL)
