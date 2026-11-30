@@ -1,0 +1,49 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[DataRegistry] Loading PoC data → res://data/*.json
+[DataRegistry] ✓ loaded: 28 pets, 8 equipment, 25 status
+[Audio] QUIET=1 ⇒ 主总线已静音(mute=true, -80 dB)
+  [PASS] A 分母: 第 1 场真记账
+  本周流水 37 条(补发 4 场, 买 3 件, 决赛铸币 7)
+  收入来源: ["ranked_ref", "backfill_ranked", "gauntlet", "gauntlet_ref", "backfill_gauntlet", "finals", "finals_ref", "finals_coins", "finals_reveal"]
+  [PASS] A 分母: 九种服务器收入来源都走到了(9 种)
+  [PASS] A 分母: 宝箱 / 香火 / 掷货 / 买 / 穿 都落了流水
+  [PASS] A 分母: 哨兵一次没响
+  [PASS] A ★恰好的账本: 老实的一周 37 条一条不拦
+  [PASS] A ★重放结果 = 本机逐字节(2650 字节)
+  [PASS] E ★重放前后 GameState 逐字节相同
+  [PASS] B ★账本 ranked.n -1 ⇒ 拦下(说明上限卡在真实值上)
+  [PASS] B ★账本 ranked.w -1 ⇒ 拦下(说明上限卡在真实值上)
+  [PASS] B ★账本 ranked.coins -1 ⇒ 拦下(说明上限卡在真实值上)
+  [PASS] B ★账本 ranked.used +1 ⇒ 拦下(说明上限卡在真实值上)
+  [PASS] B ★账本 gauntlet.n -1 ⇒ 拦下(说明上限卡在真实值上)
+  [PASS] B ★账本 gauntlet.w -1 ⇒ 拦下(说明上限卡在真实值上)
+  [PASS] B ★账本 gauntlet.minted -1 ⇒ 拦下(说明上限卡在真实值上)
+  [PASS] B ★账本 finals.n -1 ⇒ 拦下(说明上限卡在真实值上)
+  [PASS] B ★账本 finals.w -1 ⇒ 拦下(说明上限卡在真实值上)
+  [PASS] B ★账本 finals.minted -1 ⇒ 拦下(说明上限卡在真实值上)
+  [PASS] B ★账本 axe.kills -1 ⇒ 拦下(说明上限卡在真实值上)
+  [PASS] B ★账本里没有那一局的宝箱结果 ⇒ over:chest
+  [PASS] B ★账本里没有那一局的香火结果 ⇒ over:incense
+  [PASS] C ★编一笔 99999 币的积分赛收入 ⇒ 从那条起作废
+  [PASS] C ★前面的老实流水不受影响(资产 = 没编之前)
+  [PASS] C ★闯关币多报 1 ⇒ over
+  [PASS] C ★经验报 999(有场次额度也不行)⇒ shape
+  [PASS] C ★不存在的来源 ⇒ src
+  [PASS] C ★编宝箱值 ⇒ over:chest
+  [PASS] C ★编战利品 ⇒ over:chest
+  [PASS] C ★编香火 ⇒ over:incense
+  [PASS] C ★场次倒退(白拿免费换货)⇒ bt:back
+  [PASS] C ★场次超过服务器记的 ⇒ bt:over
+  [PASS] C ★斧头经验超过账本 ⇒ over:axe_exp
+  [PASS] C ★斧头经验不是击杀数的整数倍 ⇒ shape
+  [PASS] C ★没拿到账本 ⇒ 什么收入都不认(fail closed)
+  [PASS] C ★没晋级不能领积分赛补发 ⇒ 停在补发那一条(或之前的胜场上限)
+  [PASS] D 分母: 读到迁移文本
+  econ_check 读的键 20 个: ["p_snap.season_level", "v_a.lv", "p_snap.axe_exp_total", "v_a.axe", "p_snap.axe_stage", "p_snap.axe_final", "p_snap.chest_treasure_value", "v_p.cv", "p_snap.chest_treasures_won", "v_p.cw", "p_snap.incense_marks", "v_p.im", "p_snap.incense_charge", "v_p.ic", "p_snap.leaders", "v_a.leaders", "p_snap.temp_levels", "v_a.tl", "p_snap.equipped", "v_a.worn"]
+  [PASS] D ★econ_check 读的每个键, 真快照 / 真重放结果里都有(分母 20 个)
+  [PASS] D 分母: SQL 检查脚本里有样本标记
+  [FAIL] D ★嵌在 SQL 里的样本 = 现在代码算出来的(770 字节; 不同 ⇒ ECON_CONTRACT_UPDATE=1 更新后重跑 sandbox)  样本 create or replace function pg_temp.contract() returns jsonb language sql as $c$ select $j${"assets":{"axe":[40,40,0,"",0],"leaders":["candy","stone","ice"],"lv":6,"minions":["{\"eq\":[{\"id\":\"p2eq_031\",\"star\":1}],\"lv\":0}"],"worn":{"candy":[{"id":"p2eq_096","star":1}]}},"progress":{"cv":120.5,
+现在 create or replace function pg_temp.contract() returns jsonb language sql as $c$ select $j${"assets":{"axe":[16,16,0,"",0],"leaders":["candy","stone","ice"],"lv":6,"minions":["{\"eq\":[{\"id\":\"p2eq_107\",\"star\":1}],\"lv\":0}"],"worn":{"candy":[{"id":"p2eq_091","star":1}]}},"progress":{"cv":120.5,
+  (共 38 条断言)
+FAILED: 1
