@@ -303,8 +303,10 @@ func _ready() -> void:
 	_s._units.append(ku)
 	ku["pos"] = c + Vector2(-100, 0)
 	ku["crit"] = 0.0
-	_ok("107 召唤小将 %.0f 血 / %.0f 攻" % [float(B.KATANA_HP[2]), float(B.KATANA_ATK[2])],
-		_near(float(ku["maxHp"]), float(B.KATANA_HP[2])) and _near(float(ku["atk"]), float(B.KATANA_ATK[2])))
+	_ok("107 召唤小将 %.0f 血 / %.0f 攻 / %.0f 双抗(11-29 玩家反馈加)" % [float(B.KATANA_HP[2]), float(B.KATANA_ATK[2]), float(B.KATANA_RES[2])],
+		_near(float(ku["maxHp"]), float(B.KATANA_HP[2])) and _near(float(ku["atk"]), float(B.KATANA_ATK[2]))
+		and float(B.KATANA_RES[2]) > 0.0 and _near(float(ku["def"]), float(B.KATANA_RES[2])) and _near(float(ku["mr"]), float(B.KATANA_RES[2])),
+		"护甲 %.0f · 魔抗 %.0f" % [float(ku["def"]), float(ku["mr"])])
 	var waves := []
 	for i in range(3):
 		t1["hp"] = t1["maxHp"]

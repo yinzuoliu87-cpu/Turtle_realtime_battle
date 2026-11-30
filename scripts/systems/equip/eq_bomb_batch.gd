@@ -116,6 +116,8 @@ const REMOTE_FWD := 120.0
 # ── 107 武士刀 ──
 const KATANA_HP := [800.0, 1400.0, 2700.0]   # 11-28 逐件审用户: 700/1300 → 800/1400(★3 不动)
 const KATANA_ATK := [40.0, 75.0, 140.0]
+## 双抗: 原来 0(召唤物默认), 玩家反馈 11-29「不然强度不够」⇒ 照同为近战小兵、血量相近的骷髅战士 SKW_RES
+const KATANA_RES := [40.0, 70.0, 120.0]
 const KATANA_EN_MAX := 60.0
 const KATANA_ASPD := 1.0        # 每秒攻击次数
 const KATANA_RANGE := 60.0
@@ -953,6 +955,8 @@ func _spawn_katana(owner: Dictionary, si: int) -> void:
 		 "atk_interval": 1.0 / KATANA_ASPD, "atk_range": KATANA_RANGE, "melee": true})
 	if p == null:
 		return
+	p["def"] = float(KATANA_RES[si]); p["base_def"] = p["def"]
+	p["mr"] = float(KATANA_RES[si]); p["base_mr"] = p["mr"]
 	p["maxEnergy"] = KATANA_EN_MAX   # 头顶龟能条(见 _spawn_cannon)
 	p["energy"] = 0.0
 	_katanas.append({"u": p, "owner": owner, "si": si, "en": KATANA_EN_MAX if bool(owner.get("_edit_fe", false)) else 0.0, "casts": 0, "charge": -1.0, "heal_acc": 0.0, "wave_t": -1.0})

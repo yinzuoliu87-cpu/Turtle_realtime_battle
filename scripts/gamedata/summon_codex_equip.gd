@@ -269,7 +269,7 @@ static func _remote(si: int) -> Dictionary:
 static func _katana(si: int) -> Dictionary:
 	var B := EqBombBatch
 	return _page("武士刀小将", ["katana"], "katana", _sheet("vfx/eq-katana-idle.png", 112, 7, 200.0, 92.0), "p2eq_107", ["近战斗士"],
-		SC.stats(B.KATANA_HP[si], B.KATANA_ATK[si], 0, 0, BattleSpawn.SUMMON_DEFAULT_SPD, B.KATANA_ASPD, B.KATANA_RANGE),
+		SC.stats(B.KATANA_HP[si], B.KATANA_ATK[si], B.KATANA_RES[si], B.KATANA_RES[si], BattleSpawn.SUMMON_DEFAULT_SPD, B.KATANA_ASPD, B.KATANA_RANGE),
 		{"name": "斩击", "icon": "skills/summon-katana-slash.png", "desc": SC.basic_line("武士刀小将")},
 		{"name": "居合", "icon": "skills/summon-katana-iai.png", "energy": int(B.KATANA_EN_MAX),
 			"desc": "居合每施放 4 次为一轮。前 3 次向前方挥出一道剑气，贯穿路径上的敌人，造成（{C:EqBombBatch.KATANA_WAVE_MULT%}%×攻击力({ATK}) = {N:EqBombBatch.KATANA_WAVE_MULT*ATK}）物理伤害。第 4 次蓄力 {C:EqBombBatch.KATANA_CHARGE} 秒，期间回复自身 {C:EqBombBatch.KATANA_HEAL_TOTAL%}% 最大生命值，随后向前方吹出 {C:EqBombBatch.KATANA_TORNADOES} 道龙卷风，造成（{C:EqBombBatch.KATANA_TORNADO_MULT%}%×攻击力({ATK}) = {N:EqBombBatch.KATANA_TORNADO_MULT*ATK}）物理伤害并击飞 {C:EqBombBatch.KATANA_AIR} 秒，每个敌人至多被龙卷风击中一次。"},
