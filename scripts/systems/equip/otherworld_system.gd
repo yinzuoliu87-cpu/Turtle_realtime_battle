@@ -30,6 +30,8 @@ var t0 := 0.0
 var members: Array = []       # 单位字典(is_same 比较, 不当键)
 var pairs: Array = []         # {thief, victim, si, acc, ck}
 var _grabs: Array = []        # 抓取中: {thief, victim, si, ck, t_end}
+## 里世界开着期间, 主世界里出现过能打的单位的阵营(main_over 只认「出现过、后来打没了」, 不认「被拉空」)
+var _main_seen := {}
 ## 门禁量
 var stat := {"pull": 0, "open": 0, "close": 0, "steals": 0}
 var last_close_reason := ""
@@ -127,8 +129,15 @@ func tick(_delta: float) -> void:
 			continue
 		var cu: Dictionary = g["thief"]
 		var v: Dictionary = g["victim"]
-		if not cu.get("alive", false) or not v.get("alive", false):
-			continue   # 抓的过程中有一方死了: 不进
+		if not cu.get("alive", false):
+			continue   # 抓的过程中携带者死了: 不进
+		if not v.get("alive", false):
+			## 被抓的人在这 0.6 秒里死了 ⇒ 当场换一个敌人重抓(11-30 用户「有概率拉不进人」: 原来直接作废, 玩家看到抓了个空)
+			var v2 = _victim_for(cu)
+			if v2 is Dictionary:
+				still.append({"thief": cu, "victim": v2, "si": int(g["si"]), "ck": str(g["ck"]), "t_end": t + OW_GRAB})
+				battle._equip_sys._mask_sys._fx("ow_grab", [cu, v2, OW_GRAB])
+			continue
 		if not active:
 			active = true
 			t0 = t
@@ -140,6 +149,7 @@ func tick(_delta: float) -> void:
 		var p0v := Vector2(v["pos"])
 		_enter(cu)
 		_enter(v)
+		_main_seen = {}   # 每拽一次重新数: 「出现过」从这一步之后算起(第二件千面把对面拉空也不会当场关)
 		pairs.append({"thief": cu, "victim": v, "si": int(g["si"]), "ck": str(g["ck"])})
 		stat["pull"] += 1
 		_drop_cross_targets()
@@ -162,6 +172,10 @@ func tick(_delta: float) -> void:
 
 
 ## 主世界里有一方已经一个能打的都没有了(里世界里的不算)
+## ★11-30 用户「千面有 bug，有概率拉不进人」: 原来只看「现在有没有」⇒ 千面把某一方主世界里最后一个人拽进来的那一步,
+##   主世界那一方就是 0 ⇒ 同一步判 main_over 当场关, 拽进去 0.02 秒又放出来(探针 tests/probes/_probe_ow_pull)。
+##   用户 11-26 的原意是「(主世界)人结束了之后」—— 主世界的仗打完了, 不是被千面拉空。
+##   ⇒ 只认「里世界开着期间主世界里有过这一方的人, 现在一个都没了」; 拉空的那一方从没出现过 ⇒ 不关, 等 12 秒或里世界里分出胜负。
 func _main_side_out() -> bool:
 	var alive := {"left": 0, "right": 0}
 	var inert: Dictionary = battle.get("_DL_INERT_SUMMON") if battle.get("_DL_INERT_SUMMON") is Dictionary else {}
@@ -174,7 +188,11 @@ func _main_side_out() -> bool:
 			continue
 		var sd := str(battle._tamed_side(u))
 		alive[sd] = int(alive.get(sd, 0)) + 1
-	return int(alive["left"]) == 0 or int(alive["right"]) == 0
+		_main_seen[sd] = true
+	for sd in ["left", "right"]:
+		if bool(_main_seen.get(sd, false)) and int(alive[sd]) == 0:
+			return true
+	return false
 
 
 func _steal(th: Dictionary, vi: Dictionary, pct: float, ck: String = "p2eq_136") -> void:
@@ -202,6 +220,7 @@ func close(reason: String) -> void:
 	if not active:
 		return
 	active = false
+	_main_seen = {}
 	last_close_reason = reason
 	stat["close"] += 1
 	var returned: Array = members.duplicate()
@@ -223,5 +242,6 @@ func clear_all() -> void:
 	pairs.clear()
 	_carriers.clear()
 	_grabs.clear()
+	_main_seen = {}
 	active = false
 	ArenaShape.ow_rect = Rect2()

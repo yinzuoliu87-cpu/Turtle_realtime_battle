@@ -397,7 +397,7 @@ func _ready() -> void:
 	var e1 := _mk("right", [], 0.0, -150.0)
 	var e2 := _mk("right", [], 0.0, 0.0)
 	var e3 := _mk("right", [], 0.0, 150.0)
-	var stay := _mk("left", [], -200.0, 250.0)   # 留在主世界的队友(否则携带者一进去, 主世界我方就空了 ⇒ 按 11-26 规则里世界当场关)
+	var stay := _mk("left", [], -200.0, 250.0)   # 留在主世界的队友(11-30 起被拉空不再当场关, 这里留着只为下面「主世界的敌人」断言有人)
 	_field([me, e1, e2, e3, stay])
 	var ow = _m.ow
 	_s._sd_t0 = _s._t
@@ -478,6 +478,50 @@ func _ready() -> void:
 	_adv(0.1)
 	_ok("J 主世界那边一方全灭(里世界里还有人) ⇒ 里世界马上关、人全部出来", opened and not bool(ow.active) and ow.last_close_reason == "main_over"
 		and not bool(me.get("_ow", false)), "原因 %s" % ow.last_close_reason)
+
+	## ── 11-30 用户「千面有 bug，有概率拉不进人」(探针 tests/probes/_probe_ow_pull: 37 次到点 5 次拽进去同一步就被 main_over 关掉) ──
+	## ① 被拽的是对面主世界最后一个人 ⇒ 主世界对面「被拉空」不算打完, 决斗照常进行
+	me = _mk("left", ["p2eq_136"])
+	var lone := _mk("right", [], 0.0, 0.0)
+	var mate := _mk("left", [], -200.0, 250.0)
+	_field([me, lone, mate])
+	ow = _m.ow
+	_s._sd_t0 = _s._t
+	_adv(8.7)
+	var in1: bool = bool(ow.active) and bool(lone.get("_ow", false))
+	_adv(1.0)
+	_ok("J 拽走对面主世界最后一个人 ⇒ 不当场关(8.7 秒拽进 %s · 1 秒后仍在里世界 %s · 关闭原因「%s」)" % [str(in1), str(bool(ow.active)), ow.last_close_reason],
+		in1 and bool(ow.active) and bool(lone.get("_ow", false)) and bool(me.get("_ow", false)))
+	## ② 携带者自己是我方主世界最后一个人 ⇒ 同样不当场关
+	me = _mk("left", ["p2eq_136"])
+	var fa := _mk("right", [], 0.0, -100.0)
+	var fb := _mk("right", [], 0.0, 100.0)
+	_field([me, fa, fb])
+	ow = _m.ow
+	_s._sd_t0 = _s._t
+	_adv(8.7)
+	var in2: bool = bool(ow.active) and bool(me.get("_ow", false))
+	_adv(1.0)
+	_ok("J 携带者是我方主世界最后一个人 ⇒ 拽进去后不当场关(拽进 %s · 1 秒后仍开 %s)" % [str(in2), str(bool(ow.active))], in2 and bool(ow.active))
+	## ③ 被抓的人在抓取 0.6 秒里死了 ⇒ 当场换一个敌人重抓, 0.6 秒后拽进去
+	me = _mk("left", ["p2eq_136"])
+	var ga := _mk("right", [], 0.0, -100.0)
+	var gb := _mk("right", [], 0.0, 100.0)
+	var mate3 := _mk("left", [], -200.0, 250.0)
+	_field([me, ga, gb, mate3])
+	ow = _m.ow
+	_s._sd_t0 = _s._t
+	_adv(8.2)
+	var first = (ow._grabs[0] as Dictionary)["victim"] if ow._grabs.size() == 1 else null
+	var other = gb if is_same(first, ga) else ga
+	if first is Dictionary:
+		first["hp"] = 0.0
+		_s._kill(first)
+	_adv(0.5)
+	var regrab: bool = ow._grabs.size() == 1 and is_same((ow._grabs[0] as Dictionary)["victim"], other) and not bool(ow.active)
+	_adv(0.7)
+	_ok("J 被抓的人抓取途中死了 ⇒ 换另一个敌人重抓(重抓中 %s), 再过 0.6 秒拽进去(%s)" % [str(regrab), str(bool(other.get("_ow", false)))],
+		first is Dictionary and regrab and bool(ow.active) and bool(other.get("_ow", false)) and int(ow.stat["pull"]) >= 1)
 
 	print("分母: %d 条断言" % _n)
 	if _fail == 0:

@@ -244,6 +244,15 @@ func _shatter(p: Vector2) -> void:
 func _tick_grabs() -> void:
 	var t := float(battle._t)
 	var cam: Camera3D = battle._cam if battle.get("_cam") != null and is_instance_valid(battle._cam) else null
+	## 抓取到点却没进(抓的过程中有一方死了; 11-30): pull 不会来收 ⇒ 过了时长自己收掉, 不留锁定圈 / 魂索在原地
+	var live: Array = []
+	for g in _grabs:
+		if t - float(g["t0"]) > float(g["sec"]) + 0.15:
+			for k in g["nd"]:
+				_free(g["nd"][k])
+		else:
+			live.append(g)
+	_grabs = live
 	for g in _grabs:
 		var el: float = t - float(g["t0"])
 		var k: float = clampf(el / float(g["sec"]), 0.0, 1.0)
